@@ -3,6 +3,7 @@
     Replaces scripts/copy-files.bat.
 
       -Profile d2rl       the D2RLoader build -> mods\Reimagined (default)
+      -Profile ladder     the ladder D2RLoader build (based on d2rl) -> mods\Reimagined
       -Profile standard   the soft mod for plain D2R -> mods\ReimaginedSoft
 
     What it does:
@@ -26,7 +27,7 @@
 #>
 param(
     [Alias('Profile')]
-    [ValidateSet('d2rl', 'standard')]
+    [ValidateSet('d2rl', 'ladder', 'standard')]
     [string]$BuildProfile = 'd2rl',
     [string]$GameDir = 'C:\Program Files (x86)\Diablo II Resurrected',
     [string]$Mod = '',
