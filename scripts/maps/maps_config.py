@@ -182,11 +182,11 @@ THEMES = [
         "body_presets": {497: 501, 498: 502, 499: 503, 500: 504,
                          501: 497, 502: 498, 503: 499, 504: 500},
         # Lair rooms are 10x10 against 16x16 for the Act 5 tilesets, so the
-        # stock 18 rooms made a T1 body a third of a Frozen Depths. 80 rooms
-        # (+14 per tier) is ~8,000 tiles at T1 and ~15,000 at T6, on par with
-        # the Worldstone Keep body at the same tier.
-        "body_rooms": (80, 80, 80),
-        "body_rooms_per_tier": 14,
+        # stock 18 rooms made a T1 body a third of a Frozen Depths. 68 rooms
+        # (+12 per tier) is ~6,800 tiles at T1 and ~12,800 at T6 (~15% smaller
+        # than the previous 80 + 14/tier layout).
+        "body_rooms": (68, 68, 68),
+        "body_rooms_per_tier": 12,
         # The Warden's sanctum is purpose-built (arenas.py): a 26x26 tomb hall
         # in the Tomb tileset. Level 138 only supplies the row: LevelType 17,
         # Dt1Mask 639 and the slot-2 red portal (lvlwarp 83) the room keeps.
