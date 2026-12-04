@@ -1,0 +1,4044 @@
+{
+  "$schema": "season2-crafting-config-v1",
+  "schemaVersion": 1,
+  "lockedDecisions": [
+    "D1",
+    "D2",
+    "D3",
+    "D4",
+    "D5",
+    "D6",
+    "D7",
+    "D8",
+    "D9",
+    "T1",
+    "T2",
+    "T3",
+    "T4"
+  ],
+  "itemStatIds": {
+    "craftFlags": 446,
+    "surgedStat": 447,
+    "surgedLayered": 448,
+    "graftedProp": 449,
+    "craftToken": 450,
+    "craftTokenParam": 451,
+    "pinnacleCharm": 452
+  },
+  "craftFlagBits": {
+    "sealed": 1,
+    "volatileUsed": 2,
+    "volatileSurged": 4,
+    "volatileGreatSurged": 8,
+    "grafted": 16,
+    "seasonReforged": 32,
+    "focusedUsed": 64
+  },
+  "itemCodes": {
+    "tokens": {
+      "blood": "2cb",
+      "iron": "2ci",
+      "storm": "2cs",
+      "quicksilver": "2cq"
+    },
+    "volatileCore": "2vc",
+    "focusedCore": "2fc",
+    "corruptionOrb": "ka3",
+    "fragments": {
+      "blood": "2fb",
+      "iron": "2fi",
+      "storm": "2fs",
+      "quicksilver": "2fq"
+    },
+    "invites": {
+      "blood": "2ib",
+      "iron": "2ii",
+      "storm": "2is",
+      "quicksilver": "2iq"
+    },
+    "trophies": {
+      "blood": "2tb",
+      "iron": "2ti",
+      "storm": "2ts"
+    }
+  },
+  "rareAffixFloor": {
+    "neverDowngradeRareToMagic": true,
+    "minAffixCountOnRare": 2
+  },
+  "fissures": {
+    "durationSeconds": 15,
+    "minDurationSeconds": 12,
+    "maxDurationSeconds": 18,
+    "waveIntervalMs": 3000,
+    "minSpacingTiles": 35,
+    "campaignCountPerArea": 1,
+    "campaignExcludedAreaIds": [
+      1,
+      40,
+      75,
+      103,
+      109,
+      39,
+      132,
+      133,
+      134,
+      135,
+      136,
+      138,
+      139,
+      140,
+      141,
+      142,
+      143,
+      144,
+      145,
+      146,
+      147,
+      148,
+      149,
+      150,
+      151,
+      152,
+      153,
+      154,
+      155,
+      156,
+      157,
+      158,
+      159,
+      160,
+      161,
+      162,
+      163,
+      164,
+      165
+    ],
+    "mapCountsByTier": {
+      "1": {
+        "min": 1,
+        "max": 2
+      },
+      "2": {
+        "min": 1,
+        "max": 2
+      },
+      "3": {
+        "min": 1,
+        "max": 2
+      },
+      "4": {
+        "min": 2,
+        "max": 3
+      },
+      "5": {
+        "min": 2,
+        "max": 3
+      },
+      "6": {
+        "min": 2,
+        "max": 3
+      }
+    },
+    "typeWeights": {
+      "blood": 30,
+      "iron": 30,
+      "storm": 30,
+      "quicksilver": 10
+    },
+    "rewardTierKillThresholds": [
+      0,
+      8,
+      18,
+      30
+    ],
+    "favouredWeightMultiplier": 10,
+    "favouredRemovalMultiplier": 10,
+    "fragmentDropChanceByTier": {
+      "5": 0.12,
+      "6": 0.22
+    },
+    "volatileCoreDropChance": {
+      "t6Fissure": 0.025,
+      "pinnacle": 0.0,
+      "uberMercurial": 0.0
+    },
+    "corruptionOrbFaucet": {
+      "campaignByDifficulty": {
+        "0": 0.05,
+        "1": 0.1,
+        "2": 0.2
+      },
+      "mapDropChanceByTier": {
+        "1": 0.3,
+        "2": 0.38,
+        "3": 0.45,
+        "4": 0.55,
+        "5": 0.65,
+        "6": 0.85
+      },
+      "t6DoubleDropChance": 0.15,
+      "pinnacleGuaranteedCount": 2,
+      "uberMercurialGuaranteedCount": 3
+    },
+    "focusedCoreDropChance": {
+      "t6Fissure": 0.0,
+      "pinnacle": 0.0,
+      "uberMercurial": 0.18
+    },
+    "narrowSubAffinityMinTier": 4,
+    "narrowSubAffinityChance": 0.35,
+    "narrowFavouredWeightMultiplier": 6,
+    "narrowFavouredRemovalMultiplier": 6,
+    "pinnacleWildGraftBonusChance": 0.2
+  },
+  "fissureFavouredStatIds": {
+    "blood": [
+      0,
+      1,
+      2,
+      3,
+      7,
+      9,
+      60,
+      62,
+      74,
+      27,
+      86,
+      138
+    ],
+    "iron": [
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      31,
+      34,
+      35,
+      36,
+      37,
+      39,
+      41,
+      43,
+      45,
+      135,
+      136,
+      141
+    ],
+    "storm": [
+      39,
+      41,
+      43,
+      45,
+      48,
+      49,
+      50,
+      51,
+      54,
+      55,
+      57,
+      58,
+      142,
+      143,
+      144,
+      145,
+      148,
+      149,
+      329,
+      330,
+      331,
+      332,
+      333,
+      334,
+      335,
+      336
+    ],
+    "quicksilver": [
+      79,
+      80,
+      83,
+      93,
+      96,
+      99,
+      102,
+      105,
+      107,
+      127,
+      188
+    ]
+  },
+  "subAffinities": [
+    {
+      "id": 1,
+      "key": "blood_vitality",
+      "fissure": "blood",
+      "displayName": "Sanguine Vitality",
+      "statIds": [
+        7,
+        60,
+        74,
+        86
+      ]
+    },
+    {
+      "id": 2,
+      "key": "blood_attributes",
+      "fissure": "blood",
+      "displayName": "Bloodline Might",
+      "statIds": [
+        0,
+        1,
+        2,
+        3,
+        9,
+        62,
+        27,
+        138
+      ]
+    },
+    {
+      "id": 3,
+      "key": "iron_offense",
+      "fissure": "iron",
+      "displayName": "Tempered Edge",
+      "statIds": [
+        17,
+        18,
+        19,
+        21,
+        22,
+        23,
+        24,
+        135,
+        136,
+        141
+      ]
+    },
+    {
+      "id": 4,
+      "key": "iron_defense",
+      "fissure": "iron",
+      "displayName": "Bastion Plate",
+      "statIds": [
+        16,
+        20,
+        31,
+        34,
+        35,
+        36
+      ]
+    },
+    {
+      "id": 5,
+      "key": "storm_fire",
+      "fissure": "storm",
+      "displayName": "Pyre Storm",
+      "statIds": [
+        39,
+        48,
+        49,
+        142,
+        143,
+        329,
+        333
+      ]
+    },
+    {
+      "id": 6,
+      "key": "storm_lightning",
+      "fissure": "storm",
+      "displayName": "Tempest Arc",
+      "statIds": [
+        41,
+        50,
+        51,
+        144,
+        145,
+        330,
+        334
+      ]
+    },
+    {
+      "id": 7,
+      "key": "storm_cold",
+      "fissure": "storm",
+      "displayName": "Glacial Squall",
+      "statIds": [
+        43,
+        54,
+        55,
+        148,
+        149,
+        331,
+        335
+      ]
+    },
+    {
+      "id": 8,
+      "key": "storm_poison",
+      "fissure": "storm",
+      "displayName": "Blight Gale",
+      "statIds": [
+        45,
+        57,
+        58,
+        332,
+        336
+      ]
+    },
+    {
+      "id": 9,
+      "key": "quicksilver_caster",
+      "fissure": "quicksilver",
+      "displayName": "Arcane Velocity",
+      "statIds": [
+        80,
+        83,
+        105,
+        107,
+        127,
+        188
+      ]
+    },
+    {
+      "id": 10,
+      "key": "quicksilver_martial",
+      "fissure": "quicksilver",
+      "displayName": "Swiftblade",
+      "statIds": [
+        79,
+        93,
+        96,
+        99,
+        102
+      ]
+    }
+  ],
+  "seasonAffixGroupsByFissure": {
+    "blood": {
+      "prefixGroups": [
+        250,
+        251,
+        252
+      ],
+      "suffixGroups": [
+        250,
+        251,
+        252
+      ]
+    },
+    "iron": {
+      "prefixGroups": [
+        253,
+        254,
+        255
+      ],
+      "suffixGroups": [
+        253,
+        254,
+        255
+      ]
+    },
+    "storm": {
+      "prefixGroups": [
+        256,
+        257,
+        258
+      ],
+      "suffixGroups": [
+        256,
+        257
+      ]
+    },
+    "quicksilver": {
+      "prefixGroups": [
+        259
+      ],
+      "suffixGroups": [
+        258,
+        259
+      ]
+    }
+  },
+  "crafts": [
+    {
+      "id": 1,
+      "key": "reroll_rare",
+      "rarity": "common",
+      "minSourceTier": 0,
+      "weight": 260,
+      "bossOnly": false
+    },
+    {
+      "id": 2,
+      "key": "reroll_magic",
+      "rarity": "common",
+      "minSourceTier": 0,
+      "weight": 240,
+      "bossOnly": false
+    },
+    {
+      "id": 3,
+      "key": "reroll_sockets",
+      "rarity": "common",
+      "minSourceTier": 0,
+      "weight": 200,
+      "bossOnly": false,
+      "allowZeroSockets": true
+    },
+    {
+      "id": 4,
+      "key": "add_affix_magic_eq",
+      "rarity": "common",
+      "minSourceTier": 0,
+      "weight": 180,
+      "bossOnly": false
+    },
+    {
+      "id": 5,
+      "key": "add_affix_charm_jwl",
+      "rarity": "uncommon",
+      "minSourceTier": 0,
+      "weight": 110,
+      "bossOnly": false
+    },
+    {
+      "id": 6,
+      "key": "add_affix_rare",
+      "rarity": "uncommon",
+      "minSourceTier": 1,
+      "weight": 120,
+      "bossOnly": false
+    },
+    {
+      "id": 7,
+      "key": "remove_affix_rare",
+      "rarity": "uncommon",
+      "minSourceTier": 1,
+      "weight": 100,
+      "bossOnly": false,
+      "minAffixFloor": 2
+    },
+    {
+      "id": 8,
+      "key": "remove_lowest_tier",
+      "rarity": "rare",
+      "minSourceTier": 2,
+      "weight": 45,
+      "bossOnly": false,
+      "minAffixFloor": 2,
+      "requiresUnsealed": true
+    },
+    {
+      "id": 9,
+      "key": "add_one_socket",
+      "rarity": "rare",
+      "minSourceTier": 2,
+      "weight": 40,
+      "bossOnly": false
+    },
+    {
+      "id": 10,
+      "key": "upgrade_tier_seal",
+      "rarity": "very_rare",
+      "minSourceTier": 3,
+      "weight": 18,
+      "bossOnly": false,
+      "requiresUnsealed": true,
+      "appliesSeal": true
+    },
+    {
+      "id": 11,
+      "key": "reforge_season_affix",
+      "rarity": "rare",
+      "minSourceTier": 2,
+      "weight": 35,
+      "bossOnly": false
+    },
+    {
+      "id": 12,
+      "key": "volatile_core",
+      "rarity": "giga_rare",
+      "minSourceTier": 6,
+      "weight": 4,
+      "bossOnly": false
+    },
+    {
+      "id": 13,
+      "key": "focused_core",
+      "rarity": "uber",
+      "minSourceTier": 6,
+      "weight": 0,
+      "bossOnly": false
+    },
+    {
+      "id": 14,
+      "key": "wild_graft",
+      "rarity": "very_rare",
+      "minSourceTier": 5,
+      "weight": 8,
+      "bossOnly": false,
+      "destructive": true
+    },
+    {
+      "id": 21,
+      "key": "exact_temper",
+      "rarity": "pinnacle",
+      "minSourceTier": 5,
+      "weight": 100,
+      "bossOnly": true,
+      "bossType": "blood",
+      "topRangeFraction": 0.2
+    },
+    {
+      "id": 22,
+      "key": "lock_and_reroll",
+      "rarity": "pinnacle",
+      "minSourceTier": 5,
+      "weight": 100,
+      "bossOnly": true,
+      "bossType": "iron"
+    },
+    {
+      "id": 23,
+      "key": "chosen_add",
+      "rarity": "pinnacle",
+      "minSourceTier": 5,
+      "weight": 100,
+      "bossOnly": true,
+      "bossType": "storm",
+      "choiceCount": 3
+    },
+    {
+      "id": 24,
+      "key": "graft_unique",
+      "rarity": "uber",
+      "minSourceTier": 6,
+      "weight": 100,
+      "bossOnly": true,
+      "bossType": "quicksilver"
+    }
+  ],
+  "volatileCore": {
+    "requiresCorruptedStat361Min": 1,
+    "requiresCorruptedDummy362Min": 101,
+    "excludeRunewords": true,
+    "excludeCharmsAndJewels": true,
+    "outcomes": {
+      "greatSurgePct": 10,
+      "surgePct": 65,
+      "ruinPct": 25
+    },
+    "surgeScaleFactor": 1.2,
+    "skillSurgeBonus": 1,
+    "allowCorruptionImplicitSurge": true,
+    "corruptionImplicitAllowedSurgeRules": [
+      "percent_20"
+    ],
+    "excludedStatIds": [
+      152,
+      153,
+      194,
+      151,
+      97,
+      204
+    ],
+    "pairedStatGroups": [
+      [
+        17,
+        18
+      ],
+      [
+        21,
+        22
+      ],
+      [
+        23,
+        24
+      ],
+      [
+        159,
+        160
+      ]
+    ],
+    "hardClampFormula": "(1 << saveBits) - 1 - saveAdd",
+    "saveBitsCeilings": {
+      "0": {
+        "stat": "strength",
+        "saveBits": 8,
+        "saveAdd": 32,
+        "minSaveVal": -32,
+        "maxSaveVal": 223,
+        "saveParamBits": 0,
+        "encode": 0,
+        "surgeEligible": true,
+        "surgeRule": "percent_20",
+        "pairedStatIds": [
+          1,
+          2,
+          3
+        ]
+      },
+      "1": {
+        "stat": "energy",
+        "saveBits": 7,
+        "saveAdd": 32,
+        "minSaveVal": -32,
+        "maxSaveVal": 95,
+        "saveParamBits": 0,
+        "encode": 0,
+        "surgeEligible": true,
+        "surgeRule": "percent_20",
+        "pairedStatIds": [
+          0,
+          2,
+          3
+        ]
+      },
+      "2": {
+        "stat": "dexterity",
+        "saveBits": 7,
+        "saveAdd": 32,
+        "minSaveVal": -32,
+        "maxSaveVal": 95,
+        "saveParamBits": 0,
+        "encode": 0,
+        "surgeEligible": true,
+        "surgeRule": "percent_20",
+        "pairedStatIds": [
+          0,
+          1,
+          3
+        ]
+      },
+      "3": {
+        "stat": "vitality",
+        "saveBits": 7,
+        "saveAdd": 32,
+        "minSaveVal": -32,
+        "maxSaveVal": 95,
+        "saveParamBits": 0,
+        "encode": 0,
+        "surgeEligible": true,
+        "surgeRule": "percent_20",
+        "pairedStatIds": [
+          0,
+          1,
+          2
+        ]
+      },
+      "7": {
+        "stat": "maxhp",
+        "saveBits": 9,
+        "saveAdd": 32,
+        "minSaveVal": -32,
+        "maxSaveVal": 479,
+        "valShift": 8,
+        "saveParamBits": 0,
+        "encode": 0,
+        "surgeEligible": true,
+        "surgeRule": "percent_20",
+        "pairedStatIds": []
+      },
+      "9": {
+        "stat": "maxmana",
+        "saveBits": 8,
+        "saveAdd": 32,
+        "minSaveVal": -32,
+        "maxSaveVal": 223,
+        "valShift": 8,
+        "saveParamBits": 0,
+        "encode": 0,
+        "surgeEligible": true,
+        "surgeRule": "percent_20",
+        "pairedStatIds": []
+      },
+      "11": {
+        "stat": "maxstamina",
+        "saveBits": 8,
+        "saveAdd": 32,
+        "minSaveVal": -32,
+        "maxSaveVal": 223,
+        "valShift": 8,
+        "saveParamBits": 0,
+        "encode": 0,
+        "surgeEligible": true,
+        "surgeRule": "percent_20",
+        "pairedStatIds": []
+      },
+      "16": {
+        "stat": "item_armor_percent",
+        "saveBits": 9,
+        "saveAdd": 0,
+        "minSaveVal": 0,
+        "maxSaveVal": 511,
+        "saveParamBits": 0,
+        "encode": 0,
+        "surgeEligible": true,
+        "surgeRule": "percent_20",
+        "pairedStatIds": []
+      },
+      "17": {
+        "stat": "item_maxdamage_percent",
+        "saveBits": 9,
+        "saveAdd": 0,
+        "minSaveVal": 0,
+        "maxSaveVal": 511,
+        "saveParamBits": 0,
+        "encode": 0,
+        "surgeEligible": true,
+        "surgeRule": "percent_20",
+        "pairedStatIds": [
+          18
+        ]
+      },
+      "18": {
+        "stat": "item_mindamage_percent",
+        "saveBits": 9,
+        "saveAdd": 0,
+        "minSaveVal": 0,
+        "maxSaveVal": 511,
+        "saveParamBits": 0,
+        "encode": 0,
+        "surgeEligible": true,
+        "surgeRule": "percent_20",
+        "pairedStatIds": [
+          17
+        ]
+      },
+      "19": {
+        "stat": "tohit",
+        "saveBits": 10,
+        "saveAdd": 0,
+        "minSaveVal": 0,
+        "maxSaveVal": 1023,
+        "saveParamBits": 0,
+        "encode": 0,
+        "surgeEligible": true,
+        "surgeRule": "percent_20",
+        "pairedStatIds": []
+      },
+      "20": {
+        "stat": "toblock",
+        "saveBits": 7,
+        "saveAdd": 0,
+        "minSaveVal": 0,
+        "maxSaveVal": 127,
+        "saveParamBits": 0,
+        "encode": 0,
+        "surgeEligible": true,
+        "surgeRule": "percent_20",
+        "pairedStatIds": []
+      },
+      "21": {
+        "stat": "mindamage",
+        "saveBits": 8,
+        "saveAdd": 0,
+        "minSaveVal": 0,
+        "maxSaveVal": 255,
+        "saveParamBits": 0,
+        "encode": 0,
+        "surgeEligible": true,
+        "surgeRule": "percent_20",
+        "pairedStatIds": [
+          22
+        ]
+      },
+      "22": {
+        "stat": "maxdamage",
+        "saveBits": 9,
+        "saveAdd": 0,
+        "minSaveVal": 0,
+        "maxSaveVal": 511,
+        "saveParamBits": 0,
+        "encode": 0,
+        "surgeEligible": true,
+        "surgeRule": "percent_20",
+        "pairedStatIds": [
+          21
+        ]
+      },
+      "23": {
+        "stat": "secondary_mindamage",
+        "saveBits": 8,
+        "saveAdd": 0,
+        "minSaveVal": 0,
+        "maxSaveVal": 255,
+        "saveParamBits": 0,
+        "encode": 0,
+        "surgeEligible": true,
+        "surgeRule": "percent_20",
+        "pairedStatIds": [
+          24
+        ]
+      },
+      "24": {
+        "stat": "secondary_maxdamage",
+        "saveBits": 9,
+        "saveAdd": 0,
+        "minSaveVal": 0,
+        "maxSaveVal": 511,
+        "saveParamBits": 0,
+        "encode": 0,
+        "surgeEligible": true,
+        "surgeRule": "percent_20",
+        "pairedStatIds": [
+          23
+        ]
+      },
+      "27": {
+        "stat": "manarecoverybonus",
+        "saveBits": 8,
+        "saveAdd": 0,
+        "minSaveVal": 0,
+        "maxSaveVal": 255,
+        "saveParamBits": 0,
+        "encode": 0,
+        "surgeEligible": true,
+        "surgeRule": "percent_20",
+        "pairedStatIds": []
+      },
+      "28": {
+        "stat": "staminarecoverybonus",
+        "saveBits": 8,
+        "saveAdd": 0,
+        "minSaveVal": 0,
+        "maxSaveVal": 255,
+        "saveParamBits": 0,
+        "encode": 0,
+        "surgeEligible": true,
+        "surgeRule": "percent_20",
+        "pairedStatIds": []
+      },
+      "31": {
+        "stat": "armorclass",
+        "saveBits": 11,
+        "saveAdd": 10,
+        "minSaveVal": -10,
+        "maxSaveVal": 2037,
+        "saveParamBits": 0,
+        "encode": 0,
+        "surgeEligible": true,
+        "surgeRule": "percent_20",
+        "pairedStatIds": []
+      },
+      "32": {
+        "stat": "armorclass_vs_missile",
+        "saveBits": 9,
+        "saveAdd": 0,
+        "minSaveVal": 0,
+        "maxSaveVal": 511,
+        "saveParamBits": 0,
+        "encode": 0,
+        "surgeEligible": true,
+        "surgeRule": "percent_20",
+        "pairedStatIds": []
+      },
+      "33": {
+        "stat": "armorclass_vs_hth",
+        "saveBits": 8,
+        "saveAdd": 0,
+        "minSaveVal": 0,
+        "maxSaveVal": 255,
+        "saveParamBits": 0,
+        "encode": 0,
+        "surgeEligible": true,
+        "surgeRule": "percent_20",
+        "pairedStatIds": []
+      },
+      "34": {
+        "stat": "normal_damage_reduction",
+        "saveBits": 6,
+        "saveAdd": 0,
+        "minSaveVal": 0,
+        "maxSaveVal": 63,
+        "saveParamBits": 0,
+        "encode": 0,
+        "surgeEligible": true,
+        "surgeRule": "percent_20",
+        "pairedStatIds": []
+      },
+      "35": {
+        "stat": "magic_damage_reduction",
+        "saveBits": 6,
+        "saveAdd": 0,
+        "minSaveVal": 0,
+        "maxSaveVal": 63,
+        "saveParamBits": 0,
+        "encode": 0,
+        "surgeEligible": true,
+        "surgeRule": "percent_20",
+        "pairedStatIds": []
+      },
+      "36": {
+        "stat": "damageresist",
+        "saveBits": 9,
+        "saveAdd": 200,
+        "minSaveVal": -200,
+        "maxSaveVal": 311,
+        "saveParamBits": 0,
+        "encode": 0,
+        "surgeEligible": true,
+        "surgeRule": "percent_20",
+        "pairedStatIds": []
+      },
+      "37": {
+        "stat": "magicresist",
+        "saveBits": 9,
+        "saveAdd": 200,
+        "minSaveVal": -200,
+        "maxSaveVal": 311,
+        "saveParamBits": 0,
+        "encode": 0,
+        "surgeEligible": true,
+        "surgeRule": "percent_20",
+        "pairedStatIds": []
+      },
+      "39": {
+        "stat": "fireresist",
+        "saveBits": 9,
+        "saveAdd": 200,
+        "minSaveVal": -200,
+        "maxSaveVal": 311,
+        "saveParamBits": 0,
+        "encode": 0,
+        "surgeEligible": true,
+        "surgeRule": "percent_20",
+        "pairedStatIds": [
+          41,
+          43,
+          45
+        ]
+      },
+      "40": {
+        "stat": "maxfireresist",
+        "saveBits": 5,
+        "saveAdd": 0,
+        "minSaveVal": 0,
+        "maxSaveVal": 31,
+        "saveParamBits": 0,
+        "encode": 0,
+        "surgeEligible": true,
+        "surgeRule": "percent_20",
+        "pairedStatIds": [
+          42,
+          44,
+          46
+        ]
+      },
+      "41": {
+        "stat": "lightresist",
+        "saveBits": 9,
+        "saveAdd": 200,
+        "minSaveVal": -200,
+        "maxSaveVal": 311,
+        "saveParamBits": 0,
+        "encode": 0,
+        "surgeEligible": true,
+        "surgeRule": "percent_20",
+        "pairedStatIds": [
+          39,
+          43,
+          45
+        ]
+      },
+      "42": {
+        "stat": "maxlightresist",
+        "saveBits": 5,
+        "saveAdd": 0,
+        "minSaveVal": 0,
+        "maxSaveVal": 31,
+        "saveParamBits": 0,
+        "encode": 0,
+        "surgeEligible": true,
+        "surgeRule": "percent_20",
+        "pairedStatIds": [
+          40,
+          44,
+          46
+        ]
+      },
+      "43": {
+        "stat": "coldresist",
+        "saveBits": 9,
+        "saveAdd": 200,
+        "minSaveVal": -200,
+        "maxSaveVal": 311,
+        "saveParamBits": 0,
+        "encode": 0,
+        "surgeEligible": true,
+        "surgeRule": "percent_20",
+        "pairedStatIds": [
+          39,
+          41,
+          45
+        ]
+      },
+      "44": {
+        "stat": "maxcoldresist",
+        "saveBits": 5,
+        "saveAdd": 0,
+        "minSaveVal": 0,
+        "maxSaveVal": 31,
+        "saveParamBits": 0,
+        "encode": 0,
+        "surgeEligible": true,
+        "surgeRule": "percent_20",
+        "pairedStatIds": [
+          40,
+          42,
+          46
+        ]
+      },
+      "45": {
+        "stat": "poisonresist",
+        "saveBits": 9,
+        "saveAdd": 200,
+        "minSaveVal": -200,
+        "maxSaveVal": 311,
+        "saveParamBits": 0,
+        "encode": 0,
+        "surgeEligible": true,
+        "surgeRule": "percent_20",
+        "pairedStatIds": [
+          39,
+          41,
+          43
+        ]
+      },
+      "46": {
+        "stat": "maxpoisonresist",
+        "saveBits": 5,
+        "saveAdd": 0,
+        "minSaveVal": 0,
+        "maxSaveVal": 31,
+        "saveParamBits": 0,
+        "encode": 0,
+        "surgeEligible": true,
+        "surgeRule": "percent_20",
+        "pairedStatIds": [
+          40,
+          42,
+          44
+        ]
+      },
+      "48": {
+        "stat": "firemindam",
+        "saveBits": 8,
+        "saveAdd": 0,
+        "minSaveVal": 0,
+        "maxSaveVal": 255,
+        "saveParamBits": 0,
+        "encode": 0,
+        "surgeEligible": true,
+        "surgeRule": "percent_20",
+        "pairedStatIds": [
+          49
+        ]
+      },
+      "49": {
+        "stat": "firemaxdam",
+        "saveBits": 9,
+        "saveAdd": 0,
+        "minSaveVal": 0,
+        "maxSaveVal": 511,
+        "saveParamBits": 0,
+        "encode": 0,
+        "surgeEligible": true,
+        "surgeRule": "percent_20",
+        "pairedStatIds": [
+          48
+        ]
+      },
+      "50": {
+        "stat": "lightmindam",
+        "saveBits": 6,
+        "saveAdd": 0,
+        "minSaveVal": 0,
+        "maxSaveVal": 63,
+        "saveParamBits": 0,
+        "encode": 0,
+        "surgeEligible": true,
+        "surgeRule": "percent_20",
+        "pairedStatIds": [
+          51
+        ]
+      },
+      "51": {
+        "stat": "lightmaxdam",
+        "saveBits": 10,
+        "saveAdd": 0,
+        "minSaveVal": 0,
+        "maxSaveVal": 1023,
+        "saveParamBits": 0,
+        "encode": 0,
+        "surgeEligible": true,
+        "surgeRule": "percent_20",
+        "pairedStatIds": [
+          50
+        ]
+      },
+      "52": {
+        "stat": "magicmindam",
+        "saveBits": 8,
+        "saveAdd": 0,
+        "minSaveVal": 0,
+        "maxSaveVal": 255,
+        "saveParamBits": 0,
+        "encode": 0,
+        "surgeEligible": true,
+        "surgeRule": "percent_20",
+        "pairedStatIds": [
+          53
+        ]
+      },
+      "53": {
+        "stat": "magicmaxdam",
+        "saveBits": 9,
+        "saveAdd": 0,
+        "minSaveVal": 0,
+        "maxSaveVal": 511,
+        "saveParamBits": 0,
+        "encode": 0,
+        "surgeEligible": true,
+        "surgeRule": "percent_20",
+        "pairedStatIds": [
+          52
+        ]
+      },
+      "54": {
+        "stat": "coldmindam",
+        "saveBits": 8,
+        "saveAdd": 0,
+        "minSaveVal": 0,
+        "maxSaveVal": 255,
+        "saveParamBits": 0,
+        "encode": 0,
+        "surgeEligible": true,
+        "surgeRule": "percent_20",
+        "pairedStatIds": [
+          55,
+          56
+        ]
+      },
+      "55": {
+        "stat": "coldmaxdam",
+        "saveBits": 9,
+        "saveAdd": 0,
+        "minSaveVal": 0,
+        "maxSaveVal": 511,
+        "saveParamBits": 0,
+        "encode": 0,
+        "surgeEligible": true,
+        "surgeRule": "percent_20",
+        "pairedStatIds": [
+          54,
+          56
+        ]
+      },
+      "56": {
+        "stat": "coldlength",
+        "saveBits": 8,
+        "saveAdd": 0,
+        "minSaveVal": 0,
+        "maxSaveVal": 255,
+        "saveParamBits": 0,
+        "encode": 0,
+        "surgeEligible": true,
+        "surgeRule": "percent_20",
+        "pairedStatIds": [
+          54,
+          55
+        ]
+      },
+      "57": {
+        "stat": "poisonmindam",
+        "saveBits": 10,
+        "saveAdd": 0,
+        "minSaveVal": 0,
+        "maxSaveVal": 1023,
+        "saveParamBits": 0,
+        "encode": 0,
+        "surgeEligible": true,
+        "surgeRule": "percent_20",
+        "pairedStatIds": [
+          58,
+          59
+        ]
+      },
+      "58": {
+        "stat": "poisonmaxdam",
+        "saveBits": 10,
+        "saveAdd": 0,
+        "minSaveVal": 0,
+        "maxSaveVal": 1023,
+        "saveParamBits": 0,
+        "encode": 0,
+        "surgeEligible": true,
+        "surgeRule": "percent_20",
+        "pairedStatIds": [
+          57,
+          59
+        ]
+      },
+      "59": {
+        "stat": "poisonlength",
+        "saveBits": 9,
+        "saveAdd": 0,
+        "minSaveVal": 0,
+        "maxSaveVal": 511,
+        "saveParamBits": 0,
+        "encode": 0,
+        "surgeEligible": true,
+        "surgeRule": "percent_20",
+        "pairedStatIds": [
+          57,
+          58
+        ]
+      },
+      "60": {
+        "stat": "lifedrainmindam",
+        "saveBits": 7,
+        "saveAdd": 0,
+        "minSaveVal": 0,
+        "maxSaveVal": 127,
+        "saveParamBits": 0,
+        "encode": 0,
+        "surgeEligible": true,
+        "surgeRule": "percent_20",
+        "pairedStatIds": []
+      },
+      "62": {
+        "stat": "manadrainmindam",
+        "saveBits": 7,
+        "saveAdd": 0,
+        "minSaveVal": 0,
+        "maxSaveVal": 127,
+        "saveParamBits": 0,
+        "encode": 0,
+        "surgeEligible": true,
+        "surgeRule": "percent_20",
+        "pairedStatIds": []
+      },
+      "73": {
+        "stat": "maxdurability",
+        "saveBits": 8,
+        "saveAdd": 0,
+        "minSaveVal": 0,
+        "maxSaveVal": 255,
+        "saveParamBits": 0,
+        "encode": 0,
+        "surgeEligible": true,
+        "surgeRule": "percent_20",
+        "pairedStatIds": []
+      },
+      "74": {
+        "stat": "hpregen",
+        "saveBits": 6,
+        "saveAdd": 30,
+        "minSaveVal": -30,
+        "maxSaveVal": 33,
+        "saveParamBits": 0,
+        "encode": 0,
+        "surgeEligible": true,
+        "surgeRule": "percent_20",
+        "pairedStatIds": []
+      },
+      "75": {
+        "stat": "item_maxdurability_percent",
+        "saveBits": 7,
+        "saveAdd": 20,
+        "minSaveVal": -20,
+        "maxSaveVal": 107,
+        "saveParamBits": 0,
+        "encode": 0,
+        "surgeEligible": true,
+        "surgeRule": "percent_20",
+        "pairedStatIds": []
+      },
+      "76": {
+        "stat": "item_maxhp_percent",
+        "saveBits": 8,
+        "saveAdd": 100,
+        "minSaveVal": -100,
+        "maxSaveVal": 155,
+        "saveParamBits": 0,
+        "encode": 0,
+        "surgeEligible": true,
+        "surgeRule": "percent_20",
+        "pairedStatIds": []
+      },
+      "77": {
+        "stat": "item_maxmana_percent",
+        "saveBits": 8,
+        "saveAdd": 100,
+        "minSaveVal": -100,
+        "maxSaveVal": 155,
+        "saveParamBits": 0,
+        "encode": 0,
+        "surgeEligible": true,
+        "surgeRule": "percent_20",
+        "pairedStatIds": []
+      },
+      "78": {
+        "stat": "item_attackertakesdamage",
+        "saveBits": 16,
+        "saveAdd": 0,
+        "minSaveVal": 0,
+        "maxSaveVal": 65535,
+        "saveParamBits": 0,
+        "encode": 0,
+        "surgeEligible": true,
+        "surgeRule": "percent_20",
+        "pairedStatIds": []
+      },
+      "79": {
+        "stat": "item_goldbonus",
+        "saveBits": 9,
+        "saveAdd": 100,
+        "minSaveVal": -100,
+        "maxSaveVal": 411,
+        "saveParamBits": 0,
+        "encode": 0,
+        "surgeEligible": true,
+        "surgeRule": "percent_20",
+        "pairedStatIds": []
+      },
+      "80": {
+        "stat": "item_magicbonus",
+        "saveBits": 9,
+        "saveAdd": 100,
+        "minSaveVal": -100,
+        "maxSaveVal": 411,
+        "saveParamBits": 0,
+        "encode": 0,
+        "surgeEligible": true,
+        "surgeRule": "percent_20",
+        "pairedStatIds": []
+      },
+      "81": {
+        "stat": "item_knockback",
+        "saveBits": 7,
+        "saveAdd": 0,
+        "minSaveVal": 0,
+        "maxSaveVal": 127,
+        "saveParamBits": 0,
+        "encode": 0,
+        "surgeEligible": false,
+        "surgeRule": "excluded",
+        "pairedStatIds": []
+      },
+      "83": {
+        "stat": "item_addclassskills",
+        "saveBits": 3,
+        "saveAdd": 0,
+        "minSaveVal": 0,
+        "maxSaveVal": 7,
+        "saveParamBits": 3,
+        "encode": 0,
+        "surgeEligible": true,
+        "surgeRule": "plus_1_skill",
+        "pairedStatIds": []
+      },
+      "85": {
+        "stat": "item_addexperience",
+        "saveBits": 9,
+        "saveAdd": 50,
+        "minSaveVal": -50,
+        "maxSaveVal": 461,
+        "saveParamBits": 0,
+        "encode": 0,
+        "surgeEligible": true,
+        "surgeRule": "percent_20",
+        "pairedStatIds": []
+      },
+      "86": {
+        "stat": "item_healafterkill",
+        "saveBits": 7,
+        "saveAdd": 0,
+        "minSaveVal": 0,
+        "maxSaveVal": 127,
+        "saveParamBits": 0,
+        "encode": 0,
+        "surgeEligible": true,
+        "surgeRule": "percent_20",
+        "pairedStatIds": []
+      },
+      "87": {
+        "stat": "item_reducedprices",
+        "saveBits": 7,
+        "saveAdd": 0,
+        "minSaveVal": 0,
+        "maxSaveVal": 127,
+        "saveParamBits": 0,
+        "encode": 0,
+        "surgeEligible": true,
+        "surgeRule": "percent_20",
+        "pairedStatIds": []
+      },
+      "89": {
+        "stat": "item_lightradius",
+        "saveBits": 4,
+        "saveAdd": 4,
+        "minSaveVal": -4,
+        "maxSaveVal": 11,
+        "saveParamBits": 0,
+        "encode": 0,
+        "surgeEligible": false,
+        "surgeRule": "excluded",
+        "pairedStatIds": []
+      },
+      "91": {
+        "stat": "item_req_percent",
+        "saveBits": 8,
+        "saveAdd": 100,
+        "minSaveVal": -100,
+        "maxSaveVal": 155,
+        "saveParamBits": 0,
+        "encode": 0,
+        "surgeEligible": false,
+        "surgeRule": "excluded",
+        "pairedStatIds": []
+      },
+      "93": {
+        "stat": "item_fasterattackrate",
+        "saveBits": 7,
+        "saveAdd": 20,
+        "minSaveVal": -20,
+        "maxSaveVal": 107,
+        "saveParamBits": 0,
+        "encode": 0,
+        "surgeEligible": true,
+        "surgeRule": "percent_20",
+        "pairedStatIds": []
+      },
+      "96": {
+        "stat": "item_fastermovevelocity",
+        "saveBits": 7,
+        "saveAdd": 20,
+        "minSaveVal": -20,
+        "maxSaveVal": 107,
+        "saveParamBits": 0,
+        "encode": 0,
+        "surgeEligible": true,
+        "surgeRule": "percent_20",
+        "pairedStatIds": []
+      },
+      "97": {
+        "stat": "item_nonclassskill",
+        "saveBits": 6,
+        "saveAdd": 0,
+        "minSaveVal": 0,
+        "maxSaveVal": 63,
+        "saveParamBits": 9,
+        "encode": 1,
+        "surgeEligible": false,
+        "surgeRule": "excluded",
+        "pairedStatIds": []
+      },
+      "99": {
+        "stat": "item_fastergethitrate",
+        "saveBits": 7,
+        "saveAdd": 20,
+        "minSaveVal": -20,
+        "maxSaveVal": 107,
+        "saveParamBits": 0,
+        "encode": 0,
+        "surgeEligible": true,
+        "surgeRule": "percent_20",
+        "pairedStatIds": []
+      },
+      "102": {
+        "stat": "item_fasterblockrate",
+        "saveBits": 7,
+        "saveAdd": 20,
+        "minSaveVal": -20,
+        "maxSaveVal": 107,
+        "saveParamBits": 0,
+        "encode": 0,
+        "surgeEligible": true,
+        "surgeRule": "percent_20",
+        "pairedStatIds": []
+      },
+      "105": {
+        "stat": "item_fastercastrate",
+        "saveBits": 7,
+        "saveAdd": 20,
+        "minSaveVal": -20,
+        "maxSaveVal": 107,
+        "saveParamBits": 0,
+        "encode": 0,
+        "surgeEligible": true,
+        "surgeRule": "percent_20",
+        "pairedStatIds": []
+      },
+      "107": {
+        "stat": "item_singleskill",
+        "saveBits": 3,
+        "saveAdd": 0,
+        "minSaveVal": 0,
+        "maxSaveVal": 7,
+        "saveParamBits": 9,
+        "encode": 1,
+        "surgeEligible": true,
+        "surgeRule": "plus_1_skill",
+        "pairedStatIds": []
+      },
+      "108": {
+        "stat": "item_restinpeace",
+        "saveBits": 1,
+        "saveAdd": 0,
+        "minSaveVal": 0,
+        "maxSaveVal": 1,
+        "saveParamBits": 0,
+        "encode": 0,
+        "surgeEligible": false,
+        "surgeRule": "excluded",
+        "pairedStatIds": []
+      },
+      "109": {
+        "stat": "curse_resistance",
+        "saveBits": 9,
+        "saveAdd": 0,
+        "minSaveVal": 0,
+        "maxSaveVal": 511,
+        "saveParamBits": 0,
+        "encode": 0,
+        "surgeEligible": true,
+        "surgeRule": "percent_20",
+        "pairedStatIds": []
+      },
+      "110": {
+        "stat": "item_poisonlengthresist",
+        "saveBits": 8,
+        "saveAdd": 20,
+        "minSaveVal": -20,
+        "maxSaveVal": 235,
+        "saveParamBits": 0,
+        "encode": 0,
+        "surgeEligible": true,
+        "surgeRule": "percent_20",
+        "pairedStatIds": []
+      },
+      "111": {
+        "stat": "item_normaldamage",
+        "saveBits": 9,
+        "saveAdd": 20,
+        "minSaveVal": -20,
+        "maxSaveVal": 491,
+        "saveParamBits": 0,
+        "encode": 0,
+        "surgeEligible": true,
+        "surgeRule": "percent_20",
+        "pairedStatIds": []
+      },
+      "112": {
+        "stat": "item_howl",
+        "saveBits": 7,
+        "saveAdd": -1,
+        "minSaveVal": 1,
+        "maxSaveVal": 128,
+        "saveParamBits": 0,
+        "encode": 0,
+        "surgeEligible": false,
+        "surgeRule": "excluded",
+        "pairedStatIds": []
+      },
+      "113": {
+        "stat": "item_stupidity",
+        "saveBits": 7,
+        "saveAdd": 0,
+        "minSaveVal": 0,
+        "maxSaveVal": 127,
+        "saveParamBits": 0,
+        "encode": 0,
+        "surgeEligible": false,
+        "surgeRule": "excluded",
+        "pairedStatIds": []
+      },
+      "114": {
+        "stat": "item_damagetomana",
+        "saveBits": 6,
+        "saveAdd": 0,
+        "minSaveVal": 0,
+        "maxSaveVal": 63,
+        "saveParamBits": 0,
+        "encode": 0,
+        "surgeEligible": true,
+        "surgeRule": "percent_20",
+        "pairedStatIds": []
+      },
+      "115": {
+        "stat": "item_ignoretargetac",
+        "saveBits": 1,
+        "saveAdd": 0,
+        "minSaveVal": 0,
+        "maxSaveVal": 1,
+        "saveParamBits": 0,
+        "encode": 0,
+        "surgeEligible": false,
+        "surgeRule": "excluded",
+        "pairedStatIds": []
+      },
+      "116": {
+        "stat": "item_fractionaltargetac",
+        "saveBits": 7,
+        "saveAdd": 0,
+        "minSaveVal": 0,
+        "maxSaveVal": 127,
+        "saveParamBits": 0,
+        "encode": 0,
+        "surgeEligible": true,
+        "surgeRule": "percent_20",
+        "pairedStatIds": []
+      },
+      "117": {
+        "stat": "item_preventheal",
+        "saveBits": 7,
+        "saveAdd": 0,
+        "minSaveVal": 0,
+        "maxSaveVal": 127,
+        "saveParamBits": 0,
+        "encode": 0,
+        "surgeEligible": false,
+        "surgeRule": "excluded",
+        "pairedStatIds": []
+      },
+      "118": {
+        "stat": "item_halffreezeduration",
+        "saveBits": 1,
+        "saveAdd": 0,
+        "minSaveVal": 0,
+        "maxSaveVal": 1,
+        "saveParamBits": 0,
+        "encode": 0,
+        "surgeEligible": false,
+        "surgeRule": "excluded",
+        "pairedStatIds": []
+      },
+      "119": {
+        "stat": "item_tohit_percent",
+        "saveBits": 9,
+        "saveAdd": 20,
+        "minSaveVal": -20,
+        "maxSaveVal": 491,
+        "saveParamBits": 0,
+        "encode": 0,
+        "surgeEligible": true,
+        "surgeRule": "percent_20",
+        "pairedStatIds": []
+      },
+      "120": {
+        "stat": "item_damagetargetac",
+        "saveBits": 7,
+        "saveAdd": 128,
+        "minSaveVal": -128,
+        "maxSaveVal": -1,
+        "saveParamBits": 0,
+        "encode": 0,
+        "surgeEligible": true,
+        "surgeRule": "percent_20",
+        "pairedStatIds": []
+      },
+      "121": {
+        "stat": "item_demondamage_percent",
+        "saveBits": 9,
+        "saveAdd": 20,
+        "minSaveVal": -20,
+        "maxSaveVal": 491,
+        "saveParamBits": 0,
+        "encode": 0,
+        "surgeEligible": true,
+        "surgeRule": "percent_20",
+        "pairedStatIds": []
+      },
+      "122": {
+        "stat": "item_undeaddamage_percent",
+        "saveBits": 9,
+        "saveAdd": 20,
+        "minSaveVal": -20,
+        "maxSaveVal": 491,
+        "saveParamBits": 0,
+        "encode": 0,
+        "surgeEligible": true,
+        "surgeRule": "percent_20",
+        "pairedStatIds": []
+      },
+      "123": {
+        "stat": "item_demon_tohit",
+        "saveBits": 10,
+        "saveAdd": 128,
+        "minSaveVal": -128,
+        "maxSaveVal": 895,
+        "saveParamBits": 0,
+        "encode": 0,
+        "surgeEligible": true,
+        "surgeRule": "percent_20",
+        "pairedStatIds": []
+      },
+      "124": {
+        "stat": "item_undead_tohit",
+        "saveBits": 10,
+        "saveAdd": 128,
+        "minSaveVal": -128,
+        "maxSaveVal": 895,
+        "saveParamBits": 0,
+        "encode": 0,
+        "surgeEligible": true,
+        "surgeRule": "percent_20",
+        "pairedStatIds": []
+      },
+      "126": {
+        "stat": "item_elemskill",
+        "saveBits": 3,
+        "saveAdd": 0,
+        "minSaveVal": 0,
+        "maxSaveVal": 7,
+        "saveParamBits": 3,
+        "encode": 0,
+        "surgeEligible": true,
+        "surgeRule": "plus_1_skill",
+        "pairedStatIds": []
+      },
+      "127": {
+        "stat": "item_allskills",
+        "saveBits": 3,
+        "saveAdd": 0,
+        "minSaveVal": 0,
+        "maxSaveVal": 7,
+        "saveParamBits": 0,
+        "encode": 0,
+        "surgeEligible": true,
+        "surgeRule": "plus_1_skill",
+        "pairedStatIds": []
+      },
+      "128": {
+        "stat": "item_attackertakeslightdamage",
+        "saveBits": 5,
+        "saveAdd": 0,
+        "minSaveVal": 0,
+        "maxSaveVal": 31,
+        "saveParamBits": 0,
+        "encode": 0,
+        "surgeEligible": true,
+        "surgeRule": "percent_20",
+        "pairedStatIds": []
+      },
+      "134": {
+        "stat": "item_freeze",
+        "saveBits": 5,
+        "saveAdd": 0,
+        "minSaveVal": 0,
+        "maxSaveVal": 31,
+        "saveParamBits": 0,
+        "encode": 0,
+        "surgeEligible": false,
+        "surgeRule": "excluded",
+        "pairedStatIds": []
+      },
+      "135": {
+        "stat": "item_openwounds",
+        "saveBits": 7,
+        "saveAdd": 0,
+        "minSaveVal": 0,
+        "maxSaveVal": 127,
+        "saveParamBits": 0,
+        "encode": 0,
+        "surgeEligible": true,
+        "surgeRule": "percent_20",
+        "pairedStatIds": []
+      },
+      "136": {
+        "stat": "item_crushingblow",
+        "saveBits": 7,
+        "saveAdd": 0,
+        "minSaveVal": 0,
+        "maxSaveVal": 127,
+        "saveParamBits": 0,
+        "encode": 0,
+        "surgeEligible": true,
+        "surgeRule": "percent_20",
+        "pairedStatIds": []
+      },
+      "137": {
+        "stat": "item_kickdamage",
+        "saveBits": 7,
+        "saveAdd": 0,
+        "minSaveVal": 0,
+        "maxSaveVal": 127,
+        "saveParamBits": 0,
+        "encode": 0,
+        "surgeEligible": true,
+        "surgeRule": "percent_20",
+        "pairedStatIds": []
+      },
+      "138": {
+        "stat": "item_manaafterkill",
+        "saveBits": 7,
+        "saveAdd": 0,
+        "minSaveVal": 0,
+        "maxSaveVal": 127,
+        "saveParamBits": 0,
+        "encode": 0,
+        "surgeEligible": true,
+        "surgeRule": "percent_20",
+        "pairedStatIds": []
+      },
+      "139": {
+        "stat": "item_healafterdemonkill",
+        "saveBits": 7,
+        "saveAdd": 0,
+        "minSaveVal": 0,
+        "maxSaveVal": 127,
+        "saveParamBits": 0,
+        "encode": 0,
+        "surgeEligible": true,
+        "surgeRule": "percent_20",
+        "pairedStatIds": []
+      },
+      "140": {
+        "stat": "item_extrablood",
+        "saveBits": 7,
+        "saveAdd": 0,
+        "minSaveVal": 0,
+        "maxSaveVal": 127,
+        "saveParamBits": 0,
+        "encode": 0,
+        "surgeEligible": true,
+        "surgeRule": "percent_20",
+        "pairedStatIds": []
+      },
+      "141": {
+        "stat": "item_deadlystrike",
+        "saveBits": 7,
+        "saveAdd": 0,
+        "minSaveVal": 0,
+        "maxSaveVal": 127,
+        "saveParamBits": 0,
+        "encode": 0,
+        "surgeEligible": true,
+        "surgeRule": "percent_20",
+        "pairedStatIds": []
+      },
+      "142": {
+        "stat": "item_absorbfire_percent",
+        "saveBits": 7,
+        "saveAdd": 0,
+        "minSaveVal": 0,
+        "maxSaveVal": 127,
+        "saveParamBits": 0,
+        "encode": 0,
+        "surgeEligible": true,
+        "surgeRule": "percent_20",
+        "pairedStatIds": []
+      },
+      "143": {
+        "stat": "item_absorbfire",
+        "saveBits": 7,
+        "saveAdd": 0,
+        "minSaveVal": 0,
+        "maxSaveVal": 127,
+        "saveParamBits": 0,
+        "encode": 0,
+        "surgeEligible": true,
+        "surgeRule": "percent_20",
+        "pairedStatIds": []
+      },
+      "144": {
+        "stat": "item_absorblight_percent",
+        "saveBits": 7,
+        "saveAdd": 0,
+        "minSaveVal": 0,
+        "maxSaveVal": 127,
+        "saveParamBits": 0,
+        "encode": 0,
+        "surgeEligible": true,
+        "surgeRule": "percent_20",
+        "pairedStatIds": []
+      },
+      "145": {
+        "stat": "item_absorblight",
+        "saveBits": 7,
+        "saveAdd": 0,
+        "minSaveVal": 0,
+        "maxSaveVal": 127,
+        "saveParamBits": 0,
+        "encode": 0,
+        "surgeEligible": true,
+        "surgeRule": "percent_20",
+        "pairedStatIds": []
+      },
+      "146": {
+        "stat": "item_absorbmagic_percent",
+        "saveBits": 7,
+        "saveAdd": 0,
+        "minSaveVal": 0,
+        "maxSaveVal": 127,
+        "saveParamBits": 0,
+        "encode": 0,
+        "surgeEligible": true,
+        "surgeRule": "percent_20",
+        "pairedStatIds": []
+      },
+      "147": {
+        "stat": "item_absorbmagic",
+        "saveBits": 7,
+        "saveAdd": 0,
+        "minSaveVal": 0,
+        "maxSaveVal": 127,
+        "saveParamBits": 0,
+        "encode": 0,
+        "surgeEligible": true,
+        "surgeRule": "percent_20",
+        "pairedStatIds": []
+      },
+      "148": {
+        "stat": "item_absorbcold_percent",
+        "saveBits": 7,
+        "saveAdd": 0,
+        "minSaveVal": 0,
+        "maxSaveVal": 127,
+        "saveParamBits": 0,
+        "encode": 0,
+        "surgeEligible": true,
+        "surgeRule": "percent_20",
+        "pairedStatIds": []
+      },
+      "149": {
+        "stat": "item_absorbcold",
+        "saveBits": 7,
+        "saveAdd": 0,
+        "minSaveVal": 0,
+        "maxSaveVal": 127,
+        "saveParamBits": 0,
+        "encode": 0,
+        "surgeEligible": true,
+        "surgeRule": "percent_20",
+        "pairedStatIds": []
+      },
+      "150": {
+        "stat": "item_slow",
+        "saveBits": 7,
+        "saveAdd": 0,
+        "minSaveVal": 0,
+        "maxSaveVal": 127,
+        "saveParamBits": 0,
+        "encode": 0,
+        "surgeEligible": false,
+        "surgeRule": "excluded",
+        "pairedStatIds": []
+      },
+      "151": {
+        "stat": "item_aura",
+        "saveBits": 5,
+        "saveAdd": 0,
+        "minSaveVal": 0,
+        "maxSaveVal": 31,
+        "saveParamBits": 9,
+        "encode": 0,
+        "surgeEligible": false,
+        "surgeRule": "excluded",
+        "pairedStatIds": []
+      },
+      "153": {
+        "stat": "item_cannotbefrozen",
+        "saveBits": 1,
+        "saveAdd": 0,
+        "minSaveVal": 0,
+        "maxSaveVal": 1,
+        "saveParamBits": 0,
+        "encode": 0,
+        "surgeEligible": false,
+        "surgeRule": "excluded",
+        "pairedStatIds": []
+      },
+      "155": {
+        "stat": "item_reanimate",
+        "saveBits": 7,
+        "saveAdd": 0,
+        "minSaveVal": 0,
+        "maxSaveVal": 127,
+        "saveParamBits": 10,
+        "encode": 0,
+        "surgeEligible": false,
+        "surgeRule": "excluded",
+        "pairedStatIds": []
+      },
+      "156": {
+        "stat": "item_pierce",
+        "saveBits": 7,
+        "saveAdd": 0,
+        "minSaveVal": 0,
+        "maxSaveVal": 127,
+        "saveParamBits": 0,
+        "encode": 0,
+        "surgeEligible": true,
+        "surgeRule": "percent_20",
+        "pairedStatIds": []
+      },
+      "157": {
+        "stat": "item_magicarrow",
+        "saveBits": 7,
+        "saveAdd": 0,
+        "minSaveVal": 0,
+        "maxSaveVal": 127,
+        "saveParamBits": 0,
+        "encode": 0,
+        "surgeEligible": true,
+        "surgeRule": "percent_20",
+        "pairedStatIds": []
+      },
+      "158": {
+        "stat": "item_explosivearrow",
+        "saveBits": 7,
+        "saveAdd": 0,
+        "minSaveVal": 0,
+        "maxSaveVal": 127,
+        "saveParamBits": 0,
+        "encode": 0,
+        "surgeEligible": true,
+        "surgeRule": "percent_20",
+        "pairedStatIds": []
+      },
+      "159": {
+        "stat": "item_throw_mindamage",
+        "saveBits": 8,
+        "saveAdd": 0,
+        "minSaveVal": 0,
+        "maxSaveVal": 255,
+        "saveParamBits": 0,
+        "encode": 0,
+        "surgeEligible": true,
+        "surgeRule": "percent_20",
+        "pairedStatIds": [
+          160
+        ]
+      },
+      "160": {
+        "stat": "item_throw_maxdamage",
+        "saveBits": 9,
+        "saveAdd": 0,
+        "minSaveVal": 0,
+        "maxSaveVal": 511,
+        "saveParamBits": 0,
+        "encode": 0,
+        "surgeEligible": true,
+        "surgeRule": "percent_20",
+        "pairedStatIds": [
+          159
+        ]
+      },
+      "181": {
+        "stat": "fade",
+        "saveBits": 3,
+        "saveAdd": 0,
+        "minSaveVal": 0,
+        "maxSaveVal": 7,
+        "saveParamBits": 0,
+        "encode": 0,
+        "surgeEligible": true,
+        "surgeRule": "percent_20",
+        "pairedStatIds": []
+      },
+      "187": {
+        "stat": "item_pierce_cold_immunity",
+        "saveBits": 10,
+        "saveAdd": 0,
+        "minSaveVal": 0,
+        "maxSaveVal": 1023,
+        "saveParamBits": 0,
+        "encode": 0,
+        "surgeEligible": false,
+        "surgeRule": "excluded",
+        "pairedStatIds": []
+      },
+      "188": {
+        "stat": "item_addskill_tab",
+        "saveBits": 3,
+        "saveAdd": 0,
+        "minSaveVal": 0,
+        "maxSaveVal": 7,
+        "saveParamBits": 16,
+        "encode": 0,
+        "surgeEligible": true,
+        "surgeRule": "plus_1_skill",
+        "pairedStatIds": []
+      },
+      "189": {
+        "stat": "item_pierce_fire_immunity",
+        "saveBits": 10,
+        "saveAdd": 0,
+        "minSaveVal": 0,
+        "maxSaveVal": 1023,
+        "saveParamBits": 0,
+        "encode": 0,
+        "surgeEligible": false,
+        "surgeRule": "excluded",
+        "pairedStatIds": []
+      },
+      "190": {
+        "stat": "item_pierce_light_immunity",
+        "saveBits": 10,
+        "saveAdd": 0,
+        "minSaveVal": 0,
+        "maxSaveVal": 1023,
+        "saveParamBits": 0,
+        "encode": 0,
+        "surgeEligible": false,
+        "surgeRule": "excluded",
+        "pairedStatIds": []
+      },
+      "191": {
+        "stat": "item_pierce_poison_immunity",
+        "saveBits": 10,
+        "saveAdd": 0,
+        "minSaveVal": 0,
+        "maxSaveVal": 1023,
+        "saveParamBits": 0,
+        "encode": 0,
+        "surgeEligible": false,
+        "surgeRule": "excluded",
+        "pairedStatIds": []
+      },
+      "192": {
+        "stat": "item_pierce_damage_immunity",
+        "saveBits": 10,
+        "saveAdd": 0,
+        "minSaveVal": 0,
+        "maxSaveVal": 1023,
+        "saveParamBits": 0,
+        "encode": 0,
+        "surgeEligible": false,
+        "surgeRule": "excluded",
+        "pairedStatIds": []
+      },
+      "193": {
+        "stat": "item_pierce_magic_immunity",
+        "saveBits": 10,
+        "saveAdd": 0,
+        "minSaveVal": 0,
+        "maxSaveVal": 1023,
+        "saveParamBits": 0,
+        "encode": 0,
+        "surgeEligible": false,
+        "surgeRule": "excluded",
+        "pairedStatIds": []
+      },
+      "194": {
+        "stat": "item_numsockets",
+        "saveBits": 4,
+        "saveAdd": 0,
+        "minSaveVal": 0,
+        "maxSaveVal": 15,
+        "saveParamBits": 0,
+        "encode": 0,
+        "surgeEligible": false,
+        "surgeRule": "excluded",
+        "pairedStatIds": []
+      },
+      "195": {
+        "stat": "item_skillonattack",
+        "saveBits": 7,
+        "saveAdd": 0,
+        "minSaveVal": 0,
+        "maxSaveVal": 127,
+        "saveParamBits": 16,
+        "encode": 2,
+        "surgeEligible": false,
+        "surgeRule": "excluded",
+        "pairedStatIds": []
+      },
+      "196": {
+        "stat": "item_skillonkill",
+        "saveBits": 7,
+        "saveAdd": 0,
+        "minSaveVal": 0,
+        "maxSaveVal": 127,
+        "saveParamBits": 16,
+        "encode": 2,
+        "surgeEligible": false,
+        "surgeRule": "excluded",
+        "pairedStatIds": []
+      },
+      "197": {
+        "stat": "item_skillondeath",
+        "saveBits": 7,
+        "saveAdd": 0,
+        "minSaveVal": 0,
+        "maxSaveVal": 127,
+        "saveParamBits": 16,
+        "encode": 2,
+        "surgeEligible": false,
+        "surgeRule": "excluded",
+        "pairedStatIds": []
+      },
+      "198": {
+        "stat": "item_skillonhit",
+        "saveBits": 7,
+        "saveAdd": 0,
+        "minSaveVal": 0,
+        "maxSaveVal": 127,
+        "saveParamBits": 16,
+        "encode": 2,
+        "surgeEligible": false,
+        "surgeRule": "excluded",
+        "pairedStatIds": []
+      },
+      "199": {
+        "stat": "item_skillonlevelup",
+        "saveBits": 7,
+        "saveAdd": 0,
+        "minSaveVal": 0,
+        "maxSaveVal": 127,
+        "saveParamBits": 16,
+        "encode": 2,
+        "surgeEligible": false,
+        "surgeRule": "excluded",
+        "pairedStatIds": []
+      },
+      "200": {
+        "stat": "item_charge_noconsume",
+        "saveBits": 7,
+        "saveAdd": 0,
+        "minSaveVal": 0,
+        "maxSaveVal": 127,
+        "saveParamBits": 0,
+        "encode": 0,
+        "surgeEligible": true,
+        "surgeRule": "percent_20",
+        "pairedStatIds": []
+      },
+      "201": {
+        "stat": "item_skillongethit",
+        "saveBits": 7,
+        "saveAdd": 0,
+        "minSaveVal": 0,
+        "maxSaveVal": 127,
+        "saveParamBits": 16,
+        "encode": 2,
+        "surgeEligible": false,
+        "surgeRule": "excluded",
+        "pairedStatIds": []
+      },
+      "204": {
+        "stat": "item_charged_skill",
+        "saveBits": 16,
+        "saveAdd": 0,
+        "minSaveVal": 0,
+        "maxSaveVal": 65535,
+        "saveParamBits": 16,
+        "encode": 3,
+        "surgeEligible": false,
+        "surgeRule": "excluded",
+        "pairedStatIds": []
+      },
+      "214": {
+        "stat": "item_armor_perlevel",
+        "saveBits": 6,
+        "saveAdd": 0,
+        "minSaveVal": 0,
+        "maxSaveVal": 63,
+        "saveParamBits": 0,
+        "encode": 0,
+        "surgeEligible": true,
+        "surgeRule": "percent_20",
+        "pairedStatIds": []
+      },
+      "215": {
+        "stat": "item_armorpercent_perlevel",
+        "saveBits": 6,
+        "saveAdd": 0,
+        "minSaveVal": 0,
+        "maxSaveVal": 63,
+        "saveParamBits": 0,
+        "encode": 0,
+        "surgeEligible": true,
+        "surgeRule": "percent_20",
+        "pairedStatIds": []
+      },
+      "216": {
+        "stat": "item_hp_perlevel",
+        "saveBits": 6,
+        "saveAdd": 0,
+        "minSaveVal": 0,
+        "maxSaveVal": 63,
+        "valShift": 8,
+        "saveParamBits": 0,
+        "encode": 0,
+        "surgeEligible": true,
+        "surgeRule": "percent_20",
+        "pairedStatIds": []
+      },
+      "217": {
+        "stat": "item_mana_perlevel",
+        "saveBits": 6,
+        "saveAdd": 0,
+        "minSaveVal": 0,
+        "maxSaveVal": 63,
+        "valShift": 8,
+        "saveParamBits": 0,
+        "encode": 0,
+        "surgeEligible": true,
+        "surgeRule": "percent_20",
+        "pairedStatIds": []
+      },
+      "218": {
+        "stat": "item_maxdamage_perlevel",
+        "saveBits": 6,
+        "saveAdd": 0,
+        "minSaveVal": 0,
+        "maxSaveVal": 63,
+        "saveParamBits": 0,
+        "encode": 0,
+        "surgeEligible": true,
+        "surgeRule": "percent_20",
+        "pairedStatIds": []
+      },
+      "219": {
+        "stat": "item_maxdamage_percent_perlevel",
+        "saveBits": 6,
+        "saveAdd": 0,
+        "minSaveVal": 0,
+        "maxSaveVal": 63,
+        "saveParamBits": 0,
+        "encode": 0,
+        "surgeEligible": true,
+        "surgeRule": "percent_20",
+        "pairedStatIds": []
+      },
+      "220": {
+        "stat": "item_strength_perlevel",
+        "saveBits": 6,
+        "saveAdd": 0,
+        "minSaveVal": 0,
+        "maxSaveVal": 63,
+        "saveParamBits": 0,
+        "encode": 0,
+        "surgeEligible": true,
+        "surgeRule": "percent_20",
+        "pairedStatIds": []
+      },
+      "221": {
+        "stat": "item_dexterity_perlevel",
+        "saveBits": 6,
+        "saveAdd": 0,
+        "minSaveVal": 0,
+        "maxSaveVal": 63,
+        "saveParamBits": 0,
+        "encode": 0,
+        "surgeEligible": true,
+        "surgeRule": "percent_20",
+        "pairedStatIds": []
+      },
+      "222": {
+        "stat": "item_energy_perlevel",
+        "saveBits": 6,
+        "saveAdd": 0,
+        "minSaveVal": 0,
+        "maxSaveVal": 63,
+        "saveParamBits": 0,
+        "encode": 0,
+        "surgeEligible": true,
+        "surgeRule": "percent_20",
+        "pairedStatIds": []
+      },
+      "223": {
+        "stat": "item_vitality_perlevel",
+        "saveBits": 6,
+        "saveAdd": 0,
+        "minSaveVal": 0,
+        "maxSaveVal": 63,
+        "saveParamBits": 0,
+        "encode": 0,
+        "surgeEligible": true,
+        "surgeRule": "percent_20",
+        "pairedStatIds": []
+      },
+      "224": {
+        "stat": "item_tohit_perlevel",
+        "saveBits": 6,
+        "saveAdd": 0,
+        "minSaveVal": 0,
+        "maxSaveVal": 63,
+        "saveParamBits": 0,
+        "encode": 0,
+        "surgeEligible": true,
+        "surgeRule": "percent_20",
+        "pairedStatIds": []
+      },
+      "225": {
+        "stat": "item_tohitpercent_perlevel",
+        "saveBits": 6,
+        "saveAdd": 0,
+        "minSaveVal": 0,
+        "maxSaveVal": 63,
+        "saveParamBits": 0,
+        "encode": 0,
+        "surgeEligible": true,
+        "surgeRule": "percent_20",
+        "pairedStatIds": []
+      },
+      "227": {
+        "stat": "item_fire_damagemax_perlevel",
+        "saveBits": 6,
+        "saveAdd": 0,
+        "minSaveVal": 0,
+        "maxSaveVal": 63,
+        "saveParamBits": 0,
+        "encode": 0,
+        "surgeEligible": true,
+        "surgeRule": "percent_20",
+        "pairedStatIds": []
+      },
+      "229": {
+        "stat": "item_pois_damagemax_perlevel",
+        "saveBits": 6,
+        "saveAdd": 0,
+        "minSaveVal": 0,
+        "maxSaveVal": 63,
+        "saveParamBits": 0,
+        "encode": 0,
+        "surgeEligible": true,
+        "surgeRule": "percent_20",
+        "pairedStatIds": []
+      },
+      "230": {
+        "stat": "item_resist_cold_perlevel",
+        "saveBits": 6,
+        "saveAdd": 0,
+        "minSaveVal": 0,
+        "maxSaveVal": 63,
+        "saveParamBits": 0,
+        "encode": 0,
+        "surgeEligible": true,
+        "surgeRule": "percent_20",
+        "pairedStatIds": []
+      },
+      "231": {
+        "stat": "item_resist_fire_perlevel",
+        "saveBits": 6,
+        "saveAdd": 0,
+        "minSaveVal": 0,
+        "maxSaveVal": 63,
+        "saveParamBits": 0,
+        "encode": 0,
+        "surgeEligible": true,
+        "surgeRule": "percent_20",
+        "pairedStatIds": []
+      },
+      "232": {
+        "stat": "item_resist_ltng_perlevel",
+        "saveBits": 6,
+        "saveAdd": 0,
+        "minSaveVal": 0,
+        "maxSaveVal": 63,
+        "saveParamBits": 0,
+        "encode": 0,
+        "surgeEligible": true,
+        "surgeRule": "percent_20",
+        "pairedStatIds": []
+      },
+      "233": {
+        "stat": "item_resist_pois_perlevel",
+        "saveBits": 6,
+        "saveAdd": 0,
+        "minSaveVal": 0,
+        "maxSaveVal": 63,
+        "saveParamBits": 0,
+        "encode": 0,
+        "surgeEligible": true,
+        "surgeRule": "percent_20",
+        "pairedStatIds": []
+      },
+      "234": {
+        "stat": "item_absorb_cold_perlevel",
+        "saveBits": 6,
+        "saveAdd": 0,
+        "minSaveVal": 0,
+        "maxSaveVal": 63,
+        "saveParamBits": 0,
+        "encode": 0,
+        "surgeEligible": true,
+        "surgeRule": "percent_20",
+        "pairedStatIds": []
+      },
+      "235": {
+        "stat": "item_absorb_fire_perlevel",
+        "saveBits": 6,
+        "saveAdd": 0,
+        "minSaveVal": 0,
+        "maxSaveVal": 63,
+        "saveParamBits": 0,
+        "encode": 0,
+        "surgeEligible": true,
+        "surgeRule": "percent_20",
+        "pairedStatIds": []
+      },
+      "236": {
+        "stat": "item_absorb_ltng_perlevel",
+        "saveBits": 6,
+        "saveAdd": 0,
+        "minSaveVal": 0,
+        "maxSaveVal": 63,
+        "saveParamBits": 0,
+        "encode": 0,
+        "surgeEligible": true,
+        "surgeRule": "percent_20",
+        "pairedStatIds": []
+      },
+      "238": {
+        "stat": "item_thorns_perlevel",
+        "saveBits": 5,
+        "saveAdd": 0,
+        "minSaveVal": 0,
+        "maxSaveVal": 31,
+        "saveParamBits": 0,
+        "encode": 0,
+        "surgeEligible": true,
+        "surgeRule": "percent_20",
+        "pairedStatIds": []
+      },
+      "239": {
+        "stat": "item_find_gold_perlevel",
+        "saveBits": 6,
+        "saveAdd": 0,
+        "minSaveVal": 0,
+        "maxSaveVal": 63,
+        "saveParamBits": 0,
+        "encode": 0,
+        "surgeEligible": true,
+        "surgeRule": "percent_20",
+        "pairedStatIds": []
+      },
+      "240": {
+        "stat": "item_find_magic_perlevel",
+        "saveBits": 6,
+        "saveAdd": 0,
+        "minSaveVal": 0,
+        "maxSaveVal": 63,
+        "saveParamBits": 0,
+        "encode": 0,
+        "surgeEligible": true,
+        "surgeRule": "percent_20",
+        "pairedStatIds": []
+      },
+      "243": {
+        "stat": "item_damage_demon_perlevel",
+        "saveBits": 6,
+        "saveAdd": 0,
+        "minSaveVal": 0,
+        "maxSaveVal": 63,
+        "saveParamBits": 0,
+        "encode": 0,
+        "surgeEligible": true,
+        "surgeRule": "percent_20",
+        "pairedStatIds": []
+      },
+      "244": {
+        "stat": "item_damage_undead_perlevel",
+        "saveBits": 6,
+        "saveAdd": 0,
+        "minSaveVal": 0,
+        "maxSaveVal": 63,
+        "saveParamBits": 0,
+        "encode": 0,
+        "surgeEligible": true,
+        "surgeRule": "percent_20",
+        "pairedStatIds": []
+      },
+      "245": {
+        "stat": "item_tohit_demon_perlevel",
+        "saveBits": 6,
+        "saveAdd": 0,
+        "minSaveVal": 0,
+        "maxSaveVal": 63,
+        "saveParamBits": 0,
+        "encode": 0,
+        "surgeEligible": true,
+        "surgeRule": "percent_20",
+        "pairedStatIds": []
+      },
+      "246": {
+        "stat": "item_tohit_undead_perlevel",
+        "saveBits": 6,
+        "saveAdd": 0,
+        "minSaveVal": 0,
+        "maxSaveVal": 63,
+        "saveParamBits": 0,
+        "encode": 0,
+        "surgeEligible": true,
+        "surgeRule": "percent_20",
+        "pairedStatIds": []
+      },
+      "248": {
+        "stat": "item_openwounds_perlevel",
+        "saveBits": 6,
+        "saveAdd": 0,
+        "minSaveVal": 0,
+        "maxSaveVal": 63,
+        "saveParamBits": 0,
+        "encode": 0,
+        "surgeEligible": true,
+        "surgeRule": "percent_20",
+        "pairedStatIds": []
+      },
+      "249": {
+        "stat": "item_kick_damage_perlevel",
+        "saveBits": 6,
+        "saveAdd": 0,
+        "minSaveVal": 0,
+        "maxSaveVal": 63,
+        "saveParamBits": 0,
+        "encode": 0,
+        "surgeEligible": true,
+        "surgeRule": "percent_20",
+        "pairedStatIds": []
+      },
+      "250": {
+        "stat": "item_deadlystrike_perlevel",
+        "saveBits": 6,
+        "saveAdd": 0,
+        "minSaveVal": 0,
+        "maxSaveVal": 63,
+        "saveParamBits": 0,
+        "encode": 0,
+        "surgeEligible": true,
+        "surgeRule": "percent_20",
+        "pairedStatIds": []
+      },
+      "252": {
+        "stat": "item_replenish_durability",
+        "saveBits": 6,
+        "saveAdd": 0,
+        "minSaveVal": 0,
+        "maxSaveVal": 63,
+        "saveParamBits": 0,
+        "encode": 0,
+        "surgeEligible": false,
+        "surgeRule": "excluded",
+        "pairedStatIds": []
+      },
+      "253": {
+        "stat": "item_replenish_quantity",
+        "saveBits": 6,
+        "saveAdd": 0,
+        "minSaveVal": 0,
+        "maxSaveVal": 63,
+        "saveParamBits": 0,
+        "encode": 0,
+        "surgeEligible": false,
+        "surgeRule": "excluded",
+        "pairedStatIds": []
+      },
+      "254": {
+        "stat": "item_extra_stack",
+        "saveBits": 8,
+        "saveAdd": 0,
+        "minSaveVal": 0,
+        "maxSaveVal": 255,
+        "saveParamBits": 0,
+        "encode": 0,
+        "surgeEligible": false,
+        "surgeRule": "excluded",
+        "pairedStatIds": []
+      },
+      "329": {
+        "stat": "passive_fire_mastery",
+        "saveBits": 9,
+        "saveAdd": 50,
+        "minSaveVal": -50,
+        "maxSaveVal": 461,
+        "saveParamBits": 0,
+        "encode": 0,
+        "surgeEligible": true,
+        "surgeRule": "percent_20",
+        "pairedStatIds": [
+          330,
+          331,
+          332
+        ]
+      },
+      "330": {
+        "stat": "passive_ltng_mastery",
+        "saveBits": 9,
+        "saveAdd": 50,
+        "minSaveVal": -50,
+        "maxSaveVal": 461,
+        "saveParamBits": 0,
+        "encode": 0,
+        "surgeEligible": true,
+        "surgeRule": "percent_20",
+        "pairedStatIds": [
+          329,
+          331,
+          332
+        ]
+      },
+      "331": {
+        "stat": "passive_cold_mastery",
+        "saveBits": 9,
+        "saveAdd": 50,
+        "minSaveVal": -50,
+        "maxSaveVal": 461,
+        "saveParamBits": 0,
+        "encode": 0,
+        "surgeEligible": true,
+        "surgeRule": "percent_20",
+        "pairedStatIds": [
+          329,
+          330,
+          332
+        ]
+      },
+      "332": {
+        "stat": "passive_pois_mastery",
+        "saveBits": 9,
+        "saveAdd": 50,
+        "minSaveVal": -50,
+        "maxSaveVal": 461,
+        "saveParamBits": 0,
+        "encode": 0,
+        "surgeEligible": true,
+        "surgeRule": "percent_20",
+        "pairedStatIds": [
+          329,
+          330,
+          331
+        ]
+      },
+      "333": {
+        "stat": "passive_fire_pierce",
+        "saveBits": 8,
+        "saveAdd": 0,
+        "minSaveVal": 0,
+        "maxSaveVal": 255,
+        "saveParamBits": 0,
+        "encode": 0,
+        "surgeEligible": true,
+        "surgeRule": "percent_20",
+        "pairedStatIds": [
+          334,
+          335,
+          336
+        ]
+      },
+      "334": {
+        "stat": "passive_ltng_pierce",
+        "saveBits": 8,
+        "saveAdd": 0,
+        "minSaveVal": 0,
+        "maxSaveVal": 255,
+        "saveParamBits": 0,
+        "encode": 0,
+        "surgeEligible": true,
+        "surgeRule": "percent_20",
+        "pairedStatIds": [
+          333,
+          335,
+          336
+        ]
+      },
+      "335": {
+        "stat": "passive_cold_pierce",
+        "saveBits": 8,
+        "saveAdd": 0,
+        "minSaveVal": 0,
+        "maxSaveVal": 255,
+        "saveParamBits": 0,
+        "encode": 0,
+        "surgeEligible": true,
+        "surgeRule": "percent_20",
+        "pairedStatIds": [
+          333,
+          334,
+          336
+        ]
+      },
+      "336": {
+        "stat": "passive_pois_pierce",
+        "saveBits": 8,
+        "saveAdd": 0,
+        "minSaveVal": 0,
+        "maxSaveVal": 255,
+        "saveParamBits": 0,
+        "encode": 0,
+        "surgeEligible": true,
+        "surgeRule": "percent_20",
+        "pairedStatIds": [
+          333,
+          334,
+          335
+        ]
+      },
+      "357": {
+        "stat": "passive_mag_mastery",
+        "saveBits": 9,
+        "saveAdd": 50,
+        "minSaveVal": -50,
+        "maxSaveVal": 461,
+        "saveParamBits": 0,
+        "encode": 0,
+        "surgeEligible": true,
+        "surgeRule": "percent_20",
+        "pairedStatIds": []
+      },
+      "358": {
+        "stat": "passive_mag_pierce",
+        "saveBits": 8,
+        "saveAdd": 0,
+        "minSaveVal": 0,
+        "maxSaveVal": 255,
+        "saveParamBits": 0,
+        "encode": 0,
+        "surgeEligible": true,
+        "surgeRule": "percent_20",
+        "pairedStatIds": []
+      },
+      "363": {
+        "stat": "item_splashonhit",
+        "saveBits": 7,
+        "saveAdd": 0,
+        "minSaveVal": 0,
+        "maxSaveVal": 127,
+        "saveParamBits": 16,
+        "encode": 0,
+        "surgeEligible": false,
+        "surgeRule": "excluded",
+        "pairedStatIds": []
+      },
+      "364": {
+        "stat": "pl_maxdamage_percent",
+        "saveBits": 9,
+        "saveAdd": 100,
+        "minSaveVal": -100,
+        "maxSaveVal": 411,
+        "saveParamBits": 0,
+        "encode": 0,
+        "surgeEligible": true,
+        "surgeRule": "percent_20",
+        "pairedStatIds": [
+          365
+        ]
+      },
+      "365": {
+        "stat": "pl_mindamage_percent",
+        "saveBits": 9,
+        "saveAdd": 100,
+        "minSaveVal": -100,
+        "maxSaveVal": 411,
+        "saveParamBits": 0,
+        "encode": 0,
+        "surgeEligible": true,
+        "surgeRule": "percent_20",
+        "pairedStatIds": [
+          364
+        ]
+      },
+      "366": {
+        "stat": "passive_dmg_pierce",
+        "saveBits": 8,
+        "saveAdd": 0,
+        "minSaveVal": 0,
+        "maxSaveVal": 255,
+        "saveParamBits": 0,
+        "encode": 0,
+        "surgeEligible": true,
+        "surgeRule": "percent_20",
+        "pairedStatIds": []
+      },
+      "368": {
+        "stat": "stacked_hate_key",
+        "saveBits": 8,
+        "saveAdd": 0,
+        "minSaveVal": 0,
+        "maxSaveVal": 255,
+        "saveParamBits": 0,
+        "encode": 0,
+        "surgeEligible": false,
+        "surgeRule": "excluded",
+        "pairedStatIds": []
+      },
+      "369": {
+        "stat": "stacked_destruction_key",
+        "saveBits": 8,
+        "saveAdd": 0,
+        "minSaveVal": 0,
+        "maxSaveVal": 255,
+        "saveParamBits": 0,
+        "encode": 0,
+        "surgeEligible": false,
+        "surgeRule": "excluded",
+        "pairedStatIds": []
+      },
+      "377": {
+        "stat": "heal_afterhit",
+        "saveBits": 7,
+        "saveAdd": 0,
+        "minSaveVal": 0,
+        "maxSaveVal": 127,
+        "saveParamBits": 0,
+        "encode": 0,
+        "surgeEligible": true,
+        "surgeRule": "percent_20",
+        "pairedStatIds": []
+      },
+      "378": {
+        "stat": "extra_bonespears",
+        "saveBits": 5,
+        "saveAdd": 0,
+        "minSaveVal": 0,
+        "maxSaveVal": 31,
+        "saveParamBits": 0,
+        "encode": 0,
+        "surgeEligible": false,
+        "surgeRule": "excluded",
+        "pairedStatIds": []
+      },
+      "379": {
+        "stat": "item_splashonhit_two",
+        "saveBits": 7,
+        "saveAdd": 0,
+        "minSaveVal": 0,
+        "maxSaveVal": 127,
+        "saveParamBits": 16,
+        "encode": 0,
+        "surgeEligible": false,
+        "surgeRule": "excluded",
+        "pairedStatIds": []
+      },
+      "380": {
+        "stat": "item_splashonhit_three",
+        "saveBits": 7,
+        "saveAdd": 0,
+        "minSaveVal": 0,
+        "maxSaveVal": 127,
+        "saveParamBits": 16,
+        "encode": 0,
+        "surgeEligible": false,
+        "surgeRule": "excluded",
+        "pairedStatIds": []
+      },
+      "381": {
+        "stat": "item_splashonhit_four",
+        "saveBits": 7,
+        "saveAdd": 0,
+        "minSaveVal": 0,
+        "maxSaveVal": 127,
+        "saveParamBits": 16,
+        "encode": 0,
+        "surgeEligible": false,
+        "surgeRule": "excluded",
+        "pairedStatIds": []
+      },
+      "382": {
+        "stat": "extra_holybolt",
+        "saveBits": 5,
+        "saveAdd": 0,
+        "minSaveVal": 0,
+        "maxSaveVal": 31,
+        "saveParamBits": 0,
+        "encode": 0,
+        "surgeEligible": false,
+        "surgeRule": "excluded",
+        "pairedStatIds": []
+      },
+      "383": {
+        "stat": "item_splashonhit_five",
+        "saveBits": 7,
+        "saveAdd": 0,
+        "minSaveVal": 0,
+        "maxSaveVal": 127,
+        "saveParamBits": 16,
+        "encode": 0,
+        "surgeEligible": false,
+        "surgeRule": "excluded",
+        "pairedStatIds": []
+      },
+      "384": {
+        "stat": "charm_weight",
+        "saveBits": 7,
+        "saveAdd": 6,
+        "minSaveVal": -6,
+        "maxSaveVal": 121,
+        "saveParamBits": 0,
+        "encode": 0,
+        "surgeEligible": false,
+        "surgeRule": "excluded",
+        "pairedStatIds": []
+      },
+      "386": {
+        "stat": "stacked_gem",
+        "saveBits": 16,
+        "saveAdd": 0,
+        "minSaveVal": 0,
+        "maxSaveVal": 65535,
+        "saveParamBits": 0,
+        "encode": 0,
+        "surgeEligible": false,
+        "surgeRule": "excluded",
+        "pairedStatIds": []
+      },
+      "387": {
+        "stat": "item_nonclassskill_display",
+        "saveBits": 6,
+        "saveAdd": 0,
+        "minSaveVal": 0,
+        "maxSaveVal": 63,
+        "saveParamBits": 9,
+        "encode": 1,
+        "surgeEligible": false,
+        "surgeRule": "excluded",
+        "pairedStatIds": []
+      },
+      "389": {
+        "stat": "ravenhits",
+        "saveBits": 5,
+        "saveAdd": 0,
+        "minSaveVal": 0,
+        "maxSaveVal": 31,
+        "saveParamBits": 0,
+        "encode": 0,
+        "surgeEligible": false,
+        "surgeRule": "excluded",
+        "pairedStatIds": []
+      },
+      "397": {
+        "stat": "torch_weight",
+        "saveBits": 7,
+        "saveAdd": 6,
+        "minSaveVal": -6,
+        "maxSaveVal": 121,
+        "saveParamBits": 0,
+        "encode": 0,
+        "surgeEligible": false,
+        "surgeRule": "excluded",
+        "pairedStatIds": []
+      },
+      "398": {
+        "stat": "soulstone_weight",
+        "saveBits": 7,
+        "saveAdd": 6,
+        "minSaveVal": -6,
+        "maxSaveVal": 121,
+        "saveParamBits": 0,
+        "encode": 0,
+        "surgeEligible": false,
+        "surgeRule": "excluded",
+        "pairedStatIds": []
+      },
+      "399": {
+        "stat": "item_elemskillfire",
+        "saveBits": 3,
+        "saveAdd": 0,
+        "minSaveVal": 0,
+        "maxSaveVal": 7,
+        "saveParamBits": 3,
+        "encode": 0,
+        "surgeEligible": true,
+        "surgeRule": "plus_1_skill",
+        "pairedStatIds": []
+      },
+      "400": {
+        "stat": "item_elemskillcold",
+        "saveBits": 3,
+        "saveAdd": 0,
+        "minSaveVal": 0,
+        "maxSaveVal": 7,
+        "saveParamBits": 3,
+        "encode": 0,
+        "surgeEligible": true,
+        "surgeRule": "plus_1_skill",
+        "pairedStatIds": []
+      },
+      "401": {
+        "stat": "item_elemskilllight",
+        "saveBits": 3,
+        "saveAdd": 0,
+        "minSaveVal": 0,
+        "maxSaveVal": 7,
+        "saveParamBits": 3,
+        "encode": 0,
+        "surgeEligible": true,
+        "surgeRule": "plus_1_skill",
+        "pairedStatIds": []
+      },
+      "402": {
+        "stat": "item_elemskillpoison",
+        "saveBits": 3,
+        "saveAdd": 0,
+        "minSaveVal": 0,
+        "maxSaveVal": 7,
+        "saveParamBits": 3,
+        "encode": 0,
+        "surgeEligible": true,
+        "surgeRule": "plus_1_skill",
+        "pairedStatIds": []
+      },
+      "403": {
+        "stat": "item_elemskillmagic",
+        "saveBits": 3,
+        "saveAdd": 0,
+        "minSaveVal": 0,
+        "maxSaveVal": 7,
+        "saveParamBits": 3,
+        "encode": 0,
+        "surgeEligible": true,
+        "surgeRule": "plus_1_skill",
+        "pairedStatIds": []
+      },
+      "413": {
+        "stat": "item_strength_percent",
+        "saveBits": 7,
+        "saveAdd": 63,
+        "minSaveVal": -63,
+        "maxSaveVal": 64,
+        "saveParamBits": 0,
+        "encode": 0,
+        "surgeEligible": true,
+        "surgeRule": "percent_20",
+        "pairedStatIds": []
+      },
+      "414": {
+        "stat": "item_dexterity_percent",
+        "saveBits": 7,
+        "saveAdd": 63,
+        "minSaveVal": -63,
+        "maxSaveVal": 64,
+        "saveParamBits": 0,
+        "encode": 0,
+        "surgeEligible": true,
+        "surgeRule": "percent_20",
+        "pairedStatIds": []
+      },
+      "415": {
+        "stat": "item_vitality_percent",
+        "saveBits": 7,
+        "saveAdd": 63,
+        "minSaveVal": -63,
+        "maxSaveVal": 64,
+        "saveParamBits": 0,
+        "encode": 0,
+        "surgeEligible": true,
+        "surgeRule": "percent_20",
+        "pairedStatIds": []
+      },
+      "416": {
+        "stat": "item_energy_percent",
+        "saveBits": 7,
+        "saveAdd": 63,
+        "minSaveVal": -63,
+        "maxSaveVal": 64,
+        "saveParamBits": 0,
+        "encode": 0,
+        "surgeEligible": true,
+        "surgeRule": "percent_20",
+        "pairedStatIds": []
+      },
+      "421": {
+        "stat": "extra_traps",
+        "saveBits": 5,
+        "saveAdd": 0,
+        "minSaveVal": 0,
+        "maxSaveVal": 31,
+        "saveParamBits": 0,
+        "encode": 0,
+        "surgeEligible": false,
+        "surgeRule": "excluded",
+        "pairedStatIds": []
+      },
+      "422": {
+        "stat": "extra_shadow_masters",
+        "saveBits": 5,
+        "saveAdd": 0,
+        "minSaveVal": 0,
+        "maxSaveVal": 31,
+        "saveParamBits": 0,
+        "encode": 0,
+        "surgeEligible": false,
+        "surgeRule": "excluded",
+        "pairedStatIds": []
+      },
+      "423": {
+        "stat": "extra_ravens",
+        "saveBits": 6,
+        "saveAdd": 31,
+        "minSaveVal": -31,
+        "maxSaveVal": 32,
+        "saveParamBits": 0,
+        "encode": 0,
+        "surgeEligible": false,
+        "surgeRule": "excluded",
+        "pairedStatIds": []
+      },
+      "424": {
+        "stat": "extra_spirit_wolves",
+        "saveBits": 6,
+        "saveAdd": 31,
+        "minSaveVal": -31,
+        "maxSaveVal": 32,
+        "saveParamBits": 0,
+        "encode": 0,
+        "surgeEligible": false,
+        "surgeRule": "excluded",
+        "pairedStatIds": []
+      },
+      "425": {
+        "stat": "extra_dire_wolves",
+        "saveBits": 6,
+        "saveAdd": 31,
+        "minSaveVal": -31,
+        "maxSaveVal": 32,
+        "saveParamBits": 0,
+        "encode": 0,
+        "surgeEligible": false,
+        "surgeRule": "excluded",
+        "pairedStatIds": []
+      },
+      "432": {
+        "stat": "hpregen_perlevel",
+        "saveBits": 6,
+        "saveAdd": 30,
+        "minSaveVal": -30,
+        "maxSaveVal": 33,
+        "saveParamBits": 0,
+        "encode": 0,
+        "surgeEligible": true,
+        "surgeRule": "percent_20",
+        "pairedStatIds": []
+      },
+      "433": {
+        "stat": "stacked_terror_key",
+        "saveBits": 8,
+        "saveAdd": 0,
+        "minSaveVal": 0,
+        "maxSaveVal": 255,
+        "saveParamBits": 0,
+        "encode": 0,
+        "surgeEligible": false,
+        "surgeRule": "excluded",
+        "pairedStatIds": []
+      },
+      "434": {
+        "stat": "extra_skelewarriors",
+        "saveBits": 16,
+        "saveAdd": 10,
+        "minSaveVal": -10,
+        "maxSaveVal": 65525,
+        "saveParamBits": 0,
+        "encode": 0,
+        "surgeEligible": false,
+        "surgeRule": "excluded",
+        "pairedStatIds": []
+      },
+      "435": {
+        "stat": "extra_skelemages",
+        "saveBits": 16,
+        "saveAdd": 10,
+        "minSaveVal": -10,
+        "maxSaveVal": 65525,
+        "saveParamBits": 0,
+        "encode": 0,
+        "surgeEligible": false,
+        "surgeRule": "excluded",
+        "pairedStatIds": []
+      },
+      "436": {
+        "stat": "extra_grizzly_bears",
+        "saveBits": 16,
+        "saveAdd": 10,
+        "minSaveVal": -10,
+        "maxSaveVal": 65525,
+        "saveParamBits": 0,
+        "encode": 0,
+        "surgeEligible": false,
+        "surgeRule": "excluded",
+        "pairedStatIds": []
+      },
+      "437": {
+        "stat": "force_single_grizzly",
+        "saveBits": 1,
+        "saveAdd": 0,
+        "minSaveVal": 0,
+        "maxSaveVal": 1,
+        "saveParamBits": 0,
+        "encode": 0,
+        "surgeEligible": false,
+        "surgeRule": "excluded",
+        "pairedStatIds": []
+      },
+      "440": {
+        "stat": "lab_kill_display",
+        "saveBits": 1,
+        "saveAdd": 0,
+        "minSaveVal": 0,
+        "maxSaveVal": 1,
+        "saveParamBits": 0,
+        "encode": 0,
+        "surgeEligible": false,
+        "surgeRule": "excluded",
+        "pairedStatIds": []
+      },
+      "441": {
+        "stat": "extra_stbounce",
+        "saveBits": 16,
+        "saveAdd": 10,
+        "minSaveVal": -10,
+        "maxSaveVal": 65525,
+        "saveParamBits": 0,
+        "encode": 0,
+        "surgeEligible": false,
+        "surgeRule": "excluded",
+        "pairedStatIds": []
+      },
+      "442": {
+        "stat": "teleport_nova",
+        "saveBits": 5,
+        "saveAdd": 0,
+        "minSaveVal": 0,
+        "maxSaveVal": 31,
+        "saveParamBits": 0,
+        "encode": 0,
+        "surgeEligible": false,
+        "surgeRule": "excluded",
+        "pairedStatIds": []
+      },
+      "443": {
+        "stat": "item_drop_only",
+        "saveBits": 8,
+        "saveAdd": 0,
+        "minSaveVal": 0,
+        "maxSaveVal": 255,
+        "saveParamBits": 0,
+        "encode": 0,
+        "surgeEligible": false,
+        "surgeRule": "excluded",
+        "pairedStatIds": []
+      }
+    }
+  },
+  "focusedCore": {
+    "requiresCorruptedStat361Min": 1,
+    "requiresCorruptedDummy362Min": 102,
+    "excludeRunewords": true,
+    "excludeCharmsAndJewels": true,
+    "sharesVolatileLock": true,
+    "boostFraction": 0.5,
+    "minBoostDelta": 1,
+    "ruinPct": 0,
+    "blockedPropCodes": [
+      "allskills",
+      "oskill",
+      "sock",
+      "nofreeze",
+      "indestruct",
+      "ignore-ac",
+      "aura",
+      "hit-skill",
+      "gethit-skill",
+      "kill-skill",
+      "attack-skill",
+      "charged",
+      "ethereal"
+    ]
+  },
+  "graft": {
+    "limitPerRare": 1,
+    "requireSameSlotFamily": true,
+    "blockCharmsAndJewels": true,
+    "blockRunewords": true,
+    "blockCorruptedTargets": true,
+    "blockSocketedDonor": true,
+    "uiPreviewRequiredBeforeSacrifice": true,
+    "blockedItemTypes": [
+      "scha",
+      "mcha",
+      "lcha",
+      "csch",
+      "char",
+      "jewl",
+      "cjwl",
+      "grab",
+      "stor",
+      "misc"
+    ],
+    "sameSlotFamilies": {
+      "weapon_melee": [
+        "swor",
+        "axe",
+        "pole",
+        "spea",
+        "knif",
+        "h2h",
+        "h2h2",
+        "mace",
+        "hamm",
+        "scep",
+        "club",
+        "aspe"
+      ],
+      "weapon_ranged": [
+        "bow",
+        "xbow",
+        "abow",
+        "jave",
+        "ajav",
+        "taxe",
+        "tkni"
+      ],
+      "weapon_caster": [
+        "staf",
+        "wand",
+        "orb"
+      ],
+      "quiver": [
+        "bowq",
+        "xboq"
+      ],
+      "torso": [
+        "tors"
+      ],
+      "helm": [
+        "helm",
+        "circ",
+        "pelt",
+        "phlm"
+      ],
+      "shield": [
+        "shie",
+        "ashd",
+        "head",
+        "grim"
+      ],
+      "gloves": [
+        "glov"
+      ],
+      "boots": [
+        "boot"
+      ],
+      "belt": [
+        "belt"
+      ],
+      "ring": [
+        "ring"
+      ],
+      "amulet": [
+        "amul"
+      ]
+    },
+    "denylistedPropertyCodes": [
+      "att-skill",
+      "aura",
+      "charged",
+      "charm-property",
+      "death-skill",
+      "dmg2%",
+      "droponly",
+      "droponly_weapons",
+      "ease",
+      "ethereal",
+      "extra_bonespears",
+      "extra_dire_wolves",
+      "extra_firegolems",
+      "extra_grizzly_bears",
+      "extra_holybolt",
+      "extra_ravens",
+      "extra_shadow_masters",
+      "extra_skelemages",
+      "extra_skelewarriors",
+      "extra_spirit_wolves",
+      "extra_stbounce",
+      "extra_traps",
+      "fade",
+      "force_single_grizzly",
+      "gethit-skill",
+      "hit-skill",
+      "ignore-ac",
+      "indestruct",
+      "kill-skill",
+      "lab_kill_display",
+      "levelup-skill",
+      "oskill",
+      "oskill_hide",
+      "pierce-immunity-cold",
+      "pierce-immunity-damage",
+      "pierce-immunity-fire",
+      "pierce-immunity-light",
+      "pierce-immunity-magic",
+      "pierce-immunity-poison",
+      "randclassskill",
+      "ravenhits",
+      "reanimate",
+      "regen2",
+      "rep-dur",
+      "rep-quant",
+      "rip",
+      "skill-rand",
+      "skilltab-all",
+      "sock",
+      "splash",
+      "splashfive",
+      "splashfour",
+      "splashthree",
+      "splashtwo",
+      "stack",
+      "teleport_nova",
+      "uberstone-property",
+      "ubertorch-property"
+    ],
+    "cappedProperties": {
+      "allskills": {
+        "max_graft_val": 1,
+        "scale_pct": 50,
+        "reason": "Prevents +4/+5 allskills transfer & 3-bit SaveBits overflow"
+      },
+      "ama": {
+        "max_graft_val": 2,
+        "scale_pct": 60,
+        "reason": "Prevents +5 class skill transfer"
+      },
+      "pal": {
+        "max_graft_val": 2,
+        "scale_pct": 60,
+        "reason": "Prevents +5 class skill transfer"
+      },
+      "nec": {
+        "max_graft_val": 2,
+        "scale_pct": 60,
+        "reason": "Prevents +5 class skill transfer"
+      },
+      "sor": {
+        "max_graft_val": 2,
+        "scale_pct": 60,
+        "reason": "Prevents +5 class skill transfer"
+      },
+      "bar": {
+        "max_graft_val": 2,
+        "scale_pct": 60,
+        "reason": "Prevents +5 class skill transfer"
+      },
+      "dru": {
+        "max_graft_val": 2,
+        "scale_pct": 60,
+        "reason": "Prevents +5 class skill transfer"
+      },
+      "ass": {
+        "max_graft_val": 2,
+        "scale_pct": 60,
+        "reason": "Prevents +5 class skill transfer"
+      },
+      "war": {
+        "max_graft_val": 2,
+        "scale_pct": 60,
+        "reason": "Prevents +5 class skill transfer"
+      },
+      "skilltab": {
+        "max_graft_val": 2,
+        "scale_pct": 75,
+        "reason": "Prevents +5 tab transfer"
+      },
+      "fireskill": {
+        "max_graft_val": 2,
+        "scale_pct": 60,
+        "reason": "Prevents Warmth of Ash +5 fire transfer"
+      },
+      "coldskill": {
+        "max_graft_val": 2,
+        "scale_pct": 60,
+        "reason": "Prevents +3/+5 cold transfer"
+      },
+      "lightningskill": {
+        "max_graft_val": 2,
+        "scale_pct": 60,
+        "reason": "Prevents +3/+5 lightning transfer"
+      },
+      "poisonskill": {
+        "max_graft_val": 2,
+        "scale_pct": 60,
+        "reason": "Prevents +3/+5 poison transfer"
+      },
+      "magicskill": {
+        "max_graft_val": 2,
+        "scale_pct": 60,
+        "reason": "Prevents Staff of Valere +4 magic transfer"
+      },
+      "pierce-elem": {
+        "max_graft_val": 12,
+        "scale_pct": 50,
+        "reason": "Prevents Mang Song's -30% ALL ele pierce stacking"
+      },
+      "extra-elem": {
+        "max_graft_val": 15,
+        "scale_pct": 50,
+        "reason": "Prevents Mang Song's +30% ALL ele dmg stacking"
+      },
+      "pierce-fire": {
+        "max_graft_val": 15,
+        "scale_pct": 60,
+        "reason": "Prevents -30% pierce stacking across slots"
+      },
+      "pierce-cold": {
+        "max_graft_val": 15,
+        "scale_pct": 60,
+        "reason": "Prevents -35% cold pierce stacking"
+      },
+      "pierce-ltng": {
+        "max_graft_val": 15,
+        "scale_pct": 60,
+        "reason": "Prevents -30% ltng pierce stacking"
+      },
+      "pierce-pois": {
+        "max_graft_val": 15,
+        "scale_pct": 50,
+        "reason": "Prevents Death's Web -50% poison pierce transfer"
+      },
+      "pierce-mag": {
+        "max_graft_val": 15,
+        "scale_pct": 60,
+        "reason": "Prevents -30% magic pierce stacking"
+      },
+      "pierce-dmg": {
+        "max_graft_val": 15,
+        "scale_pct": 60,
+        "reason": "Prevents -30% physical pierce stacking"
+      },
+      "extra-fire": {
+        "max_graft_val": 20,
+        "scale_pct": 60,
+        "reason": "Prevents +50% ele dmg transfer"
+      },
+      "extra-cold": {
+        "max_graft_val": 20,
+        "scale_pct": 60,
+        "reason": "Prevents +50% ele dmg transfer"
+      },
+      "extra-ltng": {
+        "max_graft_val": 20,
+        "scale_pct": 60,
+        "reason": "Prevents +50% ele dmg transfer"
+      },
+      "extra-pois": {
+        "max_graft_val": 20,
+        "scale_pct": 60,
+        "reason": "Prevents +50% ele dmg transfer"
+      },
+      "extra-mag": {
+        "max_graft_val": 20,
+        "scale_pct": 60,
+        "reason": "Prevents +40% magic dmg transfer"
+      },
+      "deadly": {
+        "max_graft_val": 25,
+        "scale_pct": 50,
+        "reason": "Prevents Heartseeker 100% Deadly Strike transfer"
+      },
+      "pierce": {
+        "max_graft_val": 25,
+        "scale_pct": 50,
+        "reason": "Prevents Piercing Bolt 100% Pierce transfer"
+      },
+      "dmg-norm": {
+        "max_graft_val": 40,
+        "scale_pct": 50,
+        "reason": "Prevents Konnan's/Astreon's +300 flat dmg transfer"
+      },
+      "dmg-min": {
+        "max_graft_val": 60,
+        "scale_pct": 50,
+        "reason": "Prevents El Druin/Grandfather 255 min dmg & 8-bit overflow"
+      },
+      "dmg-max": {
+        "max_graft_val": 100,
+        "scale_pct": 60,
+        "reason": "Prevents extreme flat max dmg transfer"
+      },
+      "dmg%": {
+        "max_graft_val": 200,
+        "scale_pct": 60,
+        "reason": "Prevents 400% ED + dual-ED rare exceeding 9-bit 511% cap"
+      },
+      "ac%": {
+        "max_graft_val": 200,
+        "scale_pct": 60,
+        "reason": "Prevents 400% AC% exceeding 9-bit 511% cap"
+      },
+      "dmg%/lvl": {
+        "max_graft_val": 12,
+        "scale_pct": 50,
+        "reason": "Prevents Grandfather dmg%/lvl 32 (+396% ED) transfer"
+      },
+      "dmg/lvl": {
+        "max_graft_val": 12,
+        "scale_pct": 50,
+        "reason": "Prevents Grandfather dmg/lvl 32 (+396 max) transfer"
+      },
+      "red-dmg%": {
+        "max_graft_val": 15,
+        "scale_pct": 60,
+        "reason": "Prevents Stormshield 35% DR trivializing 50% PDR cap"
+      },
+      "abs-fire%": {
+        "max_graft_val": 10,
+        "scale_pct": 50,
+        "reason": "Prevents 30% absorb elemental immunity"
+      },
+      "abs-cold%": {
+        "max_graft_val": 10,
+        "scale_pct": 50,
+        "reason": "Prevents 20% absorb elemental immunity"
+      },
+      "abs-ltng%": {
+        "max_graft_val": 10,
+        "scale_pct": 50,
+        "reason": "Prevents 25% absorb elemental immunity"
+      },
+      "res-all-max": {
+        "max_graft_val": 3,
+        "scale_pct": 60,
+        "reason": "Prevents +5% max allres stacking to 95% cap"
+      },
+      "res-fire-max": {
+        "max_graft_val": 5,
+        "scale_pct": 50,
+        "reason": "Prevents Trial by Fire +15% max fire res"
+      },
+      "res-cold-max": {
+        "max_graft_val": 5,
+        "scale_pct": 50,
+        "reason": "Prevents Coldkill +15% max cold res"
+      },
+      "res-ltng-max": {
+        "max_graft_val": 5,
+        "scale_pct": 75,
+        "reason": "Caps max ltng res transfer"
+      },
+      "res-pois-max": {
+        "max_graft_val": 5,
+        "scale_pct": 50,
+        "reason": "Prevents +10% max poison res stacking"
+      },
+      "addxp": {
+        "max_graft_val": 5,
+        "scale_pct": 50,
+        "reason": "Prevents Bane's Dark Wisdom +20% XP ladder race distortion"
+      },
+      "mag%": {
+        "max_graft_val": 60,
+        "scale_pct": 50,
+        "reason": "Prevents Heaven's Treasure 350% MF & 9-bit 411 overflow"
+      },
+      "hp%": {
+        "max_graft_val": 12,
+        "scale_pct": 60,
+        "reason": "Prevents 30% max HP stacking across slots"
+      },
+      "mana%": {
+        "max_graft_val": 20,
+        "scale_pct": 50,
+        "reason": "Prevents 50% max mana stacking across slots"
+      },
+      "str%": {
+        "max_graft_val": 10,
+        "scale_pct": 50,
+        "reason": "Caps % attribute scaling"
+      },
+      "dex%": {
+        "max_graft_val": 10,
+        "scale_pct": 50,
+        "reason": "Caps % attribute scaling"
+      },
+      "vit%": {
+        "max_graft_val": 10,
+        "scale_pct": 50,
+        "reason": "Caps % attribute scaling"
+      },
+      "enr%": {
+        "max_graft_val": 10,
+        "scale_pct": 50,
+        "reason": "Caps % attribute scaling"
+      },
+      "dmg-to-mana": {
+        "max_graft_val": 20,
+        "scale_pct": 50,
+        "reason": "Prevents Nightsmoke 50% DTM & 6-bit 63 overflow"
+      },
+      "regen": {
+        "max_graft_val": 12,
+        "scale_pct": 50,
+        "reason": "Prevents hpregen 6-bit max 33 overflow"
+      }
+    },
+    "denylistedUniqueNames": [
+      "Andariel's Visage",
+      "Belt of Evil",
+      "Blinded by Faith",
+      "Chains of the Abyss",
+      "Conch of Dismay",
+      "Constricting Ring",
+      "Cursed One",
+      "Death Knight's Mask",
+      "Doubtraiser",
+      "Drunken Fury",
+      "Fall Of Myth Drannor",
+      "Fortune's Fool",
+      "Foul Embrace",
+      "Gargoyle's Bite",
+      "Gheed's Wager",
+      "Gillian's Tiara",
+      "Goldstrike Arch",
+      "Hungerpang",
+      "Iceskin",
+      "Irksome Edge",
+      "Jondars Horde",
+      "Madman's Bluster",
+      "Mehtans Choice",
+      "Ogre's Breath",
+      "Ragnarok",
+      "Rathmas Desire",
+      "Rattlesnake Bite",
+      "Scripture of the IronBound",
+      "Sisterhood Bolts",
+      "Slaver's Price",
+      "Suicide Branch",
+      "Sweet Agony",
+      "The Gambler's Fallacy",
+      "The Seventh Pact",
+      "The Thief's Choker",
+      "Trial by Fire",
+      "Viridian Gloves",
+      "Wasteland Visage"
+    ]
+  },
+  "bossUniques": {
+    "transfusion": {
+      "manaRedirectMinPct": 20,
+      "manaRedirectMaxPct": 30,
+      "esMultiplicativeCapPct": 35,
+      "telekinesisSynergyAllowed": false,
+      "potionHealRateMinBonusPct": 35,
+      "potionHealRateMaxBonusPct": 50
+    },
+    "slagplate": {
+      "baseBonusBlock": 25,
+      "stateName": "s2_slagplate_fatigue",
+      "stateId": 305,
+      "decayPerBlock": 6,
+      "maxStacks": 7,
+      "maxDecay": 42,
+      "recoverIntervalMs": 1500,
+      "runtimeStateOnly": true
+    },
+    "fourfold": {
+      "maxEffectiveResCap": 75,
+      "evaluateBeforeSunder": true,
+      "copyOvercap": false,
+      "carry1Group": 1115
+    },
+    "quickenedSeal": {
+      "removeAttrReqs": true,
+      "overridePositiveEase": true,
+      "removeLevelReq": true,
+      "minLevelFloor": 1,
+      "carry1Group": 1116
+    },
+    "pinnacleCharmLimitEquipped": 1,
+    "pinnacleCharmCarry1Group": 1,
+    "pinnacleCharmStatId": 452
+  },
+  "pinnacleBosses": {
+    "blood": {
+      "key": "bloodwright",
+      "displayName": "The Bloodwright",
+      "monstatsName": "s2_bloodwright",
+      "monstatsId": 2025,
+      "superuniqueName": "s2_bloodwright",
+      "superuniqueNativeIndex": 203,
+      "superuniqueHcIdx": 210,
+      "monaiName": "S2Bloodwright",
+      "monaiId": 155,
+      "arenaLevelId": 288,
+      "arenaName": "Sanguine Reliquary",
+      "inviteCode": "2ib",
+      "trophyCode": "2tb",
+      "guaranteedCraftId": 21,
+      "guaranteedCraftKey": "exact_temper",
+      "bossCharm": "Heartstring",
+      "bossUnique": "Transfusion",
+      "treasureClass": "S2 Boss Bloodwright",
+      "isUber": false
+    },
+    "iron": {
+      "key": "anvillord",
+      "displayName": "The Anvil Lord",
+      "monstatsName": "s2_anvillord",
+      "monstatsId": 2026,
+      "superuniqueName": "s2_anvillord",
+      "superuniqueNativeIndex": 204,
+      "superuniqueHcIdx": 211,
+      "monaiName": "S2AnvilLord",
+      "monaiId": 156,
+      "arenaLevelId": 289,
+      "arenaName": "Sundered Foundry",
+      "inviteCode": "2ii",
+      "trophyCode": "2ti",
+      "guaranteedCraftId": 22,
+      "guaranteedCraftKey": "lock_and_reroll",
+      "bossCharm": "Rivet",
+      "bossUnique": "Slagplate",
+      "treasureClass": "S2 Boss Anvil Lord",
+      "isUber": false
+    },
+    "storm": {
+      "key": "tempestchoir",
+      "displayName": "The Tempest Choir",
+      "monstatsName": "s2_tempestchoir",
+      "monstatsId": 2027,
+      "superuniqueName": "s2_tempestchoir",
+      "superuniqueNativeIndex": 205,
+      "superuniqueHcIdx": 212,
+      "monaiName": "S2TempestChoir",
+      "monaiId": 157,
+      "arenaLevelId": 290,
+      "arenaName": "Shattered Spire",
+      "inviteCode": "2is",
+      "trophyCode": "2ts",
+      "guaranteedCraftId": 23,
+      "guaranteedCraftKey": "chosen_add",
+      "bossCharm": "Stormglass",
+      "bossUnique": "Fourfold",
+      "treasureClass": "S2 Boss Tempest Choir",
+      "cyclingElementalResCapPct": 50,
+      "noHardImmunities": true,
+      "isUber": false
+    },
+    "quicksilver": {
+      "key": "mercurial",
+      "displayName": "The Mercurial",
+      "monstatsName": "s2_mercurial",
+      "monstatsId": 2028,
+      "superuniqueName": "s2_mercurial",
+      "superuniqueNativeIndex": 206,
+      "superuniqueHcIdx": 213,
+      "monaiName": "S2Mercurial",
+      "monaiId": 158,
+      "reflectionMonstatsName": "s2_mercurial_copy",
+      "reflectionMonstatsId": 2029,
+      "reflectionSuperuniqueNativeIndex": 207,
+      "reflectionSuperuniqueHcIdx": 214,
+      "reflectionMonaiName": "S2MercurialCopy",
+      "reflectionMonaiId": 159,
+      "arenaLevelId": 291,
+      "arenaName": "Quicksilver Mirror",
+      "inviteCode": "2iq",
+      "trophyCode": null,
+      "guaranteedCraftId": 24,
+      "guaranteedCraftKey": "graft_unique",
+      "bossCharm": "Mercury Drop",
+      "bossUnique": "Quickened Seal",
+      "treasureClass": "S2 Boss Mercurial",
+      "isUber": true
+    }
+  }
+}

@@ -1,0 +1,2782 @@
+"""Season 2 M2 Visual Asset Pipeline & Contract Generator (idempotent + --check).
+
+Reads `scripts/season2/season2_visuals.json` and emits:
+  1. KBM & Controller Crafting Table HD layouts:
+       data/global/ui/layouts/season2/craftingtablehd.json
+       data/global/ui/layouts/controller/season2/craftingtablehd.json
+  2. 4 Fissure world objects + Town Horadric Forge HD JSONs, 3-state
+     AnimationStateMachines, and binary-patched .particles + 44B RGBA ramp .textures:
+       data/hd/objects/season2/...
+  3. 24 scripted placeholder SpA1 v31 .sprite + .lowend.sprite icons, 4 Surge HUD
+     32x32 PNG emblems, and 4 Automap 32x32 PNG markers:
+       data/hd/global/ui/season2/...
+  4. 24 ground item HD JSONs:
+       data/hd/items/misc/season2/...
+  5. Auto-generated C++20 visual & UI contract header:
+       scripts/season2/s2_visual_contract.gen.h
+
+Usage:
+  python scripts/season2/build_s2_assets.py
+  python scripts/season2/build_s2_assets.py --check
+"""
+from __future__ import annotations
+
+import argparse
+import copy
+import io
+import json
+import math
+import struct
+import sys
+import zlib
+from pathlib import Path
+from typing import Dict, List, Tuple
+
+from PIL import Image, ImageDraw
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from sigil_art import render_sigil_icon  # noqa: E402
+
+SCRIPT_DIR = Path(__file__).resolve().parent
+MOD_ROOT = SCRIPT_DIR.parents[1]
+MANIFEST_PATH = SCRIPT_DIR / "season2_visuals.json"
+DEFAULT_BASE_FILES = MOD_ROOT.parent / "base-files" / "data" / "data"
+
+# Verified D2R 44-byte RGBA texture container constants (matches supporter-portals/build_portal_assets.py).
+RGBA_TEX_MAGIC = 0x2845443C
+RGBA_TEX_FORMAT = 0x0102001F
+RGBA_TEX_HEADER_SIZE = 44
+
+PORTAL_GRADIENTS = (
+    "t_fx_portal_gradient.texture",
+    "t_fx_portal_gradient_02.texture",
+    "t_fx_portal_gradient_03.texture",
+)
+BEACON_GRADIENT = "t_fx_flame_gradient_04.texture"
+CALDERA_GRADIENTS = (
+    "t_fx_flame_gradient_09.texture",
+    "t_fx_flame_gradient_07.texture",
+)
+TIP_GRADIENT = "fx_rune_blueglowgradient.texture"
+
+
+# ---------------------------------------------------------------------------
+# Binary Helpers: SpA1 v31 Sprites, Deterministic PNGs, .particles & .texture
+# ---------------------------------------------------------------------------
+
+def encode_sprite_v31(image: Image.Image) -> bytes:
+    """Encode an RGBA Pillow image into D2R SpA1 v31 .sprite bytes (40B header)."""
+    rgba = image.convert("RGBA")
+    width, height = rgba.size
+    pixels = rgba.tobytes()
+    return struct.pack(
+        "<4sHH8I", b"SpA1", 31, width, width, height, 0, 1, 0, 0, len(pixels), 4
+    ) + pixels
+
+
+def encode_sprite_v31_frames(frames: List[Image.Image]) -> bytes:
+    """Encode a horizontal strip of RGBA frames into a multi-frame D2R SpA1 v31 .sprite (matches FrontEnd_ButtonMed)."""
+    if not frames:
+        raise ValueError("encode_sprite_v31_frames requires at least 1 frame")
+    fw, fh = frames[0].size
+    n = len(frames)
+    atlas = Image.new("RGBA", (fw * n, fh), (0, 0, 0, 0))
+    for idx, fr in enumerate(frames):
+        if fr.size != (fw, fh):
+            raise ValueError(f"Frame {idx} size {fr.size} != {(fw, fh)}")
+        atlas.paste(fr.convert("RGBA"), (idx * fw, 0))
+    pixels = atlas.tobytes()
+    return struct.pack(
+        "<4sHH8I", b"SpA1", 31, fw, fw * n, fh, 0, n, 0, 0, len(pixels), 4
+    ) + pixels
+
+
+def encode_png_deterministic(image: Image.Image) -> bytes:
+    buf = io.BytesIO()
+    image.convert("RGBA").save(buf, format="PNG", optimize=False, compress_level=6)
+    return buf.getvalue()
+
+
+def extract_particle_strings(source: bytes) -> List[str]:
+    offset = struct.unpack_from("<I", source, 20)[0]
+    count = struct.unpack_from("<I", source, offset)[0]
+    pos = offset + 4
+    out: List[str] = []
+    for _ in range(count):
+        length = source[pos]
+        pos += 1
+        out.append(source[pos : pos + length].decode("utf-8"))
+        pos += length
+    if pos != len(source):
+        raise ValueError(f"Particle string table EOF mismatch: {pos} != {len(source)}")
+    return out
+
+
+def redirect_particle_strings(source: bytes, replacements: Dict[str, str]) -> bytes:
+    """Rewrite a PopcornFX .particles string table in-place, preserving all curves/bytecode."""
+    offset = struct.unpack_from("<I", source, 20)[0]
+    count = struct.unpack_from("<I", source, offset)[0]
+    table = bytearray(struct.pack("<I", count))
+    pos = offset + 4
+    replaced = 0
+    for _ in range(count):
+        length = source[pos]
+        pos += 1
+        value = source[pos : pos + length].decode("utf-8")
+        pos += length
+        if value in replacements:
+            value = replacements[value]
+            replaced += 1
+        encoded = value.encode("utf-8")
+        if len(encoded) > 255:
+            raise ValueError(f"Particle string exceeds 255-byte encoding: {value}")
+        table += bytes([len(encoded)]) + encoded
+    if pos != len(source):
+        raise ValueError(f"Particle string table EOF mismatch: {pos} != {len(source)}")
+    if replaced != len(replacements):
+        raise ValueError(f"Expected {len(replacements)} particle string replacements, did {replaced}")
+    return source[:offset] + bytes(table)
+
+
+def recolor_rgba_texture_hue(src: bytes, rgb: Tuple[float, float, float]) -> bytes:
+    """Recolor a 44-byte-header uncompressed RGBA .texture preserving intensity, saturation & alpha."""
+    h = struct.unpack_from("<11I", src)
+    if (
+        h[0] != RGBA_TEX_MAGIC
+        or h[1] != RGBA_TEX_FORMAT
+        or h[4:9] != (1, 0, 0, 1, 4)
+        or h[10] != 4
+        or h[9] != h[2] * h[3] * 4
+        or len(src) != RGBA_TEX_HEADER_SIZE + h[9]
+    ):
+        raise ValueError(f"Unsupported D2R RGBA texture header: {h}")
+    dst = bytearray(src)
+    r_w, g_w, b_w = rgb
+    for pos in range(RGBA_TEX_HEADER_SIZE, len(src), 4):
+        low = min(src[pos], src[pos + 1], src[pos + 2])
+        high = max(src[pos], src[pos + 1], src[pos + 2])
+        span = high - low
+        dst[pos] = min(255, max(0, low + round(span * r_w)))
+        dst[pos + 1] = min(255, max(0, low + round(span * g_w)))
+        dst[pos + 2] = min(255, max(0, low + round(span * b_w)))
+    return bytes(dst)
+
+
+def recolor_rgba_ramp(src: bytes, stops_rgb: List[List[float]]) -> bytes:
+    """Remap any 44-byte-header uncompressed RGBA color ramp along luminance into a 3-stop gradient."""
+    h = struct.unpack_from("<11I", src)
+    if (
+        h[0] != RGBA_TEX_MAGIC
+        or h[1] != RGBA_TEX_FORMAT
+        or h[4:9] != (1, 0, 0, 1, 4)
+        or h[10] != 4
+        or h[9] != h[2] * h[3] * 4
+        or len(src) != RGBA_TEX_HEADER_SIZE + h[9]
+    ):
+        raise ValueError(f"Unsupported D2R RGBA ramp texture layout: {h[:4]}, len={len(src)}")
+    c0, c1, c2 = stops_rgb[0], stops_rgb[1], stops_rgb[2]
+    lut: List[Tuple[int, int, int]] = []
+    for i in range(256):
+        t = i / 255.0
+        if t <= 0.5:
+            u = t * 2.0
+            rgb = [c0[c] + (c1[c] - c0[c]) * u for c in range(3)]
+        else:
+            u = (t - 0.5) * 2.0
+            rgb = [c1[c] + (c2[c] - c1[c]) * u for c in range(3)]
+        lut.append(tuple(min(255, max(0, round(v * 255.0))) for v in rgb))
+    dst = bytearray(src)
+    for pos in range(RGBA_TEX_HEADER_SIZE, len(src), 4):
+        lum = (src[pos] * 77 + src[pos + 1] * 150 + src[pos + 2] * 29) >> 8
+        r, g, b = lut[lum]
+        dst[pos] = r
+        dst[pos + 1] = g
+        dst[pos + 2] = b
+    return bytes(dst)
+
+
+# ---------------------------------------------------------------------------
+# 1. Crafting Table HD Layouts (KBM + Controller)
+# ---------------------------------------------------------------------------
+
+def _text_style(
+    color: str,
+    point_size: int,
+    h_align: str = "left",
+    v_align: str = "center",
+    *,
+    font_face: str | None = None,
+    handle_color_codes: bool = False,
+    line_wrap: bool = False,
+) -> dict:
+    style: dict = {
+        "fontColor": color,
+        "pointSize": point_size,
+        "alignment": {"h": h_align, "v": v_align},
+    }
+    if font_face:
+        style["fontFace"] = font_face
+    # Vanilla D2R quirk (verified in chronicle-vault/vault_layout.cpp): never emit dropShadow
+    # alongside pipeCharacterBehavior == "handle".
+    if not handle_color_codes:
+        style["dropShadow"] = "$DefaultDropShadow"
+    options: dict = {}
+    if handle_color_codes:
+        options["pipeCharacterBehavior"] = "handle"
+    if line_wrap:
+        options["lineWrap"] = True
+    if options:
+        style["options"] = options
+    return style
+
+
+def _btn(
+    name: str,
+    rect: dict,
+    on_click: str,
+    *,
+    text: str = "",
+    filename: str = "FrontEnd/HD/Final/FrontEnd_ButtonMed",
+    hovered_frame: int = 3,
+    point_size: int = 24,
+    text_color: str = "$LightButtonTextColor",
+    visible: bool = True,
+    tooltip: str | None = None,
+    extra_fields: dict | None = None,
+) -> dict:
+    fields: dict = {
+        "rect": rect,
+        "filename": filename,
+        "hoveredFrame": hovered_frame,
+        "onClickMessage": on_click,
+    }
+    if not visible:
+        fields["visible"] = False
+    if text:
+        fields["textString"] = text
+        fields["pointSize"] = point_size
+        fields["textColor"] = text_color
+    if tooltip:
+        fields["tooltipString"] = tooltip
+    if extra_fields:
+        fields.update(extra_fields)
+    return {"type": "ButtonWidget", "name": name, "fields": fields}
+
+
+def _textbox(
+    name: str,
+    rect: dict,
+    text: str,
+    style: dict,
+    *,
+    visible: bool = True,
+) -> dict:
+    fields: dict = {"rect": rect, "text": text, "style": style}
+    if not visible:
+        fields["visible"] = False
+    return {"type": "TextBoxWidget", "name": name, "fields": fields}
+
+
+FORGE_GRID_SCALE = 0.68  # 2x4 cells of 98 px -> 134 x 267, fits the staging bay
+
+
+def _forge_grid_holder(holder_name: str, grid_name: str, x: int, y: int, *, visible: bool = True) -> dict:
+    """A real InventoryGridWidget (2x4) the plugin binds to a transient player page.
+
+    The grid is wrapped in a scaled Widget because a full-size 2x4 grid (196 x 392)
+    is taller than the staging bay.
+    """
+    # The scale sits on the grid itself (as the Chronicle vault tiles do). On the holder it
+    # also shrank the holder's own 134 x 267 box, so only part of the grid took the mouse.
+    fields: dict = {"rect": {"x": x, "y": y, "width": 134, "height": 267}}
+    if not visible:
+        fields["visible"] = False
+    return {
+        "type": "Widget",
+        "name": holder_name,
+        "fields": fields,
+        "children": [
+            {
+                "type": "InventoryGridWidget",
+                "name": grid_name,
+                "fields": {
+                    "rect": {"x": 0, "y": 0, "width": 196, "height": 392, "scale": FORGE_GRID_SCALE},
+                    "cellCount": {"x": 2, "y": 4},
+                    "cellSize": "$ItemCellSize",
+                    "gemSocketFilename": "PANEL\gemsocket",
+                },
+            }
+        ],
+    }
+
+
+def _affinity_emblem_widgets(prefix: str, rect: dict, *, suffix: str = "") -> List[dict]:
+    """Emit 4 stacked affinity emblem ImageWidgets (Blood visible by default; toggled by client_ui)."""
+    specs = (
+        ("Blood", "season2/items/s2_craft_blood", True),
+        ("Iron", "season2/items/s2_craft_iron", False),
+        ("Storm", "season2/items/s2_craft_storm", False),
+        ("Quicksilver", "season2/items/s2_craft_quicksilver", False),
+    )
+    out = []
+    for fam_name, sprite_path, default_vis in specs:
+        fields: dict = {"rect": dict(rect), "filename": sprite_path}
+        if not default_vis:
+            fields["visible"] = False
+        out.append({"type": "ImageWidget", "name": f"{prefix}{fam_name}{suffix}", "fields": fields})
+    return out
+
+
+def build_kbm_layout(manifest: dict) -> dict:
+    """Build data/global/ui/layouts/season2-crafting/craftingtablehd.json (1162 x 1507)."""
+    ui_cfg = manifest["crafting_table_ui"]
+    action_prefix = ui_cfg["message_channel"]  # PanelManager:TogglePanel:season2-crafting
+    close_msg = ui_cfg["close_message"]        # PanelManager:ClosePanel:season2-crafting/CraftingTable
+
+    def msg(action: str) -> str:
+        return f"{action_prefix}/{action}"
+
+    offer_cards = []
+    for i in range(3):
+        card_y = i * 276
+        emblem_rect = {"x": 24, "y": 24, "width": 72, "height": 72}
+        card_children = [
+            {
+                "type": "RectangleWidget",
+                "name": f"OfferCardBg{i}",
+                "fields": {
+                    "rect": {"x": 0, "y": 0, "width": 1066, "height": 260},
+                    "color": [0.055, 0.05, 0.046, 0.94],
+                },
+            },
+            {
+                "type": "ButtonWidget",
+                "name": f"OfferSelectHit{i}",
+                "fields": {
+                    "rect": {"x": 0, "y": 0, "width": 1066, "height": 260},
+                    "filename": "season2/ui/offer_card_bg",
+                    "hoveredFrame": 3,
+                    "onClickMessage": msg(f"SelectOffer{i}"),
+                },
+            },
+            {
+                "type": "ImageWidget",
+                "name": f"OfferIcon{i}",
+                "fields": {
+                    "visible": False,
+                    "rect": dict(emblem_rect),
+                    "filename": "season2/items/s2_craft_blood",
+                },
+            },
+            *_affinity_emblem_widgets(f"Offer{i}Emblem", emblem_rect),
+            _textbox(
+                f"OfferTitle{i}",
+                {"x": 112, "y": 18, "width": 700, "height": 42},
+                f"Rift Craft Offer #{i + 1}",
+                _text_style("$FontColorLightGold", 28, "left", "center"),
+            ),
+            _textbox(
+                f"OfferRarityBadge{i}",
+                {"x": 824, "y": 18, "width": 218, "height": 42},
+                "COMMON",
+                _text_style("$FontColorGoldYellow", 22, "right", "center"),
+            ),
+            _textbox(
+                f"OfferDesc{i}",
+                {"x": 112, "y": 64, "width": 930, "height": 72},
+                "Select this craft to forge on your staged item or Take it as a tradeable Rift Sigil.",
+                _text_style("$FontColorWhite", 22, "left", "top", line_wrap=True),
+            ),
+            _textbox(
+                f"OfferFamilyTag{i}",
+                {"x": 112, "y": 140, "width": 488, "height": 28},
+                "Affinity-weighted Hellrift craft",
+                _text_style("$FontColorBeige", 20, "left", "center"),
+            ),
+            _textbox(
+                f"OfferUses{i}",
+                {"x": 112, "y": 170, "width": 488, "height": 28},
+                "1 Use Remaining",
+                _text_style("$FontColorDarkGrayGold", 20, "left", "center"),
+            ),
+            {
+                "type": "Widget",
+                "name": f"VolatileOddsStrip{i}",
+                "fields": {
+                    "visible": False,
+                    "rect": {"x": 112, "y": 198, "width": 488, "height": 4},
+                },
+            },
+            _textbox(
+                f"VolatileOddsText{i}",
+                {"x": 112, "y": 202, "width": 488, "height": 52},
+                "10% Great Surge | 65% Surge | 25% RUIN",
+                _text_style("$FontColorWhite", 19, "left", "top", line_wrap=True, handle_color_codes=True),
+                visible=False,
+            ),
+            _btn(
+                f"ApplyBtn{i}",
+                {"x": 616, "y": 180, "width": 206, "height": 56},
+                msg(f"ApplyOffer{i}"),
+                text="Forge",
+                filename="season2/ui/btn_forge",
+                hovered_frame=3,
+                point_size=24,
+                tooltip="Apply this craft immediately to the staged equipment",
+            ),
+            _btn(
+                f"ItemizeBtn{i}",
+                {"x": 836, "y": 180, "width": 206, "height": 56},
+                msg(f"ItemizeOffer{i}"),
+                text="Take",
+                filename="season2/ui/btn_take",
+                hovered_frame=3,
+                point_size=24,
+                tooltip="Store this craft as a tradeable 1x1 Rift Sigil in your inventory",
+            ),
+        ]
+        offer_cards.append(
+            {
+                "type": "Widget",
+                "name": f"OfferCard{i}",
+                "fields": {"rect": {"x": 0, "y": card_y, "width": 1066, "height": 260}},
+                "children": card_children,
+            }
+        )
+
+    graft_candidates = [
+        _btn(
+            f"GraftCandidateBtn{k}",
+            {"x": 452, "y": 42 + k * 46, "width": 602, "height": 42},
+            msg(f"PickGraftProp{k}"),
+            text=f"Candidate Property #{k + 1}",
+            filename="season2/ui/btn_wide_row",
+            hovered_frame=3,
+            point_size=20,
+        )
+        for k in range(5)
+    ]
+
+    affix_options = [
+        _btn(
+            f"AffixOptionBtn{k}",
+            {"x": 24, "y": 78 + k * 102, "width": 1018, "height": 84},
+            msg(f"PickAffix{k}"),
+            text=f"Affix Option #{k + 1}",
+            filename="season2/ui/btn_affix_row",
+            hovered_frame=3,
+            point_size=22,
+        )
+        for k in range(6)
+    ]
+
+    header_emblem_rect = {"x": 42, "y": 34, "width": 76, "height": 76}
+
+    return {
+        "type": "Panel",
+        "name": ui_cfg["panel_name"],
+        "fields": {
+            "priority": ui_cfg["kbm_layout"]["priority"],
+            "anchor": ui_cfg["kbm_layout"]["anchor"],
+            "rect": ui_cfg["kbm_layout"]["rect"],
+        },
+        "children": [
+            {
+                "type": "ClickCatcherWidget",
+                "name": "ClickCatcher",
+                "fields": {"rect": {"x": 0, "y": 0, "width": 1162, "height": 1507}},
+            },
+            {
+                "type": "ImageWidget",
+                "name": "Background",
+                "fields": {
+                    "filename": "season2/ui/crafting_table_bg",
+                    "rect": {"x": 0, "y": 0, "width": 1162, "height": 1507},
+                },
+            },
+            {
+                "type": "ImageWidget",
+                "name": "HeaderEmblem",
+                "fields": {
+                    "visible": False,
+                    "rect": dict(header_emblem_rect),
+                    "filename": "season2/items/s2_craft_blood",
+                },
+            },
+            *_affinity_emblem_widgets("HeaderEmblem", header_emblem_rect),
+            _textbox(
+                "HeaderTitle",
+                {"x": 132, "y": 28, "width": 910, "height": 48},
+                "HELLRIFT ALTAR",
+                _text_style("$FontColorGoldYellow", 34, "left", "center"),
+            ),
+            _textbox(
+                "FavouredPill",
+                {"x": 132, "y": 80, "width": 910, "height": 38},
+                "Stage equipment to forge, or click Take to itemize a Rift Sigil",
+                _text_style("$FontColorBeige", 22, "left", "center"),
+            ),
+            _btn(
+                "CloseBtn",
+                {"x": 1062, "y": 24, "width": 68, "height": 68},
+                close_msg,
+                filename="PANEL\\closebtn_4x",
+                hovered_frame=3,
+                tooltip="@strClose",
+            ),
+            {
+                "type": "Widget",
+                "name": "SingleTargetGroup",
+                "fields": {"rect": {"x": 48, "y": 158, "width": 1066, "height": 304}},
+                "children": [
+                    {
+                        "type": "RectangleWidget",
+                        "name": "TargetSlotBacking",
+                        "fields": {
+                            "rect": {"x": 16, "y": 18, "width": 220, "height": 268},
+                            "color": [0.04, 0.036, 0.033, 0.96],
+                        },
+                    },
+                    {
+                        "type": "ImageWidget",
+                        "name": "TargetSlotFrame",
+                        "fields": {
+                            "rect": {"x": 16, "y": 18, "width": 220, "height": 268},
+                            "filename": "season2/ui/slot_frame",
+                        },
+                    },
+                    _btn(
+                        "TargetItemDropCatcher",
+                        {"x": 16, "y": 18, "width": 220, "height": 268},
+                        msg("ClickTargetSlot"),
+                        filename="season2/ui/slot_frame",
+                        hovered_frame=3,
+                        tooltip="Click with an item on your cursor to stage it, or click empty-handed to clear",
+                    ),
+                    {
+                        "type": "ImageWidget",
+                        "name": "TargetItemSprite",
+                        "fields": {
+                            "visible": False,
+                            "rect": {"x": 30, "y": 32, "width": 192, "height": 240},
+                            "filename": "season2/items/s2_craft_blood",
+                        },
+                    },
+                    _textbox(
+                        "TargetItemTitle",
+                        {"x": 258, "y": 22, "width": 790, "height": 44},
+                        "Stage Equipment",
+                        _text_style("$FontColorLightGold", 30, "left", "center"),
+                    ),
+                    _textbox(
+                        "TargetItemStatus",
+                        {"x": 258, "y": 72, "width": 790, "height": 38},
+                        "No item staged",
+                        _text_style("$FontColorWhite", 24, "left", "center", handle_color_codes=True),
+                    ),
+                    _textbox(
+                        "TargetItemEligibility",
+                        {"x": 258, "y": 116, "width": 790, "height": 114},
+                        "Click the Forging Socket with an item on your cursor to inspect eligibility, or click Take on any offer to save it as a tradeable Sigil.",
+                        _text_style("$FontColorBeige", 21, "left", "top", line_wrap=True),
+                    ),
+                    _textbox(
+                        "TargetItemHint",
+                        {"x": 258, "y": 238, "width": 790, "height": 44},
+                        "Click socket to stage or clear cursor item",
+                        _text_style("$FontColorDarkGrayGold", 20, "left", "center"),
+                    ),
+                ],
+            },
+            {
+                "type": "Widget",
+                "name": "GraftPreviewGroup",
+                "fields": {
+                    "visible": False,
+                    "rect": {"x": 48, "y": 158, "width": 1066, "height": 304},
+                },
+                "children": [
+                    {
+                        "type": "RectangleWidget",
+                        "name": "GraftRareBacking",
+                        "fields": {
+                            "rect": {"x": 34, "y": 18, "width": 184, "height": 248},
+                            "color": [0.05, 0.045, 0.036, 0.96],
+                        },
+                    },
+                    {
+                        "type": "ImageWidget",
+                        "name": "GraftRareFrame",
+                        "fields": {
+                            "rect": {"x": 34, "y": 18, "width": 184, "height": 248},
+                            "filename": "season2/ui/slot_frame_graft",
+                        },
+                    },
+                    _btn(
+                        "GraftRareSlot",
+                        {"x": 34, "y": 18, "width": 184, "height": 248},
+                        msg("ClickTargetSlot"),
+                        filename="season2/ui/slot_frame_graft",
+                        hovered_frame=3,
+                        tooltip="Target Rare equipment that receives the grafted Unique property",
+                    ),
+                    {
+                        "type": "ImageWidget",
+                        "name": "GraftRareSprite",
+                        "fields": {
+                            "visible": False,
+                            "rect": {"x": 46, "y": 30, "width": 160, "height": 224},
+                            "filename": "season2/items/s2_craft_quicksilver",
+                        },
+                    },
+                    _textbox(
+                        "GraftRareLabel",
+                        {"x": 34, "y": 286, "width": 184, "height": 18},
+                        "Target Rare",
+                        _text_style("$FontColorYellow", 20, "center", "center"),
+                    ),
+                    _textbox(
+                        "GraftArrow",
+                        {"x": 220, "y": 114, "width": 26, "height": 44},
+                        "\u2190",
+                        _text_style("$FontColorGoldYellow", 34, "center", "center", font_face="BlizzardGlobal"),
+                    ),
+                    {
+                        "type": "RectangleWidget",
+                        "name": "GraftUniqueBacking",
+                        "fields": {
+                            "rect": {"x": 248, "y": 18, "width": 184, "height": 248},
+                            "color": [0.10, 0.03, 0.03, 0.96],
+                        },
+                    },
+                    {
+                        "type": "ImageWidget",
+                        "name": "GraftUniqueFrame",
+                        "fields": {
+                            "rect": {"x": 248, "y": 18, "width": 184, "height": 248},
+                            "filename": "season2/ui/slot_frame_sacrifice",
+                        },
+                    },
+                    _btn(
+                        "GraftUniqueSlot",
+                        {"x": 248, "y": 18, "width": 184, "height": 248},
+                        msg("ClickSacrificeSlot"),
+                        filename="season2/ui/slot_frame_sacrifice",
+                        hovered_frame=3,
+                        tooltip="Matching-slot Unique to sacrifice (DESTROYED on Graft)",
+                    ),
+                    {
+                        "type": "ImageWidget",
+                        "name": "GraftUniqueSprite",
+                        "fields": {
+                            "visible": False,
+                            "rect": {"x": 260, "y": 30, "width": 160, "height": 224},
+                            "filename": "season2/items/s2_craft_blood",
+                        },
+                    },
+                    _textbox(
+                        "GraftUniqueLabel",
+                        {"x": 248, "y": 286, "width": 184, "height": 18},
+                        "Sacrifice Unique",
+                        _text_style("$FontColorRed", 20, "center", "center"),
+                    ),
+                    _textbox(
+                        "GraftPreviewHeader",
+                        {"x": 452, "y": 6, "width": 602, "height": 34},
+                        "Eligible Graft Properties (Pick 1):",
+                        _text_style("$FontColorGoldYellow", 22, "left", "center"),
+                    ),
+                    *graft_candidates,
+                    _textbox(
+                        "GraftWarningLine",
+                        {"x": 452, "y": 272, "width": 602, "height": 30},
+                        "Warning: Sacrificed Unique is permanently destroyed!",
+                        _text_style("$FontColorRed", 19, "left", "center"),
+                    ),
+                ],
+            },
+            # Real item grids over the slot frames (panel coords = group origin (48,158) + slot).
+            _forge_grid_holder("ForgeGridHolder", "ForgeGrid", 48 + 59, 158 + 18),
+            _forge_grid_holder("SacrificeGridHolder", "SacrificeGrid", 48 + 273, 158 + 18, visible=False),
+            _textbox(
+                "OffersHeader",
+                {"x": 56, "y": 474, "width": 1050, "height": 36},
+                "RIFT OFFERS — FORGE NOW OR TAKE AS SIGIL",
+                _text_style("$FontColorGoldYellow", 23, "left", "center"),
+            ),
+            {
+                "type": "Widget",
+                "name": "OffersListGroup",
+                "fields": {"rect": {"x": 48, "y": 516, "width": 1066, "height": 868}},
+                "children": offer_cards,
+            },
+            {
+                "type": "Widget",
+                "name": "AffixPickerGroup",
+                "fields": {
+                    "visible": False,
+                    "rect": {"x": 48, "y": 516, "width": 1066, "height": 868},
+                },
+                "children": [
+                    _textbox(
+                        "AffixPickerTitle",
+                        {"x": 24, "y": 14, "width": 800, "height": 48},
+                        "Choose Target Affix",
+                        _text_style("$FontColorGoldYellow", 28, "left", "center"),
+                    ),
+                    _btn(
+                        "AffixPickerBackBtn",
+                        {"x": 844, "y": 12, "width": 206, "height": 56},
+                        msg("AffixPickerBack"),
+                        text="Back",
+                        filename="season2/ui/btn_take",
+                        hovered_frame=3,
+                        point_size=24,
+                    ),
+                    *affix_options,
+                    _btn(
+                        "AffixPickerConfirmBtn",
+                        {"x": 704, "y": 776, "width": 340, "height": 56},
+                        msg("ConfirmAffixPick"),
+                        text="Confirm Choice",
+                        filename="season2/ui/btn_forge_token",
+                        hovered_frame=3,
+                        point_size=24,
+                    ),
+                ],
+            },
+            _textbox(
+                "FooterStatusText",
+                {"x": 56, "y": 1418, "width": 690, "height": 56},
+                "Ready to forge — select an offer above.",
+                _text_style("$FontColorBeige", 21, "left", "center", handle_color_codes=True),
+            ),
+            _btn(
+                "ForgeTokenSlotBtn",
+                {"x": 766, "y": 1416, "width": 340, "height": 56},
+                msg("ClickForgeTokenSlot"),
+                text="Stage Rift Sigil",
+                filename="season2/ui/btn_forge_token",
+                hovered_frame=3,
+                point_size=22,
+                visible=False,
+                tooltip="Stage an itemized Rift Sigil or Soulstone from your cursor",
+            ),
+        ],
+    }
+
+
+def build_controller_layout(manifest: dict) -> dict:
+    """Build season2-crafting controller layouts (1305 x 1421)."""
+    ui_cfg = manifest["crafting_table_ui"]
+    action_prefix = ui_cfg["message_channel"]
+    close_msg = ui_cfg["close_message"]
+    focus_img = "Controller/HoverImages/FrontEndButtonMed"
+
+    def msg(action: str) -> str:
+        return f"{action_prefix}/{action}"
+
+    def ctrl_nav(up=None, down=None, left=None, right=None) -> dict:
+        nav: dict = {}
+        if up is not None:
+            nav["up"] = up if isinstance(up, dict) else {"name": up}
+        if down is not None:
+            nav["down"] = down if isinstance(down, dict) else {"name": down}
+        if left is not None:
+            nav["left"] = left if isinstance(left, dict) else {"name": left}
+        if right is not None:
+            nav["right"] = right if isinstance(right, dict) else {"name": right}
+        return nav
+
+    panel_right = {"panelBoundary": True}
+
+    offer_cards = []
+    for i in range(3):
+        up_target = "TargetItemDropCatcher" if i == 0 else f"OfferSelectHit{i - 1}"
+        down_target = f"OfferSelectHit{i + 1}" if i < 2 else "ForgeTokenSlotBtn"
+        emblem_rect = {"x": 24, "y": 22, "width": 72, "height": 72}
+        offer_cards.append(
+            {
+                "type": "Widget",
+                "name": f"OfferCard{i}",
+                "fields": {"rect": {"x": 0, "y": i * 260, "width": 1217, "height": 248}},
+                "children": [
+                    {
+                        "type": "RectangleWidget",
+                        "name": f"OfferCardBg{i}",
+                        "fields": {
+                            "rect": {"x": 0, "y": 0, "width": 1217, "height": 248},
+                            "color": [0.055, 0.05, 0.046, 0.94],
+                        },
+                    },
+                    {
+                        "type": "ButtonWidget",
+                        "name": f"OfferSelectHit{i}",
+                        "fields": {
+                            "rect": {"x": 0, "y": 0, "width": 1217, "height": 248},
+                            "filename": "season2/ui/offer_card_ctrl_bg",
+                            "hoveredFrame": 3,
+                            "focusIndicatorFilename": focus_img,
+                            "focusIndicatorOffset": {"x": 0, "y": 0},
+                            "onClickMessage": msg(f"SelectOffer{i}"),
+                            "navigation": ctrl_nav(up=up_target, down=down_target, right=panel_right),
+                        },
+                    },
+                    {
+                        "type": "ImageWidget",
+                        "name": f"OfferIcon{i}",
+                        "fields": {"visible": False, "rect": dict(emblem_rect)},
+                    },
+                    *_affinity_emblem_widgets(f"Offer{i}Emblem", emblem_rect),
+                    {
+                        "type": "TextBoxWidget",
+                        "name": f"OfferTitle{i}",
+                        "fields": {"rect": {"x": 112, "y": 14, "width": 830, "height": 42}},
+                    },
+                    {
+                        "type": "TextBoxWidget",
+                        "name": f"OfferRarityBadge{i}",
+                        "fields": {"rect": {"x": 960, "y": 14, "width": 235, "height": 42}},
+                    },
+                    {
+                        "type": "TextBoxWidget",
+                        "name": f"OfferDesc{i}",
+                        "fields": {"rect": {"x": 112, "y": 60, "width": 1080, "height": 64}},
+                    },
+                    {
+                        "type": "TextBoxWidget",
+                        "name": f"OfferFamilyTag{i}",
+                        "fields": {"rect": {"x": 112, "y": 128, "width": 620, "height": 28}},
+                    },
+                    {
+                        "type": "TextBoxWidget",
+                        "name": f"OfferUses{i}",
+                        "fields": {"rect": {"x": 112, "y": 158, "width": 620, "height": 28}},
+                    },
+                    {
+                        "type": "Widget",
+                        "name": f"VolatileOddsStrip{i}",
+                        "fields": {"visible": False, "rect": {"x": 112, "y": 186, "width": 620, "height": 4}},
+                    },
+                    {
+                        "type": "TextBoxWidget",
+                        "name": f"VolatileOddsText{i}",
+                        "fields": {"visible": False, "rect": {"x": 112, "y": 190, "width": 620, "height": 46}},
+                    },
+                    {
+                        "type": "ButtonWidget",
+                        "name": f"ApplyBtn{i}",
+                        "fields": {
+                            "rect": {"x": 768, "y": 176, "width": 206, "height": 56},
+                            "filename": "season2/ui/btn_forge",
+                            "hoveredFrame": 3,
+                            "focusIndicatorFilename": focus_img,
+                            "onClickMessage": msg(f"ApplyOffer{i}"),
+                            "navigation": ctrl_nav(up=f"OfferSelectHit{i}", right=f"ItemizeBtn{i}"),
+                        },
+                    },
+                    {
+                        "type": "ButtonWidget",
+                        "name": f"ItemizeBtn{i}",
+                        "fields": {
+                            "rect": {"x": 990, "y": 176, "width": 206, "height": 56},
+                            "filename": "season2/ui/btn_take",
+                            "hoveredFrame": 3,
+                            "focusIndicatorFilename": focus_img,
+                            "onClickMessage": msg(f"ItemizeOffer{i}"),
+                            "navigation": ctrl_nav(up=f"OfferSelectHit{i}", left=f"ApplyBtn{i}", right=panel_right),
+                        },
+                    },
+                ],
+            }
+        )
+
+    graft_candidates = []
+    for k in range(5):
+        graft_candidates.append(
+            {
+                "type": "ButtonWidget",
+                "name": f"GraftCandidateBtn{k}",
+                "fields": {
+                    "rect": {"x": 452, "y": 42 + k * 44, "width": 745, "height": 40},
+                    "filename": "season2/ui/btn_wide_row",
+                    "hoveredFrame": 3,
+                    "focusIndicatorFilename": focus_img,
+                    "onClickMessage": msg(f"PickGraftProp{k}"),
+                    "navigation": ctrl_nav(
+                        up=f"GraftCandidateBtn{k - 1}" if k > 0 else "GraftUniqueSlot",
+                        down=f"GraftCandidateBtn{k + 1}" if k < 4 else "OfferSelectHit0",
+                        left="GraftUniqueSlot",
+                        right=panel_right,
+                    ),
+                },
+            }
+        )
+
+    affix_options = []
+    for k in range(6):
+        affix_options.append(
+            {
+                "type": "ButtonWidget",
+                "name": f"AffixOptionBtn{k}",
+                "fields": {
+                    "rect": {"x": 24, "y": 72 + k * 96, "width": 1169, "height": 84},
+                    "filename": "season2/ui/btn_affix_row",
+                    "hoveredFrame": 3,
+                    "focusIndicatorFilename": focus_img,
+                    "onClickMessage": msg(f"PickAffix{k}"),
+                    "navigation": ctrl_nav(
+                        up=f"AffixOptionBtn{k - 1}" if k > 0 else "AffixPickerBackBtn",
+                        down=f"AffixOptionBtn{k + 1}" if k < 5 else "AffixPickerConfirmBtn",
+                        right=panel_right,
+                    ),
+                },
+            }
+        )
+
+    ctrl_header_emblem_rect = {"x": 44, "y": 24, "width": 76, "height": 76}
+
+    return {
+        "basedOn": ui_cfg["controller_layout"]["based_on"],
+        "type": "Panel",
+        "name": ui_cfg["panel_name"],
+        "fields": {
+            "rect": "$ConsoleLeftPanelRect",
+            "defaultWidget": "OfferSelectHit0",
+        },
+        "children": [
+            {
+                "type": "ClickCatcherWidget",
+                "name": "ClickCatcher",
+                "fields": {"rect": {"x": 0, "y": 0, "width": 1305, "height": 1421}, "fitToParent": True},
+            },
+            {
+                "type": "ImageWidget",
+                "name": "Background",
+                "fields": {
+                    "filename": "season2/ui/crafting_table_ctrl_bg",
+                    "rect": {"x": 0, "y": 0, "width": 1305, "height": 1421},
+                },
+            },
+            {
+                "type": "ImageWidget",
+                "name": "HeaderEmblem",
+                "fields": {"visible": False, "rect": dict(ctrl_header_emblem_rect)},
+            },
+            *_affinity_emblem_widgets("HeaderEmblem", ctrl_header_emblem_rect),
+            {
+                "type": "TextBoxWidget",
+                "name": "HeaderTitle",
+                "fields": {"rect": {"x": 136, "y": 24, "width": 1060, "height": 48}},
+            },
+            {
+                "type": "TextBoxWidget",
+                "name": "FavouredPill",
+                "fields": {"rect": {"x": 136, "y": 74, "width": 1060, "height": 34}},
+            },
+            {
+                "type": "ButtonWidget",
+                "name": "CloseBtn",
+                "fields": {
+                    "rect": {"x": 1220, "y": 16, "width": 64, "height": 64},
+                    "onClickMessage": close_msg,
+                },
+            },
+            {
+                "type": "Widget",
+                "name": "SingleTargetGroup",
+                "fields": {"rect": {"x": 44, "y": 122, "width": 1217, "height": 304}},
+                "children": [
+                    {
+                        "type": "RectangleWidget",
+                        "name": "TargetSlotBacking",
+                        "fields": {"rect": {"x": 12, "y": 18, "width": 220, "height": 268}},
+                    },
+                    {
+                        "type": "ImageWidget",
+                        "name": "TargetSlotFrame",
+                        "fields": {
+                            "rect": {"x": 12, "y": 18, "width": 220, "height": 268},
+                            "filename": "season2/ui/slot_frame",
+                        },
+                    },
+                    {
+                        "type": "ButtonWidget",
+                        "name": "TargetItemDropCatcher",
+                        "fields": {
+                            "rect": {"x": 12, "y": 18, "width": 220, "height": 268},
+                            "filename": "season2/ui/slot_frame",
+                            "hoveredFrame": 3,
+                            "focusIndicatorFilename": focus_img,
+                            "onClickMessage": msg("ClickTargetSlot"),
+                            "navigation": ctrl_nav(down="OfferSelectHit0", right=panel_right),
+                        },
+                    },
+                    {
+                        "type": "ImageWidget",
+                        "name": "TargetItemSprite",
+                        "fields": {"visible": False, "rect": {"x": 26, "y": 32, "width": 192, "height": 240}},
+                    },
+                    {
+                        "type": "TextBoxWidget",
+                        "name": "TargetItemTitle",
+                        "fields": {"rect": {"x": 252, "y": 18, "width": 948, "height": 44}},
+                    },
+                    {
+                        "type": "TextBoxWidget",
+                        "name": "TargetItemStatus",
+                        "fields": {"rect": {"x": 252, "y": 66, "width": 948, "height": 38}},
+                    },
+                    {
+                        "type": "TextBoxWidget",
+                        "name": "TargetItemEligibility",
+                        "fields": {"rect": {"x": 252, "y": 110, "width": 948, "height": 114}},
+                    },
+                    {
+                        "type": "TextBoxWidget",
+                        "name": "TargetItemHint",
+                        "fields": {"rect": {"x": 252, "y": 236, "width": 948, "height": 44}},
+                    },
+                ],
+            },
+            {
+                "type": "Widget",
+                "name": "GraftPreviewGroup",
+                "fields": {"visible": False, "rect": {"x": 44, "y": 122, "width": 1217, "height": 304}},
+                "children": [
+                    {
+                        "type": "RectangleWidget",
+                        "name": "GraftRareBacking",
+                        "fields": {"rect": {"x": 30, "y": 18, "width": 184, "height": 248}},
+                    },
+                    {
+                        "type": "ImageWidget",
+                        "name": "GraftRareFrame",
+                        "fields": {
+                            "rect": {"x": 30, "y": 18, "width": 184, "height": 248},
+                            "filename": "season2/ui/slot_frame_graft",
+                        },
+                    },
+                    {
+                        "type": "ButtonWidget",
+                        "name": "GraftRareSlot",
+                        "fields": {
+                            "rect": {"x": 30, "y": 18, "width": 184, "height": 248},
+                            "filename": "season2/ui/slot_frame_graft",
+                            "hoveredFrame": 3,
+                            "focusIndicatorFilename": focus_img,
+                            "onClickMessage": msg("ClickTargetSlot"),
+                            "navigation": ctrl_nav(right="GraftUniqueSlot", down="OfferSelectHit0"),
+                        },
+                    },
+                    {
+                        "type": "ImageWidget",
+                        "name": "GraftRareSprite",
+                        "fields": {"visible": False, "rect": {"x": 42, "y": 30, "width": 160, "height": 224}},
+                    },
+                    {
+                        "type": "TextBoxWidget",
+                        "name": "GraftRareLabel",
+                        "fields": {"rect": {"x": 30, "y": 286, "width": 184, "height": 18}},
+                    },
+                    {
+                        "type": "TextBoxWidget",
+                        "name": "GraftArrow",
+                        "fields": {"rect": {"x": 216, "y": 114, "width": 30, "height": 44}},
+                    },
+                    {
+                        "type": "RectangleWidget",
+                        "name": "GraftUniqueBacking",
+                        "fields": {"rect": {"x": 248, "y": 18, "width": 184, "height": 248}},
+                    },
+                    {
+                        "type": "ImageWidget",
+                        "name": "GraftUniqueFrame",
+                        "fields": {
+                            "rect": {"x": 248, "y": 18, "width": 184, "height": 248},
+                            "filename": "season2/ui/slot_frame_sacrifice",
+                        },
+                    },
+                    {
+                        "type": "ButtonWidget",
+                        "name": "GraftUniqueSlot",
+                        "fields": {
+                            "rect": {"x": 248, "y": 18, "width": 184, "height": 248},
+                            "filename": "season2/ui/slot_frame_sacrifice",
+                            "hoveredFrame": 3,
+                            "focusIndicatorFilename": focus_img,
+                            "onClickMessage": msg("ClickSacrificeSlot"),
+                            "navigation": ctrl_nav(left="GraftRareSlot", right="GraftCandidateBtn0", down="OfferSelectHit0"),
+                        },
+                    },
+                    {
+                        "type": "ImageWidget",
+                        "name": "GraftUniqueSprite",
+                        "fields": {"visible": False, "rect": {"x": 260, "y": 30, "width": 160, "height": 224}},
+                    },
+                    {
+                        "type": "TextBoxWidget",
+                        "name": "GraftUniqueLabel",
+                        "fields": {"rect": {"x": 248, "y": 286, "width": 184, "height": 18}},
+                    },
+                    {
+                        "type": "TextBoxWidget",
+                        "name": "GraftPreviewHeader",
+                        "fields": {"rect": {"x": 452, "y": 6, "width": 745, "height": 34}},
+                    },
+                    *graft_candidates,
+                    {
+                        "type": "TextBoxWidget",
+                        "name": "GraftWarningLine",
+                        "fields": {"rect": {"x": 452, "y": 266, "width": 745, "height": 32}},
+                    },
+                ],
+            },
+            _forge_grid_holder("ForgeGridHolder", "ForgeGrid", 44 + 55, 122 + 18),
+            _forge_grid_holder("SacrificeGridHolder", "SacrificeGrid", 44 + 273, 122 + 18, visible=False),
+            {
+                "type": "TextBoxWidget",
+                "name": "OffersHeader",
+                "fields": {"rect": {"x": 48, "y": 438, "width": 1208, "height": 34}},
+            },
+            {
+                "type": "Widget",
+                "name": "OffersListGroup",
+                "fields": {"rect": {"x": 44, "y": 480, "width": 1217, "height": 790}},
+                "children": offer_cards,
+            },
+            {
+                "type": "Widget",
+                "name": "AffixPickerGroup",
+                "fields": {"visible": False, "rect": {"x": 44, "y": 480, "width": 1217, "height": 790}},
+                "children": [
+                    {
+                        "type": "TextBoxWidget",
+                        "name": "AffixPickerTitle",
+                        "fields": {"rect": {"x": 24, "y": 12, "width": 940, "height": 44}},
+                    },
+                    {
+                        "type": "ButtonWidget",
+                        "name": "AffixPickerBackBtn",
+                        "fields": {
+                            "rect": {"x": 987, "y": 8, "width": 206, "height": 56},
+                            "filename": "season2/ui/btn_take",
+                            "hoveredFrame": 3,
+                            "focusIndicatorFilename": focus_img,
+                            "onClickMessage": msg("AffixPickerBack"),
+                            "navigation": ctrl_nav(down="AffixOptionBtn0", right=panel_right),
+                        },
+                    },
+                    *affix_options,
+                    {
+                        "type": "ButtonWidget",
+                        "name": "AffixPickerConfirmBtn",
+                        "fields": {
+                            "rect": {"x": 853, "y": 710, "width": 340, "height": 56},
+                            "filename": "season2/ui/btn_forge_token",
+                            "hoveredFrame": 3,
+                            "focusIndicatorFilename": focus_img,
+                            "onClickMessage": msg("ConfirmAffixPick"),
+                            "navigation": ctrl_nav(up="AffixOptionBtn5", right=panel_right),
+                        },
+                    },
+                ],
+            },
+            {
+                "type": "TextBoxWidget",
+                "name": "FooterStatusText",
+                "fields": {"rect": {"x": 48, "y": 1296, "width": 840, "height": 52}},
+            },
+            {
+                "type": "ButtonWidget",
+                "name": "ForgeTokenSlotBtn",
+                "fields": {
+                    "visible": False,
+                    "rect": {"x": 920, "y": 1292, "width": 340, "height": 56},
+                    "filename": "season2/ui/btn_forge_token",
+                    "hoveredFrame": 3,
+                    "focusIndicatorFilename": focus_img,
+                    "onClickMessage": msg("ClickForgeTokenSlot"),
+                    "navigation": ctrl_nav(up="OfferSelectHit2", right=panel_right),
+                },
+            },
+        ],
+    }
+
+
+# ---------------------------------------------------------------------------
+# 2. World Objects, State Machines & Binary-Patched Particle VFX
+# ---------------------------------------------------------------------------
+
+def _build_3state_machine(name: str, stock_sm: dict | None, active_audio_id: str) -> dict:
+    """Build a verified 3-state (Neutral=0, Operating=1, Opened=2) AnimationStateMachine."""
+    if stock_sm:
+        sm = copy.deepcopy(stock_sm)
+        sm["name"] = f"{name}_statemachine"
+        for st in sm.get("states", []):
+            if st.get("stateId") == 1 and active_audio_id:
+                st["audioId"] = active_audio_id
+        return sm
+    return {
+        "dependencies": {
+            "particles": [], "models": [], "skeletons": [], "animations": [],
+            "textures": [], "physics": [], "json": [], "variantdata": [],
+            "objecteffects": [], "other": [],
+        },
+        "type": "AnimationStateMachine",
+        "name": f"{name}_statemachine",
+        "unitType": "UNIT_OBJECT",
+        "animations": [],
+        "states": [
+            {"type": "AnimationState", "name": "Neutral", "_name": "", "audioId": "", "loopCount": 0, "stateId": 0, "enableVfxAttributes": False, "modeId": 0, "skillIndex": -1, "stepIndex": 0, "animationBindings": {}, "enterEvents": [], "exitEvents": [], "exitBlendType": 0},
+            {"type": "AnimationState", "name": "Operating", "_name": "", "audioId": active_audio_id, "loopCount": 0, "stateId": 1, "enableVfxAttributes": False, "modeId": 1, "skillIndex": -1, "stepIndex": 0, "animationBindings": {}, "enterEvents": [], "exitEvents": [], "exitBlendType": 0},
+            {"type": "AnimationState", "name": "Opened", "_name": "", "audioId": "", "loopCount": 0, "stateId": 2, "enableVfxAttributes": False, "modeId": 2, "skillIndex": -1, "stepIndex": 0, "animationBindings": {}, "enterEvents": [], "exitEvents": [], "exitBlendType": 0},
+        ],
+        "transitions": [
+            {"type": "AnimationTransitionGroup", "name": "Neutral_transitions", "from": 0, "settings": [{"type": "AnimationTransitionItem", "name": "Neutral_to_Operating", "crossfadeSeconds": 0.05, "to": 1}, {"type": "AnimationTransitionItem", "name": "Neutral_to_Opened", "crossfadeSeconds": 0.05, "to": 2}]},
+            {"type": "AnimationTransitionGroup", "name": "Operating_transitions", "from": 1, "settings": [{"type": "AnimationTransitionItem", "name": "Operating_to_Neutral", "crossfadeSeconds": 0.05, "to": 0}, {"type": "AnimationTransitionItem", "name": "Operating_to_Opened", "crossfadeSeconds": 0.05, "to": 2}]},
+            {"type": "AnimationTransitionGroup", "name": "Opened_transitions", "from": 2, "settings": [{"type": "AnimationTransitionItem", "name": "Opened_to_Neutral", "crossfadeSeconds": 0.05, "to": 0}, {"type": "AnimationTransitionItem", "name": "Opened_to_Operating", "crossfadeSeconds": 0.05, "to": 1}]},
+        ],
+    }
+
+
+def _load_stock_json(base_files: Path, rel: str) -> dict:
+    p = base_files / rel
+    if not p.exists():
+        raise FileNotFoundError(f"Missing base-files stock asset: {p}")
+    return json.loads(p.read_text(encoding="utf-8-sig"))
+
+
+def _yaw_quat(degrees: float) -> dict:
+    half = math.radians(degrees) * 0.5
+    return {"x": 0.0, "y": round(math.sin(half), 7), "z": 0.0, "w": round(math.cos(half), 7)}
+
+
+def _quat_conj(q: dict) -> dict:
+    return {"x": -float(q["x"]), "y": -float(q["y"]), "z": -float(q["z"]), "w": float(q["w"])}
+
+
+def _quat_mul(a: dict, b: dict) -> dict:
+    ax, ay, az, aw = float(a["x"]), float(a["y"]), float(a["z"]), float(a["w"])
+    bx, by, bz, bw = float(b["x"]), float(b["y"]), float(b["z"]), float(b["w"])
+    return {
+        "x": round(aw * bx + ax * bw + ay * bz - az * by, 7),
+        "y": round(aw * by - ax * bz + ay * bw + az * bx, 7),
+        "z": round(aw * bz + ax * by - ay * bx + az * bw, 7),
+        "w": round(aw * bw - ax * bx - ay * by - az * bz, 7),
+    }
+
+
+def _quat_rot_vec(q: dict, v: Tuple[float, float, float]) -> dict:
+    qx, qy, qz, qw = float(q["x"]), float(q["y"]), float(q["z"]), float(q["w"])
+    vx, vy, vz = v
+    tx = 2.0 * (qy * vz - qz * vy)
+    ty = 2.0 * (qz * vx - qx * vz)
+    tz = 2.0 * (qx * vy - qy * vx)
+    return {
+        "x": round(vx + qw * tx + (qy * tz - qz * ty), 4),
+        "y": round(vy + qw * ty + (qz * tx - qx * tz), 4),
+        "z": round(vz + qw * tz + (qx * ty - qy * tx), 4),
+    }
+
+
+def _get_root_rotation(unit: dict) -> dict:
+    for ent in unit.get("entities", []):
+        for comp in ent.get("components", []):
+            if comp.get("type") == "UnitRootComponent":
+                ro = comp.get("rotationOverride")
+                if isinstance(ro, dict) and all(k in ro for k in ("x", "y", "z", "w")):
+                    return ro
+    return {"x": 0.0, "y": 0.0, "z": 0.0, "w": 1.0}
+
+
+def _unique_entity_id(name: str, used: set) -> int:
+    eid = zlib.crc32(name.encode("utf-8")) & 0xFFFFFFFF
+    while eid == 0 or eid in used:
+        eid = (eid + 1) & 0xFFFFFFFF
+    used.add(eid)
+    return eid
+
+
+def _add_dep(unit: dict, kind: str, path: str) -> None:
+    bucket = unit["dependencies"].setdefault(kind, [])
+    low = path.lower()
+    if not any(e["path"].lower() == low for e in bucket):
+        bucket.append({"path": path})
+
+
+def _resolve_asset_exists(rel_data_path: str, base_files: Path, generated_outputs: Dict[Path, bytes]) -> bool:
+    """Verify a data/hd/... path exists either in our generated outputs, mod data/, or base-files/."""
+    if not rel_data_path.startswith("data/"):
+        return False
+    mod_p = MOD_ROOT / rel_data_path
+    if mod_p in generated_outputs or mod_p.exists():
+        return True
+    bf_rel = rel_data_path[len("data/"):]
+    bf_p = base_files / bf_rel
+    if bf_p.exists():
+        return True
+    if bf_rel.lower().endswith(".model"):
+        lod0 = base_files / (bf_rel[:-6] + "_lod0.model")
+        if lod0.exists():
+            return True
+    return False
+
+
+def _load_particle_bytes(rel_data_path: str, base_files: Path, outputs: Dict[Path, bytes]) -> bytes:
+    mod_p = MOD_ROOT / rel_data_path
+    if mod_p in outputs:
+        return outputs[mod_p]
+    if mod_p.exists():
+        return mod_p.read_bytes()
+    bf_p = base_files / rel_data_path[len("data/"):]
+    if bf_p.exists():
+        return bf_p.read_bytes()
+    raise FileNotFoundError(f"Missing particle binary for dependency harvest: {rel_data_path}")
+
+
+def _harvest_particle_dependencies(
+    unit: dict,
+    base_files: Path,
+    outputs: Dict[Path, bytes],
+) -> Tuple[int, int]:
+    """Auto-harvest every .texture and .model embedded inside all referenced .particles into UnitDefinition.dependencies."""
+    added_tex = 0
+    added_mdl = 0
+    existing_tex = {e["path"].lower() for e in unit["dependencies"].get("textures", [])}
+    existing_mdl = {e["path"].lower() for e in unit["dependencies"].get("models", [])}
+
+    for entry in list(unit["dependencies"].get("particles", [])):
+        raw = _load_particle_bytes(entry["path"], base_files, outputs)
+        for s in extract_particle_strings(raw):
+            if not s.startswith("data/hd/"):
+                continue
+            sl = s.lower()
+            if sl.endswith(".texture"):
+                if sl not in existing_tex:
+                    _add_dep(unit, "textures", s)
+                    existing_tex.add(sl)
+                    added_tex += 1
+            elif sl.endswith(".model"):
+                if sl not in existing_mdl:
+                    _add_dep(unit, "models", s)
+                    existing_mdl.add(sl)
+                    added_mdl += 1
+
+    for kind in ("particles", "textures", "models"):
+        unit["dependencies"][kind] = sorted(
+            unit["dependencies"].get(kind, []),
+            key=lambda e: e["path"].lower(),
+        )
+    return added_tex, added_mdl
+
+
+def _prune_missing_stock_placeholders(unit: dict, base_files: Path, outputs: Dict[Path, bytes]) -> None:
+    """Drop vanilla dummy entity_special* placeholders whose .model files do not exist on disk."""
+    kept_entities = []
+    for ent in unit.get("entities", []):
+        missing_model = any(
+            c.get("type") == "ModelDefinitionComponent"
+            and not _resolve_asset_exists(c.get("filename", ""), base_files, outputs)
+            for c in ent.get("components", [])
+        )
+        if not missing_model:
+            kept_entities.append(ent)
+    unit["entities"] = kept_entities
+    for kind in ("models", "textures"):
+        unit["dependencies"][kind] = [
+            e for e in unit["dependencies"].get(kind, [])
+            if _resolve_asset_exists(e["path"], base_files, outputs)
+        ]
+
+
+def validate_unit_dependencies(
+    unit: dict,
+    label: str,
+    base_files: Path,
+    generated_outputs: Dict[Path, bytes],
+    stock_skeletons: set | None = None,
+) -> None:
+    missing: List[str] = []
+    stock_skels = {s.lower() for s in (stock_skeletons or set())}
+    for kind in ("models", "textures", "particles", "json"):
+        for entry in unit.get("dependencies", {}).get(kind, []):
+            p = entry["path"]
+            if not _resolve_asset_exists(p, base_files, generated_outputs):
+                missing.append(f"{kind}:{p}")
+    for entry in unit.get("dependencies", {}).get("skeletons", []):
+        p = entry["path"]
+        if p.lower() not in stock_skels and not _resolve_asset_exists(p, base_files, generated_outputs):
+            missing.append(f"skeletons:{p}")
+    for ent in unit.get("entities", []):
+        for comp in ent.get("components", []):
+            is_skel = comp.get("type") == "SkeletonDefinitionComponent"
+            for field in ("filename", "state_machine_filename"):
+                p = comp.get(field, "")
+                if not p:
+                    continue
+                if is_skel and p.lower() in stock_skels:
+                    continue
+                if not _resolve_asset_exists(p, base_files, generated_outputs):
+                    missing.append(f"{ent['name']}.{field}:{p}")
+    if missing:
+        raise FileNotFoundError(f"Broken HD dependency in {label}: {missing[:8]}")
+
+
+def _recolor_particle_template(
+    base_files: Path,
+    src_rel: str,
+    ramp_filenames: Tuple[str, ...],
+    stops: List[List[float]],
+    vfx_particles_dir: str,
+    vfx_textures_dir: str,
+    out_stem: str,
+    outputs: Dict[Path, bytes],
+    *,
+    hue_rgb: Tuple[float, float, float] | None = None,
+) -> str:
+    """Clone a vanilla .particles binary into data/hd/vfx/particles/season2/ and recolor ONLY explicit RGBA color ramps."""
+    src_bytes = (base_files / src_rel).read_bytes()
+    strings = extract_particle_strings(src_bytes)
+    replacements: Dict[str, str] = {}
+    for rname in ramp_filenames:
+        ref = next(s for s in strings if Path(s).name.lower() == rname.lower())
+        tex_src = (base_files / ref[len("data/"):]).read_bytes()
+        out_tex_rel = f"{vfx_textures_dir}/t_fx_s2_{out_stem}_{rname.lower()}"
+        if hue_rgb is not None:
+            outputs[MOD_ROOT / out_tex_rel] = recolor_rgba_texture_hue(tex_src, hue_rgb)
+        else:
+            outputs[MOD_ROOT / out_tex_rel] = recolor_rgba_ramp(tex_src, stops)
+        replacements[ref] = out_tex_rel
+    out_p_rel = f"{vfx_particles_dir}/vfx_fissure_{out_stem}.particles"
+    patched = redirect_particle_strings(src_bytes, replacements)
+    outputs[MOD_ROOT / out_p_rel] = patched
+    # Verify every data/hd/ asset path referenced inside the patched .particles exists on disk!
+    for s in extract_particle_strings(patched):
+        if s.startswith("data/hd/") and (s.lower().endswith(".texture") or s.lower().endswith(".model")):
+            if not _resolve_asset_exists(s, base_files, outputs):
+                raise FileNotFoundError(f"Broken embedded particle ref in {out_p_rel}: {s}")
+    return out_p_rel
+
+
+def _append_vfx_entity(
+    unit: dict,
+    used_ids: set,
+    name: str,
+    particle_path: str,
+    root_inv_q: dict,
+    world_pos: Tuple[float, float, float] | None = None,
+    scale: dict | None = None,
+    *,
+    world_orientation: dict | None = None,
+) -> None:
+    """Attach a VfxDefinitionComponent (no Transform for centered primary VFX; inheritOnlyPosition=False with rotationOverride compensation for offsets)."""
+    _add_dep(unit, "particles", particle_path)
+    comps: List[dict] = [
+        {
+            "type": "VfxDefinitionComponent",
+            "name": f"{name}_VfxDefinition",
+            "filename": particle_path,
+            "hardKillOnDestroy": False,
+        }
+    ]
+    if world_pos is not None or scale is not None or world_orientation is not None:
+        local_pos = _quat_rot_vec(root_inv_q, world_pos or (0.0, 0.0, 0.0))
+        local_rot = _quat_mul(root_inv_q, world_orientation or {"x": 0.0, "y": 0.0, "z": 0.0, "w": 1.0})
+        comps.append(
+            {
+                "type": "TransformDefinitionComponent",
+                "name": f"{name}_TransformDefinition",
+                "position": local_pos,
+                "orientation": local_rot,
+                "scale": scale or {"x": 1.0, "y": 1.0, "z": 1.0},
+                "inheritOnlyPosition": False,
+            }
+        )
+    unit["entities"].append(
+        {
+            "type": "Entity",
+            "name": name,
+            "id": _unique_entity_id(name, used_ids),
+            "components": comps,
+        }
+    )
+
+
+def _append_pointlight_entity(
+    unit: dict,
+    used_ids: set,
+    name: str,
+    root_inv_q: dict,
+    color: List[float],
+    power: float,
+    radius: float,
+    world_pos: Tuple[float, float, float],
+) -> None:
+    unit["entities"].append(
+        {
+            "type": "Entity",
+            "name": name,
+            "id": _unique_entity_id(name, used_ids),
+            "components": [
+                {
+                    "type": "PointLightDefinitionComponent",
+                    "name": f"{name}_PointLight",
+                    "color": {"x": float(color[0]), "y": float(color[1]), "z": float(color[2])},
+                    "power": float(power),
+                    "radius": float(radius),
+                    "attenuation": 2.0,
+                    "lightMask": 1,
+                    "isLocalLight": False,
+                    "diffuseContribution": 1.0,
+                    "specularContribution": 1.0,
+                },
+                {
+                    "type": "TransformDefinitionComponent",
+                    "name": f"{name}_Transform",
+                    "position": _quat_rot_vec(root_inv_q, world_pos),
+                    "orientation": {"x": 0.0, "y": 0.0, "z": 0.0, "w": 1.0},
+                    "scale": {"x": 1.0, "y": 1.0, "z": 1.0},
+                    "inheritOnlyPosition": False,
+                },
+            ],
+        }
+    )
+
+
+def build_world_objects_and_vfx(manifest: dict, base_files: Path) -> Dict[Path, bytes]:
+    outputs: Dict[Path, bytes] = {}
+    built_units: List[Tuple[str, dict, set]] = []
+    stock_fissure = _load_stock_json(base_files, "hd/objects/vfx_only/fissure.json")
+    stock_fissure_sm = _load_stock_json(base_files, "hd/objects/vfx_only/fissure/fissure_state_machine.json")
+    stock_fissure_skels = {e["path"] for e in stock_fissure["dependencies"].get("skeletons", [])}
+
+    for fam in manifest["fissure_families"]:
+        key = fam["key"]
+        wo = fam["world_object"]
+        vfx_p_dir = wo["vfx_particles_dir"]
+        vfx_t_dir = wo["vfx_textures_dir"]
+        pal = fam["palette"]
+        stops = pal["ramp_stops_rgb"]
+
+        # 1) Generate proven ZERO-ObjectState-gate Mode 0 always-on & Mode 1 escalating particles in data/hd/vfx/{particles,textures}/season2/:
+        #    a) Blazing caldera floor sigil ring (fx_act1crypt_fire_pentagram — ZERO ObjectState gate, always blazing in Mode 0!)
+        p_sigil = _recolor_particle_template(
+            base_files,
+            "hd/vfx/particles/env/act1/crypts/fx_act1crypt_fire_pentagram.particles",
+            ("t_fx_flame_gradient_07.texture", "t_fx_flame_gradient_09.texture"),
+            stops, vfx_p_dir, vfx_t_dir, f"{key}_sigil", outputs,
+        )
+        #    b) 3D Earth-Crack Fissure Lava/Energy (vfx_fissure_lava — native fissure ObjectState Mode 0 smolder -> Mode 1 erupt!)
+        p_caldera = _recolor_particle_template(
+            base_files,
+            "hd/vfx/particles/objects/vfx_only/fissure/vfx_fissure_lava.particles",
+            CALDERA_GRADIENTS,
+            stops, vfx_p_dir, vfx_t_dir, f"{key}_caldera", outputs,
+        )
+
+        #    c) Per-affinity guaranteed Mode 0 always-on centerpiece + crack-ember emitters (STRICTLY <= 4 VFX per centerpiece, <= 2 per crack!)
+        centerpiece_vfx: List[Tuple[str, str, Tuple[float, float, float] | None, dict | None]] = []
+        crack_ember_particle = ""
+
+        if key == "blood":
+            p_brazier = _recolor_particle_template(
+                base_files,
+                "hd/vfx/particles/objects/braziers/hell_brazier_1/vfx_hellbrazier1_neutral.particles",
+                ("t_fx_flame_gradient_02.texture", "t_fx_flame_gradient_04.texture"),
+                stops, vfx_p_dir, vfx_t_dir, "blood_brazier", outputs,
+            )
+            p_seal = _recolor_particle_template(
+                base_files,
+                "hd/vfx/particles/objects/env_manmade/diablo_seal_1/vfx_diabloe_seal_1.particles",
+                ("t_fx_dportalcolor_grad.texture", "t_fx_feral_rage_gradient.texture", "t_fx_flame_gradient_04.texture"),
+                stops, vfx_p_dir, vfx_t_dir, "blood_seal", outputs,
+            )
+            crack_ember_particle = p_brazier
+            centerpiece_vfx = [
+                ("entity_vfx",   p_sigil,   None, None),
+                ("entity_vfx_2", p_brazier, (0.0, 0.35, 0.0), {"x": 1.25, "y": 1.35, "z": 1.25}),
+                ("entity_vfx_3", p_caldera, (0.0, 0.10, 0.0), {"x": 1.15, "y": 1.15, "z": 1.15}),
+                ("entity_vfx_4", p_seal,    (0.0, 0.10, 0.0), {"x": 1.12, "y": 1.12, "z": 1.12}),
+            ]
+        elif key == "iron":
+            p_channel = _recolor_particle_template(
+                base_files,
+                "hd/vfx/particles/objects/braziers/baal_torch/vfx_baaltorch_neutral.particles",
+                ("t_fx_flame_gradient_09.texture", "t_fx_flame_gradient_02.texture", "t_fx_flame_gradient_04.texture"),
+                stops, vfx_p_dir, vfx_t_dir, "iron_channel", outputs,
+            )
+            p_brazier = _recolor_particle_template(
+                base_files,
+                "hd/vfx/particles/objects/braziers/hell_brazier_1/vfx_hellbrazier1_neutral.particles",
+                ("t_fx_flame_gradient_02.texture", "t_fx_flame_gradient_04.texture"),
+                stops, vfx_p_dir, vfx_t_dir, "iron_brazier", outputs,
+            )
+            p_forge = _recolor_particle_template(
+                base_files,
+                "hd/vfx/particles/objects/env_manmade/soul_stone_forge/vfx_soul_stone_forge.particles",
+                (
+                    "t_fx_lightblue_gradient_02.texture",
+                    "t_fx_flametosmoke_gradient.texture",
+                    "t_fx_flame_gradient_02.texture",
+                    "t_fx_flame_gradient_04.texture",
+                    "t_fx_flame_gradient_07.texture",
+                ),
+                stops, vfx_p_dir, vfx_t_dir, "iron_forge", outputs,
+            )
+            p_crucible = _recolor_particle_template(
+                base_files,
+                "hd/vfx/particles/objects/dummy/final_portal/final_portal.particles",
+                ("t_fx_burntorange_gradient.texture", "t_fx_redyellow_gradient.texture"),
+                stops, vfx_p_dir, vfx_t_dir, "iron_crucible", outputs,
+            )
+            crack_ember_particle = p_channel
+            centerpiece_vfx = [
+                ("entity_vfx",   p_sigil,    None, None),
+                ("entity_vfx_2", p_channel,  (0.0, 0.30, 0.0), {"x": 1.25, "y": 1.35, "z": 1.25}),
+                ("entity_vfx_3", p_crucible, (0.0, 0.45, 0.0), {"x": 0.65, "y": 0.65, "z": 0.65}),
+                ("entity_vfx_4", p_forge,    (0.0, 0.12, 0.0), {"x": 1.05, "y": 1.05, "z": 1.05}),
+            ]
+        elif key == "storm":
+            p_spire = _recolor_particle_template(
+                base_files,
+                "hd/vfx/particles/character/enemy/lightningspire/fx_lightningspire_ambient_ball.particles",
+                ("t_fx_portal_gradient_03.texture", "t_fx_purpleblue_gradient_02_desaturated_2.texture"),
+                stops, vfx_p_dir, vfx_t_dir, "storm_spire", outputs,
+            )
+            crack_ember_particle = p_spire
+            centerpiece_vfx = [
+                ("entity_vfx",   p_sigil, None, None),
+                ("entity_vfx_2", p_spire, (0.0, 2.60, 0.0), {"x": 1.15, "y": 1.15, "z": 1.15}),
+                ("entity_vfx_3", "data/hd/vfx/particles/character/enemy/diablo/diablo_lightning_hands_loop.particles",
+                 (0.0, 2.20, 0.0), {"x": 1.05, "y": 1.05, "z": 1.05}),
+                ("entity_vfx_4", "data/hd/vfx/particles/objects/env_stone/stone_alpha/vfx_stone_glow.particles",
+                 (0.0, 1.80, 0.0), {"x": 1.30, "y": 1.30, "z": 1.30}),
+            ]
+        elif key == "quicksilver":
+            p_core = _recolor_particle_template(
+                base_files,
+                "hd/vfx/particles/character/enemy/ancientbarb1/vfx_ancientbarb_ancientcore.particles",
+                ("t_fx_goldcommand.texture",),
+                stops, vfx_p_dir, vfx_t_dir, "quicksilver_core", outputs,
+            )
+            p_brazier = _recolor_particle_template(
+                base_files,
+                "hd/vfx/particles/objects/braziers/hell_brazier_1/vfx_hellbrazier1_neutral.particles",
+                ("t_fx_flame_gradient_02.texture", "t_fx_flame_gradient_04.texture"),
+                stops, vfx_p_dir, vfx_t_dir, "quicksilver_brazier", outputs,
+            )
+            p_orb = _recolor_particle_template(
+                base_files,
+                "hd/vfx/particles/character/enemy/compellingorb/fx_compellingorb_idle.particles",
+                ("t_fx_redorange_gradient3.texture", "t_fx_redorange_gradient4.texture", "t_fx_redshout.texture"),
+                stops, vfx_p_dir, vfx_t_dir, "quicksilver_orb", outputs,
+            )
+            crack_ember_particle = p_core
+            centerpiece_vfx = [
+                ("entity_vfx",   p_sigil,   None, None),
+                ("entity_vfx_2", p_core,    (0.0, 1.60, 0.0), {"x": 1.20, "y": 1.20, "z": 1.20}),
+                ("entity_vfx_3", p_brazier, (0.0, 2.40, 0.0), {"x": 1.05, "y": 1.05, "z": 1.05}),
+                ("entity_vfx_4", p_orb,     (0.0, 3.60, 0.0), {"x": 0.78, "y": 0.78, "z": 0.78}),
+            ]
+
+        # 2) Build lean vanilla-compliant Hellrift Centerpiece UnitDefinition (<= 4 VFX, 1 PointLight, 0 SpotLight!)
+        stock_unit = _load_stock_json(base_files, wo["stock_object_json"])
+        unit = copy.deepcopy(stock_unit)
+        unit["name"] = wo["hd_object_key"]
+
+        stock_sm_data = None
+        for ent in unit["entities"]:
+            for comp in ent["components"]:
+                if comp.get("type") == "UnitRootComponent":
+                    old_sm = comp.get("state_machine_filename", "")
+                    if old_sm.startswith("data/"):
+                        sm_path = base_files / old_sm[len("data/"):]
+                        if sm_path.exists():
+                            stock_sm_data = json.loads(sm_path.read_text(encoding="utf-8-sig"))
+                    comp["state_machine_filename"] = wo["state_machine_path"]
+
+        sm_obj = _build_3state_machine(wo["hd_object_key"], stock_sm_data, wo["active_audio_id"])
+        outputs[MOD_ROOT / wo["state_machine_path"]] = (json.dumps(sm_obj, indent=2) + "\n").encode("utf-8")
+        unit["dependencies"]["json"] = [{"path": wo["state_machine_path"]}]
+
+        cleaned_entities = []
+        for ent in unit["entities"]:
+            ent["components"] = [
+                c for c in ent["components"]
+                if c.get("type") not in ("VfxDefinitionComponent", "VfxVariantComponent")
+            ]
+            if ent["components"]:
+                cleaned_entities.append(ent)
+        unit["entities"] = cleaned_entities
+        _prune_missing_stock_placeholders(unit, base_files, outputs)
+
+        c_scale = float(wo.get("centerpiece_scale", 1.0))
+        if abs(c_scale - 1.0) > 1e-4:
+            for ent in unit["entities"]:
+                if any(c.get("type") == "ModelDefinitionComponent" for c in ent["components"]):
+                    tc = next((c for c in ent["components"] if c.get("type") == "TransformDefinitionComponent"), None)
+                    if tc is None:
+                        ent["components"].append(
+                            {
+                                "type": "TransformDefinitionComponent",
+                                "name": f"{ent['name']}_TransformDefinition",
+                                "position": {"x": 0.0, "y": 0.0, "z": 0.0},
+                                "orientation": {"x": 0.0, "y": 0.0, "z": 0.0, "w": 1.0},
+                                "scale": {"x": c_scale, "y": c_scale, "z": c_scale},
+                                "inheritOnlyPosition": False,
+                            }
+                        )
+                    else:
+                        tc["inheritOnlyPosition"] = False
+                        for ax in ("x", "y", "z"):
+                            tc["scale"][ax] = round(tc["scale"][ax] * c_scale, 4)
+
+        root_inv_q = _quat_conj(_get_root_rotation(unit))
+        used_ids = {e["id"] for e in unit["entities"]}
+        unit["dependencies"]["particles"] = []
+
+        # Strictly <= 4 VFX entities (entity_vfx..entity_vfx_4 matching vanilla stone_lambda.json!)
+        for v_name, p_path, wpos, sc in centerpiece_vfx:
+            _append_vfx_entity(unit, used_ids, v_name, p_path, root_inv_q, wpos, sc)
+
+        # Single proven colored PointLightDefinitionComponent (ZERO SpotLightDefinitionComponent!)
+        _append_pointlight_entity(
+            unit, used_ids, f"s2_{key}_light_beacon", root_inv_q,
+            pal["beacon_light"]["color"], float(pal["beacon_light"]["power"]) * 1.15,
+            float(pal["beacon_light"]["radius"]) + 1.5, (0.0, 4.2, 0.0),
+        )
+
+        _harvest_particle_dependencies(unit, base_files, outputs)
+        outputs[MOD_ROOT / wo["hd_json_path"]] = (json.dumps(unit, indent=2) + "\n").encode("utf-8")
+        built_units.append((wo["hd_json_path"], unit, {e["path"] for e in stock_unit["dependencies"].get("skeletons", [])}))
+
+        # 3) Build real 3D Earth-Crack Tendril UnitDefinition (hellrift_crack_<key>, IDs 595..598) cloned 1:1 from vanilla fissure.json!
+        crack = copy.deepcopy(stock_fissure)
+        crack["name"] = wo["crack_object_key"]
+        for ent in crack["entities"]:
+            for comp in ent["components"]:
+                if comp.get("type") == "UnitRootComponent":
+                    comp["state_machine_filename"] = wo["crack_state_machine_path"]
+        crack_sm = _build_3state_machine(wo["crack_object_key"], stock_fissure_sm, "")
+        outputs[MOD_ROOT / wo["crack_state_machine_path"]] = (json.dumps(crack_sm, indent=2) + "\n").encode("utf-8")
+        crack["dependencies"]["json"] = [{"path": wo["crack_state_machine_path"]}]
+
+        # Strip stock lava VFX and prune non-existent special1 placeholder; keep real 3D fissure torso.model + fissure.skeleton!
+        crack_cleaned = []
+        for ent in crack["entities"]:
+            ent["components"] = [
+                c for c in ent["components"]
+                if c.get("type") not in ("VfxDefinitionComponent", "VfxVariantComponent")
+            ]
+            if ent["components"]:
+                crack_cleaned.append(ent)
+        crack["entities"] = crack_cleaned
+        _prune_missing_stock_placeholders(crack, base_files, outputs)
+        crack["dependencies"]["particles"] = []
+
+        crack_inv_q = _quat_conj(_get_root_rotation(crack))
+        crack_used = {e["id"] for e in crack["entities"]}
+        # Strictly 2 VFX entities on every 3D Earth-Crack Tendril (<= 4!):
+        #   1) entity_vfx_lava: affinity-recolored 3D fissure lava/energy (Mode 0 smolder -> Mode 1 erupt!)
+        #   2) entity_vfx_ember: ZERO-ObjectState-gate always-on Mode 0 affinity flame/arc VFX!
+        _append_vfx_entity(crack, crack_used, "entity_vfx_lava", p_caldera, crack_inv_q)
+        _append_vfx_entity(
+            crack, crack_used, "entity_vfx_ember", crack_ember_particle, crack_inv_q,
+            (0.0, 0.25, 0.0), {"x": 0.90, "y": 0.85, "z": 0.90},
+        )
+        _harvest_particle_dependencies(crack, base_files, outputs)
+        outputs[MOD_ROOT / wo["crack_json_path"]] = (json.dumps(crack, indent=2) + "\n").encode("utf-8")
+        built_units.append((wo["crack_json_path"], crack, stock_fissure_skels))
+
+    # 4) Prestigious Town Horadric Forge (Acts 1-5 towns; <= 2 VFX, 1 PointLight, 0 SpotLight!)
+    tf = manifest["town_horadric_forge"]
+    forge_unit = copy.deepcopy(_load_stock_json(base_files, tf["stock_object_json"]))
+    forge_unit["name"] = tf["hd_object_key"]
+    forge_sm_src = None
+    for ent in forge_unit["entities"]:
+        for comp in ent["components"]:
+            if comp.get("type") == "UnitRootComponent":
+                old_sm = comp.get("state_machine_filename", "")
+                if old_sm.startswith("data/") and (base_files / old_sm[len("data/"):]).exists():
+                    forge_sm_src = json.loads((base_files / old_sm[len("data/"):]).read_text(encoding="utf-8-sig"))
+                comp["state_machine_filename"] = tf["state_machine_path"]
+    forge_sm = _build_3state_machine(tf["hd_object_key"], forge_sm_src, "")
+    outputs[MOD_ROOT / tf["state_machine_path"]] = (json.dumps(forge_sm, indent=2) + "\n").encode("utf-8")
+    forge_unit["dependencies"]["json"] = [{"path": tf["state_machine_path"]}]
+
+    forge_cleaned = []
+    for ent in forge_unit["entities"]:
+        ent["components"] = [
+            c for c in ent["components"]
+            if c.get("type") not in ("VfxDefinitionComponent", "VfxVariantComponent")
+        ]
+        if ent["components"]:
+            forge_cleaned.append(ent)
+    forge_unit["entities"] = forge_cleaned
+    forge_unit["dependencies"]["particles"] = []
+    _prune_missing_stock_placeholders(forge_unit, base_files, outputs)
+
+    forge_root_inv_q = _quat_conj(_get_root_rotation(forge_unit))
+    forge_used = {e["id"] for e in forge_unit["entities"]}
+    _append_vfx_entity(forge_unit, forge_used, "entity_vfx", tf["ambient_beacon_path"], forge_root_inv_q)
+    _append_vfx_entity(
+        forge_unit, forge_used, "entity_vfx_2", tf["vfx_particle_path"], forge_root_inv_q,
+        (0.0, 0.20, 0.0), {"x": 0.90, "y": 0.90, "z": 0.90},
+    )
+    _append_pointlight_entity(
+        forge_unit, forge_used, "s2_town_forge_light", forge_root_inv_q,
+        [1.0, 0.52, 0.12], 6200.0, 14.0, (0.0, 3.6, 0.0),
+    )
+    _harvest_particle_dependencies(forge_unit, base_files, outputs)
+
+    outputs[MOD_ROOT / tf["hd_json_path"]] = (json.dumps(forge_unit, indent=2) + "\n").encode("utf-8")
+    forge_stock = _load_stock_json(base_files, tf["stock_object_json"])
+    built_units.append((tf["hd_json_path"], forge_unit, {e["path"] for e in forge_stock["dependencies"].get("skeletons", [])}))
+
+    # Strict zero-broken-path verification across all 9 UnitDefinitions!
+    for label, unit, stock_skels in built_units:
+        validate_unit_dependencies(unit, label, base_files, outputs, stock_skels)
+
+    return outputs
+
+
+# ---------------------------------------------------------------------------
+# 3. Procedural Gothic Placeholder Icons (.sprite + .lowend.sprite) & Emblems
+# ---------------------------------------------------------------------------
+
+def _draw_emblem_glyph(draw: ImageDraw.ImageDraw, shape: str, cx: float, cy: float, r: float, fg: Tuple[int, int, int, int], hi: Tuple[int, int, int, int]) -> None:
+    if shape == "sanguine_chalice_teardrop":
+        pts = [(cx, cy - r), (cx + r * 0.72, cy + r * 0.15), (cx, cy + r * 0.95), (cx - r * 0.72, cy + r * 0.15)]
+        draw.polygon(pts, fill=fg, outline=hi)
+        draw.ellipse((cx - r * 0.45, cy - r * 0.05, cx + r * 0.45, cy + r * 0.85), fill=fg, outline=hi)
+    elif shape == "anvil_and_tongs":
+        # London-pattern anvil silhouette: horn left, flat face, heel right, waist, footed base.
+        body = [
+            (-1.00, -0.36), (-0.46, -0.52), (0.96, -0.52), (0.96, -0.28), (0.44, -0.16),
+            (0.27, 0.24), (0.48, 0.50), (0.80, 0.56), (0.80, 0.86), (0.30, 0.86),
+            (0.16, 0.68), (-0.16, 0.68), (-0.30, 0.86), (-0.80, 0.86), (-0.80, 0.56),
+            (-0.48, 0.50), (-0.27, 0.24), (-0.40, -0.10), (-0.70, -0.20),
+        ]
+        draw.polygon([(cx + r * x, cy + r * y) for x, y in body], fill=fg, outline=hi)
+        lw = max(1, int(round(r * 0.09)))
+        # Polished working face + struck spark above it
+        draw.line([(cx - r * 0.44, cy - r * 0.50), (cx + r * 0.94, cy - r * 0.50)], fill=hi, width=lw)
+        sx, sy, sr = cx + r * 0.30, cy - r * 0.84, r * 0.17
+        draw.polygon([(sx, sy - sr), (sx + sr * 0.45, sy), (sx, sy + sr), (sx - sr * 0.45, sy)], fill=hi)
+        draw.line([(sx - sr * 1.5, sy), (sx + sr * 1.5, sy)], fill=hi, width=1)
+    elif shape == "tri_bolt_diamond_prism":
+        pts = [(cx + r * 0.18, cy - r), (cx - r * 0.55, cy + r * 0.05), (cx + r * 0.05, cy + r * 0.05), (cx - r * 0.18, cy + r), (cx + r * 0.58, cy - r * 0.08), (cx - r * 0.02, cy - r * 0.08)]
+        draw.polygon(pts, fill=fg, outline=hi)
+    else:  # mercury_winged_orb
+        draw.ellipse((cx - r * 0.48, cy - r * 0.48, cx + r * 0.48, cy + r * 0.48), fill=fg, outline=hi)
+        draw.polygon([(cx - r * 0.98, cy - r * 0.35), (cx - r * 0.45, cy - r * 0.05), (cx - r * 0.85, cy + r * 0.30)], fill=hi)
+        draw.polygon([(cx + r * 0.98, cy - r * 0.35), (cx + r * 0.45, cy - r * 0.05), (cx + r * 0.85, cy + r * 0.30)], fill=hi)
+
+
+def _render_emblem_png(fam: dict, size: int = 32, automap: bool = False, _ss: int = 4) -> Image.Image:
+    if _ss > 1:
+        # Draw supersampled, then downscale: the small emblems are otherwise jagged.
+        big = _render_emblem_png(fam, size * _ss, automap, _ss=1)
+        return big.resize((size, size), Image.Resampling.LANCZOS)
+    img = Image.new("RGBA", (size, size), (0, 0, 0, 0))
+    draw = ImageDraw.Draw(img)
+    p = tuple(fam["palette"]["primary_rgba"])
+    s = tuple(fam["palette"]["secondary_rgba"])
+    hi = (min(255, p[0] + 45), min(255, p[1] + 45), min(255, p[2] + 45), 255)
+    c = size / 2.0
+    if automap:
+        draw.polygon([(c, 1), (size - 2, c), (c, size - 2), (1, c)], fill=(s[0], s[1], s[2], 235), outline=p, width=max(1, size // 32))
+        _draw_emblem_glyph(draw, fam["emblem"]["shape"], c, c, size * 0.28, p, hi)
+    else:
+        draw.ellipse((1, 1, size - 2, size - 2), fill=(18, 15, 13, 235), outline=p, width=max(2, size // 16))
+        _draw_emblem_glyph(draw, fam["emblem"]["shape"], c, c, size * 0.33, p, hi)
+    return img
+
+
+def _render_item_icon(item: dict, fam: dict) -> Image.Image:
+    if item.get("category") == "itemized_craft":
+        # Rift Sigils: painted-look seals, one material per family (see sigil_art.py).
+        return render_sigil_icon(item["family"], fam["emblem"]["shape"], _draw_emblem_glyph)
+    gw, gh = item["grid"]
+    w, h = gw * 98, gh * 98
+    img = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    draw = ImageDraw.Draw(img)
+    p = tuple(fam["palette"]["primary_rgba"])
+    s = tuple(fam["palette"]["secondary_rgba"])
+    hi = (min(255, p[0] + 55), min(255, p[1] + 55), min(255, p[2] + 55), 255)
+    gold = (232, 198, 108, 255)
+    dark = (22, 18, 16, 240)
+    cx, cy = w / 2.0, h / 2.0
+    r = min(w, h) * 0.38
+    shape = item["shape"]
+
+    if shape == "orb_vessel":
+        draw.ellipse((cx - r, cy - r, cx + r, cy + r), fill=s, outline=gold, width=3)
+        draw.ellipse((cx - r * 0.78, cy - r * 0.78, cx + r * 0.78, cy + r * 0.78), fill=p, outline=hi, width=2)
+        _draw_emblem_glyph(draw, fam["emblem"]["shape"], cx, cy, r * 0.52, dark, hi)
+    elif shape == "volatile_core":
+        draw.ellipse((cx - r * 1.05, cy - r * 1.05, cx + r * 1.05, cy + r * 1.05), fill=(72, 12, 14, 245), outline=gold, width=4)
+        draw.ellipse((cx - r * 0.75, cy - r * 0.75, cx + r * 0.75, cy + r * 0.75), fill=(224, 52, 48, 255), outline=(255, 215, 110, 255), width=3)
+        # Cracked unstable core fissures
+        draw.line([(cx - r * 0.6, cy - r * 0.3), (cx, cy), (cx + r * 0.55, cy - r * 0.4)], fill=gold, width=3)
+        draw.line([(cx, cy), (cx + r * 0.15, cy + r * 0.65)], fill=gold, width=3)
+    elif shape == "focused_core":
+        # Radiant golden-azure prism orb (visually distinct from crimson Fractured Soulstone 2vc)
+        azure_deep = (18, 46, 102, 245)
+        azure_bright = (56, 192, 255, 255)
+        gold_hi = (252, 222, 128, 255)
+        ice_white = (232, 248, 255, 255)
+        draw.ellipse((cx - r * 1.05, cy - r * 1.05, cx + r * 1.05, cy + r * 1.05), fill=azure_deep, outline=gold_hi, width=4)
+        prism = [(cx, cy - r * 0.88), (cx + r * 0.76, cy), (cx, cy + r * 0.88), (cx - r * 0.76, cy)]
+        draw.polygon(prism, fill=azure_bright, outline=gold_hi)
+        inner = [(cx, cy - r * 0.46), (cx + r * 0.38, cy), (cx, cy + r * 0.46), (cx - r * 0.38, cy)]
+        draw.polygon(inner, fill=ice_white, outline=gold)
+        # 4 cardinal golden focus rays pointing inward toward the prism center
+        draw.line([(cx, cy - r * 1.02), (cx, cy - r * 0.52)], fill=gold_hi, width=3)
+        draw.line([(cx, cy + r * 1.02), (cx, cy + r * 0.52)], fill=gold_hi, width=3)
+        draw.line([(cx - r * 1.02, cy), (cx - r * 0.46, cy)], fill=gold_hi, width=3)
+        draw.line([(cx + r * 1.02, cy), (cx + r * 0.46, cy)], fill=gold_hi, width=3)
+    elif shape == "fragment":
+        pts = [(cx, cy - r), (cx + r * 0.75, cy - r * 0.15), (cx + r * 0.35, cy + r), (cx - r * 0.65, cy + r * 0.45)]
+        draw.polygon(pts, fill=p, outline=hi)
+        _draw_emblem_glyph(draw, fam["emblem"]["shape"], cx, cy, r * 0.35, dark, hi)
+    elif shape in ("invite", "uber_invite"):
+        ring_col = (108, 234, 216, 255) if shape == "uber_invite" else gold
+        oct_pts = [
+            (cx + r * math.cos(math.radians(a)), cy + r * math.sin(math.radians(a)))
+            for a in range(22, 382, 45)
+        ]
+        draw.polygon(oct_pts, fill=dark, outline=ring_col)
+        draw.ellipse((cx - r * 0.7, cy - r * 0.7, cx + r * 0.7, cy + r * 0.7), fill=s, outline=p, width=3)
+        _draw_emblem_glyph(draw, fam["emblem"]["shape"], cx, cy, r * 0.48, p, hi)
+    elif shape == "trophy":
+        draw.polygon([(cx - r * 0.8, cy - r * 0.7), (cx + r * 0.8, cy - r * 0.7), (cx + r * 0.45, cy + r * 0.35), (cx - r * 0.45, cy + r * 0.35)], fill=p, outline=gold)
+        draw.rectangle((cx - r * 0.2, cy + r * 0.35, cx + r * 0.2, cy + r * 0.72), fill=gold)
+        draw.rectangle((cx - r * 0.6, cy + r * 0.70, cx + r * 0.6, cy + r * 0.92), fill=gold)
+    elif shape in ("charm", "charm_tall"):
+        pad_x, pad_y = w * 0.18, h * 0.10
+        draw.rounded_rectangle((pad_x, pad_y, w - pad_x, h - pad_y), radius=12, fill=dark, outline=gold, width=3)
+        draw.rounded_rectangle((pad_x + 6, pad_y + 6, w - pad_x - 6, h - pad_y - 6), radius=8, fill=s, outline=p, width=2)
+        _draw_emblem_glyph(draw, fam["emblem"]["shape"], cx, cy, min(w, h) * 0.28, p, hi)
+    elif shape == "belt":
+        draw.rounded_rectangle((12, 24, w - 12, h - 24), radius=10, fill=s, outline=gold, width=3)
+        draw.rectangle((cx - 22, 16, cx + 22, h - 16), fill=dark, outline=gold, width=3)
+        draw.ellipse((cx - 12, cy - 12, cx + 12, cy + 12), fill=p, outline=hi, width=2)
+    elif shape == "shield":
+        pts = [(22, 22), (w - 22, 22), (w - 18, h * 0.60), (cx, h - 18), (18, h * 0.60)]
+        draw.polygon(pts, fill=dark, outline=gold)
+        inner = [(34, 34), (w - 34, 34), (w - 30, h * 0.58), (cx, h - 34), (30, h * 0.58)]
+        draw.polygon(inner, fill=s, outline=p)
+        _draw_emblem_glyph(draw, fam["emblem"]["shape"], cx, cy - 8, 36, p, hi)
+    elif shape == "ring":
+        draw.ellipse((cx - r, cy - r, cx + r, cy + r), outline=gold, width=10)
+        draw.ellipse((cx - r * 0.55, cy - r * 0.55, cx + r * 0.55, cy + r * 0.55), fill=(0, 0, 0, 0))
+        draw.polygon([(cx, cy - r * 1.15), (cx + 12, cy - r * 0.65), (cx, cy - r * 0.35), (cx - 12, cy - r * 0.65)], fill=p, outline=hi)
+    else:  # jewel
+        pts = [(cx, cy - r), (cx + r * 0.85, cy), (cx, cy + r), (cx - r * 0.85, cy)]
+        draw.polygon(pts, fill=p, outline=gold)
+        inner = [(cx, cy - r * 0.55), (cx + r * 0.45, cy), (cx, cy + r * 0.55), (cx - r * 0.45, cy)]
+        draw.polygon(inner, fill=hi, outline=dark)
+
+    return img
+
+
+def _draw_rivet(draw: ImageDraw.ImageDraw, cx: int, cy: int, r: int = 5) -> None:
+    draw.ellipse((cx - r, cy - r, cx + r, cy + r), fill=(42, 34, 26, 255), outline=(146, 118, 72, 255), width=1)
+    draw.ellipse((cx - r + 2, cy - r + 2, cx + r - 2, cy + r - 2), fill=(102, 82, 50, 255))
+
+
+def _render_gothic_panel_bg(w: int, h: int, *, controller: bool = False) -> Image.Image:
+    """Render a dark carved-obsidian & hammered wrought-iron gothic panel background (exact pixel size)."""
+    img = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    draw = ImageDraw.Draw(img)
+
+    # Outer dark iron plate with 2px chamfered corners (keeps corner alpha == 0 for crisp edges)
+    draw.rounded_rectangle((2, 2, w - 3, h - 3), radius=10, fill=(14, 12, 11, 246), outline=(54, 46, 38, 255), width=4)
+    # Subtle vertical stone gradient bands (dark obsidian top/bottom, warm charcoal mid)
+    for y in range(10, h - 10, 4):
+        t = abs((y / max(1, h)) - 0.45)
+        shade = int(max(11, min(22, 21 - t * 14)))
+        draw.line([(10, y), (w - 11, y)], fill=(shade, shade - 2, shade - 3, 255), width=4)
+
+    # Subtle deterministic forged-stone grain stipple (zero randomness!)
+    for gy in range(18, h - 18, 24):
+        for gx in range(18, w - 18, 32):
+            v = ((gx * 73 + gy * 151) & 15) - 7
+            c = max(8, min(32, 18 + v))
+            draw.point((gx, gy), fill=(c, c - 1, c - 2, 255))
+
+    # Double wrought-iron & tarnished brass gothic frame
+    draw.rounded_rectangle((6, 6, w - 7, h - 7), radius=8, outline=(92, 74, 46, 255), width=3)
+    draw.rounded_rectangle((12, 12, w - 13, h - 13), radius=6, outline=(36, 30, 24, 255), width=2)
+    draw.rounded_rectangle((16, 16, w - 17, h - 17), radius=5, outline=(138, 112, 68, 220), width=1)
+
+    # Corner iron rivets
+    for rx, ry in ((26, 26), (w - 27, 26), (26, h - 27), (w - 27, h - 27)):
+        _draw_rivet(draw, rx, ry, 6)
+
+    # Structural recessed gothic bays matching exact KBM / Controller widget coordinates
+    if not controller:
+        # Header plate (y = 18..146)
+        draw.rectangle((22, 18, w - 23, 144), fill=(22, 18, 15, 255))
+        draw.line([(22, 145), (w - 23, 145)], fill=(154, 124, 72, 255), width=3)
+        draw.line([(22, 148), (w - 23, 148)], fill=(48, 38, 28, 255), width=2)
+        # Forge Staging Bay (y = 154..464)
+        draw.rounded_rectangle((38, 154, w - 39, 464), radius=6, fill=(10, 9, 9, 240), outline=(88, 72, 46, 230), width=2)
+        # Offers Vault Bay (y = 510..1390)
+        draw.rounded_rectangle((38, 510, w - 39, 1390), radius=6, fill=(9, 8, 8, 235), outline=(76, 62, 40, 220), width=2)
+        # Footer Trench (y = 1404..1484)
+        draw.rounded_rectangle((38, 1404, w - 39, 1484), radius=5, fill=(12, 10, 9, 245), outline=(104, 84, 52, 220), width=2)
+    else:
+        draw.rectangle((22, 18, w - 23, 114), fill=(22, 18, 15, 255))
+        draw.line([(22, 115), (w - 23, 115)], fill=(154, 124, 72, 255), width=3)
+        draw.rounded_rectangle((34, 120, w - 35, 428), radius=6, fill=(10, 9, 9, 240), outline=(88, 72, 46, 230), width=2)
+        draw.rounded_rectangle((34, 474, w - 35, 1274), radius=6, fill=(9, 8, 8, 235), outline=(76, 62, 40, 220), width=2)
+        draw.rounded_rectangle((34, 1286, w - 35, 1368), radius=5, fill=(12, 10, 9, 245), outline=(104, 84, 52, 220), width=2)
+
+    return img
+
+
+def _render_gothic_button_states(
+    w: int,
+    h: int,
+    *,
+    fill_normal: Tuple[int, int, int, int],
+    border_normal: Tuple[int, int, int, int],
+    accent_hover: Tuple[int, int, int, int],
+    inner_recess: bool = False,
+) -> List[Image.Image]:
+    """Render 4 crisp D2R button states: 0=normal, 1=pressed, 2=disabled, 3=hovered."""
+    r = min(8, max(3, min(w, h) // 8))
+    frames: List[Image.Image] = []
+    state_specs = (
+        # (fill, outer_border, inner_highlight, bevel_top)
+        (fill_normal, border_normal, (min(255, border_normal[0] + 24), min(255, border_normal[1] + 20), min(255, border_normal[2] + 12), 200), True),
+        ((max(4, fill_normal[0] - 12), max(4, fill_normal[1] - 10), max(4, fill_normal[2] - 8), fill_normal[3]), accent_hover, border_normal, False),
+        ((24, 22, 21, 220), (62, 58, 54, 210), (42, 40, 38, 180), False),
+        ((min(255, fill_normal[0] + 22), min(255, fill_normal[1] + 16), min(255, fill_normal[2] + 10), min(255, fill_normal[3] + 12)), accent_hover, (245, 218, 146, 235), True),
+    )
+    for fill_c, bdr_c, hi_c, raised in state_specs:
+        im = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+        dr = ImageDraw.Draw(im)
+        dr.rounded_rectangle((2, 2, w - 3, h - 3), radius=max(5, r), fill=fill_c, outline=bdr_c, width=2)
+        if inner_recess:
+            dr.rounded_rectangle((5, 5, w - 6, h - 6), radius=max(2, r - 2), fill=(8, 7, 7, 230), outline=hi_c, width=1)
+            # Subtle inner anvil crosshairs at center
+            cx, cy = w // 2, h // 2
+            dr.line([(cx - 16, cy), (cx + 16, cy)], fill=(bdr_c[0], bdr_c[1], bdr_c[2], 70), width=1)
+            dr.line([(cx, cy - 16), (cx, cy + 16)], fill=(bdr_c[0], bdr_c[1], bdr_c[2], 70), width=1)
+        else:
+            dr.rounded_rectangle((4, 4, w - 5, h - 5), radius=max(2, r - 2), outline=hi_c, width=1)
+            if raised and h >= 36:
+                dr.line([(8, 4), (w - 9, 4)], fill=hi_c, width=1)
+        if w >= 120 and h >= 48:
+            for rx, ry in ((10, 10), (w - 11, 10), (10, h - 11), (w - 11, h - 11)):
+                dr.ellipse((rx - 2, ry - 2, rx + 2, ry + 2), fill=bdr_c)
+        frames.append(im)
+    return frames
+
+
+def build_ui_frame_sprites() -> Dict[Path, bytes]:
+    """Generate bespoke Season 2 gothic obsidian/wrought-iron SpA1 v31 UI sprites at exact layout pixel sizes."""
+    outputs: Dict[Path, bytes] = {}
+    ui_dir = MOD_ROOT / "data/hd/global/ui/season2/ui"
+
+    def emit_single(name: str, img: Image.Image) -> None:
+        lo = img.resize((max(2, img.width // 2), max(2, img.height // 2)), Image.Resampling.BILINEAR)
+        outputs[ui_dir / f"{name}.sprite"] = encode_sprite_v31(img)
+        outputs[ui_dir / f"{name}.lowend.sprite"] = encode_sprite_v31(lo)
+
+    def emit_4frame(name: str, frames: List[Image.Image]) -> None:
+        lo_frames = [
+            fr.resize((max(2, fr.width // 2), max(2, fr.height // 2)), Image.Resampling.BILINEAR)
+            for fr in frames
+        ]
+        outputs[ui_dir / f"{name}.sprite"] = encode_sprite_v31_frames(frames)
+        outputs[ui_dir / f"{name}.lowend.sprite"] = encode_sprite_v31_frames(lo_frames)
+
+    emit_single("crafting_table_bg", _render_gothic_panel_bg(1162, 1507, controller=False))
+    emit_single("crafting_table_ctrl_bg", _render_gothic_panel_bg(1305, 1421, controller=True))
+
+    emit_4frame(
+        "slot_frame",
+        _render_gothic_button_states(
+            220, 268,
+            fill_normal=(18, 15, 13, 240),
+            border_normal=(132, 106, 64, 255),
+            accent_hover=(232, 196, 108, 255),
+            inner_recess=True,
+        ),
+    )
+    emit_4frame(
+        "slot_frame_graft",
+        _render_gothic_button_states(
+            184, 248,
+            fill_normal=(18, 16, 12, 240),
+            border_normal=(190, 158, 72, 255),
+            accent_hover=(248, 218, 118, 255),
+            inner_recess=True,
+        ),
+    )
+    emit_4frame(
+        "slot_frame_sacrifice",
+        _render_gothic_button_states(
+            184, 248,
+            fill_normal=(28, 10, 10, 240),
+            border_normal=(176, 44, 44, 255),
+            accent_hover=(242, 78, 68, 255),
+            inner_recess=True,
+        ),
+    )
+    emit_4frame(
+        "offer_card_bg",
+        _render_gothic_button_states(
+            1066, 260,
+            fill_normal=(20, 17, 15, 240),
+            border_normal=(108, 88, 56, 245),
+            accent_hover=(224, 184, 96, 255),
+        ),
+    )
+    emit_4frame(
+        "offer_card_ctrl_bg",
+        _render_gothic_button_states(
+            1217, 248,
+            fill_normal=(20, 17, 15, 240),
+            border_normal=(108, 88, 56, 245),
+            accent_hover=(224, 184, 96, 255),
+        ),
+    )
+    emit_4frame(
+        "btn_forge",
+        _render_gothic_button_states(
+            206, 56,
+            fill_normal=(84, 26, 20, 248),
+            border_normal=(198, 150, 74, 255),
+            accent_hover=(250, 208, 106, 255),
+        ),
+    )
+    emit_4frame(
+        "btn_take",
+        _render_gothic_button_states(
+            206, 56,
+            fill_normal=(34, 36, 40, 248),
+            border_normal=(126, 132, 140, 255),
+            accent_hover=(210, 218, 228, 255),
+        ),
+    )
+    emit_4frame(
+        "btn_wide_row",
+        _render_gothic_button_states(
+            602, 42,
+            fill_normal=(28, 24, 20, 242),
+            border_normal=(116, 96, 62, 245),
+            accent_hover=(232, 196, 108, 255),
+        ),
+    )
+    emit_4frame(
+        "btn_affix_row",
+        _render_gothic_button_states(
+            1018, 84,
+            fill_normal=(26, 22, 19, 244),
+            border_normal=(116, 96, 62, 245),
+            accent_hover=(232, 196, 108, 255),
+        ),
+    )
+    emit_4frame(
+        "btn_forge_token",
+        _render_gothic_button_states(
+            340, 56,
+            fill_normal=(72, 44, 18, 248),
+            border_normal=(206, 162, 78, 255),
+            accent_hover=(252, 216, 118, 255),
+        ),
+    )
+
+    return outputs
+
+
+def build_sprites_and_ground_items(manifest: dict, base_files: Path) -> Dict[Path, bytes]:
+    outputs: Dict[Path, bytes] = {}
+    fam_by_key = {f["key"]: f for f in manifest["fissure_families"]}
+
+    # 1) 4 Surge HUD 32x32 PNG emblems + 4 Automap 32x32 PNG markers
+    for fam in manifest["fissure_families"]:
+        outputs[MOD_ROOT / fam["emblem"]["ui_png"]] = encode_png_deterministic(_render_emblem_png(fam, 32, automap=False))
+        outputs[MOD_ROOT / fam["emblem"]["automap_png"]] = encode_png_deterministic(_render_emblem_png(fam, 32, automap=True))
+
+    # 2) 25 items: .sprite + .lowend.sprite + ground .json (D2R engine paths + UI mirrors)
+    im = manifest["icon_and_sprite_manifest"]
+    ui_sprite_root = Path(im["sprite_root"])
+    misc_sprite_root = Path(im["misc_sprite_root"])
+    armor_sprite_root = Path(im["armor_sprite_root"])
+    misc_ground_root = Path(im["ground_json_root"])
+    armor_ground_root = Path(im["armor_ground_json_root"])
+
+    for item in im["items"]:
+        fam = fam_by_key[item["family"]]
+        hi_img = _render_item_icon(item, fam)
+        lo_img = hi_img.resize((hi_img.width // 2, hi_img.height // 2), Image.Resampling.LANCZOS)
+        hi_bytes = encode_sprite_v31(hi_img)
+        lo_bytes = encode_sprite_v31(lo_img)
+        asset = item["asset"]
+
+        # UI sprite folder (used by craftingtablehd.json & plugin widgets)
+        outputs[MOD_ROOT / ui_sprite_root / f"{asset}.sprite"] = hi_bytes
+        outputs[MOD_ROOT / ui_sprite_root / f"{asset}.lowend.sprite"] = lo_bytes
+
+        # Engine HD inventory & ground model folders (items.json / uniques.json)
+        is_armor = item.get("hd_class") == "armor"
+        eng_sprite_root = armor_sprite_root if is_armor else misc_sprite_root
+        eng_ground_root = armor_ground_root if is_armor else misc_ground_root
+        outputs[MOD_ROOT / eng_sprite_root / f"{asset}.sprite"] = hi_bytes
+        outputs[MOD_ROOT / eng_sprite_root / f"{asset}.lowend.sprite"] = lo_bytes
+
+        clone_spec = item["ground_clone"]
+        if clone_spec.startswith("stock:"):
+            clone_src = base_files / clone_spec[len("stock:"):]
+        else:
+            clone_src = MOD_ROOT / clone_spec
+        if not clone_src.exists():
+            raise FileNotFoundError(f"Missing ground model clone source: {clone_src}")
+        ground_bytes = clone_src.read_bytes()
+        outputs[MOD_ROOT / eng_ground_root / f"{asset}.json"] = ground_bytes
+        # Keep misc/season2 mirror for armor uniques too so Sprint 2 references stay valid.
+        if is_armor:
+            outputs[MOD_ROOT / misc_ground_root / f"{asset}.json"] = ground_bytes
+
+    outputs.update(build_ui_frame_sprites())
+    return outputs
+
+
+def build_shared_hd_indexes(manifest: dict) -> Dict[Path, bytes]:
+    """Idempotently wire Season 2 entries into data/hd/objects/objects.json, items.json, and uniques.json."""
+    outputs: Dict[Path, bytes] = {}
+
+    # 1) data/hd/objects/objects.json (strict 1:1 row order with objects.txt tail rows 590..598)
+    obj_path = MOD_ROOT / "data/hd/objects/objects.json"
+    obj_data = json.loads(obj_path.read_text(encoding="utf-8-sig"))
+    s2_obj_keys = [
+        *[f["world_object"]["hd_object_key"] for f in manifest["fissure_families"]],
+        manifest["town_horadric_forge"]["hd_object_key"],
+        *[f["world_object"]["crack_object_key"] for f in manifest["fissure_families"]],
+    ]
+    for k in s2_obj_keys:
+        obj_data.pop(k, None)
+    for k in s2_obj_keys:
+        obj_data[k] = {"asset_path": "season2"}
+    obj_lines = [f'  "{k}":   {{ "asset_path": "{v["asset_path"]}" }}' for k, v in obj_data.items()]
+    outputs[obj_path] = ("{\n" + ",\n".join(obj_lines) + "\n}\n").encode("utf-8")
+
+    # 2) data/hd/items/items.json (16 Season 2 misc item codes, compact one-line format matching presentation.py)
+    items_path = MOD_ROOT / "data/hd/items/items.json"
+    items_list = json.loads(items_path.read_text(encoding="utf-8-sig"))
+    misc_items = [it for it in manifest["icon_and_sprite_manifest"]["items"] if not it.get("unique_slug")]
+    s2_codes = {it["code"] for it in misc_items}
+    items_list = [e for e in items_list if not s2_codes.intersection(e)]
+    for it in misc_items:
+        items_list.append({it["code"]: {"asset": f'season2/{it["asset"]}'}})
+    item_lines = [
+        "  " + json.dumps(e, separators=(", ", ": ")).replace("{", "{ ").replace("}", " }")
+        for e in items_list
+    ]
+    outputs[items_path] = ("[\n" + ",\n".join(item_lines) + "\n]\n").encode("utf-8")
+
+    # 3) data/hd/items/uniques.json (8 Season 2 boss unique slugs)
+    uniques_path = MOD_ROOT / "data/hd/items/uniques.json"
+    uniques_list = json.loads(uniques_path.read_text(encoding="utf-8-sig"))
+    unique_items = [it for it in manifest["icon_and_sprite_manifest"]["items"] if it.get("unique_slug")]
+    s2_slugs = {it["unique_slug"] for it in unique_items}
+    uniques_list = [e for e in uniques_list if not s2_slugs.intersection(e)]
+    for it in unique_items:
+        folder = "uniquearmor" if it.get("hd_class") == "armor" else "season2"
+        asset_ref = f'{folder}/{it["asset"]}'
+        uniques_list.append({it["unique_slug"]: {"normal": asset_ref, "uber": asset_ref, "ultra": asset_ref}})
+    outputs[uniques_path] = (json.dumps(uniques_list, indent=2, ensure_ascii=False) + "\n").encode("utf-8")
+
+    return outputs
+
+
+# ---------------------------------------------------------------------------
+# 4. Auto-Generated C++20 Visual & UI Contract Header
+# ---------------------------------------------------------------------------
+
+def build_cpp_contract_header(manifest: dict) -> bytes:
+    rules = manifest["locked_rules"]
+    stats = rules["reserved_itemstatcost_ids"]
+    vc = rules["volatile_core_outcomes"]
+    arenas = manifest["pinnacle_arenas"]["arenas"]
+    fams = manifest["fissure_families"]
+    hud = manifest["surge_hud"]
+
+    def rgba_lit(arr: List[int]) -> str:
+        return f"{{ {arr[0]:3d}u, {arr[1]:3d}u, {arr[2]:3d}u, {arr[3]:3d}u }}"
+
+    arena_lines = []
+    fam_enum_map = {"blood": "Blood", "iron": "Iron", "storm": "Storm", "quicksilver": "Quicksilver"}
+    for a in arenas:
+        anchors = a["fissure_anchors_subtile"]
+        padded = [(x["x"], x["y"]) for x in anchors] + [(0, 0)] * (4 - len(anchors))
+        anc_str = ", ".join(f"{{{x:3d}, {y:3d}}}" for x, y in padded)
+        arena_lines.append(
+            f"    {{ FissureType::{fam_enum_map[a['fissure_family']]:11s}, {a['level_id']}u, {a['lvlprest_def']}u, "
+            f"{a['automap_layer']:2d}u, {a['act5_offset']['x']}, {a['act5_offset']['y']}, "
+            f"{a['size_tiles'][0]}u, {a['size_tiles'][1]}u, "
+            f"{{{a['return_warp_subtile'][0]:3d}, {a['return_warp_subtile'][1]:3d}}}, "
+            f"{{{a['boss_spawn_subtile'][0]:2d}, {a['boss_spawn_subtile'][1]:2d}}}, "
+            f"{len(anchors)}u, {{ {anc_str} }} }},"
+        )
+
+    lines = [
+        "#pragma once",
+        "// AUTO-GENERATED by scripts/season2/build_s2_assets.py from season2_visuals.json.",
+        "// Do NOT hand-edit; edit season2_visuals.json and re-run build_s2_assets.py.",
+        "",
+        "#include <array>",
+        "#include <cstddef>",
+        "#include <cstdint>",
+        "#include <string_view>",
+        "",
+        "namespace reimagined::season2::ui {",
+        "",
+        f'inline constexpr const char* kCraftingTablePanelName   = "{manifest["crafting_table_ui"]["panel_name"]}";',
+        f'inline constexpr const char* kCraftingTableLayoutKbm   = "{manifest["crafting_table_ui"]["kbm_layout"]["vfs_path"]}";',
+        f'inline constexpr const char* kCraftingTableLayoutCtrl  = "{manifest["crafting_table_ui"]["controller_layout"]["vfs_path"]}";',
+        f'inline constexpr const char* kSurgeHudOverlayId        = "{hud["overlay_id"]}";',
+        f'inline constexpr const char* kUiMessageTarget          = "{manifest["crafting_table_ui"]["message_channel"]}";',
+        f'inline constexpr const char* kQuickItemizeLabel        = "{rules["quick_itemize_label"]}";',
+        "",
+        "inline constexpr std::uint32_t kOfferCardCount         = 3u;",
+        "inline constexpr std::uint32_t kMaxAffixPickerOptions  = 6u;",
+        "inline constexpr std::uint32_t kMaxGraftCandidates     = 5u;",
+        f"inline constexpr std::uint32_t kDestructiveHoldMs      = {rules['destructive_hold_confirm_ms']}u;",
+        "",
+        "enum class FissureType : std::uint8_t {",
+        "    Blood       = 0u,",
+        "    Iron        = 1u,",
+        "    Storm       = 2u,",
+        "    Quicksilver = 3u,",
+        "    Count       = 4u,",
+        "};",
+        "",
+        "enum class FissureObjectMode : std::uint8_t {",
+        "    Idle       = 0u,",
+        "    Surging    = 1u,",
+        "    TableReady = 2u,",
+        "};",
+        "",
+        "enum class OfferRarity : std::uint8_t {",
+        "    Common   = 0u,",
+        "    Uncommon = 1u,",
+        "    Rare     = 2u,",
+        "    VeryRare = 3u,",
+        "    GigaRare = 4u,",
+        "    BossOnly = 5u,",
+        "};",
+        "",
+        "enum class TableMode : std::uint8_t {",
+        "    FissureTable      = 0u,",
+        "    TownHoradricForge = 1u,",
+        "};",
+        "",
+        "enum class SubviewMode : std::uint8_t {",
+        "    OffersList   = 0u,",
+        "    GraftPreview = 1u,",
+        "    AffixPicker  = 2u,",
+        "};",
+        "",
+        "// Destructive crafts requiring 0.6s Hold-to-Forge confirmation (Player UX M1):",
+        "inline constexpr std::uint32_t kHoldFlagVolatileCore    = 1u << 0;",
+        "inline constexpr std::uint32_t kHoldFlagGraft           = 1u << 1;",
+        "inline constexpr std::uint32_t kHoldFlagUpgradeTierSeal = 1u << 2;",
+        "",
+        "// Base misc item FourCC codes (D6)",
+        "inline constexpr std::array<std::string_view, 4> kItemizedCraftCodes = {",
+        f'    "{rules["itemized_craft_base_codes"]["blood"]}",',
+        f'    "{rules["itemized_craft_base_codes"]["iron"]}",',
+        f'    "{rules["itemized_craft_base_codes"]["storm"]}",',
+        f'    "{rules["itemized_craft_base_codes"]["quicksilver"]}",',
+        "};",
+        f'inline constexpr std::string_view kVolatileCoreCode = "{rules["itemized_craft_base_codes"]["volatile_core"]}";',
+        f'inline constexpr std::string_view kFocusedCoreCode  = "{rules["itemized_craft_base_codes"]["focused_core"]}";',
+        "",
+        "// Finalized itemstatcost IDs (Dev sync 446..452) & corruption gate (T2)",
+        f"inline constexpr std::uint16_t kStatIdCraftFlags       = {stats['s2_craft_flags']}u;",
+        f"inline constexpr std::uint16_t kStatIdSurgedStat       = {stats['s2_surged_stat']}u;",
+        f"inline constexpr std::uint16_t kStatIdSurgedLayered    = {stats['s2_surged_layered']}u;",
+        f"inline constexpr std::uint16_t kStatIdGraftedProp      = {stats['s2_grafted_prop']}u;",
+        f"inline constexpr std::uint16_t kStatIdCraftToken       = {stats['s2_craft_token']}u;",
+        f"inline constexpr std::uint16_t kStatIdCraftTokenParam  = {stats['s2_craft_token_param']}u;",
+        f"inline constexpr std::uint16_t kStatIdPinnacleCharm    = {stats['s2_pinnacle_charm']}u;",
+        f"inline constexpr std::uint16_t kStatIdCorrupted        = {rules['volatile_core_corruption_gate']['stat_corrupted_id']}u;",
+        f"inline constexpr std::uint16_t kStatIdCorruptState     = {rules['volatile_core_corruption_gate']['stat_corrupt_resolved_id']}u;",
+        "",
+        "// Volatile Core 3-Outcome Contract (D3)",
+        "enum class VolatileCoreOutcome : std::uint8_t {",
+        "    GreatSurge = 0u,",
+        "    Surge      = 1u,",
+        "    Ruin       = 2u,",
+        "    Count      = 3u,",
+        "};",
+        "",
+        "struct VolatileCoreOddsEntry {",
+        "    VolatileCoreOutcome outcome;",
+        "    std::uint16_t       basis_points;",
+        "    const char*         short_label;",
+        "    std::uint8_t        r, g, b, a;",
+        "};",
+        "",
+        "inline constexpr std::array<VolatileCoreOddsEntry, 3> kVolatileCoreOdds = {{",
+        f'    {{ VolatileCoreOutcome::GreatSurge, {vc[0]["basis_points"]}u, "{vc[0]["short_label"]}", {vc[0]["color_rgba"][0]}u, {vc[0]["color_rgba"][1]}u, {vc[0]["color_rgba"][2]}u, {vc[0]["color_rgba"][3]}u }},',
+        f'    {{ VolatileCoreOutcome::Surge,      {vc[1]["basis_points"]}u, "{vc[1]["short_label"]}", {vc[1]["color_rgba"][0]}u, {vc[1]["color_rgba"][1]}u, {vc[1]["color_rgba"][2]}u, {vc[1]["color_rgba"][3]}u }},',
+        f'    {{ VolatileCoreOutcome::Ruin,       {vc[2]["basis_points"]}u, "{vc[2]["short_label"]}", {vc[2]["color_rgba"][0]}u, {vc[2]["color_rgba"][1]}u, {vc[2]["color_rgba"][2]}u, {vc[2]["color_rgba"][3]}u }},',
+        "}};",
+        "static_assert(kVolatileCoreOdds[0].basis_points + kVolatileCoreOdds[1].basis_points + kVolatileCoreOdds[2].basis_points == 10000u);",
+        "",
+        "enum class CraftUiCommand : std::uint8_t {",
+        "    None = 0u,",
+        "    Close, ClickTargetSlot, ClickSacrificeSlot, ClickForgeTokenSlot,",
+        "    SelectOffer0, SelectOffer1, SelectOffer2,",
+        "    ApplyOffer0, ApplyOffer1, ApplyOffer2,",
+        "    ItemizeOffer0, ItemizeOffer1, ItemizeOffer2,",
+        "    PickGraftProp0, PickGraftProp1, PickGraftProp2, PickGraftProp3, PickGraftProp4,",
+        "    PickAffix0, PickAffix1, PickAffix2, PickAffix3, PickAffix4, PickAffix5,",
+        "    ConfirmAffixPick, AffixPickerBack,",
+        "    CtrlStageHovered, CtrlStageSacrifice, CtrlApplyFocused, CtrlItemizeFocused, CtrlBackOrClose,",
+        "};",
+        "",
+        "struct CommandBinding {",
+        "    CraftUiCommand   opcode;",
+        "    std::string_view command_name;",
+        "};",
+        "",
+        "inline constexpr std::array<CommandBinding, 31> kCommandBindings = {{",
+        '    { CraftUiCommand::Close,               "Close"               },',
+        '    { CraftUiCommand::ClickTargetSlot,     "ClickTargetSlot"     },',
+        '    { CraftUiCommand::ClickSacrificeSlot,  "ClickSacrificeSlot"  },',
+        '    { CraftUiCommand::ClickForgeTokenSlot, "ClickForgeTokenSlot" },',
+        '    { CraftUiCommand::SelectOffer0,        "SelectOffer0"        },',
+        '    { CraftUiCommand::SelectOffer1,        "SelectOffer1"        },',
+        '    { CraftUiCommand::SelectOffer2,        "SelectOffer2"        },',
+        '    { CraftUiCommand::ApplyOffer0,         "ApplyOffer0"         },',
+        '    { CraftUiCommand::ApplyOffer1,         "ApplyOffer1"         },',
+        '    { CraftUiCommand::ApplyOffer2,         "ApplyOffer2"         },',
+        '    { CraftUiCommand::ItemizeOffer0,       "ItemizeOffer0"       },',
+        '    { CraftUiCommand::ItemizeOffer1,       "ItemizeOffer1"       },',
+        '    { CraftUiCommand::ItemizeOffer2,       "ItemizeOffer2"       },',
+        '    { CraftUiCommand::PickGraftProp0,      "PickGraftProp0"      },',
+        '    { CraftUiCommand::PickGraftProp1,      "PickGraftProp1"      },',
+        '    { CraftUiCommand::PickGraftProp2,      "PickGraftProp2"      },',
+        '    { CraftUiCommand::PickGraftProp3,      "PickGraftProp3"      },',
+        '    { CraftUiCommand::PickGraftProp4,      "PickGraftProp4"      },',
+        '    { CraftUiCommand::PickAffix0,          "PickAffix0"          },',
+        '    { CraftUiCommand::PickAffix1,          "PickAffix1"          },',
+        '    { CraftUiCommand::PickAffix2,          "PickAffix2"          },',
+        '    { CraftUiCommand::PickAffix3,          "PickAffix3"          },',
+        '    { CraftUiCommand::PickAffix4,          "PickAffix4"          },',
+        '    { CraftUiCommand::PickAffix5,          "PickAffix5"          },',
+        '    { CraftUiCommand::ConfirmAffixPick,    "ConfirmAffixPick"    },',
+        '    { CraftUiCommand::AffixPickerBack,     "AffixPickerBack"     },',
+        '    { CraftUiCommand::CtrlStageHovered,    "CtrlStageHovered"    },',
+        '    { CraftUiCommand::CtrlStageSacrifice,  "CtrlStageSacrifice"  },',
+        '    { CraftUiCommand::CtrlApplyFocused,    "CtrlApplyFocused"    },',
+        '    { CraftUiCommand::CtrlItemizeFocused,  "CtrlItemizeFocused"  },',
+        '    { CraftUiCommand::CtrlBackOrClose,     "CtrlBackOrClose"     },',
+        "}};",
+        "",
+        "[[nodiscard]] constexpr CraftUiCommand ParseUiCommand(std::string_view cmd) noexcept {",
+        '    constexpr std::string_view kPanelTogglePrefix = "PanelManager:TogglePanel:season2-crafting/";',
+        '    constexpr std::string_view kPanelCloseMsg     = "PanelManager:ClosePanel:season2-crafting/CraftingTable";',
+        '    constexpr std::string_view kLegacyPrefix      = "S2Craft:";',
+        "    if (cmd == kPanelCloseMsg) return CraftUiCommand::Close;",
+        "    if (cmd.size() > kPanelTogglePrefix.size() && cmd.substr(0, kPanelTogglePrefix.size()) == kPanelTogglePrefix) {",
+        "        cmd = cmd.substr(kPanelTogglePrefix.size());",
+        "    } else if (cmd.size() > kLegacyPrefix.size() && cmd.substr(0, kLegacyPrefix.size()) == kLegacyPrefix) {",
+        "        cmd = cmd.substr(kLegacyPrefix.size());",
+        "    }",
+        "    for (const auto& entry : kCommandBindings) {",
+        "        if (entry.command_name == cmd) return entry.opcode;",
+        "    }",
+        "    return CraftUiCommand::None;",
+        "}",
+        "",
+        "inline constexpr std::array<std::uint16_t, 4> kCrackObjectIds = {",
+        *[f"    {f['world_object']['crack_object_id']}u, // {f['world_object']['crack_object_key']}" for f in fams],
+        "};",
+        "",
+        "namespace widgets {",
+        'inline constexpr const char* kHeaderEmblem          = "HeaderEmblem";',
+        "inline constexpr std::array<const char*, 4> kHeaderEmblemByFamily = {",
+        '    "HeaderEmblemBlood", "HeaderEmblemIron", "HeaderEmblemStorm", "HeaderEmblemQuicksilver",',
+        "};",
+        'inline constexpr const char* kHeaderTitle           = "HeaderTitle";',
+        'inline constexpr const char* kFavouredPill          = "FavouredPill";',
+        'inline constexpr const char* kCloseBtn              = "CloseBtn";',
+        'inline constexpr const char* kSingleTargetGroup     = "SingleTargetGroup";',
+        'inline constexpr const char* kTargetItemDropCatcher = "SingleTargetGroup/TargetItemDropCatcher";',
+        'inline constexpr const char* kTargetItemSprite      = "SingleTargetGroup/TargetItemSprite";',
+        'inline constexpr const char* kTargetItemTitle       = "SingleTargetGroup/TargetItemTitle";',
+        'inline constexpr const char* kTargetItemStatus      = "SingleTargetGroup/TargetItemStatus";',
+        'inline constexpr const char* kTargetItemEligibility = "SingleTargetGroup/TargetItemEligibility";',
+        'inline constexpr const char* kTargetItemHint        = "SingleTargetGroup/TargetItemHint";',
+        'inline constexpr const char* kForgeGridHolder       = "ForgeGridHolder";',
+        'inline constexpr const char* kForgeGrid             = "ForgeGridHolder/ForgeGrid";',
+        'inline constexpr const char* kSacrificeGridHolder   = "SacrificeGridHolder";',
+        'inline constexpr const char* kSacrificeGrid         = "SacrificeGridHolder/SacrificeGrid";',
+        'inline constexpr const char* kGraftPreviewGroup     = "GraftPreviewGroup";',
+        'inline constexpr const char* kGraftRareSlot         = "GraftPreviewGroup/GraftRareSlot";',
+        'inline constexpr const char* kGraftRareSprite       = "GraftPreviewGroup/GraftRareSprite";',
+        'inline constexpr const char* kGraftUniqueSlot       = "GraftPreviewGroup/GraftUniqueSlot";',
+        'inline constexpr const char* kGraftUniqueSprite     = "GraftPreviewGroup/GraftUniqueSprite";',
+        'inline constexpr const char* kGraftPreviewHeader    = "GraftPreviewGroup/GraftPreviewHeader";',
+        'inline constexpr const char* kGraftWarningLine      = "GraftPreviewGroup/GraftWarningLine";',
+        "inline constexpr std::array<const char*, kMaxGraftCandidates> kGraftCandidateBtn = {",
+        '    "GraftPreviewGroup/GraftCandidateBtn0", "GraftPreviewGroup/GraftCandidateBtn1",',
+        '    "GraftPreviewGroup/GraftCandidateBtn2", "GraftPreviewGroup/GraftCandidateBtn3",',
+        '    "GraftPreviewGroup/GraftCandidateBtn4",',
+        "};",
+        'inline constexpr const char* kOffersHeader          = "OffersHeader";',
+        'inline constexpr const char* kOffersListGroup       = "OffersListGroup";',
+        "inline constexpr std::array<const char*, kOfferCardCount> kOfferSelectHit = {",
+        '    "OffersListGroup/OfferCard0/OfferSelectHit0",',
+        '    "OffersListGroup/OfferCard1/OfferSelectHit1",',
+        '    "OffersListGroup/OfferCard2/OfferSelectHit2",',
+        "};",
+        "inline constexpr std::array<const char*, kOfferCardCount> kOfferIcon = {",
+        '    "OffersListGroup/OfferCard0/OfferIcon0",',
+        '    "OffersListGroup/OfferCard1/OfferIcon1",',
+        '    "OffersListGroup/OfferCard2/OfferIcon2",',
+        "};",
+        "inline constexpr std::array<std::array<const char*, 4>, kOfferCardCount> kOfferEmblemByFamily = {{",
+        '    { "OffersListGroup/OfferCard0/Offer0EmblemBlood", "OffersListGroup/OfferCard0/Offer0EmblemIron", "OffersListGroup/OfferCard0/Offer0EmblemStorm", "OffersListGroup/OfferCard0/Offer0EmblemQuicksilver" },',
+        '    { "OffersListGroup/OfferCard1/Offer1EmblemBlood", "OffersListGroup/OfferCard1/Offer1EmblemIron", "OffersListGroup/OfferCard1/Offer1EmblemStorm", "OffersListGroup/OfferCard1/Offer1EmblemQuicksilver" },',
+        '    { "OffersListGroup/OfferCard2/Offer2EmblemBlood", "OffersListGroup/OfferCard2/Offer2EmblemIron", "OffersListGroup/OfferCard2/Offer2EmblemStorm", "OffersListGroup/OfferCard2/Offer2EmblemQuicksilver" },',
+        "}};",
+        "inline constexpr std::array<const char*, kOfferCardCount> kOfferUses = {",
+        '    "OffersListGroup/OfferCard0/OfferUses0",',
+        '    "OffersListGroup/OfferCard1/OfferUses1",',
+        '    "OffersListGroup/OfferCard2/OfferUses2",',
+        "};",
+        "inline constexpr std::array<const char*, kOfferCardCount> kOfferTitle = {",
+        '    "OffersListGroup/OfferCard0/OfferTitle0",',
+        '    "OffersListGroup/OfferCard1/OfferTitle1",',
+        '    "OffersListGroup/OfferCard2/OfferTitle2",',
+        "};",
+        "inline constexpr std::array<const char*, kOfferCardCount> kOfferRarityBadge = {",
+        '    "OffersListGroup/OfferCard0/OfferRarityBadge0",',
+        '    "OffersListGroup/OfferCard1/OfferRarityBadge1",',
+        '    "OffersListGroup/OfferCard2/OfferRarityBadge2",',
+        "};",
+        "inline constexpr std::array<const char*, kOfferCardCount> kOfferDesc = {",
+        '    "OffersListGroup/OfferCard0/OfferDesc0",',
+        '    "OffersListGroup/OfferCard1/OfferDesc1",',
+        '    "OffersListGroup/OfferCard2/OfferDesc2",',
+        "};",
+        "inline constexpr std::array<const char*, kOfferCardCount> kOfferFamilyTag = {",
+        '    "OffersListGroup/OfferCard0/OfferFamilyTag0",',
+        '    "OffersListGroup/OfferCard1/OfferFamilyTag1",',
+        '    "OffersListGroup/OfferCard2/OfferFamilyTag2",',
+        "};",
+        "inline constexpr std::array<const char*, kOfferCardCount> kVolatileOddsStrip = {",
+        '    "OffersListGroup/OfferCard0/VolatileOddsStrip0",',
+        '    "OffersListGroup/OfferCard1/VolatileOddsStrip1",',
+        '    "OffersListGroup/OfferCard2/VolatileOddsStrip2",',
+        "};",
+        "inline constexpr std::array<const char*, kOfferCardCount> kVolatileOddsText = {",
+        '    "OffersListGroup/OfferCard0/VolatileOddsText0",',
+        '    "OffersListGroup/OfferCard1/VolatileOddsText1",',
+        '    "OffersListGroup/OfferCard2/VolatileOddsText2",',
+        "};",
+        "inline constexpr std::array<const char*, kOfferCardCount> kApplyBtn = {",
+        '    "OffersListGroup/OfferCard0/ApplyBtn0",',
+        '    "OffersListGroup/OfferCard1/ApplyBtn1",',
+        '    "OffersListGroup/OfferCard2/ApplyBtn2",',
+        "};",
+        "inline constexpr std::array<const char*, kOfferCardCount> kItemizeBtn = {",
+        '    "OffersListGroup/OfferCard0/ItemizeBtn0",',
+        '    "OffersListGroup/OfferCard1/ItemizeBtn1",',
+        '    "OffersListGroup/OfferCard2/ItemizeBtn2",',
+        "};",
+        'inline constexpr const char* kAffixPickerGroup      = "AffixPickerGroup";',
+        'inline constexpr const char* kAffixPickerTitle      = "AffixPickerGroup/AffixPickerTitle";',
+        'inline constexpr const char* kAffixPickerBackBtn    = "AffixPickerGroup/AffixPickerBackBtn";',
+        'inline constexpr const char* kAffixPickerConfirmBtn = "AffixPickerGroup/AffixPickerConfirmBtn";',
+        "inline constexpr std::array<const char*, kMaxAffixPickerOptions> kAffixOptionBtn = {",
+        '    "AffixPickerGroup/AffixOptionBtn0", "AffixPickerGroup/AffixOptionBtn1",',
+        '    "AffixPickerGroup/AffixOptionBtn2", "AffixPickerGroup/AffixOptionBtn3",',
+        '    "AffixPickerGroup/AffixOptionBtn4", "AffixPickerGroup/AffixOptionBtn5",',
+        "};",
+        'inline constexpr const char* kFooterStatusText      = "FooterStatusText";',
+        'inline constexpr const char* kForgeTokenSlotBtn     = "ForgeTokenSlotBtn";',
+        "} // namespace widgets",
+        "",
+        "struct Rgba8 { std::uint8_t r, g, b, a; };",
+        "struct RectI { std::int32_t x, y, width, height; };",
+        "",
+        "inline constexpr std::array<Rgba8, 4> kFissurePrimaryColor = {{",
+        *[f"    {rgba_lit(f['palette']['primary_rgba'])}, // {f['display_name']}" for f in fams],
+        "}};",
+        "",
+        "inline constexpr std::array<Rgba8, 4> kFissureSecondaryColor = {{",
+        *[f"    {rgba_lit(f['palette']['secondary_rgba'])}, // {f['display_name']}" for f in fams],
+        "}};",
+        "",
+        f"inline constexpr RectI kSurgeHudNormalRect      = {{ {hud['layouts']['normal']['rect']['x']}, {hud['layouts']['normal']['rect']['y']}, {hud['layouts']['normal']['rect']['width']}, {hud['layouts']['normal']['rect']['height']} }};",
+        f"inline constexpr RectI kSurgeHudShiftedRect     = {{ {hud['layouts']['eventguide_shifted']['rect']['x']}, {hud['layouts']['eventguide_shifted']['rect']['y']}, {hud['layouts']['eventguide_shifted']['rect']['width']}, {hud['layouts']['eventguide_shifted']['rect']['height']} }};",
+        f"inline constexpr RectI kSurgeHudBossCompactRect = {{ {hud['layouts']['boss_compact_pill']['rect']['x']}, {hud['layouts']['boss_compact_pill']['rect']['y']}, {hud['layouts']['boss_compact_pill']['rect']['width']}, {hud['layouts']['boss_compact_pill']['rect']['height']} }};",
+        "",
+        "namespace tooltip {",
+        'inline constexpr const char* kColorWhite    = "\\xEE\\x81\\xBE" "0";',
+        'inline constexpr const char* kColorRed      = "\\xEE\\x81\\xBE" "1";',
+        'inline constexpr const char* kColorGreen    = "\\xEE\\x81\\xBE" "2";',
+        'inline constexpr const char* kColorProperty = "\\xEE\\x81\\xBE" "3";',
+        'inline constexpr const char* kColorGold     = "\\xEE\\x81\\xBE" "4";',
+        'inline constexpr const char* kColorGray     = "\\xEE\\x81\\xBE" "5";',
+        'inline constexpr const char* kColorOrange   = "\\xEE\\x81\\xBE" "8";',
+        'inline constexpr const char* kColorYellow   = "\\xEE\\x81\\xBE" "9";',
+        'inline constexpr const char* kColorPurple   = "\\xEE\\x81\\xBE" ";";',
+        'inline constexpr const char* kPrefixSurged  = "\\xEE\\x81\\xBE" "4[Surged] \\xEE\\x81\\xBE" "3";',
+        'inline constexpr const char* kPrefixGrafted = "\\xEE\\x81\\xBE" "8[Grafted] \\xEE\\x81\\xBE" "3";',
+        'inline constexpr const char* kFooterSealed           = "\\xEE\\x81\\xBE" "5Sealed (No Tier Upgrade / Lowest-Tier Removal)";',
+        'inline constexpr const char* kFooterGraftedOneOfOne  = "\\xEE\\x81\\xBE" "8Grafted (1/1)";',
+        'inline constexpr const char* kFooterCoreSurged       = "\\xEE\\x81\\xBE" "4Volatile Core: Surged (Locked)";',
+        'inline constexpr const char* kFooterPinnacleCharmCap = "\\xEE\\x81\\xBE" "9Pinnacle Charm (Limit 1 Equipped)";',
+        'inline constexpr const char* kVolatileCoreTooltipBlock =',
+        '    "\\xEE\\x81\\xBE" "4" "10% Great Surge (+2 affixes above max)\\n"',
+        '    "\\xEE\\x81\\xBE" "2" "65% Surge (+1 affix above max)\\n"',
+        '    "\\xEE\\x81\\xBE" "1" "25% RUIN (Destroys Item)\\n"',
+        '    "\\xEE\\x81\\xBE" "1" "Corrupted items only • Single use";',
+        "} // namespace tooltip",
+        "",
+        "struct SubtilePos { std::int32_t x; std::int32_t y; };",
+        "struct PinnacleArenaContract {",
+        "    FissureType   family;",
+        "    std::uint16_t level_id;",
+        "    std::uint16_t lvlprest_def;",
+        "    std::uint8_t  automap_layer;",
+        "    std::int32_t  offset_x;",
+        "    std::int32_t  offset_y;",
+        "    std::uint8_t  size_x;",
+        "    std::uint8_t  size_y;",
+        "    SubtilePos    return_warp;",
+        "    SubtilePos    boss_spawn;",
+        "    std::uint8_t  fissure_anchor_count;",
+        "    SubtilePos    fissure_anchors[4];",
+        "};",
+        "",
+        "inline constexpr std::array<PinnacleArenaContract, 4> kPinnacleArenas = {{",
+        *arena_lines,
+        "}};",
+        "",
+        "// World-space Hellrift earth-crack tendril offsets (inheritOnlyPosition=true, 1 subtile = 2.0 HD units)",
+        "struct HellriftTendrilSpec {",
+        "    std::uint8_t id;",
+        "    float        angle_deg;",
+        "    float        radius_hd;",
+        "    float        tip_hd_x;",
+        "    float        tip_hd_z;",
+        "    float        tip_subtile_dx;",
+        "    float        tip_subtile_dy;",
+        "};",
+        "",
+        "inline constexpr std::array<HellriftTendrilSpec, 5> kHellriftTendrils = {{",
+        *[
+            f"    {{ {t['id']}u, {float(t['angle_deg']):5.1f}f, {float(t['radius_hd']):.1f}f, "
+            f"{float(t['tip_hd'][0]):6.2f}f, {float(t['tip_hd'][1]):6.2f}f, "
+            f"{float(t['tip_subtile'][0]):6.2f}f, {float(t['tip_subtile'][1]):6.2f}f }},"
+            for t in manifest["hellrift_geometry"]["tendrils"]
+        ],
+        "}};",
+        "",
+        "} // namespace reimagined::season2::ui",
+        "",
+    ]
+    return "\n".join(lines).encode("utf-8")
+
+
+# ---------------------------------------------------------------------------
+# Entrypoint
+# ---------------------------------------------------------------------------
+
+def generate_all(manifest: dict, base_files: Path) -> Dict[Path, bytes]:
+    outputs: Dict[Path, bytes] = {}
+
+    kbm_path = MOD_ROOT / manifest["crafting_table_ui"]["kbm_layout"]["vfs_path"]
+    ctrl_cfg = manifest["crafting_table_ui"]["controller_layout"]
+    ctrl_bytes = (json.dumps(build_controller_layout(manifest), indent=2, ensure_ascii=False) + "\n").encode("utf-8")
+    outputs[kbm_path] = (json.dumps(build_kbm_layout(manifest), indent=2, ensure_ascii=False) + "\n").encode("utf-8")
+    outputs[MOD_ROOT / ctrl_cfg["vfs_path"]] = ctrl_bytes
+    if ctrl_cfg.get("mirror_vfs_path"):
+        outputs[MOD_ROOT / ctrl_cfg["mirror_vfs_path"]] = ctrl_bytes
+
+    outputs.update(build_world_objects_and_vfx(manifest, base_files))
+    outputs.update(build_sprites_and_ground_items(manifest, base_files))
+    outputs.update(build_shared_hd_indexes(manifest))
+    outputs[SCRIPT_DIR / "s2_visual_contract.gen.h"] = build_cpp_contract_header(manifest)
+    return outputs
+
+
+def _prune_empty_dirs(root: Path) -> None:
+    if not root.exists():
+        return
+    for d in sorted((p for p in root.rglob("*") if p.is_dir()), reverse=True):
+        if not any(d.iterdir()):
+            d.rmdir()
+    if root.exists() and not any(root.iterdir()):
+        root.rmdir()
+
+
+def main(argv: List[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--check", action="store_true", help="Verify all generated files match without writing.")
+    ap.add_argument("--base-files", type=Path, default=DEFAULT_BASE_FILES, help="Path to extracted D2R base-files/data/data.")
+    args = ap.parse_args(argv)
+
+    manifest = json.loads(MANIFEST_PATH.read_text(encoding="utf-8-sig"))
+    expected = generate_all(manifest, args.base_files)
+
+    managed_roots = (
+        MOD_ROOT / "data/hd/objects/season2/vfx",
+        MOD_ROOT / "data/hd/vfx/particles/season2",
+        MOD_ROOT / "data/hd/vfx/textures/season2",
+        MOD_ROOT / "data/hd/global/ui/season2/ui",
+        MOD_ROOT / "data/global/ui/layouts/season2",
+        MOD_ROOT / "data/global/ui/layouts/controller/season2",
+        MOD_ROOT / "data/global/ui/layouts/season2-crafting",
+        MOD_ROOT / "data/global/ui/layouts/controller/season2-crafting",
+    )
+    if args.check:
+        mismatches = []
+        for path, data in sorted(expected.items()):
+            if not path.exists():
+                mismatches.append(f"MISSING: {path.relative_to(MOD_ROOT)}")
+            elif path.read_bytes() != data:
+                mismatches.append(f"DRIFT:   {path.relative_to(MOD_ROOT)}")
+        for root in managed_roots:
+            if root.exists():
+                for existing in sorted(root.rglob("*")):
+                    if existing.is_file() and existing not in expected:
+                        mismatches.append(f"STALE:   {existing.relative_to(MOD_ROOT)}")
+        if mismatches:
+            for m in mismatches:
+                print(m, file=sys.stderr)
+            print(f"Check FAILED: {len(mismatches)} file(s) out of sync.", file=sys.stderr)
+            return 1
+        print(f"Check PASSED: {len(expected)} generated files verified byte-for-byte.")
+        return 0
+
+    for path, data in sorted(expected.items()):
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(data)
+    for root in managed_roots:
+        if root.exists():
+            for existing in sorted(root.rglob("*")):
+                if existing.is_file() and existing not in expected:
+                    existing.unlink()
+            _prune_empty_dirs(root)
+    print(f"Generated {len(expected)} Season 2 visual/UI/VFX/contract files.")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

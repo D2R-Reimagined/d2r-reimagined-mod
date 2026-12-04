@@ -1,0 +1,570 @@
+{
+  "$schema_version": "1.1.0",
+  "milestone": "M2",
+  "description": "Season 2 Visual, UI, VFX, Sprite & Arena Single Source of Truth Manifest (locked to DECISIONS.md D1-D8, T1-T4 + M1 Dev/Player sync).",
+  "locked_rules": {
+    "rare_min_affixes": 2,
+    "rare_never_downgrades_to_magic": true,
+    "destructive_hold_confirm_ms": 600,
+    "destructive_crafts_requiring_hold": [
+      "volatile_core",
+      "graft",
+      "upgrade_tier_seal"
+    ],
+    "quick_itemize_label": "Take",
+    "volatile_core_outcomes": [
+      {
+        "id": "great_surge",
+        "label": "Great Surge (+2 affixes above max)",
+        "short_label": "10% Great Surge (+2)",
+        "basis_points": 1000,
+        "percent": 10.0,
+        "color_rgba": [242, 201, 107, 255],
+        "tooltip_escape": "\\xEE\\x81\\xBE4",
+        "requires_global_announce": true,
+        "requires_immediate_save_flush": true
+      },
+      {
+        "id": "surge",
+        "label": "Surge (+1 affix above max)",
+        "short_label": "65% Surge (+1)",
+        "basis_points": 6500,
+        "percent": 65.0,
+        "color_rgba": [66, 200, 106, 255],
+        "tooltip_escape": "\\xEE\\x81\\xBE2",
+        "requires_global_announce": false,
+        "requires_immediate_save_flush": false
+      },
+      {
+        "id": "ruin",
+        "label": "RUIN (Item Destroyed)",
+        "short_label": "25% RUIN (Destroys)",
+        "basis_points": 2500,
+        "percent": 25.0,
+        "color_rgba": [224, 58, 58, 255],
+        "tooltip_escape": "\\xEE\\x81\\xBE1",
+        "requires_global_announce": true,
+        "requires_immediate_save_flush": true
+      }
+    ],
+    "volatile_core_corruption_gate": {
+      "stat_corrupted_id": 361,
+      "stat_corrupted_min": 1,
+      "stat_corrupt_resolved_id": 362,
+      "stat_corrupt_resolved_min": 101
+    },
+    "reserved_itemstatcost_ids": {
+      "min": 446,
+      "max": 452,
+      "s2_craft_flags": 446,
+      "s2_surged_stat": 447,
+      "s2_surged_layered": 448,
+      "s2_grafted_prop": 449,
+      "s2_craft_token": 450,
+      "s2_craft_token_param": 451,
+      "s2_pinnacle_charm": 452
+    },
+    "fissure_burst_duration_seconds": {
+      "min": 12,
+      "target": 15,
+      "max": 18
+    },
+    "itemized_craft_base_codes": {
+      "blood": "2cb",
+      "iron": "2ci",
+      "storm": "2cs",
+      "quicksilver": "2cq",
+      "volatile_core": "2vc",
+      "focused_core": "2fc"
+    },
+    "soft_mod_boundary": {
+      "sentinel_prefix": "S2_",
+      "strip_strings_in_standard_profile": true,
+      "register_ui_strings_via_localization_service": true
+    }
+  },
+  "hellrift_geometry": {
+    "description": "Shared 5-tendril earth-crack layout (rotationOverride-compensated with inheritOnlyPosition=false; 1 subtile = 2.0 HD units). Each arm has 3 continuous Mode 0 glowing crack/vent VFX stations (inner 2.2 HD, mid 4.4 HD, tip 5.2..6.2 HD).",
+    "hd_units_per_subtile": 2.0,
+    "tendrils": [
+      { "id": 0, "angle_deg": 0,   "radius_hd": 5.6, "tip_hd": [ 5.60,  0.00], "tip_subtile": [ 2.80,  0.00] },
+      { "id": 1, "angle_deg": 72,  "radius_hd": 6.2, "tip_hd": [ 1.92,  5.90], "tip_subtile": [ 0.96,  2.95] },
+      { "id": 2, "angle_deg": 144, "radius_hd": 5.2, "tip_hd": [-4.21,  3.06], "tip_subtile": [-2.10,  1.53] },
+      { "id": 3, "angle_deg": 216, "radius_hd": 6.0, "tip_hd": [-4.85, -3.53], "tip_subtile": [-2.43, -1.76] },
+      { "id": 4, "angle_deg": 288, "radius_hd": 5.4, "tip_hd": [ 1.67, -5.14], "tip_subtile": [ 0.83, -2.57] }
+    ]
+  },
+  "fissure_families": [
+    {
+      "id": 0,
+      "key": "blood",
+      "display_name": "Blood",
+      "loc_key": "@s2_fissure_blood",
+      "rarity_tier": "normal",
+      "favoured_summary": "Life, Mana, Attributes, Leech, Regen, Life/Mana per Kill",
+      "palette": {
+        "primary_hex": "#C81A22",
+        "primary_rgba": [200, 26, 34, 255],
+        "secondary_hex": "#4E0C10",
+        "secondary_rgba": [78, 12, 16, 255],
+        "glow_rgb_float": [0.92, 0.08, 0.10],
+        "plume_rgb_float": [0.90, 0.07, 0.09],
+        "ramp_stops_rgb": [[0.14, 0.01, 0.015], [0.76, 0.06, 0.08], [0.96, 0.28, 0.20]],
+        "beacon_light": { "color": [0.92, 0.08, 0.10], "power": 8200.0, "radius": 17.5 },
+        "ground_light": { "color": [0.85, 0.05, 0.07], "power": 5400.0, "radius": 12.5 },
+        "rim_spotlight": { "color": [0.96, 0.14, 0.16], "power": 4200.0, "angle": 62.0, "distance": 28.0 },
+        "tooltip_escape": "\\xEE\\x81\\xBE1",
+        "ground_border_rgba": [200, 26, 34, 235],
+        "ground_bg_rgba": [30, 7, 9, 225]
+      },
+      "emblem": {
+        "shape": "sanguine_chalice_teardrop",
+        "ui_png": "data/hd/global/ui/season2/emblem_blood.png",
+        "automap_png": "data/hd/global/ui/season2/automap_fissure_blood.png"
+      },
+      "world_object": {
+        "objects_txt_name": "S2FissureBlood",
+        "hd_object_key": "hellrift_fissure_blood",
+        "hd_json_path": "data/hd/objects/season2/hellrift_fissure_blood.json",
+        "state_machine_path": "data/hd/objects/season2/hellrift_fissure_blood_state_machine.json",
+        "crack_object_id": 595,
+        "crack_object_key": "hellrift_crack_blood",
+        "crack_json_path": "data/hd/objects/season2/hellrift_crack_blood.json",
+        "crack_state_machine_path": "data/hd/objects/season2/hellrift_crack_blood_state_machine.json",
+        "centerpiece_name": "Sundered Chaos Seal Nexus",
+        "stock_object_json": "hd/objects/env_manmade/diablo_seal_1.json",
+        "centerpiece_scale": 1.12,
+        "legacy_sd_token_source": "diablo_seal_1",
+        "overlay_glow_flag": 1,
+        "selectable_by_mode": [1, 0, 1],
+        "vfx_particles_dir": "data/hd/vfx/particles/season2",
+        "vfx_textures_dir": "data/hd/vfx/textures/season2",
+        "active_audio_id": "object_diabloseal_active_hd"
+      },
+      "boss_only_craft": {
+        "boss_name": "The Bloodwright",
+        "craft_id": "exact_temper",
+        "display_name": "Exact Temper",
+        "requires_affix_picker": true,
+        "summary": "Reroll 1 chosen affix within its top 20% roll range"
+      }
+    },
+    {
+      "id": 1,
+      "key": "iron",
+      "display_name": "Iron",
+      "loc_key": "@s2_fissure_iron",
+      "rarity_tier": "normal",
+      "favoured_summary": "Attack Rating, Defense, Resistances, Damage, Block, DR, CB, DS, OW",
+      "palette": {
+        "primary_hex": "#E87A18",
+        "primary_rgba": [232, 122, 24, 255],
+        "secondary_hex": "#5E6872",
+        "secondary_rgba": [94, 104, 114, 255],
+        "glow_rgb_float": [0.95, 0.44, 0.08],
+        "plume_rgb_float": [0.92, 0.42, 0.07],
+        "ramp_stops_rgb": [[0.18, 0.05, 0.01], [0.86, 0.40, 0.07], [1.0, 0.82, 0.38]],
+        "beacon_light": { "color": [0.96, 0.46, 0.09], "power": 8200.0, "radius": 17.5 },
+        "ground_light": { "color": [0.90, 0.38, 0.06], "power": 5400.0, "radius": 12.5 },
+        "rim_spotlight": { "color": [1.0, 0.56, 0.16], "power": 4200.0, "angle": 62.0, "distance": 28.0 },
+        "tooltip_escape": "\\xEE\\x81\\xBE8",
+        "ground_border_rgba": [232, 122, 24, 235],
+        "ground_bg_rgba": [28, 19, 11, 225]
+      },
+      "emblem": {
+        "shape": "anvil_and_tongs",
+        "ui_png": "data/hd/global/ui/season2/emblem_iron.png",
+        "automap_png": "data/hd/global/ui/season2/automap_fissure_iron.png"
+      },
+      "world_object": {
+        "objects_txt_name": "S2FissureIron",
+        "hd_object_key": "hellrift_fissure_iron",
+        "hd_json_path": "data/hd/objects/season2/hellrift_fissure_iron.json",
+        "state_machine_path": "data/hd/objects/season2/hellrift_fissure_iron_state_machine.json",
+        "crack_object_id": 596,
+        "crack_object_key": "hellrift_crack_iron",
+        "crack_json_path": "data/hd/objects/season2/hellrift_crack_iron.json",
+        "crack_state_machine_path": "data/hd/objects/season2/hellrift_crack_iron_state_machine.json",
+        "centerpiece_name": "Hellstone Anvil Monolith",
+        "stock_object_json": "hd/objects/env_manmade/soul_stone_forge.json",
+        "centerpiece_scale": 1.05,
+        "legacy_sd_token_source": "soul_stone_forge",
+        "overlay_glow_flag": 1,
+        "selectable_by_mode": [1, 0, 1],
+        "vfx_particles_dir": "data/hd/vfx/particles/season2",
+        "vfx_textures_dir": "data/hd/vfx/textures/season2",
+        "active_audio_id": "object_diabloseal_active_hd"
+      },
+      "boss_only_craft": {
+        "boss_name": "The Anvil Lord",
+        "craft_id": "lock_and_reroll",
+        "display_name": "Lock & Reroll",
+        "requires_affix_picker": true,
+        "summary": "Lock 1 chosen affix and reroll all other modifiers (10x Iron)"
+      }
+    },
+    {
+      "id": 2,
+      "key": "storm",
+      "display_name": "Storm",
+      "loc_key": "@s2_fissure_storm",
+      "rarity_tier": "normal",
+      "favoured_summary": "Cold, Lightning, Fire, Poison, Elemental Absorb, -Enemy Res, Ele Skill Dmg",
+      "palette": {
+        "primary_hex": "#38AEE8",
+        "primary_rgba": [56, 174, 232, 255],
+        "secondary_hex": "#2B3F78",
+        "secondary_rgba": [43, 63, 120, 255],
+        "glow_rgb_float": [0.22, 0.64, 0.94],
+        "plume_rgb_float": [0.20, 0.60, 0.92],
+        "ramp_stops_rgb": [[0.05, 0.11, 0.30], [0.18, 0.56, 0.90], [0.78, 0.93, 1.0]],
+        "beacon_light": { "color": [0.24, 0.66, 0.96], "power": 8600.0, "radius": 17.5 },
+        "ground_light": { "color": [0.16, 0.52, 0.92], "power": 5400.0, "radius": 12.5 },
+        "rim_spotlight": { "color": [0.34, 0.74, 1.0], "power": 4400.0, "angle": 62.0, "distance": 28.0 },
+        "tooltip_escape": "\\xEE\\x81\\xBE3",
+        "ground_border_rgba": [56, 174, 232, 235],
+        "ground_bg_rgba": [10, 19, 32, 225]
+      },
+      "emblem": {
+        "shape": "tri_bolt_diamond_prism",
+        "ui_png": "data/hd/global/ui/season2/emblem_storm.png",
+        "automap_png": "data/hd/global/ui/season2/automap_fissure_storm.png"
+      },
+      "world_object": {
+        "objects_txt_name": "S2FissureStorm",
+        "hd_object_key": "hellrift_fissure_storm",
+        "hd_json_path": "data/hd/objects/season2/hellrift_fissure_storm.json",
+        "state_machine_path": "data/hd/objects/season2/hellrift_fissure_storm_state_machine.json",
+        "crack_object_id": 597,
+        "crack_object_key": "hellrift_crack_storm",
+        "crack_json_path": "data/hd/objects/season2/hellrift_crack_storm.json",
+        "crack_state_machine_path": "data/hd/objects/season2/hellrift_crack_storm_state_machine.json",
+        "centerpiece_name": "Fractured Tempest Obelisk",
+        "stock_object_json": "hd/objects/env_pillars/obelisk_1.json",
+        "centerpiece_scale": 1.15,
+        "legacy_sd_token_source": "obelisk_1",
+        "overlay_glow_flag": 1,
+        "selectable_by_mode": [1, 0, 1],
+        "vfx_particles_dir": "data/hd/vfx/particles/season2",
+        "vfx_textures_dir": "data/hd/vfx/textures/season2",
+        "active_audio_id": "object_diabloseal_active_hd"
+      },
+      "boss_only_craft": {
+        "boss_name": "The Tempest Choir",
+        "craft_id": "chosen_add",
+        "display_name": "Chosen Add",
+        "requires_affix_picker": true,
+        "summary": "Pick 1 of 3 generated Storm-favoured affixes to add"
+      }
+    },
+    {
+      "id": 3,
+      "key": "quicksilver",
+      "display_name": "Quicksilver",
+      "loc_key": "@s2_fissure_quicksilver",
+      "rarity_tier": "rarer",
+      "favoured_summary": "IAS, FCR, +Skills, Magic Find, FRW, FHR, Block Speed, Gold Find",
+      "palette": {
+        "primary_hex": "#E8C45A",
+        "primary_rgba": [232, 196, 90, 255],
+        "secondary_hex": "#C8D8E6",
+        "secondary_rgba": [200, 216, 230, 255],
+        "glow_rgb_float": [0.92, 0.76, 0.34],
+        "plume_rgb_float": [0.90, 0.74, 0.32],
+        "ramp_stops_rgb": [[0.26, 0.19, 0.05], [0.86, 0.68, 0.24], [0.94, 0.96, 1.0]],
+        "beacon_light": { "color": [0.95, 0.80, 0.38], "power": 9400.0, "radius": 19.0 },
+        "ground_light": { "color": [0.90, 0.74, 0.30], "power": 5800.0, "radius": 13.0 },
+        "rim_spotlight": { "color": [0.98, 0.88, 0.56], "power": 4800.0, "angle": 64.0, "distance": 28.0 },
+        "tooltip_escape": "\\xEE\\x81\\xBE4",
+        "ground_border_rgba": [232, 196, 90, 245],
+        "ground_bg_rgba": [24, 20, 11, 230]
+      },
+      "emblem": {
+        "shape": "mercury_winged_orb",
+        "ui_png": "data/hd/global/ui/season2/emblem_quicksilver.png",
+        "automap_png": "data/hd/global/ui/season2/automap_fissure_quicksilver.png"
+      },
+      "world_object": {
+        "objects_txt_name": "S2FissureQuicksilver",
+        "hd_object_key": "hellrift_fissure_quicksilver",
+        "hd_json_path": "data/hd/objects/season2/hellrift_fissure_quicksilver.json",
+        "state_machine_path": "data/hd/objects/season2/hellrift_fissure_quicksilver_state_machine.json",
+        "crack_object_id": 598,
+        "crack_object_key": "hellrift_crack_quicksilver",
+        "crack_json_path": "data/hd/objects/season2/hellrift_crack_quicksilver.json",
+        "crack_state_machine_path": "data/hd/objects/season2/hellrift_crack_quicksilver_state_machine.json",
+        "centerpiece_name": "Shattered Astral Spire",
+        "stock_object_json": "hd/objects/env_pillars/ancients_altar.json",
+        "centerpiece_scale": 0.95,
+        "legacy_sd_token_source": "ancients_altar",
+        "overlay_glow_flag": 1,
+        "selectable_by_mode": [1, 0, 1],
+        "vfx_particles_dir": "data/hd/vfx/particles/season2",
+        "vfx_textures_dir": "data/hd/vfx/textures/season2",
+        "active_audio_id": "object_diabloseal_active_hd"
+      },
+      "boss_only_craft": {
+        "boss_name": "The Mercurial",
+        "craft_id": "graft",
+        "display_name": "Graft (Uber)",
+        "requires_affix_picker": false,
+        "requires_two_slot_graft_preview": true,
+        "summary": "Move 1 chosen valid property from a Unique onto a Rare (Unique destroyed; limit 1 Graft per Rare)"
+      }
+    }
+  ],
+  "town_horadric_forge": {
+    "description": "Server-spawned optional Town crafting object in Act 1-5 towns (zero DS1 town edits!) + right-click 2cb..2vc in town opens the same panel in TownHoradricForge mode.",
+    "objects_txt_name": "S2TownHoradricForge",
+    "hd_object_key": "hellrift_town_horadric_forge",
+    "hd_json_path": "data/hd/objects/season2/hellrift_town_horadric_forge.json",
+    "state_machine_path": "data/hd/objects/season2/hellrift_town_horadric_forge_state_machine.json",
+    "stock_object_json": "hd/objects/env_manmade/soul_stone_forge.json",
+    "vfx_particle_path": "data/hd/vfx/particles/season2/vfx_fissure_iron_forge.particles",
+    "ambient_beacon_path": "data/hd/vfx/particles/season2/vfx_fissure_iron_brazier.particles",
+    "overlay_glow_flag": 1
+  },
+  "surge_hud": {
+    "overlay_id": "season2/SurgeHud",
+    "draw_layer": "RL_DRAW_LAYER_HUD",
+    "z_order": 10,
+    "reference_resolution": [3840, 2160],
+    "layouts": {
+      "normal": {
+        "anchor": { "x": 0.5, "y": 0.0 },
+        "rect": { "x": -260, "y": 76, "width": 520, "height": 74 },
+        "emblem_rect": { "x": 12, "y": 13, "width": 48, "height": 48 },
+        "title_rect": { "x": 70, "y": 8, "width": 270, "height": 26 },
+        "timer_rect": { "x": 344, "y": 8, "width": 164, "height": 26 },
+        "bar_rect": { "x": 70, "y": 38, "width": 438, "height": 22 }
+      },
+      "eventguide_shifted": {
+        "reason": "Avoids maps/eventguide top-center backing (y: 71..261).",
+        "anchor": { "x": 0.5, "y": 0.0 },
+        "rect": { "x": -260, "y": 268, "width": 520, "height": 74 },
+        "emblem_rect": { "x": 12, "y": 13, "width": 48, "height": 48 },
+        "title_rect": { "x": 70, "y": 8, "width": 270, "height": 26 },
+        "timer_rect": { "x": 344, "y": 8, "width": 164, "height": 26 },
+        "bar_rect": { "x": 70, "y": 38, "width": 438, "height": 22 }
+      },
+      "boss_compact_pill": {
+        "reason": "Slim pill beneath hudmonsterhealthhd during Pinnacle/Uber encounters.",
+        "anchor": { "x": 0.5, "y": 0.0 },
+        "rect": { "x": -200, "y": 158, "width": 400, "height": 42 },
+        "emblem_rect": { "x": 8, "y": 5, "width": 32, "height": 32 },
+        "title_rect": { "x": 46, "y": 4, "width": 200, "height": 16 },
+        "timer_rect": { "x": 250, "y": 4, "width": 140, "height": 16 },
+        "bar_rect": { "x": 46, "y": 24, "width": 344, "height": 12 }
+      }
+    },
+    "style": {
+      "bg_rgba": [14, 12, 10, 218],
+      "border_rgba": [138, 116, 74, 255],
+      "border_width_px": 2,
+      "corner_radius_px": 4,
+      "bar_track_rgba": [28, 24, 20, 235],
+      "notch_color_rgba": [232, 208, 146, 255],
+      "tier_flash_ms": 350,
+      "completion_banner_ms": 3000
+    },
+    "tier_notches_normalized": [0.0, 0.35, 0.70, 1.0],
+    "tier_labels": ["T1 (Guaranteed)", "T2", "T3", "T4 Max"]
+  },
+  "crafting_table_ui": {
+    "panel_name": "season2-crafting/CraftingTable",
+    "message_channel": "PanelManager:TogglePanel:season2-crafting",
+    "close_message": "PanelManager:ClosePanel:season2-crafting/CraftingTable",
+    "overlay_panel_layer": "RL_DRAW_LAYER_PANEL",
+    "overlay_flags": ["RL_OVERLAY_FLAG_ONLY_WHEN_PANEL_OPEN"],
+    "rarity_border_palette": {
+      "common": [140, 133, 120, 255],
+      "uncommon": [85, 136, 230, 255],
+      "rare": [230, 210, 92, 255],
+      "very_rare": [232, 146, 56, 255],
+      "giga_rare": [224, 68, 68, 255],
+      "boss_only": [242, 201, 107, 255]
+    },
+    "kbm_layout": {
+      "vfs_path": "data/global/ui/layouts/season2-crafting/craftingtablehd.json",
+      "anchor": "$LeftPanelAnchor",
+      "rect": "$LeftPanelRect",
+      "resolved_rect_2160p": { "x": 236, "y": -651, "width": 1162, "height": 1507 },
+      "priority": 10
+    },
+    "controller_layout": {
+      "vfs_path": "data/global/ui/layouts/season2-crafting/craftingtablecontrollerhd.json",
+      "mirror_vfs_path": "data/global/ui/layouts/controller/season2-crafting/craftingtablehd.json",
+      "based_on": "season2-crafting/craftingtablehd.json",
+      "rect": "$ConsoleLeftPanelRect",
+      "resolved_rect_2160p": { "x": -1366, "y": -582, "width": 1305, "height": 1421 },
+      "default_widget": "OfferSelectHit0",
+      "chords_and_glyph_hints": [
+        { "context": "RL_CTRL_CTX_INVENTORY_WHEN_TABLE_OPEN", "button": "X", "phase": "PRESS", "glyph": "{X}", "label": "Stage Item", "command": "S2Craft:CtrlStageHovered", "sort_order": 10 },
+        { "context": "RL_CTRL_CTX_INVENTORY_WHEN_GRAFT_SELECTED", "button": "Y", "phase": "PRESS", "glyph": "{Y}", "label": "Stage Unique", "command": "S2Craft:CtrlStageSacrifice", "sort_order": 11 },
+        { "context": "TABLE_OFFER_SAFE", "button": "A", "phase": "PRESS", "glyph": "{A}", "label": "Apply Now", "command": "S2Craft:CtrlApplyFocused", "sort_order": 20 },
+        { "context": "TABLE_OFFER_DESTRUCTIVE", "button": "A", "phase": "HOLD", "hold_threshold_ms": 600, "glyph": "{A}", "label": "Hold 0.6s: Forge", "command": "S2Craft:CtrlApplyFocused", "sort_order": 20 },
+        { "context": "TABLE_OFFER_ANY", "button": "Y", "phase": "PRESS", "glyph": "{Y}", "label": "Take (Itemize)", "command": "S2Craft:CtrlItemizeFocused", "sort_order": 21 },
+        { "context": "TABLE_ANY", "button": "B", "phase": "PRESS", "glyph": "{B}", "label": "Back / Close", "command": "S2Craft:CtrlBackOrClose", "sort_order": 22 }
+      ]
+    }
+  },
+  "pinnacle_arenas": {
+    "act_id": 4,
+    "world_rect_stride_tiles": 160,
+    "world_rect_origin_y": 5600,
+    "return_portal_lvlwarp": 83,
+    "return_portal_vfx": "data/hd/vfx/particles/objects/vfx_only/town_portal/vfx_town_portal_NewStuff_NewRed.particles",
+    "arenas": [
+      {
+        "key": "s2_bloodwright",
+        "display_name": "Sanguine Reliquary",
+        "string_key": "S2ArenaBloodwright",
+        "ds1_rel": "Season2/s2_sanguine_reliquary.ds1",
+        "hd_scene_rel": "data/hd/env/preset/season2/s2_sanguine_reliquary.json",
+        "fissure_family": "blood",
+        "boss_id": "s2_boss_bloodwright",
+        "level_id": 288,
+        "lvlprest_def": 1313,
+        "automap_layer": 0,
+        "arenas_py_kit": "CATACOMBS",
+        "level_type": 10,
+        "dt1_mask": 57,
+        "sound_env": 10,
+        "size_tiles": [24, 24],
+        "act5_offset": { "x": 400, "y": 5600 },
+        "biome": "data/hd/env/biome/act1_catacombs.json",
+        "rendering_override": { "ambient_boost": -0.05, "fog_density_scale": 1.15, "bloom_scale": 1.05 },
+        "return_warp_subtile": [97, 97],
+        "boss_spawn_subtile": [27, 62],
+        "fissure_anchors_subtile": [
+          { "id": 0, "x": 62, "y": 27, "label": "North Blood Alcove" },
+          { "id": 1, "x": 62, "y": 97, "label": "South Blood Alcove" },
+          { "id": 2, "x": 92, "y": 62, "label": "East Nave Plinth" }
+        ]
+      },
+      {
+        "key": "s2_anvil_lord",
+        "display_name": "Sundered Foundry",
+        "string_key": "S2ArenaAnvilLord",
+        "ds1_rel": "Season2/s2_sundered_foundry.ds1",
+        "hd_scene_rel": "data/hd/env/preset/season2/s2_sundered_foundry.json",
+        "fissure_family": "iron",
+        "boss_id": "s2_boss_anvil_lord",
+        "level_id": 289,
+        "lvlprest_def": 1314,
+        "automap_layer": 78,
+        "arenas_py_kit": "INFERNAL",
+        "level_type": 28,
+        "dt1_mask": 1631,
+        "sound_env": 34,
+        "size_tiles": [24, 24],
+        "act5_offset": { "x": 560, "y": 5600 },
+        "biome": "data/hd/env/biome/act4_lava.json",
+        "rendering_override": { "ambient_boost": 0.05, "fog_density_scale": 1.10, "bloom_scale": 1.12 },
+        "return_warp_subtile": [97, 97],
+        "boss_spawn_subtile": [62, 52],
+        "fissure_anchors_subtile": [
+          { "id": 0, "x": 27, "y": 37, "label": "NW Forge Bay" },
+          { "id": 1, "x": 97, "y": 37, "label": "NE Forge Bay" },
+          { "id": 2, "x": 27, "y": 87, "label": "SW Slag Plinth" }
+        ]
+      },
+      {
+        "key": "s2_tempest_choir",
+        "display_name": "Shattered Spire",
+        "string_key": "S2ArenaTempestChoir",
+        "ds1_rel": "Season2/s2_shattered_spire.ds1",
+        "hd_scene_rel": "data/hd/env/preset/season2/s2_shattered_spire.json",
+        "fissure_family": "storm",
+        "boss_id": "s2_boss_tempest_choir",
+        "level_id": 290,
+        "lvlprest_def": 1315,
+        "automap_layer": 78,
+        "arenas_py_kit": "WORLDSTONE",
+        "level_type": 34,
+        "dt1_mask": 3,
+        "sound_env": 48,
+        "size_tiles": [24, 24],
+        "act5_offset": { "x": 720, "y": 5600 },
+        "biome": "data/hd/env/biome/expansion_baallair.json",
+        "rendering_override": { "ambient_boost": -0.08, "fog_density_scale": 1.20, "bloom_scale": 1.15 },
+        "return_warp_subtile": [97, 97],
+        "boss_spawn_subtile": [62, 52],
+        "fissure_anchors_subtile": [
+          { "id": 0, "x": 27, "y": 62, "label": "West Storm Pylon" },
+          { "id": 1, "x": 62, "y": 27, "label": "North Storm Pylon" },
+          { "id": 2, "x": 97, "y": 62, "label": "East Storm Pylon" }
+        ]
+      },
+      {
+        "key": "s2_mercurial",
+        "display_name": "Quicksilver Mirror",
+        "string_key": "S2ArenaMercurial",
+        "ds1_rel": "Season2/s2_quicksilver_mirror.ds1",
+        "hd_scene_rel": "data/hd/env/preset/season2/s2_quicksilver_mirror.json",
+        "fissure_family": "quicksilver",
+        "is_uber": true,
+        "boss_id": "s2_boss_mercurial",
+        "level_id": 291,
+        "lvlprest_def": 1316,
+        "automap_layer": 78,
+        "arenas_py_kit": "WORLDSTONE",
+        "level_type": 34,
+        "dt1_mask": 3,
+        "sound_env": 48,
+        "size_tiles": [26, 26],
+        "act5_offset": { "x": 880, "y": 5600 },
+        "biome": "data/hd/env/biome/expansion_baallair.json",
+        "rendering_override": { "ambient_boost": -0.15, "fog_density_scale": 1.25, "bloom_scale": 1.18 },
+        "return_warp_subtile": [107, 107],
+        "boss_spawn_subtile": [67, 67],
+        "fissure_anchors_subtile": [
+          { "id": 0, "x": 67, "y": 27, "label": "North Quicksilver Plinth" },
+          { "id": 1, "x": 107, "y": 67, "label": "East Storm Plinth" },
+          { "id": 2, "x": 67, "y": 107, "label": "South Iron Plinth" },
+          { "id": 3, "x": 27, "y": 67, "label": "West Blood Plinth" }
+        ]
+      }
+    ]
+  },
+  "icon_and_sprite_manifest": {
+    "encoder_pipeline": "SpA1 v31 RGBA (98*w x 98*h .sprite + 49*w x 49*h .lowend.sprite)",
+    "sprite_root": "data/hd/global/ui/season2/items",
+    "misc_sprite_root": "data/hd/global/ui/items/misc/season2",
+    "armor_sprite_root": "data/hd/global/ui/items/armor/uniquearmor",
+    "ground_json_root": "data/hd/items/misc/season2",
+    "armor_ground_json_root": "data/hd/items/armor/uniquearmor",
+    "items": [
+      { "code": "2cb", "asset": "s2_craft_blood", "hd_class": "misc", "category": "itemized_craft", "family": "blood", "grid": [1, 1], "shape": "orb_vessel", "ground_clone": "data/hd/items/misc/powerorbs/orbofcorruption.json" },
+      { "code": "2ci", "asset": "s2_craft_iron", "hd_class": "misc", "category": "itemized_craft", "family": "iron", "grid": [1, 1], "shape": "orb_vessel", "ground_clone": "data/hd/items/misc/powerorbs/orbofassemblage.json" },
+      { "code": "2cs", "asset": "s2_craft_storm", "hd_class": "misc", "category": "itemized_craft", "family": "storm", "grid": [1, 1], "shape": "orb_vessel", "ground_clone": "data/hd/items/misc/powerorbs/orbofinfusion.json" },
+      { "code": "2cq", "asset": "s2_craft_quicksilver", "hd_class": "misc", "category": "itemized_craft", "family": "quicksilver", "grid": [1, 1], "shape": "orb_vessel", "ground_clone": "data/hd/items/misc/powerorbs/orbofrenewal.json" },
+      { "code": "2vc", "asset": "s2_volatile_core", "hd_class": "misc", "category": "volatile_core", "family": "blood", "grid": [1, 1], "shape": "volatile_core", "ground_clone": "data/hd/items/misc/powerorbs/orbofcorruption.json" },
+      { "code": "2fc", "asset": "s2_focused_soulstone", "hd_class": "misc", "category": "focused_core", "family": "storm", "grid": [1, 1], "shape": "focused_core", "ground_clone": "data/hd/items/misc/powerorbs/orbofinfusion.json" },
+
+      { "code": "2fb", "asset": "s2_frag_blood", "hd_class": "misc", "category": "invite_fragment", "family": "blood", "grid": [1, 1], "shape": "fragment", "ground_clone": "data/hd/items/misc/charm/charm_sunder.json" },
+      { "code": "2fi", "asset": "s2_frag_iron", "hd_class": "misc", "category": "invite_fragment", "family": "iron", "grid": [1, 1], "shape": "fragment", "ground_clone": "data/hd/items/misc/charm/charm_sunder.json" },
+      { "code": "2fs", "asset": "s2_frag_storm", "hd_class": "misc", "category": "invite_fragment", "family": "storm", "grid": [1, 1], "shape": "fragment", "ground_clone": "data/hd/items/misc/charm/charm_sunder.json" },
+      { "code": "2fq", "asset": "s2_frag_quicksilver", "hd_class": "misc", "category": "invite_fragment", "family": "quicksilver", "grid": [1, 1], "shape": "fragment", "ground_clone": "data/hd/items/misc/charm/charm_sunder.json" },
+
+      { "code": "2ib", "asset": "s2_invite_blood", "hd_class": "misc", "category": "pinnacle_invite", "family": "blood", "grid": [1, 1], "shape": "invite", "ground_clone": "data/hd/items/misc/charm/charm_sunder.json" },
+      { "code": "2ii", "asset": "s2_invite_iron", "hd_class": "misc", "category": "pinnacle_invite", "family": "iron", "grid": [1, 1], "shape": "invite", "ground_clone": "data/hd/items/misc/charm/charm_sunder.json" },
+      { "code": "2is", "asset": "s2_invite_storm", "hd_class": "misc", "category": "pinnacle_invite", "family": "storm", "grid": [1, 1], "shape": "invite", "ground_clone": "data/hd/items/misc/charm/charm_sunder.json" },
+      { "code": "2iq", "asset": "s2_invite_mercurial", "hd_class": "misc", "category": "uber_invite", "family": "quicksilver", "grid": [1, 1], "shape": "uber_invite", "ground_clone": "data/hd/items/misc/charm/charm_sunder.json" },
+
+      { "code": "2tb", "asset": "s2_trophy_blood", "hd_class": "misc", "category": "boss_trophy", "family": "blood", "grid": [1, 1], "shape": "trophy", "ground_clone": "data/hd/items/misc/charm/charm_sunder.json" },
+      { "code": "2ti", "asset": "s2_trophy_iron", "hd_class": "misc", "category": "boss_trophy", "family": "iron", "grid": [1, 1], "shape": "trophy", "ground_clone": "data/hd/items/misc/charm/charm_sunder.json" },
+      { "code": "2ts", "asset": "s2_trophy_storm", "hd_class": "misc", "category": "boss_trophy", "family": "storm", "grid": [1, 1], "shape": "trophy", "ground_clone": "data/hd/items/misc/charm/charm_sunder.json" },
+
+      { "code": "unique_heartstring", "unique_slug": "heartstring", "asset": "s2_heartstring", "hd_class": "misc", "category": "pinnacle_charm", "family": "blood", "grid": [1, 2], "shape": "charm_tall", "ground_clone": "data/hd/items/misc/charm/charm_sunder.json" },
+      { "code": "unique_rivet", "unique_slug": "rivet", "asset": "s2_rivet", "hd_class": "misc", "category": "pinnacle_charm", "family": "iron", "grid": [1, 2], "shape": "charm_tall", "ground_clone": "data/hd/items/misc/charm/charm_sunder.json" },
+      { "code": "unique_stormglass", "unique_slug": "stormglass", "asset": "s2_stormglass", "hd_class": "misc", "category": "pinnacle_charm", "family": "storm", "grid": [1, 3], "shape": "charm_tall", "ground_clone": "data/hd/items/misc/charm/charm_sunder.json" },
+      { "code": "unique_mercury_drop", "unique_slug": "mercury_drop", "asset": "s2_mercury_drop", "hd_class": "misc", "category": "pinnacle_charm", "family": "quicksilver", "grid": [1, 3], "shape": "charm_tall", "ground_clone": "data/hd/items/misc/charm/charm_sunder.json" },
+
+      { "code": "unique_transfusion", "unique_slug": "transfusion", "asset": "s2_transfusion", "hd_class": "armor", "category": "boss_unique_belt", "family": "blood", "grid": [2, 1], "shape": "belt", "ground_clone": "stock:hd/items/armor/belt/belt_m.json" },
+      { "code": "unique_slagplate", "unique_slug": "slagplate", "asset": "s2_slagplate", "hd_class": "armor", "category": "boss_unique_shield", "family": "iron", "grid": [2, 3], "shape": "shield", "ground_clone": "stock:hd/items/armor/shield/gothic_shield.json" },
+      { "code": "unique_fourfold", "unique_slug": "fourfold", "asset": "s2_fourfold", "hd_class": "misc", "category": "boss_unique_ring", "family": "storm", "grid": [1, 1], "shape": "ring", "ground_clone": "data/hd/items/misc/powerorbs/orbofinfusion.json" },
+      { "code": "unique_quickened_seal", "unique_slug": "quickened_seal", "asset": "s2_quickened_seal", "hd_class": "misc", "category": "boss_unique_jewel", "family": "quicksilver", "grid": [1, 1], "shape": "jewel", "ground_clone": "data/hd/items/misc/powerorbs/orbofrenewal.json" }
+    ]
+  }
+}
