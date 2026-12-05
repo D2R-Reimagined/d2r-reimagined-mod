@@ -1,0 +1,103 @@
+{
+    "dependencies": {
+        "particles": [
+            {
+                "path": "data/hd/vfx/particles/mtx_harrowing/vfx_mtx_harrowing_footsteps.particles"
+            },
+            {
+                "path": "data/hd/vfx/particles/mtx_harrowing/vfx_mtx_harrowing_ghost.particles"
+            }
+        ],
+        "models": [],
+        "skeletons": [],
+        "animations": [],
+        "textures": [
+            {
+                "path": "data/hd/vfx/textures/mtx_harrowing/t_fx_mtx_harrowing_footsteps_grad.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/mtx_harrowing/t_fx_mtx_harrowing_ghost_grad.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/mtx_harrowing/t_fx_mtx_harrowing_ghost_core.texture"
+            }
+        ],
+        "physics": [],
+        "json": [],
+        "variantdata": [],
+        "objecteffects": [],
+        "other": []
+    },
+    "type": "OverlayDefinition",
+    "name": "mtx_harrowing_footsteps",
+    "entities": [
+        {
+            "type": "Entity",
+            "name": "mtx_footsteps_decal",
+            "id": 614289680,
+            "components": [
+                {
+                    "type": "TransformDefinitionComponent",
+                    "name": "mtx_footsteps_decal_Transform",
+                    "position": {
+                        "x": 0.0,
+                        "y": 0.05,
+                        "z": 0.0
+                    },
+                    "orientation": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.0,
+                        "w": 1.0
+                    },
+                    "scale": {
+                        "x": 0.92,
+                        "y": 0.92,
+                        "z": 0.92
+                    },
+                    "inheritOnlyPosition": false
+                },
+                {
+                    "type": "VfxDefinitionComponent",
+                    "name": "mtx_footsteps_decal_Vfx",
+                    "filename": "data/hd/vfx/particles/mtx_harrowing/vfx_mtx_harrowing_footsteps.particles",
+                    "hardKillOnDestroy": false
+                }
+            ]
+        },
+        {
+            "type": "Entity",
+            "name": "mtx_footsteps_ghost",
+            "id": 4090880764,
+            "components": [
+                {
+                    "type": "TransformDefinitionComponent",
+                    "name": "mtx_footsteps_ghost_Transform",
+                    "position": {
+                        "x": 0.0,
+                        "y": 0.35,
+                        "z": 0.0
+                    },
+                    "orientation": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.0,
+                        "w": 1.0
+                    },
+                    "scale": {
+                        "x": 0.42,
+                        "y": 0.42,
+                        "z": 0.42
+                    },
+                    "inheritOnlyPosition": false
+                },
+                {
+                    "type": "VfxDefinitionComponent",
+                    "name": "mtx_footsteps_ghost_Vfx",
+                    "filename": "data/hd/vfx/particles/mtx_harrowing/vfx_mtx_harrowing_ghost.particles",
+                    "hardKillOnDestroy": false
+                }
+            ]
+        }
+    ]
+}
