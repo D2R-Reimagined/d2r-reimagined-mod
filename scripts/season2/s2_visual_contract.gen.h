@@ -13,6 +13,15 @@ inline constexpr const char* kCraftingTablePanelName   = "season2-crafting/Craft
 inline constexpr const char* kCraftingTableLayoutKbm   = "data/global/ui/layouts/season2-crafting/craftingtablehd.json";
 inline constexpr const char* kCraftingTableLayoutCtrl  = "data/global/ui/layouts/season2-crafting/craftingtablecontrollerhd.json";
 inline constexpr const char* kSurgeHudOverlayId        = "season2/SurgeHud";
+inline constexpr const char* kCompassBezelVfsPath      = "data/hd/global/ui/season2/ui/compass_bezel.png";
+inline constexpr std::array<const char*, 4> kCompassCrestVfsPaths = {
+    "data/hd/global/ui/season2/ui/compass_crest_blood.png",
+    "data/hd/global/ui/season2/ui/compass_crest_iron.png",
+    "data/hd/global/ui/season2/ui/compass_crest_storm.png",
+    "data/hd/global/ui/season2/ui/compass_crest_quicksilver.png",
+};
+inline constexpr const char* kCompassReadyCrestVfsPath = "data/hd/global/ui/season2/ui/compass_crest_ready.png";
+inline constexpr const char* kAutomapTownForgeVfsPath  = "data/hd/global/ui/season2/ui/automap_town_forge.png";
 inline constexpr const char* kUiMessageTarget          = "PanelManager:TogglePanel:season2-crafting";
 inline constexpr const char* kQuickItemizeLabel        = "Take";
 

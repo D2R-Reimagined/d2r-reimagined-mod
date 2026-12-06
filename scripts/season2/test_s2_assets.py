@@ -265,9 +265,17 @@ class Season2AssetsTests(unittest.TestCase):
             elif path.suffix == ".png":
                 png_count += 1
                 with Image.open(path) as img:
-                    self.assertEqual(img.size, (32, 32))
+                    if path.name == "compass_bezel.png":
+                        self.assertEqual(img.size, (128, 128))
+                    elif path.name.startswith("compass_crest_") or path.name == "automap_town_forge.png":
+                        self.assertEqual(img.size, (64, 64))
+                    else:
+                        self.assertEqual(img.size, (32, 32))
                     self.assertEqual(img.mode, "RGBA")
                     self.assertEqual(img.getchannel("A").getextrema()[0], 0)
+                    # Verify outer corners are fully transparent (alpha == 0)
+                    self.assertEqual(img.getpixel((0, 0))[3], 0, f"Non-transparent corner in {path.name}")
+                    self.assertEqual(img.getpixel((img.width - 1, img.height - 1))[3], 0, f"Non-transparent corner in {path.name}")
             elif path.suffix == ".particles":
                 particle_count += 1
                 self.assertTrue(
@@ -285,9 +293,23 @@ class Season2AssetsTests(unittest.TestCase):
                     f"Distortion map must not be recolored in {path.name}",
                 )
 
-        self.assertEqual(sprite_count, 124)  # 100 item sprites + 24 bespoke gothic UI frame/slot/card/button sprites
-        self.assertEqual(png_count, 8)       # 4 Surge HUD emblems + 4 Automap markers
+        self.assertEqual(sprite_count, 128)  # 100 item sprites + 4 socket-craft card icons + 24 bespoke gothic UI frame/slot/card/button sprites
+        self.assertEqual(png_count, 15)      # 8 legacy 32x32 emblems/automap + 1 compass bezel (128x128) + 5 compass crests + 1 town forge automap emblem (64x64)
         self.assertEqual(particle_count, 18) # Lean Mode-0-always-on + Mode-1-escalating set across 4 affinities
+
+        # Verify all 6 forged-brass compass VFS paths are exported in s2_visual_contract.gen.h
+        header_text = self.generated[builder.SCRIPT_DIR / "s2_visual_contract.gen.h"].decode("utf-8")
+        for expected_vfs in (
+            "data/hd/global/ui/season2/ui/compass_bezel.png",
+            "data/hd/global/ui/season2/ui/compass_crest_blood.png",
+            "data/hd/global/ui/season2/ui/compass_crest_iron.png",
+            "data/hd/global/ui/season2/ui/compass_crest_storm.png",
+            "data/hd/global/ui/season2/ui/compass_crest_quicksilver.png",
+            "data/hd/global/ui/season2/ui/compass_crest_ready.png",
+            "data/hd/global/ui/season2/ui/automap_town_forge.png",
+        ):
+            self.assertIn(f'"{expected_vfs}"', header_text)
+            self.assertIn(MOD_ROOT / expected_vfs, self.generated)
 
     def test_hellrift_earth_crack_tendrils_and_dependencies(self) -> None:
         stock_fissure = builder._load_stock_json(builder.DEFAULT_BASE_FILES, "hd/objects/vfx_only/fissure.json")
@@ -312,11 +334,13 @@ class Season2AssetsTests(unittest.TestCase):
             vfx_comps = [c for c in all_comps if c["type"] == "VfxDefinitionComponent"]
             point_lights = [c for c in all_comps if c["type"] == "PointLightDefinitionComponent"]
             self.assertLessEqual(len(vfx_comps), 4)
-            self.assertEqual(len(vfx_comps), 4)
+            # Iron carries three altar effects (its fourth, a tall flat portal plane, was removed).
+            want_vfx = 3 if key == "iron" else 4
+            self.assertEqual(len(vfx_comps), want_vfx)
             self.assertEqual(len(point_lights), 1)
 
             by_name = {e["name"]: e for e in unit["entities"]}
-            for vn in ("entity_vfx", "entity_vfx_2", "entity_vfx_3", "entity_vfx_4"):
+            for vn in ("entity_vfx", "entity_vfx_2", "entity_vfx_3", "entity_vfx_4")[:want_vfx]:
                 self.assertIn(vn, by_name)
             self.assertEqual([c["type"] for c in by_name["entity_vfx"]["components"]], ["VfxDefinitionComponent"])
 

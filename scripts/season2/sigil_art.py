@@ -220,3 +220,82 @@ def render_sigil_icon(
     out = np.dstack([np.clip(rgb, 0.0, 1.0), alpha])
     img = Image.fromarray((out * 255.0 + 0.5).astype(np.uint8), "RGBA")
     return img.resize((out_size, out_size), Image.Resampling.LANCZOS)
+
+
+def render_socket_icon(kind: str, out_size: int = 98) -> Image.Image:
+    """Offer-card icon for the socket crafts, which have nothing to do with a Hellrift's
+    favoured affixes: an iron mount with an empty gem socket, so the card reads as
+    "sockets" at a glance. kind = "reroll" (turning arrows) or "add" (a plus).
+    """
+    size = out_size * _SS
+    cx, cy = size / 2.0, size / 2.0
+    r = size * 0.40
+    yy, xx = np.mgrid[0:size, 0:size].astype(np.float32)
+    d = np.hypot(xx - cx, yy - cy) / r
+
+    body_img = Image.new("L", (size, size), 0)
+    bd = ImageDraw.Draw(body_img)
+    oct_pts = [(cx + r * 1.03 * math.cos(math.tau * (i + 0.5) / 8.0), cy + r * 1.03 * math.sin(math.tau * (i + 0.5) / 8.0)) for i in range(8)]
+    bd.polygon(oct_pts, fill=255)
+    body = _arr(body_img)
+
+    mark_img = Image.new("L", (size, size), 0)
+    md = ImageDraw.Draw(mark_img)
+    lw = max(2, int(round(r * 0.10)))
+    if kind == "add":
+        px, py, pr = cx + r * 0.62, cy - r * 0.62, r * 0.24
+        md.line([(px - pr, py), (px + pr, py)], fill=255, width=lw)
+        md.line([(px, py - pr), (px, py + pr)], fill=255, width=lw)
+    else:
+        # Two arcs chasing each other around the socket, each ending in an arrow head.
+        box = (cx - r * 0.80, cy - r * 0.80, cx + r * 0.80, cy + r * 0.80)
+        for a0 in (200.0, 20.0):
+            md.arc(box, a0, a0 + 125.0, fill=255, width=lw)
+            a = math.radians(a0 + 125.0)
+            tx, ty = cx + r * 0.80 * math.cos(a), cy + r * 0.80 * math.sin(a)
+            tang = a + math.pi / 2.0
+            head = r * 0.20
+            md.polygon([
+                (tx + head * math.cos(tang), ty + head * math.sin(tang)),
+                (tx + head * 0.7 * math.cos(a), ty + head * 0.7 * math.sin(a)),
+                (tx - head * 0.7 * math.cos(a), ty - head * 0.7 * math.sin(a)),
+            ], fill=255)
+    mark_img = ImageChops.multiply(mark_img, body_img)
+    mark = _arr(_blur(mark_img, 0.5 * _SS))
+
+    bevel = _arr(_blur(body_img, 4.0 * _SS))
+    height = np.clip((bevel - 0.5) * 2.0, 0.0, 1.0) ** 0.7
+    grain = _noise(size, 5.0 * _SS / 2.0, 71)
+    fine = _noise(size, 0.8 * _SS, 72)
+    height += 0.07 * (grain - 0.5) + 0.015 * (fine - 0.5)
+    # Raised collar around a deep round socket.
+    height += 0.30 * np.exp(-((d - 0.50) / 0.07) ** 2)
+    height -= 0.75 * np.clip(1.0 - d / 0.44, 0.0, 1.0) ** 0.6
+
+    gy, gx = np.gradient(height * (size * 0.16))
+    inv = 1.0 / np.sqrt(gx * gx + gy * gy + 1.0)
+    nx_, ny_, nz_ = -gx * inv, -gy * inv, inv
+    lx, ly, lz = -0.52, -0.62, 0.59
+    diff = np.clip(nx_ * lx + ny_ * ly + nz_ * lz, 0.0, 1.0)
+    hl = math.sqrt(lx * lx + ly * ly + (lz + 1.0) ** 2)
+    spec = np.clip(nx_ * lx / hl + ny_ * ly / hl + nz_ * (lz + 1.0) / hl, 0.0, 1.0) ** 14.0 * 0.45
+
+    a1 = np.array((98, 94, 92), dtype=np.float32) / 255.0
+    a2 = np.array((44, 41, 42), dtype=np.float32) / 255.0
+    mix = np.clip(0.35 + 0.9 * (grain - 0.5) + 0.3 * (fine - 0.5), 0.0, 1.0)[..., None]
+    albedo = a2 * (1.0 - mix) + a1 * mix
+    brass = np.exp(-((d - 0.50) / 0.08) ** 2)[..., None]                       # brass collar
+    albedo = albedo * (1.0 - 0.75 * brass) + (np.array((176, 138, 66), dtype=np.float32) / 255.0) * 0.75 * brass
+    pit = np.clip(1.0 - d / 0.42, 0.0, 1.0)[..., None] ** 0.35                 # the hole is nearly black
+    ao = (0.55 + 0.45 * np.clip(bevel * 1.6 - 0.45, 0.0, 1.0))[..., None]
+    rgb = albedo * (0.30 + 0.95 * diff)[..., None] * ao + spec[..., None]
+    rgb = rgb * (1.0 - 0.88 * pit)
+    rgb = rgb * (1.0 - 0.6 * mark[..., None]) + (np.array((236, 204, 120), dtype=np.float32) / 255.0) * mark[..., None]
+
+    inner = _arr(_blur(body_img.filter(ImageFilter.MinFilter(2 * _SS + 1)), 0.6 * _SS))
+    rgb = rgb * (1.0 - 0.72 * np.clip(body - inner, 0.0, 1.0)[..., None])
+    shadow = _arr(_blur(ImageChops.offset(body_img, int(1.2 * _SS), int(2.2 * _SS)), 1.8 * _SS)) * 0.55
+    alpha = np.clip(body + shadow * (1.0 - body), 0.0, 1.0)
+    out = np.dstack([np.clip(rgb * body[..., None], 0.0, 1.0), alpha])
+    img = Image.fromarray((out * 255.0 + 0.5).astype(np.uint8), "RGBA")
+    return img.resize((out_size, out_size), Image.Resampling.LANCZOS)

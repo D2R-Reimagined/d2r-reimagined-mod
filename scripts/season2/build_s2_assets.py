@@ -35,7 +35,7 @@ from typing import Dict, List, Tuple
 from PIL import Image, ImageDraw
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from sigil_art import render_sigil_icon  # noqa: E402
+from sigil_art import render_sigil_icon, render_socket_icon  # noqa: E402
 
 SCRIPT_DIR = Path(__file__).resolve().parent
 MOD_ROOT = SCRIPT_DIR.parents[1]
@@ -303,7 +303,7 @@ def _forge_grid_holder(holder_name: str, grid_name: str, x: int, y: int, *, visi
                     "rect": {"x": 0, "y": 0, "width": 196, "height": 392, "scale": FORGE_GRID_SCALE},
                     "cellCount": {"x": 2, "y": 4},
                     "cellSize": "$ItemCellSize",
-                    "gemSocketFilename": "PANEL\gemsocket",
+                    "gemSocketFilename": r"PANEL\gemsocket",
                 },
             }
         ],
@@ -1578,6 +1578,13 @@ def build_world_objects_and_vfx(manifest: dict, base_files: Path) -> Dict[Path, 
         #    c) Per-affinity guaranteed Mode 0 always-on centerpiece + crack-ember emitters (STRICTLY <= 4 VFX per centerpiece, <= 2 per crack!)
         centerpiece_vfx: List[Tuple[str, str, Tuple[float, float, float] | None, dict | None]] = []
         crack_ember_particle = ""
+        crack_ember_pos = (0.0, 0.25, 0.0)
+        crack_ember_scale = {"x": 0.90, "y": 0.85, "z": 0.90}
+        # Beacon light power as a share of the palette's. The two flame families (Blood,
+        # Iron) burn on the altar and on all 20 cracks at once, so their flames are kept
+        # small and their light low; at full size the rift washed the screen out.
+        beacon_power_scale = 1.15
+        flame_crack_scale = {"x": 0.50, "y": 0.45, "z": 0.50}
 
         if key == "blood":
             p_brazier = _recolor_particle_template(
@@ -1593,11 +1600,13 @@ def build_world_objects_and_vfx(manifest: dict, base_files: Path) -> Dict[Path, 
                 stops, vfx_p_dir, vfx_t_dir, "blood_seal", outputs,
             )
             crack_ember_particle = p_brazier
+            crack_ember_scale = flame_crack_scale
+            beacon_power_scale = 0.70
             centerpiece_vfx = [
                 ("entity_vfx",   p_sigil,   None, None),
-                ("entity_vfx_2", p_brazier, (0.0, 0.35, 0.0), {"x": 1.25, "y": 1.35, "z": 1.25}),
-                ("entity_vfx_3", p_caldera, (0.0, 0.10, 0.0), {"x": 1.15, "y": 1.15, "z": 1.15}),
-                ("entity_vfx_4", p_seal,    (0.0, 0.10, 0.0), {"x": 1.12, "y": 1.12, "z": 1.12}),
+                ("entity_vfx_2", p_brazier, (0.0, 0.35, 0.0), {"x": 0.90, "y": 0.95, "z": 0.90}),
+                ("entity_vfx_3", p_caldera, (0.0, 0.10, 0.0), {"x": 1.00, "y": 1.00, "z": 1.00}),
+                ("entity_vfx_4", p_seal,    (0.0, 0.10, 0.0), {"x": 1.00, "y": 1.00, "z": 1.00}),
             ]
         elif key == "iron":
             p_channel = _recolor_particle_template(
@@ -1624,18 +1633,26 @@ def build_world_objects_and_vfx(manifest: dict, base_files: Path) -> Dict[Path, 
                 ),
                 stops, vfx_p_dir, vfx_t_dir, "iron_forge", outputs,
             )
-            p_crucible = _recolor_particle_template(
+            # Crack flames: the small ground fire (Fire Wall's low flames), about half the
+            # height of the Baal torch flame. The torch on all 20 cracks filled the screen,
+            # and an entity scale does not shrink it (0.5 looked the same in game), so the
+            # size comes from the choice of effect. The torch now burns on the altar only.
+            p_crack_fire = _recolor_particle_template(
                 base_files,
-                "hd/vfx/particles/objects/dummy/final_portal/final_portal.particles",
-                ("t_fx_burntorange_gradient.texture", "t_fx_redyellow_gradient.texture"),
-                stops, vfx_p_dir, vfx_t_dir, "iron_crucible", outputs,
+                "hd/vfx/particles/missiles/ground_fire_small/vfx_ground_fire_small.particles",
+                ("t_fx_flame_gradient_07.texture",),
+                stops, vfx_p_dir, vfx_t_dir, "iron_crack_fire", outputs,
             )
-            crack_ember_particle = p_channel
+            crack_ember_particle = p_crack_fire
+            crack_ember_pos = (0.0, 0.10, 0.0)
+            crack_ember_scale = {"x": 1.0, "y": 1.0, "z": 1.0}
+            beacon_power_scale = 0.70
+            # No final-portal "crucible" here: its mesh is a tall flat plane, which stood
+            # behind the altar as a looming rectangle.
             centerpiece_vfx = [
                 ("entity_vfx",   p_sigil,    None, None),
-                ("entity_vfx_2", p_channel,  (0.0, 0.30, 0.0), {"x": 1.25, "y": 1.35, "z": 1.25}),
-                ("entity_vfx_3", p_crucible, (0.0, 0.45, 0.0), {"x": 0.65, "y": 0.65, "z": 0.65}),
-                ("entity_vfx_4", p_forge,    (0.0, 0.12, 0.0), {"x": 1.05, "y": 1.05, "z": 1.05}),
+                ("entity_vfx_2", p_channel,  (0.0, 0.30, 0.0), {"x": 0.90, "y": 0.95, "z": 0.90}),
+                ("entity_vfx_3", p_forge,    (0.0, 0.12, 0.0), {"x": 0.85, "y": 0.85, "z": 0.85}),
             ]
         elif key == "storm":
             p_spire = _recolor_particle_template(
@@ -1644,7 +1661,13 @@ def build_world_objects_and_vfx(manifest: dict, base_files: Path) -> Dict[Path, 
                 ("t_fx_portal_gradient_03.texture", "t_fx_purpleblue_gradient_02_desaturated_2.texture"),
                 stops, vfx_p_dir, vfx_t_dir, "storm_spire", outputs,
             )
-            crack_ember_particle = p_spire
+            # Storm cracks only spit small sparks at ground level: the spire's ambient ball
+            # floats well above its origin, which read as orbs hanging over the cracks.
+            crack_ember_particle = (
+                "data/hd/vfx/particles/character/player/sorceress/sorcselect_finger_sparks_loop.particles"
+            )
+            crack_ember_pos = (0.0, 0.12, 0.0)
+            crack_ember_scale = {"x": 1.60, "y": 1.60, "z": 1.60}
             centerpiece_vfx = [
                 ("entity_vfx",   p_sigil, None, None),
                 ("entity_vfx_2", p_spire, (0.0, 2.60, 0.0), {"x": 1.15, "y": 1.15, "z": 1.15}),
@@ -1743,7 +1766,7 @@ def build_world_objects_and_vfx(manifest: dict, base_files: Path) -> Dict[Path, 
         # Single proven colored PointLightDefinitionComponent (ZERO SpotLightDefinitionComponent!)
         _append_pointlight_entity(
             unit, used_ids, f"s2_{key}_light_beacon", root_inv_q,
-            pal["beacon_light"]["color"], float(pal["beacon_light"]["power"]) * 1.15,
+            pal["beacon_light"]["color"], float(pal["beacon_light"]["power"]) * beacon_power_scale,
             float(pal["beacon_light"]["radius"]) + 1.5, (0.0, 4.2, 0.0),
         )
 
@@ -1783,7 +1806,7 @@ def build_world_objects_and_vfx(manifest: dict, base_files: Path) -> Dict[Path, 
         _append_vfx_entity(crack, crack_used, "entity_vfx_lava", p_caldera, crack_inv_q)
         _append_vfx_entity(
             crack, crack_used, "entity_vfx_ember", crack_ember_particle, crack_inv_q,
-            (0.0, 0.25, 0.0), {"x": 0.90, "y": 0.85, "z": 0.90},
+            crack_ember_pos, crack_ember_scale,
         )
         _harvest_particle_dependencies(crack, base_files, outputs)
         outputs[MOD_ROOT / wo["crack_json_path"]] = (json.dumps(crack, indent=2) + "\n").encode("utf-8")
@@ -2078,6 +2101,363 @@ def _render_gothic_button_states(
     return frames
 
 
+def _clamp_u8(v: float) -> int:
+    return 0 if v < 0.0 else (255 if v > 255.0 else int(round(v)))
+
+
+def _lerp_rgb(a: Tuple[float, float, float], b: Tuple[float, float, float], t: float) -> Tuple[float, float, float]:
+    t = 0.0 if t < 0.0 else (1.0 if t > 1.0 else t)
+    return (a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t)
+
+
+def _render_compass_bezel_png() -> Image.Image:
+    """Render 128x128 hammered antique-brass & wrought-iron astrolabe compass bezel (2x SSAA 256x256 -> Lanczos)."""
+    sz = 256
+    cx = cy = (sz - 1) * 0.5
+    img = Image.new("RGBA", (sz, sz), (0, 0, 0, 0))
+    px = img.load()
+
+    # Palette anchors (linearized visually for D2R dark-gothic brass & wrought iron)
+    iron_dark = (24.0, 20.0, 18.0)
+    iron_hi = (66.0, 58.0, 52.0)
+    brass_shadow = (74.0, 50.0, 20.0)      # deep burnished bronze
+    brass_mid = (164.0, 126.0, 62.0)       # antique brass
+    brass_hi = (232.0, 198.0, 124.0)       # #E2C17A specular highlight
+    obsidian_center = (26.0, 22.0, 20.0)   # #191513
+    obsidian_rim = (10.0, 8.0, 8.0)        # #0A0808
+    engrave_col = (94.0, 74.0, 40.0)
+
+    lx, ly = -0.68, -0.73  # upper-left gothic key light
+
+    for y in range(sz):
+        dy = (y - cy) * 0.5  # radius in 1x (128px) units
+        for x in range(sz):
+            dx = (x - cx) * 0.5
+            r = math.hypot(dx, dy)
+            if r > 62.0:
+                continue
+
+            # Deterministic subtle metallic hammer grain (zero RNG)
+            grain = (((x * 37 + y * 91) ^ (x * 13 - y * 53)) & 31) / 31.0 - 0.5
+            inv_r = (1.0 / r) if r > 1e-4 else 0.0
+            nx, ny = dx * inv_r, dy * inv_r
+            ndotl = nx * lx + ny * ly  # [-1, +1], bright at top-left
+
+            if r > 56.0:
+                # Soft ambient outer drop-shadow halo (r = 56..62)
+                t = (62.0 - r) / 6.0
+                a = _clamp_u8(168.0 * (t * t * (3.0 - 2.0 * t)))
+                px[x, y] = (4, 3, 3, a)
+            elif r > 50.0:
+                # Dark wrought-iron outer casing ring (r = 50..56) with rounded ridge profile
+                u = (r - 50.0) / 6.0
+                bevel = math.sin(math.pi * u)
+                lit = 0.45 + 0.55 * (0.5 + 0.5 * ndotl) * bevel + grain * 0.08
+                rgb = _lerp_rgb(iron_dark, iron_hi, lit)
+                # Subtle dark forged seam at inner/outer edges
+                if r < 50.55 or r > 55.55:
+                    rgb = (rgb[0] * 0.55, rgb[1] * 0.55, rgb[2] * 0.55)
+                px[x, y] = (_clamp_u8(rgb[0]), _clamp_u8(rgb[1]), _clamp_u8(rgb[2]), 255)
+            elif r > 43.0:
+                # Sculpted antique-brass torus bevel ring (r = 43..50)
+                u = (r - 43.0) / 7.0
+                arch = math.sin(math.pi * u)
+                slope = math.cos(math.pi * u)  # radial slope for 3D bevel highlight
+                lit_dir = 0.5 + 0.5 * ndotl
+                # Combine torus curvature + upper-left directional specular
+                tone = 0.18 + 0.62 * lit_dir * (0.55 + 0.45 * arch) + 0.22 * max(0.0, -slope * ndotl)
+                spec = max(0.0, lit_dir * arch - 0.52) * 1.45
+                if tone < 0.55:
+                    rgb = _lerp_rgb(brass_shadow, brass_mid, tone / 0.55)
+                else:
+                    rgb = _lerp_rgb(brass_mid, brass_hi, (tone - 0.55) / 0.45)
+                rgb = _lerp_rgb(rgb, (252.0, 232.0, 168.0), min(0.85, spec))
+                # Fine forged lathe ring + hammered grain
+                lathe = 1.0 + 0.04 * math.sin((r - 43.0) * 5.2) + grain * 0.06
+                if r < 43.45 or r > 49.65:
+                    lathe *= 0.62
+                px[x, y] = (_clamp_u8(rgb[0] * lathe), _clamp_u8(rgb[1] * lathe), _clamp_u8(rgb[2] * lathe), 255)
+            elif r > 41.5:
+                # Deep recessed wrought-iron inner lip
+                px[x, y] = (14, 11, 10, 255)
+            else:
+                # Deep recessed obsidian dial interior (r = 0..41.5)
+                t_rad = r / 41.5
+                rgb = _lerp_rgb(obsidian_center, obsidian_rim, t_rad * t_rad)
+                # Inner cast shadow along upper-left bezel lip
+                if r > 33.0:
+                    sh = ((r - 33.0) / 8.5) * max(0.0, ndotl)
+                    rgb = (rgb[0] * (1.0 - 0.55 * sh), rgb[1] * (1.0 - 0.55 * sh), rgb[2] * (1.0 - 0.55 * sh))
+                # Faint engraved astrolabe concentric rings & subtle degree crosshairs
+                ang = math.atan2(dy, dx)
+                ring_hit = (abs(r - 22.0) < 0.55) or (abs(r - 33.5) < 0.55) or (abs(r - 39.2) < 0.45)
+                # 8 radial hairline spokes between r = 22..39
+                spoke_mod = abs(((ang / (math.pi / 4.0)) + 4.5) % 1.0 - 0.5)
+                spoke_hit = (22.0 < r < 39.0) and (spoke_mod * r < 0.34)
+                # 24 delicate compass degree ticks along r = 36.2..39.2
+                tick_mod = abs(((ang / (math.pi / 12.0)) + 12.5) % 1.0 - 0.5)
+                tick_hit = (36.2 < r < 39.2) and (tick_mod * r < 0.32)
+                if ring_hit:
+                    rgb = _lerp_rgb(rgb, engrave_col, 0.28)
+                elif tick_hit:
+                    rgb = _lerp_rgb(rgb, engrave_col, 0.24)
+                elif spoke_hit:
+                    rgb = _lerp_rgb(rgb, engrave_col, 0.16)
+                rgb = (rgb[0] + grain * 2.5, rgb[1] + grain * 2.0, rgb[2] + grain * 2.0)
+                px[x, y] = (_clamp_u8(rgb[0]), _clamp_u8(rgb[1]), _clamp_u8(rgb[2]), 255)
+
+    draw = ImageDraw.Draw(img)
+
+    # 4 Forged-gold cardinal diamond notches (N / E / S / W) at r = 46.5 (93px in 2x space)
+    for deg in (0, 90, 180, 270):
+        rad = math.radians(deg)
+        mx = cx + math.cos(rad) * 93.0
+        my = cy + math.sin(rad) * 93.0
+        ux, uy = math.cos(rad), math.sin(rad)
+        tx, ty = -uy, ux
+        # Elongated gothic diamond pointing inward toward the dial
+        p_out = (mx + ux * 11.0, my + uy * 11.0)
+        p_in = (mx - ux * 13.0, my - uy * 13.0)
+        p_l = (mx + tx * 8.0, my + ty * 8.0)
+        p_r = (mx - tx * 8.0, my - ty * 8.0)
+        # Dark recessed iron bezel outline
+        draw.polygon([p_out, p_l, p_in, p_r], fill=(42, 28, 12, 255), outline=(18, 13, 10, 255))
+        # Upper-left bright gold facet & lower-right burnished bronze facet
+        draw.polygon([p_out, p_l, (mx, my)], fill=(248, 224, 152, 255))
+        draw.polygon([p_l, p_in, (mx, my)], fill=(214, 176, 98, 255))
+        draw.polygon([p_out, (mx, my), p_r], fill=(198, 156, 78, 255))
+        draw.polygon([p_in, (mx, my), p_r], fill=(122, 86, 36, 255))
+
+    # 4 Subtle intercardinal forged brass rivets (NE / SE / SW / NW) at r = 46.5
+    for deg in (45, 135, 225, 315):
+        rad = math.radians(deg)
+        rx = cx + math.cos(rad) * 93.0
+        ry = cy + math.sin(rad) * 93.0
+        draw.ellipse((rx - 6.5, ry - 6.5, rx + 6.5, ry + 6.5), fill=(26, 18, 12, 255))
+        draw.ellipse((rx - 4.8, ry - 4.8, rx + 4.8, ry + 4.8), fill=(154, 118, 58, 255))
+        draw.ellipse((rx - 3.6, ry - 3.6, rx + 1.2, ry + 1.2), fill=(242, 214, 140, 255))
+
+    return img.resize((128, 128), Image.Resampling.LANCZOS)
+
+
+def _add_radial_glow(img: Image.Image, cx: float, cy: float, radius: float, rgb: Tuple[int, int, int], max_alpha: int) -> None:
+    """Alpha-composite a soft confined radial glow (zero bleed to corners)."""
+    w, h = img.size
+    glow = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    gp = glow.load()
+    x0 = max(0, int(cx - radius - 1))
+    x1 = min(w - 1, int(cx + radius + 1))
+    y0 = max(0, int(cy - radius - 1))
+    y1 = min(h - 1, int(cy + radius + 1))
+    for y in range(y0, y1 + 1):
+        for x in range(x0, x1 + 1):
+            d = math.hypot(x - cx, y - cy)
+            if d < radius:
+                t = 1.0 - (d / radius)
+                a = _clamp_u8(max_alpha * (t * t))
+                gp[x, y] = (rgb[0], rgb[1], rgb[2], a)
+    img.alpha_composite(glow)
+
+
+def _render_compass_crest_png(kind: str) -> Image.Image:
+    """Render 64x64 faceted gothic affinity / altar-ready hub crest (2x SSAA 128x128 -> Lanczos)."""
+    sz = 128
+    cx = cy = 63.5
+    img = Image.new("RGBA", (sz, sz), (0, 0, 0, 0))
+
+    if kind == "blood":
+        _add_radial_glow(img, cx, cy + 4.0, 52.0, (217, 43, 52), 115)
+        dr = ImageDraw.Draw(img)
+        # Dark wrought-iron filigree prongs framing the ruby teardrop
+        filigree_l = [(cx - 34, cy - 10), (cx - 44, cy + 16), (cx - 28, cy + 40), (cx - 10, cy + 48), (cx - 22, cy + 30), (cx - 30, cy + 10)]
+        filigree_r = [(cx + 34, cy - 10), (cx + 44, cy + 16), (cx + 28, cy + 40), (cx + 10, cy + 48), (cx + 22, cy + 30), (cx + 30, cy + 10)]
+        dr.polygon(filigree_l, fill=(44, 36, 34, 255), outline=(18, 14, 14, 255))
+        dr.polygon(filigree_r, fill=(38, 30, 28, 255), outline=(18, 14, 14, 255))
+        # Subtle brass filigree collar at base
+        dr.polygon([(cx - 14, cy + 44), (cx + 14, cy + 44), (cx + 8, cy + 54), (cx - 8, cy + 54)], fill=(138, 104, 52, 255), outline=(28, 20, 14, 255))
+        # Outer ruby teardrop silhouette (faceted gem)
+        top = (cx, cy - 48)
+        ul = (cx - 24, cy - 4)
+        ur = (cx + 24, cy - 4)
+        ll = (cx - 28, cy + 20)
+        lr = (cx + 28, cy + 20)
+        bot = (cx, cy + 44)
+        ctr = (cx, cy + 8)
+        inner_top = (cx, cy - 22)
+        inner_l = (cx - 14, cy + 14)
+        inner_r = (cx + 14, cy + 14)
+        inner_bot = (cx, cy + 28)
+        dr.polygon([top, ur, lr, bot, ll, ul], fill=(74, 13, 18, 255), outline=(26, 8, 10, 255))
+        # Outer gem bevel facets
+        dr.polygon([top, ul, inner_top], fill=(255, 122, 112, 255))       # #FF7A70 bright specular
+        dr.polygon([top, inner_top, ur], fill=(217, 43, 52, 255))        # #D92B34 crimson core
+        dr.polygon([ul, ll, inner_l, inner_top], fill=(232, 68, 72, 255))
+        dr.polygon([ur, inner_top, inner_r, lr], fill=(150, 22, 30, 255))
+        dr.polygon([ll, bot, inner_bot, inner_l], fill=(122, 18, 24, 255))
+        dr.polygon([lr, inner_r, inner_bot, bot], fill=(74, 13, 18, 255))  # #4A0D12 deep shadow
+        # Luminous inner table facets
+        dr.polygon([inner_top, inner_l, ctr], fill=(255, 148, 136, 255))
+        dr.polygon([inner_top, ctr, inner_r], fill=(224, 52, 60, 255))
+        dr.polygon([inner_l, inner_bot, ctr], fill=(186, 30, 38, 255))
+        dr.polygon([inner_r, ctr, inner_bot], fill=(128, 18, 26, 255))
+        # Crisp pinpoint ruby gleam
+        dr.polygon([(cx - 6, cy - 16), (cx - 2, cy - 22), (cx + 2, cy - 12), (cx - 5, cy - 6)], fill=(255, 226, 220, 255))
+
+    elif kind == "iron":
+        _add_radial_glow(img, cx, cy - 6.0, 50.0, (242, 140, 40), 120)
+        dr = ImageDraw.Draw(img)
+        # Hammered dark-steel anvil body & horn (#524C48 forged iron)
+        anvil_top = [(cx - 46, cy - 6), (cx - 24, cy - 16), (cx + 38, cy - 16), (cx + 44, cy - 6), (cx + 26, cy + 10), (cx - 24, cy + 10)]
+        dr.polygon(anvil_top, fill=(82, 76, 72, 255), outline=(24, 22, 20, 255))
+        # Top-left forged steel highlight bevel on anvil face
+        dr.polygon([(cx - 44, cy - 6), (cx - 24, cy - 15), (cx + 36, cy - 15), (cx + 26, cy - 8), (cx - 22, cy - 8)], fill=(134, 126, 118, 255))
+        # Anvil waist & heavy forged base
+        dr.polygon([(cx - 18, cy + 10), (cx + 18, cy + 10), (cx + 24, cy + 32), (cx - 24, cy + 32)], fill=(66, 60, 56, 255), outline=(22, 20, 18, 255))
+        dr.polygon([(cx - 34, cy + 30), (cx + 34, cy + 30), (cx + 38, cy + 44), (cx - 38, cy + 44)], fill=(96, 88, 82, 255), outline=(22, 20, 18, 255))
+        dr.line([(cx - 32, cy + 32), (cx + 32, cy + 32)], fill=(154, 144, 134, 255), width=2)
+        # Blazing molten-amber forge crucible core rising from anvil heart
+        outer_flame = [(cx, cy - 48), (cx + 22, cy - 18), (cx + 14, cy + 8), (cx, cy + 18), (cx - 14, cy + 8), (cx - 22, cy - 18)]
+        mid_flame = [(cx, cy - 36), (cx + 14, cy - 14), (cx + 9, cy + 4), (cx, cy + 12), (cx - 9, cy + 4), (cx - 14, cy - 14)]
+        core_flame = [(cx, cy - 22), (cx + 7, cy - 8), (cx, cy + 4), (cx - 7, cy - 8)]
+        dr.polygon(outer_flame, fill=(178, 72, 16, 255), outline=(64, 22, 6, 255))
+        dr.polygon([(cx, cy - 48), (cx - 22, cy - 18), (cx, cy - 10)], fill=(242, 140, 40, 255))  # #F28C28
+        dr.polygon(mid_flame, fill=(248, 162, 52, 255))
+        dr.polygon(core_flame, fill=(255, 224, 138, 255))  # #FFE08A crucible heart
+        # Twin glowing embers flanking crucible
+        dr.polygon([(cx - 28, cy - 26), (cx - 23, cy - 32), (cx - 20, cy - 24)], fill=(255, 206, 108, 255))
+        dr.polygon([(cx + 28, cy - 24), (cx + 24, cy - 30), (cx + 21, cy - 22)], fill=(255, 196, 92, 255))
+
+    elif kind == "storm":
+        _add_radial_glow(img, cx, cy, 52.0, (72, 196, 255), 125)
+        dr = ImageDraw.Draw(img)
+        # Tarnished silver rune-spire prongs framing the sapphire crystal
+        dr.polygon([(cx - 38, cy), (cx - 22, cy - 22), (cx - 16, cy - 10), (cx - 26, cy), (cx - 16, cy + 10), (cx - 22, cy + 22)], fill=(138, 152, 168, 255), outline=(26, 42, 66, 255))
+        dr.polygon([(cx + 38, cy), (cx + 22, cy - 22), (cx + 16, cy - 10), (cx + 26, cy), (cx + 16, cy + 10), (cx + 22, cy + 22)], fill=(104, 118, 136, 255), outline=(26, 42, 66, 255))
+        # Faceted sapphire-cyan rune crystal (#1A355E rim, #48C4FF core, #DDF7FF spark)
+        top = (cx, cy - 50)
+        bot = (cx, cy + 50)
+        ml = (cx - 26, cy)
+        mr = (cx + 26, cy)
+        ctr = (cx, cy)
+        dr.polygon([top, mr, bot, ml], fill=(26, 53, 94, 255), outline=(16, 30, 56, 255))
+        dr.polygon([top, ml, ctr], fill=(136, 224, 255, 255))
+        dr.polygon([top, ctr, mr], fill=(72, 196, 255, 255))      # #48C4FF
+        dr.polygon([ml, bot, ctr], fill=(42, 134, 214, 255))
+        dr.polygon([mr, ctr, bot], fill=(26, 53, 94, 255))        # #1A355E
+        # Razor-sharp crackling lightning bolt carved through crystal heart (#DDF7FF)
+        bolt = [
+            (cx + 8, cy - 42),
+            (cx - 14, cy + 2),
+            (cx + 1, cy + 2),
+            (cx - 10, cy + 42),
+            (cx + 16, cy - 4),
+            (cx + 1, cy - 4),
+        ]
+        dr.polygon(bolt, fill=(221, 247, 255, 255), outline=(72, 196, 255, 255))
+
+    elif kind == "quicksilver":
+        _add_radial_glow(img, cx, cy, 52.0, (242, 210, 122), 115)
+        dr = ImageDraw.Draw(img)
+        # Antique-gold astrolabe meridian ring behind orb (#5C4C28 trim, #F2D27A rim)
+        dr.ellipse((cx - 38, cy - 38, cx + 38, cy + 38), outline=(92, 76, 40, 255), width=6)
+        dr.ellipse((cx - 36, cy - 36, cx + 36, cy + 36), outline=(228, 192, 102, 255), width=2)
+        # Twin sweeping mirror-silver mercury crescents / wings (#DCEAF5 sheen)
+        wing_l = [(cx - 52, cy - 22), (cx - 26, cy - 16), (cx - 18, cy), (cx - 28, cy + 18), (cx - 48, cy + 20), (cx - 34, cy + 2)]
+        wing_r = [(cx + 52, cy - 22), (cx + 26, cy - 16), (cx + 18, cy), (cx + 28, cy + 18), (cx + 48, cy + 20), (cx + 34, cy + 2)]
+        dr.polygon(wing_l, fill=(220, 234, 245, 255), outline=(74, 86, 102, 255))
+        dr.polygon(wing_r, fill=(192, 212, 228, 255), outline=(74, 86, 102, 255))
+        dr.line([(cx - 48, cy - 18), (cx - 24, cy - 10)], fill=(250, 254, 255, 255), width=2)
+        dr.line([(cx + 48, cy - 18), (cx + 24, cy - 10)], fill=(242, 250, 255, 255), width=2)
+        # Luminous liquid-gold central astrolabe orb (#F2D27A -> #FFF5D2 specular)
+        dr.ellipse((cx - 24, cy - 24, cx + 24, cy + 24), fill=(166, 130, 56, 255), outline=(92, 76, 40, 255), width=3)
+        dr.ellipse((cx - 20, cy - 20, cx + 20, cy + 20), fill=(242, 210, 122, 255))
+        dr.ellipse((cx - 14, cy - 16, cx + 8, cy + 6), fill=(255, 242, 194, 255))
+        dr.ellipse((cx - 9, cy - 12, cx - 1, cy - 4), fill=(255, 255, 248, 255))
+        # Cardinal gold finials
+        for dx, dy in ((0, -44), (0, 44)):
+            dr.polygon([(cx + dx, cy + dy - 6), (cx + dx + 5, cy + dy), (cx + dx, cy + dy + 6), (cx + dx - 5, cy + dy)], fill=(242, 210, 122, 255), outline=(92, 76, 40, 255))
+
+    else:  # "ready" — radiant emerald-and-gold Rift Altar 8-point star/diamond crest
+        _add_radial_glow(img, cx, cy, 54.0, (74, 230, 136), 130)
+        dr = ImageDraw.Draw(img)
+        # Forged-gold 8-point gothic star bezel (#F7DF8A highlight, #9C742C shadow)
+        star_pts = []
+        for idx in range(16):
+            ang = math.radians(idx * 22.5 - 90.0)
+            rr = 48.0 if (idx % 2 == 0) else 22.0
+            star_pts.append((cx + math.cos(ang) * rr, cy + math.sin(ang) * rr))
+        dr.polygon(star_pts, fill=(184, 144, 62, 255), outline=(66, 48, 18, 255))
+        # Upper-left gold specular rays
+        for idx in (0, 12, 14, 2):
+            a0 = math.radians(idx * 22.5 - 90.0)
+            a1 = math.radians((idx + 1) * 22.5 - 90.0)
+            dr.polygon([
+                (cx, cy),
+                (cx + math.cos(a0) * 46.0, cy + math.sin(a0) * 46.0),
+                (cx + math.cos(a1) * 21.0, cy + math.sin(a1) * 21.0),
+            ], fill=(247, 223, 138, 255))
+        # Faceted emerald diamond heart (#4AE688 core, #C8FFE0 specular, #166E3C shadow)
+        top = (cx, cy - 30)
+        right = (cx + 30, cy)
+        bot = (cx, cy + 30)
+        left = (cx - 30, cy)
+        ctr = (cx, cy)
+        dr.polygon([top, right, bot, left], fill=(22, 110, 60, 255), outline=(247, 223, 138, 255))
+        dr.polygon([top, left, ctr], fill=(186, 255, 214, 255))
+        dr.polygon([top, ctr, right], fill=(74, 230, 136, 255))     # #4AE688
+        dr.polygon([left, bot, ctr], fill=(42, 178, 98, 255))
+        dr.polygon([right, ctr, bot], fill=(22, 110, 60, 255))
+        dr.polygon([(cx, cy - 13), (cx + 13, cy), (cx, cy + 13), (cx - 13, cy)], fill=(224, 255, 236, 255))
+
+    return img.resize((64, 64), Image.Resampling.LANCZOS)
+
+
+def _render_town_forge_automap_png() -> Image.Image:
+    """64x64 automap emblem of the town Horadric Forge: a gold-rimmed dark seal holding a
+    brass anvil with a hammer raised over it (2x SSAA 128x128 -> Lanczos)."""
+    sz = 128
+    cx = cy = 63.5
+    img = Image.new("RGBA", (sz, sz), (0, 0, 0, 0))
+    _add_radial_glow(img, cx, cy, 60.0, (255, 176, 64), 110)
+    dr = ImageDraw.Draw(img)
+    gold = (236, 196, 104, 255)
+    gold_hi = (255, 232, 160, 255)
+    gold_lo = (150, 108, 44, 255)
+    ink = (24, 18, 14, 255)
+    # Seal: dark disc inside a double gold rim, so the emblem reads on any map colour.
+    dr.ellipse((cx - 52, cy - 52, cx + 52, cy + 52), fill=(26, 20, 18, 240), outline=ink, width=3)
+    dr.ellipse((cx - 49, cy - 49, cx + 49, cy + 49), outline=gold, width=5)
+    dr.ellipse((cx - 41, cy - 41, cx + 41, cy + 41), outline=gold_lo, width=2)
+    # Anvil: horn left, flat face, waist, footed base.
+    face = [(cx - 36, cy + 2), (cx - 16, cy - 6), (cx + 30, cy - 6), (cx + 30, cy + 6), (cx + 14, cy + 10), (cx - 14, cy + 10)]
+    dr.polygon(face, fill=gold, outline=ink)
+    dr.polygon([(cx - 34, cy + 1), (cx - 16, cy - 5), (cx + 29, cy - 5), (cx + 29, cy - 1), (cx - 15, cy - 1)], fill=gold_hi)
+    dr.polygon([(cx - 10, cy + 10), (cx + 10, cy + 10), (cx + 14, cy + 24), (cx - 14, cy + 24)], fill=gold_lo, outline=ink)
+    dr.polygon([(cx - 24, cy + 23), (cx + 24, cy + 23), (cx + 28, cy + 34), (cx - 28, cy + 34)], fill=gold, outline=ink)
+    dr.line([(cx - 22, cy + 25), (cx + 22, cy + 25)], fill=gold_hi, width=2)
+    # Hammer raised over the face: haft running up to the right, head tilted.
+    dr.line([(cx + 2, cy - 12), (cx + 26, cy - 34)], fill=ink, width=9)
+    dr.line([(cx + 2, cy - 12), (cx + 26, cy - 34)], fill=(168, 118, 62, 255), width=5)
+    head = [(cx - 12, cy - 30), (cx + 2, cy - 44), (cx + 12, cy - 34), (cx - 2, cy - 20)]
+    dr.polygon(head, fill=(196, 200, 208, 255), outline=ink)
+    dr.line([(cx - 9, cy - 30), (cx + 2, cy - 41)], fill=(240, 244, 250, 255), width=3)
+    # Strike sparks between hammer and anvil.
+    for sx, sy in ((-20, -14), (-26, -6), (-14, -20)):
+        dr.polygon([(cx + sx, cy + sy - 4), (cx + sx + 3, cy + sy), (cx + sx, cy + sy + 4), (cx + sx - 3, cy + sy)], fill=(255, 226, 140, 255))
+    return img.resize((64, 64), Image.Resampling.LANCZOS)
+
+
+def build_compass_textures() -> Dict[Path, bytes]:
+    """Generate the 6 bespoke Forged-Brass Event Compass bezel + affinity/ready hub crest PNGs."""
+    outputs: Dict[Path, bytes] = {}
+    ui_dir = MOD_ROOT / "data/hd/global/ui/season2/ui"
+    outputs[ui_dir / "compass_bezel.png"] = encode_png_deterministic(_render_compass_bezel_png())
+    for kind in ("blood", "iron", "storm", "quicksilver", "ready"):
+        outputs[ui_dir / f"compass_crest_{kind}.png"] = encode_png_deterministic(_render_compass_crest_png(kind))
+    outputs[ui_dir / "automap_town_forge.png"] = encode_png_deterministic(_render_town_forge_automap_png())
+    return outputs
+
+
 def build_ui_frame_sprites() -> Dict[Path, bytes]:
     """Generate bespoke Season 2 gothic obsidian/wrought-iron SpA1 v31 UI sprites at exact layout pixel sizes."""
     outputs: Dict[Path, bytes] = {}
@@ -2245,7 +2625,15 @@ def build_sprites_and_ground_items(manifest: dict, base_files: Path) -> Dict[Pat
         if is_armor:
             outputs[MOD_ROOT / misc_ground_root / f"{asset}.json"] = ground_bytes
 
+    # Offer-card icons for the crafts that do not roll affixes (the socket crafts).
+    for kind in ("reroll", "add"):
+        hi_img = render_socket_icon(kind)
+        lo_img = hi_img.resize((hi_img.width // 2, hi_img.height // 2), Image.Resampling.LANCZOS)
+        outputs[MOD_ROOT / ui_sprite_root / f"s2_icon_socket_{kind}.sprite"] = encode_sprite_v31(hi_img)
+        outputs[MOD_ROOT / ui_sprite_root / f"s2_icon_socket_{kind}.lowend.sprite"] = encode_sprite_v31(lo_img)
+
     outputs.update(build_ui_frame_sprites())
+    outputs.update(build_compass_textures())
     return outputs
 
 
@@ -2343,6 +2731,15 @@ def build_cpp_contract_header(manifest: dict) -> bytes:
         f'inline constexpr const char* kCraftingTableLayoutKbm   = "{manifest["crafting_table_ui"]["kbm_layout"]["vfs_path"]}";',
         f'inline constexpr const char* kCraftingTableLayoutCtrl  = "{manifest["crafting_table_ui"]["controller_layout"]["vfs_path"]}";',
         f'inline constexpr const char* kSurgeHudOverlayId        = "{hud["overlay_id"]}";',
+        'inline constexpr const char* kCompassBezelVfsPath      = "data/hd/global/ui/season2/ui/compass_bezel.png";',
+        'inline constexpr std::array<const char*, 4> kCompassCrestVfsPaths = {',
+        '    "data/hd/global/ui/season2/ui/compass_crest_blood.png",',
+        '    "data/hd/global/ui/season2/ui/compass_crest_iron.png",',
+        '    "data/hd/global/ui/season2/ui/compass_crest_storm.png",',
+        '    "data/hd/global/ui/season2/ui/compass_crest_quicksilver.png",',
+        '};',
+        'inline constexpr const char* kCompassReadyCrestVfsPath = "data/hd/global/ui/season2/ui/compass_crest_ready.png";',
+        'inline constexpr const char* kAutomapTownForgeVfsPath  = "data/hd/global/ui/season2/ui/automap_town_forge.png";',
         f'inline constexpr const char* kUiMessageTarget          = "{manifest["crafting_table_ui"]["message_channel"]}";',
         f'inline constexpr const char* kQuickItemizeLabel        = "{rules["quick_itemize_label"]}";',
         "",

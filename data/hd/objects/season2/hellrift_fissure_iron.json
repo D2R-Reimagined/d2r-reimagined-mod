@@ -5,9 +5,6 @@
         "path": "data/hd/vfx/particles/season2/vfx_fissure_iron_channel.particles"
       },
       {
-        "path": "data/hd/vfx/particles/season2/vfx_fissure_iron_crucible.particles"
-      },
-      {
         "path": "data/hd/vfx/particles/season2/vfx_fissure_iron_forge.particles"
       },
       {
@@ -35,9 +32,6 @@
       },
       {
         "path": "data/hd/vfx/meshes/missiles/ground_fire_big/fx_mesh_groundFireCylinder.model"
-      },
-      {
-        "path": "data/hd/vfx/meshes/objects/finalportal/FX_mesh_finalPortal.model"
       },
       {
         "path": "data/hd/vfx/meshes/vfx_lava_rock_small.model"
@@ -159,9 +153,6 @@
         "path": "data/hd/vfx/textures/gradient/T_FX_ParaboloidGradient_Padded_02.texture"
       },
       {
-        "path": "data/hd/vfx/textures/light/T_FX_glow_flare_01.texture"
-      },
-      {
         "path": "data/hd/vfx/textures/light/T_FX_light_beam_angled_atlas_2x2_04.texture"
       },
       {
@@ -255,9 +246,6 @@
         "path": "data/hd/vfx/textures/noise/T_FX_perlin_noise_bigger_01.texture"
       },
       {
-        "path": "data/hd/vfx/textures/noise/T_FX_smokey_02.texture"
-      },
-      {
         "path": "data/hd/vfx/textures/noise/T_FX_SparseCloud_Noise.texture"
       },
       {
@@ -274,12 +262,6 @@
       },
       {
         "path": "data/hd/vfx/textures/season2/t_fx_s2_iron_channel_t_fx_flame_gradient_09.texture"
-      },
-      {
-        "path": "data/hd/vfx/textures/season2/t_fx_s2_iron_crucible_t_fx_burntorange_gradient.texture"
-      },
-      {
-        "path": "data/hd/vfx/textures/season2/t_fx_s2_iron_crucible_t_fx_redyellow_gradient.texture"
       },
       {
         "path": "data/hd/vfx/textures/season2/t_fx_s2_iron_forge_t_fx_flame_gradient_02.texture"
@@ -439,9 +421,9 @@
             "w": 0.9238795
           },
           "scale": {
-            "x": 1.25,
-            "y": 1.35,
-            "z": 1.25
+            "x": 0.9,
+            "y": 0.95,
+            "z": 0.9
           },
           "inheritOnlyPosition": false
         }
@@ -455,46 +437,12 @@
         {
           "type": "VfxDefinitionComponent",
           "name": "entity_vfx_3_VfxDefinition",
-          "filename": "data/hd/vfx/particles/season2/vfx_fissure_iron_crucible.particles",
-          "hardKillOnDestroy": false
-        },
-        {
-          "type": "TransformDefinitionComponent",
-          "name": "entity_vfx_3_TransformDefinition",
-          "position": {
-            "x": 0.0,
-            "y": 0.45,
-            "z": 0.0
-          },
-          "orientation": {
-            "x": 0.0,
-            "y": -0.3826834,
-            "z": 0.0,
-            "w": 0.9238795
-          },
-          "scale": {
-            "x": 0.65,
-            "y": 0.65,
-            "z": 0.65
-          },
-          "inheritOnlyPosition": false
-        }
-      ]
-    },
-    {
-      "type": "Entity",
-      "name": "entity_vfx_4",
-      "id": 1149039506,
-      "components": [
-        {
-          "type": "VfxDefinitionComponent",
-          "name": "entity_vfx_4_VfxDefinition",
           "filename": "data/hd/vfx/particles/season2/vfx_fissure_iron_forge.particles",
           "hardKillOnDestroy": false
         },
         {
           "type": "TransformDefinitionComponent",
-          "name": "entity_vfx_4_TransformDefinition",
+          "name": "entity_vfx_3_TransformDefinition",
           "position": {
             "x": 0.0,
             "y": 0.12,
@@ -507,9 +455,9 @@
             "w": 0.9238795
           },
           "scale": {
-            "x": 1.05,
-            "y": 1.05,
-            "z": 1.05
+            "x": 0.85,
+            "y": 0.85,
+            "z": 0.85
           },
           "inheritOnlyPosition": false
         }
@@ -528,7 +476,7 @@
             "y": 0.46,
             "z": 0.09
           },
-          "power": 9430.0,
+          "power": 5740.0,
           "radius": 19.0,
           "attenuation": 2.0,
           "lightMask": 1,
