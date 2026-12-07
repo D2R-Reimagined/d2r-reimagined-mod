@@ -14,11 +14,13 @@ inline constexpr const char* kCraftingTableLayoutKbm   = "data/global/ui/layouts
 inline constexpr const char* kCraftingTableLayoutCtrl  = "data/global/ui/layouts/season2-crafting/craftingtablecontrollerhd.json";
 inline constexpr const char* kSurgeHudOverlayId        = "season2/SurgeHud";
 inline constexpr const char* kCompassBezelVfsPath      = "data/hd/global/ui/season2/ui/compass_bezel.png";
-inline constexpr std::array<const char*, 4> kCompassCrestVfsPaths = {
+inline constexpr std::array<const char*, 6> kCompassCrestVfsPaths = {
     "data/hd/global/ui/season2/ui/compass_crest_blood.png",
     "data/hd/global/ui/season2/ui/compass_crest_iron.png",
     "data/hd/global/ui/season2/ui/compass_crest_storm.png",
     "data/hd/global/ui/season2/ui/compass_crest_quicksilver.png",
+    "data/hd/global/ui/season2/ui/compass_crest_coven.png",
+    "data/hd/global/ui/season2/ui/compass_crest_aether.png",
 };
 inline constexpr const char* kCompassReadyCrestVfsPath = "data/hd/global/ui/season2/ui/compass_crest_ready.png";
 inline constexpr const char* kAutomapTownForgeVfsPath  = "data/hd/global/ui/season2/ui/automap_town_forge.png";
@@ -35,7 +37,9 @@ enum class FissureType : std::uint8_t {
     Iron        = 1u,
     Storm       = 2u,
     Quicksilver = 3u,
-    Count       = 4u,
+    Coven       = 4u,
+    Aether      = 5u,
+    Count       = 6u,
 };
 
 enum class FissureObjectMode : std::uint8_t {
@@ -70,11 +74,13 @@ inline constexpr std::uint32_t kHoldFlagGraft           = 1u << 1;
 inline constexpr std::uint32_t kHoldFlagUpgradeTierSeal = 1u << 2;
 
 // Base misc item FourCC codes (D6)
-inline constexpr std::array<std::string_view, 4> kItemizedCraftCodes = {
+inline constexpr std::array<std::string_view, 6> kItemizedCraftCodes = {
     "2cb",
     "2ci",
     "2cs",
     "2cq",
+    "2cc",
+    "2ca",
 };
 inline constexpr std::string_view kVolatileCoreCode = "2vc";
 inline constexpr std::string_view kFocusedCoreCode  = "2fc";
@@ -179,17 +185,19 @@ inline constexpr std::array<CommandBinding, 31> kCommandBindings = {{
     return CraftUiCommand::None;
 }
 
-inline constexpr std::array<std::uint16_t, 4> kCrackObjectIds = {
+inline constexpr std::array<std::uint16_t, 6> kCrackObjectIds = {
     595u, // hellrift_crack_blood
     596u, // hellrift_crack_iron
     597u, // hellrift_crack_storm
     598u, // hellrift_crack_quicksilver
+    601u, // hellrift_crack_coven
+    602u, // hellrift_crack_aether
 };
 
 namespace widgets {
 inline constexpr const char* kHeaderEmblem          = "HeaderEmblem";
-inline constexpr std::array<const char*, 4> kHeaderEmblemByFamily = {
-    "HeaderEmblemBlood", "HeaderEmblemIron", "HeaderEmblemStorm", "HeaderEmblemQuicksilver",
+inline constexpr std::array<const char*, 6> kHeaderEmblemByFamily = {
+    "HeaderEmblemBlood", "HeaderEmblemIron", "HeaderEmblemStorm", "HeaderEmblemQuicksilver", "HeaderEmblemCoven", "HeaderEmblemAether",
 };
 inline constexpr const char* kHeaderTitle           = "HeaderTitle";
 inline constexpr const char* kFavouredPill          = "FavouredPill";
@@ -229,10 +237,10 @@ inline constexpr std::array<const char*, kOfferCardCount> kOfferIcon = {
     "OffersListGroup/OfferCard1/OfferIcon1",
     "OffersListGroup/OfferCard2/OfferIcon2",
 };
-inline constexpr std::array<std::array<const char*, 4>, kOfferCardCount> kOfferEmblemByFamily = {{
-    { "OffersListGroup/OfferCard0/Offer0EmblemBlood", "OffersListGroup/OfferCard0/Offer0EmblemIron", "OffersListGroup/OfferCard0/Offer0EmblemStorm", "OffersListGroup/OfferCard0/Offer0EmblemQuicksilver" },
-    { "OffersListGroup/OfferCard1/Offer1EmblemBlood", "OffersListGroup/OfferCard1/Offer1EmblemIron", "OffersListGroup/OfferCard1/Offer1EmblemStorm", "OffersListGroup/OfferCard1/Offer1EmblemQuicksilver" },
-    { "OffersListGroup/OfferCard2/Offer2EmblemBlood", "OffersListGroup/OfferCard2/Offer2EmblemIron", "OffersListGroup/OfferCard2/Offer2EmblemStorm", "OffersListGroup/OfferCard2/Offer2EmblemQuicksilver" },
+inline constexpr std::array<std::array<const char*, 6>, kOfferCardCount> kOfferEmblemByFamily = {{
+    { "OffersListGroup/OfferCard0/Offer0EmblemBlood", "OffersListGroup/OfferCard0/Offer0EmblemIron", "OffersListGroup/OfferCard0/Offer0EmblemStorm", "OffersListGroup/OfferCard0/Offer0EmblemQuicksilver", "OffersListGroup/OfferCard0/Offer0EmblemCoven", "OffersListGroup/OfferCard0/Offer0EmblemAether" },
+    { "OffersListGroup/OfferCard1/Offer1EmblemBlood", "OffersListGroup/OfferCard1/Offer1EmblemIron", "OffersListGroup/OfferCard1/Offer1EmblemStorm", "OffersListGroup/OfferCard1/Offer1EmblemQuicksilver", "OffersListGroup/OfferCard1/Offer1EmblemCoven", "OffersListGroup/OfferCard1/Offer1EmblemAether" },
+    { "OffersListGroup/OfferCard2/Offer2EmblemBlood", "OffersListGroup/OfferCard2/Offer2EmblemIron", "OffersListGroup/OfferCard2/Offer2EmblemStorm", "OffersListGroup/OfferCard2/Offer2EmblemQuicksilver", "OffersListGroup/OfferCard2/Offer2EmblemCoven", "OffersListGroup/OfferCard2/Offer2EmblemAether" },
 }};
 inline constexpr std::array<const char*, kOfferCardCount> kOfferUses = {
     "OffersListGroup/OfferCard0/OfferUses0",
@@ -295,18 +303,22 @@ inline constexpr const char* kForgeTokenSlotBtn     = "ForgeTokenSlotBtn";
 struct Rgba8 { std::uint8_t r, g, b, a; };
 struct RectI { std::int32_t x, y, width, height; };
 
-inline constexpr std::array<Rgba8, 4> kFissurePrimaryColor = {{
+inline constexpr std::array<Rgba8, 6> kFissurePrimaryColor = {{
     { 200u,  26u,  34u, 255u }, // Blood
     { 232u, 122u,  24u, 255u }, // Iron
     {  56u, 174u, 232u, 255u }, // Storm
     { 232u, 196u,  90u, 255u }, // Quicksilver
+    {  46u, 200u, 104u, 255u }, // Coven
+    { 184u,  76u, 232u, 255u }, // Aether
 }};
 
-inline constexpr std::array<Rgba8, 4> kFissureSecondaryColor = {{
+inline constexpr std::array<Rgba8, 6> kFissureSecondaryColor = {{
     {  78u,  12u,  16u, 255u }, // Blood
     {  94u, 104u, 114u, 255u }, // Iron
     {  43u,  63u, 120u, 255u }, // Storm
     { 200u, 216u, 230u, 255u }, // Quicksilver
+    {  27u,  74u,  46u, 255u }, // Coven
+    {  74u,  30u, 104u, 255u }, // Aether
 }};
 
 inline constexpr RectI kSurgeHudNormalRect      = { -260, 76, 520, 74 };

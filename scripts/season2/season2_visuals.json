@@ -74,6 +74,8 @@
       "iron": "2ci",
       "storm": "2cs",
       "quicksilver": "2cq",
+      "coven": "2cc",
+      "aether": "2ca",
       "volatile_core": "2vc",
       "focused_core": "2fc"
     },
@@ -209,7 +211,7 @@
       "display_name": "Storm",
       "loc_key": "@s2_fissure_storm",
       "rarity_tier": "normal",
-      "favoured_summary": "Cold, Lightning, Fire, Poison, Elemental Absorb, -Enemy Res, Ele Skill Dmg",
+      "favoured_summary": "Cold, Lightning, Fire, Poison Resists, Max Res, Absorb, Flat Ele Dmg",
       "palette": {
         "primary_hex": "#38AEE8",
         "primary_rgba": [56, 174, 232, 255],
@@ -310,6 +312,100 @@
         "requires_affix_picker": false,
         "requires_two_slot_graft_preview": true,
         "summary": "Move 1 chosen valid property from a Unique onto a Rare (Unique destroyed; limit 1 Graft per Rare)"
+      }
+    },
+    {
+      "id": 4,
+      "key": "coven",
+      "display_name": "Coven",
+      "loc_key": "@s2_fissure_coven",
+      "rarity_tier": "uncommon",
+      "favoured_summary": "Summon Skills, Auras, Reanimate, Extra Minions & Traps",
+      "palette": {
+        "primary_hex": "#2EC868",
+        "primary_rgba": [46, 200, 104, 255],
+        "secondary_hex": "#1B4A2E",
+        "secondary_rgba": [27, 74, 46, 255],
+        "glow_rgb_float": [0.18, 0.86, 0.42],
+        "plume_rgb_float": [0.16, 0.80, 0.38],
+        "ramp_stops_rgb": [[0.03, 0.14, 0.06], [0.14, 0.72, 0.34], [0.68, 0.98, 0.76]],
+        "beacon_light": { "color": [0.20, 0.86, 0.44], "power": 8400.0, "radius": 17.5 },
+        "ground_light": { "color": [0.14, 0.74, 0.36], "power": 5400.0, "radius": 12.5 },
+        "rim_spotlight": { "color": [0.30, 0.92, 0.52], "power": 4400.0, "angle": 62.0, "distance": 28.0 },
+        "tooltip_escape": "\\xEE\\x81\\xBE2",
+        "ground_border_rgba": [46, 200, 104, 235],
+        "ground_bg_rgba": [9, 24, 15, 225]
+      },
+      "emblem": {
+        "shape": "coven_runic_skull",
+        "ui_png": "data/hd/global/ui/season2/emblem_coven.png",
+        "automap_png": "data/hd/global/ui/season2/automap_fissure_coven.png"
+      },
+      "world_object": {
+        "objects_txt_name": "S2FissureCoven",
+        "hd_object_key": "hellrift_fissure_coven",
+        "hd_json_path": "data/hd/objects/season2/hellrift_fissure_coven.json",
+        "state_machine_path": "data/hd/objects/season2/hellrift_fissure_coven_state_machine.json",
+        "crack_object_id": 601,
+        "crack_object_key": "hellrift_crack_coven",
+        "crack_json_path": "data/hd/objects/season2/hellrift_crack_coven.json",
+        "crack_state_machine_path": "data/hd/objects/season2/hellrift_crack_coven_state_machine.json",
+        "centerpiece_name": "Verdant Coven Altar",
+        "stock_object_json": "hd/objects/env_manmade/diablo_seal_1.json",
+        "centerpiece_scale": 1.10,
+        "legacy_sd_token_source": "diablo_seal_1",
+        "overlay_glow_flag": 1,
+        "selectable_by_mode": [1, 0, 1],
+        "vfx_particles_dir": "data/hd/vfx/particles/season2",
+        "vfx_textures_dir": "data/hd/vfx/textures/season2",
+        "active_audio_id": "object_diabloseal_active_hd"
+      }
+    },
+    {
+      "id": 5,
+      "key": "aether",
+      "display_name": "Aether",
+      "loc_key": "@s2_fissure_aether",
+      "rarity_tier": "rarer",
+      "favoured_summary": "Elemental & Magic Skill Damage %, -Enemy Elemental & Magic Resistance",
+      "palette": {
+        "primary_hex": "#B84CE8",
+        "primary_rgba": [184, 76, 232, 255],
+        "secondary_hex": "#4A1E68",
+        "secondary_rgba": [74, 30, 104, 255],
+        "glow_rgb_float": [0.76, 0.26, 0.96],
+        "plume_rgb_float": [0.70, 0.22, 0.92],
+        "ramp_stops_rgb": [[0.14, 0.03, 0.24], [0.66, 0.20, 0.88], [0.94, 0.72, 1.0]],
+        "beacon_light": { "color": [0.78, 0.30, 0.98], "power": 9200.0, "radius": 18.5 },
+        "ground_light": { "color": [0.68, 0.22, 0.92], "power": 5800.0, "radius": 13.0 },
+        "rim_spotlight": { "color": [0.86, 0.42, 1.0], "power": 4600.0, "angle": 64.0, "distance": 28.0 },
+        "tooltip_escape": "\\xEE\\x81\\xBE;",
+        "ground_border_rgba": [184, 76, 232, 245],
+        "ground_bg_rgba": [22, 10, 30, 230]
+      },
+      "emblem": {
+        "shape": "aether_arcane_star",
+        "ui_png": "data/hd/global/ui/season2/emblem_aether.png",
+        "automap_png": "data/hd/global/ui/season2/automap_fissure_aether.png"
+      },
+      "world_object": {
+        "objects_txt_name": "S2FissureAether",
+        "hd_object_key": "hellrift_fissure_aether",
+        "hd_json_path": "data/hd/objects/season2/hellrift_fissure_aether.json",
+        "state_machine_path": "data/hd/objects/season2/hellrift_fissure_aether_state_machine.json",
+        "crack_object_id": 602,
+        "crack_object_key": "hellrift_crack_aether",
+        "crack_json_path": "data/hd/objects/season2/hellrift_crack_aether.json",
+        "crack_state_machine_path": "data/hd/objects/season2/hellrift_crack_aether_state_machine.json",
+        "centerpiece_name": "Aether Prism Monolith",
+        "stock_object_json": "hd/objects/env_pillars/obelisk_1.json",
+        "centerpiece_scale": 1.15,
+        "legacy_sd_token_source": "obelisk_1",
+        "overlay_glow_flag": 1,
+        "selectable_by_mode": [1, 0, 1],
+        "vfx_particles_dir": "data/hd/vfx/particles/season2",
+        "vfx_textures_dir": "data/hd/vfx/textures/season2",
+        "active_audio_id": "object_diabloseal_active_hd"
       }
     }
   ],
@@ -539,6 +635,8 @@
       { "code": "2ci", "asset": "s2_craft_iron", "hd_class": "misc", "category": "itemized_craft", "family": "iron", "grid": [1, 1], "shape": "orb_vessel", "ground_clone": "data/hd/items/misc/powerorbs/orbofassemblage.json" },
       { "code": "2cs", "asset": "s2_craft_storm", "hd_class": "misc", "category": "itemized_craft", "family": "storm", "grid": [1, 1], "shape": "orb_vessel", "ground_clone": "data/hd/items/misc/powerorbs/orbofinfusion.json" },
       { "code": "2cq", "asset": "s2_craft_quicksilver", "hd_class": "misc", "category": "itemized_craft", "family": "quicksilver", "grid": [1, 1], "shape": "orb_vessel", "ground_clone": "data/hd/items/misc/powerorbs/orbofrenewal.json" },
+      { "code": "2cc", "asset": "s2_craft_coven", "hd_class": "misc", "category": "itemized_craft", "family": "coven", "grid": [1, 1], "shape": "orb_vessel", "ground_clone": "data/hd/items/misc/powerorbs/orbofinfusion.json" },
+      { "code": "2ca", "asset": "s2_craft_aether", "hd_class": "misc", "category": "itemized_craft", "family": "aether", "grid": [1, 1], "shape": "orb_vessel", "ground_clone": "data/hd/items/misc/powerorbs/orbofrenewal.json" },
       { "code": "2vc", "asset": "s2_volatile_core", "hd_class": "misc", "category": "volatile_core", "family": "blood", "grid": [1, 1], "shape": "volatile_core", "ground_clone": "data/hd/items/misc/powerorbs/orbofcorruption.json" },
       { "code": "2fc", "asset": "s2_focused_soulstone", "hd_class": "misc", "category": "focused_core", "family": "storm", "grid": [1, 1], "shape": "focused_core", "ground_clone": "data/hd/items/misc/powerorbs/orbofinfusion.json" },
 

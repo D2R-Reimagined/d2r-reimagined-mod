@@ -44,6 +44,16 @@ _MATERIALS: Dict[str, dict] = {
         "glow": (255, 230, 140), "spec": 1.10, "shine": 34.0, "grain": 0.05, "grain_px": 12.0,
         "bevel": 6.0, "engrave": 0.50, "seed": 53,
     },
+    "coven": {
+        "albedo": (54, 88, 66), "albedo2": (24, 42, 30), "rim": (96, 112, 92),
+        "glow": (90, 255, 146), "spec": 0.42, "shine": 16.0, "grain": 0.28, "grain_px": 5.5,
+        "bevel": 4.8, "engrave": 0.68, "seed": 67,
+    },
+    "aether": {
+        "albedo": (110, 62, 144), "albedo2": (48, 22, 70), "rim": (208, 152, 244),
+        "glow": (236, 142, 255), "spec": 0.95, "shine": 30.0, "grain": 0.12, "grain_px": 7.0,
+        "bevel": 5.5, "engrave": 0.60, "seed": 83,
+    },
 }
 
 
@@ -71,6 +81,18 @@ def _outline(family: str, cx: float, cy: float, r: float) -> List[Tuple[float, f
             a = math.tau * i / n + rng.uniform(-0.10, 0.10)
             k = rng.uniform(0.86, 1.08)
             pts.append((cx + r * 0.96 * k * math.cos(a), cy + r * 1.04 * k * math.sin(a)))
+    elif family == "coven":
+        # Carved bone-and-jade talisman: tall notched hexagon.
+        for i in range(6):
+            a = math.tau * i / 6.0 - math.pi / 2.0
+            k = 1.06 if (i % 3 == 0) else 0.96
+            pts.append((cx + r * k * math.cos(a), cy + r * 1.04 * k * math.sin(a)))
+    elif family == "aether":
+        # Faceted arcane prism: 8-point bevelled star-diamond.
+        for i in range(8):
+            a = math.tau * i / 8.0 - math.pi / 2.0
+            k = 1.08 if (i % 2 == 0) else 0.92
+            pts.append((cx + r * k * math.cos(a), cy + r * k * math.sin(a)))
     else:
         # Struck coin: a true circle.
         for i in range(180):

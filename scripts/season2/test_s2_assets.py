@@ -293,9 +293,9 @@ class Season2AssetsTests(unittest.TestCase):
                     f"Distortion map must not be recolored in {path.name}",
                 )
 
-        self.assertEqual(sprite_count, 128)  # 100 item sprites + 4 socket-craft card icons + 24 bespoke gothic UI frame/slot/card/button sprites
-        self.assertEqual(png_count, 15)      # 8 legacy 32x32 emblems/automap + 1 compass bezel (128x128) + 5 compass crests + 1 town forge automap emblem (64x64)
-        self.assertEqual(particle_count, 18) # Lean Mode-0-always-on + Mode-1-escalating set across 4 affinities
+        self.assertEqual(sprite_count, 136)  # 108 item sprites (27 items x 4) + 4 socket-craft card icons + 24 bespoke gothic UI frame/slot/card/button sprites
+        self.assertEqual(png_count, 21)      # 12 legacy 32x32 emblems/automap + 1 compass bezel (128x128) + 7 compass crests + 1 town forge automap emblem (64x64)
+        self.assertEqual(particle_count, 27) # Lean Mode-0-always-on + Mode-1-escalating set across 6 affinities
 
         # Verify all 6 forged-brass compass VFS paths are exported in s2_visual_contract.gen.h
         header_text = self.generated[builder.SCRIPT_DIR / "s2_visual_contract.gen.h"].decode("utf-8")
@@ -305,6 +305,8 @@ class Season2AssetsTests(unittest.TestCase):
             "data/hd/global/ui/season2/ui/compass_crest_iron.png",
             "data/hd/global/ui/season2/ui/compass_crest_storm.png",
             "data/hd/global/ui/season2/ui/compass_crest_quicksilver.png",
+            "data/hd/global/ui/season2/ui/compass_crest_coven.png",
+            "data/hd/global/ui/season2/ui/compass_crest_aether.png",
             "data/hd/global/ui/season2/ui/compass_crest_ready.png",
             "data/hd/global/ui/season2/ui/automap_town_forge.png",
         ):
@@ -422,7 +424,7 @@ class Season2AssetsTests(unittest.TestCase):
             if not any((v or "").strip() == "Expansion" for v in r["fields"].values())
         ]
         self.assertEqual(len(hd_obj), len(native_rows))
-        tail_keys = list(hd_obj.keys())[-9:]
+        tail_keys = list(hd_obj.keys())[-13:]
         self.assertEqual(
             tail_keys,
             [
@@ -435,6 +437,10 @@ class Season2AssetsTests(unittest.TestCase):
                 "hellrift_crack_iron",
                 "hellrift_crack_storm",
                 "hellrift_crack_quicksilver",
+                "hellrift_fissure_coven",
+                "hellrift_fissure_aether",
+                "hellrift_crack_coven",
+                "hellrift_crack_aether",
             ],
         )
         for k in tail_keys:

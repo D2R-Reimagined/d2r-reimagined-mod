@@ -311,12 +311,14 @@ def _forge_grid_holder(holder_name: str, grid_name: str, x: int, y: int, *, visi
 
 
 def _affinity_emblem_widgets(prefix: str, rect: dict, *, suffix: str = "") -> List[dict]:
-    """Emit 4 stacked affinity emblem ImageWidgets (Blood visible by default; toggled by client_ui)."""
+    """Emit 6 stacked affinity emblem ImageWidgets (Blood visible by default; toggled by client_ui)."""
     specs = (
         ("Blood", "season2/items/s2_craft_blood", True),
         ("Iron", "season2/items/s2_craft_iron", False),
         ("Storm", "season2/items/s2_craft_storm", False),
         ("Quicksilver", "season2/items/s2_craft_quicksilver", False),
+        ("Coven", "season2/items/s2_craft_coven", False),
+        ("Aether", "season2/items/s2_craft_aether", False),
     )
     out = []
     for fam_name, sprite_path, default_vis in specs:
@@ -1702,6 +1704,54 @@ def build_world_objects_and_vfx(manifest: dict, base_files: Path) -> Dict[Path, 
                 ("entity_vfx_3", p_brazier, (0.0, 2.40, 0.0), {"x": 1.05, "y": 1.05, "z": 1.05}),
                 ("entity_vfx_4", p_orb,     (0.0, 3.60, 0.0), {"x": 0.78, "y": 0.78, "z": 0.78}),
             ]
+        elif key == "coven":
+            p_brazier = _recolor_particle_template(
+                base_files,
+                "hd/vfx/particles/objects/braziers/hell_brazier_1/vfx_hellbrazier1_neutral.particles",
+                ("t_fx_flame_gradient_02.texture", "t_fx_flame_gradient_04.texture"),
+                stops, vfx_p_dir, vfx_t_dir, "coven_brazier", outputs,
+            )
+            p_seal = _recolor_particle_template(
+                base_files,
+                "hd/vfx/particles/objects/env_manmade/diablo_seal_1/vfx_diabloe_seal_1.particles",
+                ("t_fx_dportalcolor_grad.texture", "t_fx_feral_rage_gradient.texture", "t_fx_flame_gradient_04.texture"),
+                stops, vfx_p_dir, vfx_t_dir, "coven_seal", outputs,
+            )
+            crack_ember_particle = p_brazier
+            crack_ember_scale = flame_crack_scale
+            beacon_power_scale = 0.75
+            centerpiece_vfx = [
+                ("entity_vfx",   p_sigil,   None, None),
+                ("entity_vfx_2", p_brazier, (0.0, 0.35, 0.0), {"x": 0.90, "y": 0.95, "z": 0.90}),
+                ("entity_vfx_3", p_caldera, (0.0, 0.10, 0.0), {"x": 1.00, "y": 1.00, "z": 1.00}),
+                ("entity_vfx_4", p_seal,    (0.0, 0.10, 0.0), {"x": 1.00, "y": 1.00, "z": 1.00}),
+            ]
+        elif key == "aether":
+            p_spire = _recolor_particle_template(
+                base_files,
+                "hd/vfx/particles/character/enemy/lightningspire/fx_lightningspire_ambient_ball.particles",
+                ("t_fx_portal_gradient_03.texture", "t_fx_purpleblue_gradient_02_desaturated_2.texture"),
+                stops, vfx_p_dir, vfx_t_dir, "aether_spire", outputs,
+            )
+            p_orb = _recolor_particle_template(
+                base_files,
+                "hd/vfx/particles/character/enemy/compellingorb/fx_compellingorb_idle.particles",
+                ("t_fx_redorange_gradient3.texture", "t_fx_redorange_gradient4.texture", "t_fx_redshout.texture"),
+                stops, vfx_p_dir, vfx_t_dir, "aether_orb", outputs,
+            )
+            p_core = _recolor_particle_template(
+                base_files,
+                "hd/vfx/particles/character/enemy/ancientbarb1/vfx_ancientbarb_ancientcore.particles",
+                ("t_fx_goldcommand.texture",),
+                stops, vfx_p_dir, vfx_t_dir, "aether_core", outputs,
+            )
+            crack_ember_particle = p_core
+            centerpiece_vfx = [
+                ("entity_vfx",   p_sigil, None, None),
+                ("entity_vfx_2", p_spire, (0.0, 2.50, 0.0), {"x": 1.15, "y": 1.15, "z": 1.15}),
+                ("entity_vfx_3", p_core,  (0.0, 1.50, 0.0), {"x": 1.15, "y": 1.15, "z": 1.15}),
+                ("entity_vfx_4", p_orb,   (0.0, 3.30, 0.0), {"x": 0.80, "y": 0.80, "z": 0.80}),
+            ]
 
         # 2) Build lean vanilla-compliant Hellrift Centerpiece UnitDefinition (<= 4 VFX, 1 PointLight, 0 SpotLight!)
         stock_unit = _load_stock_json(base_files, wo["stock_object_json"])
@@ -1891,6 +1941,21 @@ def _draw_emblem_glyph(draw: ImageDraw.ImageDraw, shape: str, cx: float, cy: flo
     elif shape == "tri_bolt_diamond_prism":
         pts = [(cx + r * 0.18, cy - r), (cx - r * 0.55, cy + r * 0.05), (cx + r * 0.05, cy + r * 0.05), (cx - r * 0.18, cy + r), (cx + r * 0.58, cy - r * 0.08), (cx - r * 0.02, cy - r * 0.08)]
         draw.polygon(pts, fill=fg, outline=hi)
+    elif shape == "coven_runic_skull":
+        # Stylized summoning triad / horned ritual crown
+        draw.ellipse((cx - r * 0.56, cy - r * 0.52, cx + r * 0.56, cy + r * 0.44), fill=fg, outline=hi)
+        draw.polygon([(cx - r * 0.34, cy + r * 0.25), (cx + r * 0.34, cy + r * 0.25), (cx + r * 0.24, cy + r * 0.92), (cx - r * 0.24, cy + r * 0.92)], fill=fg, outline=hi)
+        draw.polygon([(cx - r * 0.48, cy - r * 0.35), (cx - r * 0.92, cy - r * 0.96), (cx - r * 0.18, cy - r * 0.52)], fill=hi)
+        draw.polygon([(cx + r * 0.48, cy - r * 0.35), (cx + r * 0.92, cy - r * 0.96), (cx + r * 0.18, cy - r * 0.52)], fill=hi)
+    elif shape == "aether_arcane_star":
+        # 4-point arcane resonance star + inner diamond
+        pts = []
+        for idx in range(8):
+            ang = math.radians(idx * 45.0 - 90.0)
+            rr = r * (1.0 if idx % 2 == 0 else 0.34)
+            pts.append((cx + math.cos(ang) * rr, cy + math.sin(ang) * rr))
+        draw.polygon(pts, fill=fg, outline=hi)
+        draw.polygon([(cx, cy - r * 0.42), (cx + r * 0.42, cy), (cx, cy + r * 0.42), (cx - r * 0.42, cy)], fill=hi)
     else:  # mercury_winged_orb
         draw.ellipse((cx - r * 0.48, cy - r * 0.48, cx + r * 0.48, cy + r * 0.48), fill=fg, outline=hi)
         draw.polygon([(cx - r * 0.98, cy - r * 0.35), (cx - r * 0.45, cy - r * 0.05), (cx - r * 0.85, cy + r * 0.30)], fill=hi)
@@ -2377,6 +2442,34 @@ def _render_compass_crest_png(kind: str) -> Image.Image:
         for dx, dy in ((0, -44), (0, 44)):
             dr.polygon([(cx + dx, cy + dy - 6), (cx + dx + 5, cy + dy), (cx + dx, cy + dy + 6), (cx + dx - 5, cy + dy)], fill=(242, 210, 122, 255), outline=(92, 76, 40, 255))
 
+    elif kind == "coven":
+        _add_radial_glow(img, cx, cy, 52.0, (46, 200, 104), 125)
+        dr = ImageDraw.Draw(img)
+        # Emerald ritual hex bezel + horned necromantic skull silhouette
+        hex_pts = [(cx + math.cos(math.radians(i * 60 - 90)) * 44, cy + math.sin(math.radians(i * 60 - 90)) * 46) for i in range(6)]
+        dr.polygon(hex_pts, fill=(24, 58, 36, 255), outline=(96, 240, 146, 255))
+        dr.ellipse((cx - 24, cy - 22, cx + 24, cy + 18), fill=(46, 200, 104, 255), outline=(18, 44, 28, 255), width=3)
+        dr.polygon([(cx - 14, cy + 10), (cx + 14, cy + 10), (cx + 10, cy + 34), (cx - 10, cy + 34)], fill=(46, 200, 104, 255), outline=(18, 44, 28, 255))
+        dr.polygon([(cx - 20, cy - 14), (cx - 42, cy - 42), (cx - 8, cy - 22)], fill=(142, 255, 182, 255), outline=(18, 44, 28, 255))
+        dr.polygon([(cx + 20, cy - 14), (cx + 42, cy - 42), (cx + 8, cy - 22)], fill=(142, 255, 182, 255), outline=(18, 44, 28, 255))
+        dr.ellipse((cx - 12, cy - 6, cx - 4, cy + 2), fill=(12, 24, 16, 255))
+        dr.ellipse((cx + 4, cy - 6, cx + 12, cy + 2), fill=(12, 24, 16, 255))
+
+    elif kind == "aether":
+        _add_radial_glow(img, cx, cy, 52.0, (184, 76, 232), 130)
+        dr = ImageDraw.Draw(img)
+        # Violet arcane resonance 4-point star + crystalline diamond core
+        dr.ellipse((cx - 38, cy - 38, cx + 38, cy + 38), outline=(92, 38, 128, 255), width=5)
+        dr.ellipse((cx - 36, cy - 36, cx + 36, cy + 36), outline=(214, 136, 252, 255), width=2)
+        star = []
+        for idx in range(8):
+            ang = math.radians(idx * 45.0 - 90.0)
+            rr = 48.0 if (idx % 2 == 0) else 18.0
+            star.append((cx + math.cos(ang) * rr, cy + math.sin(ang) * rr))
+        dr.polygon(star, fill=(184, 76, 232, 255), outline=(56, 18, 86, 255))
+        dr.polygon([(cx, cy - 22), (cx + 22, cy), (cx, cy + 22), (cx - 22, cy)], fill=(242, 196, 255, 255), outline=(112, 42, 162, 255))
+        dr.polygon([(cx, cy - 10), (cx + 10, cy), (cx, cy + 10), (cx - 10, cy)], fill=(255, 248, 255, 255))
+
     else:  # "ready" — radiant emerald-and-gold Rift Altar 8-point star/diamond crest
         _add_radial_glow(img, cx, cy, 54.0, (74, 230, 136), 130)
         dr = ImageDraw.Draw(img)
@@ -2452,7 +2545,7 @@ def build_compass_textures() -> Dict[Path, bytes]:
     outputs: Dict[Path, bytes] = {}
     ui_dir = MOD_ROOT / "data/hd/global/ui/season2/ui"
     outputs[ui_dir / "compass_bezel.png"] = encode_png_deterministic(_render_compass_bezel_png())
-    for kind in ("blood", "iron", "storm", "quicksilver", "ready"):
+    for kind in ("blood", "iron", "storm", "quicksilver", "coven", "aether", "ready"):
         outputs[ui_dir / f"compass_crest_{kind}.png"] = encode_png_deterministic(_render_compass_crest_png(kind))
     outputs[ui_dir / "automap_town_forge.png"] = encode_png_deterministic(_render_town_forge_automap_png())
     return outputs
@@ -2641,13 +2734,18 @@ def build_shared_hd_indexes(manifest: dict) -> Dict[Path, bytes]:
     """Idempotently wire Season 2 entries into data/hd/objects/objects.json, items.json, and uniques.json."""
     outputs: Dict[Path, bytes] = {}
 
-    # 1) data/hd/objects/objects.json (strict 1:1 row order with objects.txt tail rows 590..598)
+    # 1) data/hd/objects/objects.json (strict 1:1 row order with objects.txt tail rows 590..602:
+    #    590..593 original fissures, 594 town forge, 595..598 original cracks, 599..600 new fissures, 601..602 new cracks)
     obj_path = MOD_ROOT / "data/hd/objects/objects.json"
     obj_data = json.loads(obj_path.read_text(encoding="utf-8-sig"))
+    orig_fams = manifest["fissure_families"][:4]
+    extra_fams = manifest["fissure_families"][4:]
     s2_obj_keys = [
-        *[f["world_object"]["hd_object_key"] for f in manifest["fissure_families"]],
+        *[f["world_object"]["hd_object_key"] for f in orig_fams],
         manifest["town_horadric_forge"]["hd_object_key"],
-        *[f["world_object"]["crack_object_key"] for f in manifest["fissure_families"]],
+        *[f["world_object"]["crack_object_key"] for f in orig_fams],
+        *[f["world_object"]["hd_object_key"] for f in extra_fams],
+        *[f["world_object"]["crack_object_key"] for f in extra_fams],
     ]
     for k in s2_obj_keys:
         obj_data.pop(k, None)
@@ -2701,7 +2799,7 @@ def build_cpp_contract_header(manifest: dict) -> bytes:
         return f"{{ {arr[0]:3d}u, {arr[1]:3d}u, {arr[2]:3d}u, {arr[3]:3d}u }}"
 
     arena_lines = []
-    fam_enum_map = {"blood": "Blood", "iron": "Iron", "storm": "Storm", "quicksilver": "Quicksilver"}
+    fam_enum_map = {"blood": "Blood", "iron": "Iron", "storm": "Storm", "quicksilver": "Quicksilver", "coven": "Coven", "aether": "Aether"}
     for a in arenas:
         anchors = a["fissure_anchors_subtile"]
         padded = [(x["x"], x["y"]) for x in anchors] + [(0, 0)] * (4 - len(anchors))
@@ -2732,11 +2830,8 @@ def build_cpp_contract_header(manifest: dict) -> bytes:
         f'inline constexpr const char* kCraftingTableLayoutCtrl  = "{manifest["crafting_table_ui"]["controller_layout"]["vfs_path"]}";',
         f'inline constexpr const char* kSurgeHudOverlayId        = "{hud["overlay_id"]}";',
         'inline constexpr const char* kCompassBezelVfsPath      = "data/hd/global/ui/season2/ui/compass_bezel.png";',
-        'inline constexpr std::array<const char*, 4> kCompassCrestVfsPaths = {',
-        '    "data/hd/global/ui/season2/ui/compass_crest_blood.png",',
-        '    "data/hd/global/ui/season2/ui/compass_crest_iron.png",',
-        '    "data/hd/global/ui/season2/ui/compass_crest_storm.png",',
-        '    "data/hd/global/ui/season2/ui/compass_crest_quicksilver.png",',
+        f'inline constexpr std::array<const char*, {len(fams)}> kCompassCrestVfsPaths = {{',
+        *[f'    "data/hd/global/ui/season2/ui/compass_crest_{f["key"]}.png",' for f in fams],
         '};',
         'inline constexpr const char* kCompassReadyCrestVfsPath = "data/hd/global/ui/season2/ui/compass_crest_ready.png";',
         'inline constexpr const char* kAutomapTownForgeVfsPath  = "data/hd/global/ui/season2/ui/automap_town_forge.png";',
@@ -2753,7 +2848,9 @@ def build_cpp_contract_header(manifest: dict) -> bytes:
         "    Iron        = 1u,",
         "    Storm       = 2u,",
         "    Quicksilver = 3u,",
-        "    Count       = 4u,",
+        "    Coven       = 4u,",
+        "    Aether      = 5u,",
+        "    Count       = 6u,",
         "};",
         "",
         "enum class FissureObjectMode : std::uint8_t {",
@@ -2788,11 +2885,8 @@ def build_cpp_contract_header(manifest: dict) -> bytes:
         "inline constexpr std::uint32_t kHoldFlagUpgradeTierSeal = 1u << 2;",
         "",
         "// Base misc item FourCC codes (D6)",
-        "inline constexpr std::array<std::string_view, 4> kItemizedCraftCodes = {",
-        f'    "{rules["itemized_craft_base_codes"]["blood"]}",',
-        f'    "{rules["itemized_craft_base_codes"]["iron"]}",',
-        f'    "{rules["itemized_craft_base_codes"]["storm"]}",',
-        f'    "{rules["itemized_craft_base_codes"]["quicksilver"]}",',
+        f"inline constexpr std::array<std::string_view, {len(fams)}> kItemizedCraftCodes = {{",
+        *[f'    "{rules["itemized_craft_base_codes"][f["key"]]}",' for f in fams],
         "};",
         f'inline constexpr std::string_view kVolatileCoreCode = "{rules["itemized_craft_base_codes"]["volatile_core"]}";',
         f'inline constexpr std::string_view kFocusedCoreCode  = "{rules["itemized_craft_base_codes"]["focused_core"]}";',
@@ -2897,14 +2991,14 @@ def build_cpp_contract_header(manifest: dict) -> bytes:
         "    return CraftUiCommand::None;",
         "}",
         "",
-        "inline constexpr std::array<std::uint16_t, 4> kCrackObjectIds = {",
+        f"inline constexpr std::array<std::uint16_t, {len(fams)}> kCrackObjectIds = {{",
         *[f"    {f['world_object']['crack_object_id']}u, // {f['world_object']['crack_object_key']}" for f in fams],
         "};",
         "",
         "namespace widgets {",
         'inline constexpr const char* kHeaderEmblem          = "HeaderEmblem";',
-        "inline constexpr std::array<const char*, 4> kHeaderEmblemByFamily = {",
-        '    "HeaderEmblemBlood", "HeaderEmblemIron", "HeaderEmblemStorm", "HeaderEmblemQuicksilver",',
+        f"inline constexpr std::array<const char*, {len(fams)}> kHeaderEmblemByFamily = {{",
+        "    " + ", ".join(f'"HeaderEmblem{fam_enum_map[f["key"]]}"' for f in fams) + ",",
         "};",
         'inline constexpr const char* kHeaderTitle           = "HeaderTitle";',
         'inline constexpr const char* kFavouredPill          = "FavouredPill";',
@@ -2944,10 +3038,11 @@ def build_cpp_contract_header(manifest: dict) -> bytes:
         '    "OffersListGroup/OfferCard1/OfferIcon1",',
         '    "OffersListGroup/OfferCard2/OfferIcon2",',
         "};",
-        "inline constexpr std::array<std::array<const char*, 4>, kOfferCardCount> kOfferEmblemByFamily = {{",
-        '    { "OffersListGroup/OfferCard0/Offer0EmblemBlood", "OffersListGroup/OfferCard0/Offer0EmblemIron", "OffersListGroup/OfferCard0/Offer0EmblemStorm", "OffersListGroup/OfferCard0/Offer0EmblemQuicksilver" },',
-        '    { "OffersListGroup/OfferCard1/Offer1EmblemBlood", "OffersListGroup/OfferCard1/Offer1EmblemIron", "OffersListGroup/OfferCard1/Offer1EmblemStorm", "OffersListGroup/OfferCard1/Offer1EmblemQuicksilver" },',
-        '    { "OffersListGroup/OfferCard2/Offer2EmblemBlood", "OffersListGroup/OfferCard2/Offer2EmblemIron", "OffersListGroup/OfferCard2/Offer2EmblemStorm", "OffersListGroup/OfferCard2/Offer2EmblemQuicksilver" },',
+        f"inline constexpr std::array<std::array<const char*, {len(fams)}>, kOfferCardCount> kOfferEmblemByFamily = {{{{",
+        *[
+            "    { " + ", ".join(f'"OffersListGroup/OfferCard{i}/Offer{i}Emblem{fam_enum_map[f["key"]]}"' for f in fams) + " },"
+            for i in range(3)
+        ],
         "}};",
         "inline constexpr std::array<const char*, kOfferCardCount> kOfferUses = {",
         '    "OffersListGroup/OfferCard0/OfferUses0",',
@@ -3010,11 +3105,11 @@ def build_cpp_contract_header(manifest: dict) -> bytes:
         "struct Rgba8 { std::uint8_t r, g, b, a; };",
         "struct RectI { std::int32_t x, y, width, height; };",
         "",
-        "inline constexpr std::array<Rgba8, 4> kFissurePrimaryColor = {{",
+        f"inline constexpr std::array<Rgba8, {len(fams)}> kFissurePrimaryColor = {{{{",
         *[f"    {rgba_lit(f['palette']['primary_rgba'])}, // {f['display_name']}" for f in fams],
         "}};",
         "",
-        "inline constexpr std::array<Rgba8, 4> kFissureSecondaryColor = {{",
+        f"inline constexpr std::array<Rgba8, {len(fams)}> kFissureSecondaryColor = {{{{",
         *[f"    {rgba_lit(f['palette']['secondary_rgba'])}, // {f['display_name']}" for f in fams],
         "}};",
         "",
