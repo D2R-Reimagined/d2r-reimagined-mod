@@ -5,7 +5,7 @@ During a tooltip's next-level calculation, ``lvl`` is advanced but ``blvl`` is
 not. A main description formula that reads its own hard-point level must add
 one only while that preview is active. This audit catches unguarded bare
 ``blvl`` references, explicit ``skill('<self>'.blvl)`` references, and
-tooltip ``pstN`` aliases backed by a hard-point-dependent ``passivecalcN``.
+tooltip stat aliases backed by hard-point-dependent passive or aura calcs.
 """
 
 from __future__ import annotations
@@ -20,7 +20,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SKILLS_PATH = ROOT / "source" / "tables" / "skills.json"
 SKILLDESC_PATH = ROOT / "source" / "tables" / "skilldesc.json"
 BARE_BLVL = re.compile(r"(?<![.A-Za-z0-9_])blvl\b")
-PASSIVE_STAT = re.compile(r"\bpst([1-9])\b")
+STAT_ALIAS = re.compile(r"\b(pst|ast)([1-9])\b")
 
 
 def records(path: Path) -> list[dict]:
@@ -51,20 +51,21 @@ def main() -> int:
             if uses_hard_points and preview_guard not in formula:
                 findings.append((skill, field, formula, "direct hard-point reference"))
 
-            for match in PASSIVE_STAT.finditer(formula):
-                passive_field = f"passivecalc{match.group(1)}"
-                passive_formula = fields.get(passive_field, "")
-                passive_uses_hard_points = (
-                    isinstance(passive_formula, str)
-                    and (BARE_BLVL.search(passive_formula) or self_blvl in passive_formula)
+            for match in STAT_ALIAS.finditer(formula):
+                source_prefix = "passivecalc" if match.group(1) == "pst" else "aurastatcalc"
+                source_field = f"{source_prefix}{match.group(2)}"
+                source_formula = fields.get(source_field, "")
+                source_uses_hard_points = (
+                    isinstance(source_formula, str)
+                    and (BARE_BLVL.search(source_formula) or self_blvl in source_formula)
                 )
-                if passive_uses_hard_points:
+                if source_uses_hard_points:
                     findings.append(
                         (
                             skill,
                             field,
                             formula,
-                            f"{match.group(0)} aliases {passive_field}={passive_formula}",
+                            f"{match.group(0)} aliases {source_field}={source_formula}",
                         )
                     )
 
