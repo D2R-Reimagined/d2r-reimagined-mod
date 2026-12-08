@@ -72,12 +72,15 @@ appear as `Current Skill Level: 5 (Base: 3)`.
 
 ## Implemented; live test still needed
 
-### Warlock
+### Assassin
 
 - [ ] Ice Barrage: with Shako equipped, check at base level 3 (total level 5),
   recording current and next values.
 - [ ] Shock Field: with Shako equipped, check at base level 3 (total level 5),
   recording current and next values.
+
+### Amazon
+
 - [ ] Elemental Covenant: with Shako equipped, check at base level 3 (total
   level 5), recording current and next values.
 
@@ -85,6 +88,6 @@ appear as `Current Skill Level: 5 (Base: 3)`.
 
 - [x] Necromancer — Skeleton Mastery: gameplay intentionally uses total skill
   level, so the proposed hard-point-only change was reverted.
-- [x] Warlock — Titans Covenant: the flagged expression algebraically reduces
+- [x] Amazon — Titans Covenant: the flagged expression algebraically reduces
   to total skill level, so no preview correction was required.
 
