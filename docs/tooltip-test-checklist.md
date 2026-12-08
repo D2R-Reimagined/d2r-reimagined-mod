@@ -80,13 +80,9 @@ must not replace names such as Poison Volley or Shock Web in release notes.
   skills showed five spikes current and next, correctly retaining its
   one-spike-per-five-hard-points progression while damage advanced from 1–11
   to 1–13 per second.
-
-## Implemented; live test still needed
-
-### Amazon
-
-- [ ] Elemental Covenant: with Shako equipped, check at base level 3 (total
-  level 5), recording current and next values.
+- [x] Amazon — Elemental Covenant: base level 3 with +2 skills showed -12% to
+  the Amazon's maximum elemental resistances and -10% to enemy elemental
+  resistances current, then -11% enemy resistance next.
 
 ## Reviewed; no live change to verify
 
