@@ -6,6 +6,22 @@ not. A main description formula that reads its own hard-point level must add
 one only while that preview is active. This audit catches unguarded bare
 ``blvl`` references, explicit ``skill('<self>'.blvl)`` references, and
 tooltip stat aliases backed by hard-point-dependent passive or aura calcs.
+
+Run tests: python -m unittest discover -s scripts -p "test_audit_skill_tooltip_hardpoints.py"
+
+When flagged, use the standard expression:
+    blvl+((lvl>skill('Your Skill'.lvl))?1:0)
+Every own-skill hard-point reference must be corrected individually, including
+references reached through pst/ast aliases. Other skills' hard points are
+synergies and are not advanced by this preview. Split hard/bonus divisions
+must preserve integer rounding; do not simplify them using real arithmetic.
+
+New skills assigned to a supported playable class are discovered from the
+tables automatically. This is a conservative pattern check, not a formula
+interpreter or proof of gameplay correctness. Investigate unfamiliar formulas
+before changing them. Extend accepted syntax only with a focused regression
+test demonstrating its safety; do not add skill-name ignore lists. Rendering
+and engine evaluation still require in-game verification.
 """
 
 from __future__ import annotations
@@ -24,20 +40,28 @@ BARE_BLVL = re.compile(r"(?<![.A-Za-z0-9_])blvl\b")
 STAT_ALIAS = re.compile(r"\b(pst|ast)([1-9])\b")
 
 
+def self_reference(skill: str, level: str) -> str:
+    name = re.escape(skill)
+    return rf"skill\(\s*(?:'{name}'|\"{name}\")\s*\.{level}\s*\)"
+
+
 def has_preview_guard(formula: str, skill: str) -> bool:
-    """Accept equivalent preview guards regardless of formula spacing."""
-    return bool(
-        re.search(
-            rf"\blvl\s*>\s*skill\(\s*'{re.escape(skill)}'\s*\.lvl\s*\)",
-            formula,
-        )
+    """Require every hard-point reference to use the standard +1 preview."""
+    hard = rf"(?:{BARE_BLVL.pattern}|{self_reference(skill, 'blvl')})"
+    current = self_reference(skill, 'lvl')
+    corrected = (
+        rf"{hard}\s*\+\s*\(\s*\(\s*lvl\s*>\s*{current}\s*\)"
+        rf"\s*\?\s*1\s*:\s*0\s*\)"
     )
+    remainder = re.sub(corrected, "preview_hard_points", formula)
+    return not uses_hard_points(remainder, skill)
 
 
 def uses_hard_points(formula: object, skill: str) -> bool:
     if not isinstance(formula, str):
         return False
-    return bool(BARE_BLVL.search(formula) or f"skill('{skill}'.blvl)" in formula)
+    return bool(BARE_BLVL.search(formula)
+                or re.search(self_reference(skill, 'blvl'), formula))
 
 
 def alias_source(fields: dict, alias: str) -> tuple[str, str]:
@@ -58,9 +82,8 @@ def unsafe_alias_dependency(fields: dict, skill: str, alias: str,
     if not source_field or not isinstance(source_formula, str):
         return None
     if uses_hard_points(source_formula, skill):
-        if has_preview_guard(source_formula, skill):
-            return None
-        return source_field, source_formula
+        if not has_preview_guard(source_formula, skill):
+            return source_field, source_formula
     for nested in STAT_ALIAS.findall(source_formula):
         nested_alias = "".join(nested)
         result = unsafe_alias_dependency(fields, skill, nested_alias, seen | {alias})
