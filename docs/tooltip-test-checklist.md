@@ -6,6 +6,10 @@ This tracks live in-game testing for the changes on
 `fix/damage-tooltip-mismatches`. A source review or successful build does not
 count as an in-game verification.
 
+For all remaining tests, keep the +2-skills Shako equipped unless an entry
+explicitly says to remove it. A requested base level of 3 should therefore
+appear as `Current Skill Level: 5 (Base: 3)`.
+
 ## Verified in game
 
 - [x] Amazon — Critical Strike: level 4 shows 11% current and 13% next.
@@ -54,30 +58,36 @@ count as an in-game verification.
 
 ### Paladin
 
-- [ ] Resist Fire: check at base level 3, recording current and next values.
-- [ ] Resist Cold: check at base level 3, recording current and next values.
-- [ ] Resist Lightning: check at base level 3, recording current and next
-  values.
-- [ ] Blessed Aim: check at base level 3, recording current and next values.
-- [ ] Conviction: check at base level 3, first without +skills and then with a
-  +skill item, recording current and next values.
+- [ ] Resist Fire: with Shako equipped, check at base level 3 (total level 5),
+  recording current and next values.
+- [ ] Resist Cold: with Shako equipped, check at base level 3 (total level 5),
+  recording current and next values.
+- [ ] Resist Lightning: with Shako equipped, check at base level 3 (total
+  level 5), recording current and next values.
+- [ ] Blessed Aim: with Shako equipped, check at base level 3 (total level 5),
+  recording current and next values.
+- [ ] Conviction: with Shako equipped, check at base level 3 (total level 5),
+  recording current and next values.
 
 ### Druid
 
-- [ ] Spirit of Barbs: check at base level 3, recording current and next values.
-- [ ] Werebear: check at base level 3, first without +skills and then with a
-  +skill item, recording current and next values.
-- [ ] Cyclone Armor: check at base level 3, first without +skills and then with
-  a +skill item, recording current and next values.
-- [ ] Summon Grizzly: check at base level 3, first without +skills and then with
-  a +skill item, recording current and next values.
+- [ ] Spirit of Barbs: with Shako equipped, check at base level 3 (total level
+  5), recording current and next values.
+- [ ] Werebear: with Shako equipped, check at base level 3 (total level 5),
+  recording current and next values.
+- [ ] Cyclone Armor: with Shako equipped, check at base level 3 (total level
+  5), recording current and next values.
+- [ ] Summon Grizzly: with Shako equipped, check at base level 3 (total level
+  5), recording current and next values.
 
 ### Warlock
 
-- [ ] Ice Barrage: check at base level 3, recording current and next values.
-- [ ] Shock Field: check at base level 3, recording current and next values.
-- [ ] Elemental Covenant: check at base level 3, first without +skills and then
-  with a +skill item, recording current and next values.
+- [ ] Ice Barrage: with Shako equipped, check at base level 3 (total level 5),
+  recording current and next values.
+- [ ] Shock Field: with Shako equipped, check at base level 3 (total level 5),
+  recording current and next values.
+- [ ] Elemental Covenant: with Shako equipped, check at base level 3 (total
+  level 5), recording current and next values.
 
 ## Reviewed; no live change to verify
 
