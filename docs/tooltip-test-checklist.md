@@ -35,29 +35,22 @@ count as an in-game verification.
 - [x] Necromancer — Poison Volley (internal name: Poison Explosion): level 14
   showed 14% pierce current and 15% next; at level 15, both current and next
   remained capped at 15%. Level 25 also retained the 15% current-value cap.
+- [x] Sorceress — Warmth: base level 3 with +2 skills showed +3 life after
+  each kill and 75% mana recovery current, then +4 and 90% next.
+- [x] Sorceress — Fire Bolt, Ice Bolt, Ice Blast, Fire Ball and Glacial Spike:
+  at base level 3 with +2 skills, current and next damage previews advanced
+  correctly while their hard-point projectile counts remained at one.
+- [x] Sorceress — Frozen Armor: base level 3 with +2 skills showed 8% physical
+  damage reduction and 27% defense current, then 9% and 30% next.
+- [x] Sorceress — Shiver Armor: base level 3 with +2 skills showed 8% physical
+  damage reduction and 36% defense current, then 9% and 40% next.
+- [x] Sorceress — Chilling Armor: base level 3 with +2 skills showed 8%
+  physical damage reduction and 45% defense current, then 9% and 50% next.
+- [x] Sorceress — Fire, Lightning and Cold Mastery: each at base level 3 with
+  +2 skills showed 22% damage and -3% enemy resistance current, then 28%
+  damage and -4% resistance next.
 
 ## Implemented; live test still needed
-
-### Sorceress
-
-- [ ] Warmth: check at base level 3, recording current and next values.
-- [ ] Fire Bolt: check at base level 3, recording current and next values.
-- [ ] Ice Bolt: check at base level 3, recording current and next values.
-- [ ] Ice Blast: check at base level 3, recording current and next values.
-- [ ] Fire Ball: check at base level 3, recording current and next values.
-- [ ] Glacial Spike: check at base level 3, recording current and next values.
-- [ ] Frozen Armor: check at base level 3, first without +skills and then with
-  a +skill item, recording current and next values.
-- [ ] Shiver Armor: check at base level 3, first without +skills and then with
-  a +skill item, recording current and next values.
-- [ ] Chilling Armor: check at base level 3, first without +skills and then with
-  a +skill item, recording current and next values.
-- [ ] Fire Mastery: check at base level 3, first without +skills and then with
-  a +skill item, recording current and next values.
-- [ ] Lightning Mastery: check at base level 3, first without +skills and then
-  with a +skill item, recording current and next values.
-- [ ] Cold Mastery: check at base level 3, first without +skills and then with
-  a +skill item, recording current and next values.
 
 ### Paladin
 
