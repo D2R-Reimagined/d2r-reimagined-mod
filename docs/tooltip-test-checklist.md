@@ -69,13 +69,14 @@ appear as `Current Skill Level: 5 (Base: 3)`.
 - [x] Druid — Summon Grizzly: base level 3 with +2 skills showed the expected
   total-level summon values, and every current value advanced in the next
   hard-point preview without losing the two bonus levels.
+- [x] Assassin — Ice Barrage: base level 3 with +2 skills showed one projectile
+  current and next, correctly retaining its one-projectile-per-six-hard-points
+  progression while damage advanced from 12–16 to 14–19.
 
 ## Implemented; live test still needed
 
 ### Assassin
 
-- [ ] Ice Barrage: with Shako equipped, check at base level 3 (total level 5),
-  recording current and next values.
 - [ ] Shock Field: with Shako equipped, check at base level 3 (total level 5),
   recording current and next values.
 
