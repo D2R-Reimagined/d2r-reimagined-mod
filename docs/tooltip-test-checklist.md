@@ -77,8 +77,8 @@ appear as `Current Skill Level: 5 (Base: 3)`.
 
 ### Assassin
 
-- [ ] Shock Field: with Shako equipped, check at base level 3 (total level 5),
-  recording current and next values.
+- [ ] Shock Web (internal name: Shock Field): with Shako equipped, check at
+  base level 3 (total level 5), recording current and next values.
 
 ### Amazon
 
