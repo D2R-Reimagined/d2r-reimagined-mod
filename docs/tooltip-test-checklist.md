@@ -10,6 +10,10 @@ For all remaining tests, keep the +2-skills Shako equipped unless an entry
 explicitly says to remove it. A requested base level of 3 should therefore
 appear as `Current Skill Level: 5 (Base: 3)`.
 
+Final patch notes must use the player-facing English skill names shown in
+game. Internal data names may appear in this test record for traceability, but
+must not replace names such as Poison Volley or Shock Web in release notes.
+
 ## Verified in game
 
 - [x] Amazon — Critical Strike: level 4 shows 11% current and 13% next.
