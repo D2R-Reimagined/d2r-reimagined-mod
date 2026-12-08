@@ -83,14 +83,9 @@ must not replace names such as Poison Volley or Shock Web in release notes.
 - [x] Amazon — Elemental Covenant: base level 3 with +2 skills showed -12% to
   the Amazon's maximum elemental resistances and -10% to enemy elemental
   resistances current, then -11% enemy resistance next.
-
-## Implemented; live test still needed
-
-### Amazon
-
-- [ ] Titans Covenant: with Shako equipped, check at base level 3 (total level
-  5). Damage should show 9% current and 10% next; crushing blow should show 0%
-  current and 1% next.
+- [x] Amazon — Titans Covenant: base level 3 with +2 skills showed 9% extra
+  weapon damage current and 10% next; the next-level section also correctly
+  displayed 1% crushing blow after the game reloaded the rebuilt table.
 
 ## Reviewed; no live change to verify
 
