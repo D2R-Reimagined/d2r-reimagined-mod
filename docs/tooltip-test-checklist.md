@@ -33,49 +33,65 @@ count as an in-game verification.
 
 ### Sorceress
 
-- [ ] Warmth.
-- [ ] Fire Bolt.
-- [ ] Ice Bolt.
-- [ ] Ice Blast.
-- [ ] Fire Ball.
-- [ ] Glacial Spike.
-- [ ] Frozen Armor.
-- [ ] Shiver Armor.
-- [ ] Chilling Armor.
-- [ ] Fire Mastery.
-- [ ] Lightning Mastery.
-- [ ] Cold Mastery.
+- [ ] Warmth: check at base level 3, recording current and next values.
+- [ ] Fire Bolt: check at base level 3, recording current and next values.
+- [ ] Ice Bolt: check at base level 3, recording current and next values.
+- [ ] Ice Blast: check at base level 3, recording current and next values.
+- [ ] Fire Ball: check at base level 3, recording current and next values.
+- [ ] Glacial Spike: check at base level 3, recording current and next values.
+- [ ] Frozen Armor: check at base level 3, first without +skills and then with
+  a +skill item, recording current and next values.
+- [ ] Shiver Armor: check at base level 3, first without +skills and then with
+  a +skill item, recording current and next values.
+- [ ] Chilling Armor: check at base level 3, first without +skills and then with
+  a +skill item, recording current and next values.
+- [ ] Fire Mastery: check at base level 3, first without +skills and then with
+  a +skill item, recording current and next values.
+- [ ] Lightning Mastery: check at base level 3, first without +skills and then
+  with a +skill item, recording current and next values.
+- [ ] Cold Mastery: check at base level 3, first without +skills and then with
+  a +skill item, recording current and next values.
 
 ### Necromancer
 
-- [ ] Poison Explosion: hard-point-limited preview advances correctly up to
-  its cap.
+- [ ] Poison Volley (internal name: Poison Explosion): check at base level 14;
+  pierce should show 14% current and 15% next. Then check level 15; current
+  and next should both remain capped at 15%. Level 25 has already confirmed
+  that the current value remains capped at 15%.
 
 ### Paladin
 
-- [ ] Resist Fire.
-- [ ] Resist Cold.
-- [ ] Resist Lightning.
-- [ ] Blessed Aim.
-- [ ] Conviction.
+- [ ] Resist Fire: check at base level 3, recording current and next values.
+- [ ] Resist Cold: check at base level 3, recording current and next values.
+- [ ] Resist Lightning: check at base level 3, recording current and next
+  values.
+- [ ] Blessed Aim: check at base level 3, recording current and next values.
+- [ ] Conviction: check at base level 3, first without +skills and then with a
+  +skill item, recording current and next values.
 
 ### Barbarian
 
-- [ ] Iron Skin: hard and bonus-level defense preview.
-- [ ] Battle Orders: hard and bonus-level life, mana and stamina preview.
+- [ ] Iron Skin: check at base level 3, first without +skills and then with a
+  +skill item; compare current and next defense values.
+- [ ] Battle Orders: check at base level 4, first without +skills and then with
+  a +skill item; compare current and next life, mana and stamina values.
 
 ### Druid
 
-- [ ] Spirit of Barbs.
-- [ ] Werebear.
-- [ ] Cyclone Armor.
-- [ ] Summon Grizzly.
+- [ ] Spirit of Barbs: check at base level 3, recording current and next values.
+- [ ] Werebear: check at base level 3, first without +skills and then with a
+  +skill item, recording current and next values.
+- [ ] Cyclone Armor: check at base level 3, first without +skills and then with
+  a +skill item, recording current and next values.
+- [ ] Summon Grizzly: check at base level 3, first without +skills and then with
+  a +skill item, recording current and next values.
 
 ### Warlock
 
-- [ ] Ice Barrage.
-- [ ] Shock Field.
-- [ ] Elemental Covenant.
+- [ ] Ice Barrage: check at base level 3, recording current and next values.
+- [ ] Shock Field: check at base level 3, recording current and next values.
+- [ ] Elemental Covenant: check at base level 3, first without +skills and then
+  with a +skill item, recording current and next values.
 
 ## Reviewed; no live change to verify
 
