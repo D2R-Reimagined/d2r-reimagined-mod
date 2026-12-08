@@ -9,6 +9,7 @@ count as an in-game verification.
 ## Verified in game
 
 - [x] Amazon — Critical Strike: level 4 shows 11% current and 13% next.
+- [x] Amazon — Dodge & Avoid: level 4 shows 11% current and 13% next.
 - [x] Amazon — Strafe: Magic Arrow is labelled as magic-damage synergy and
   the displayed Strafe magic damage increased consistently with hard points.
 - [x] Amazon — Valkyrie: current and next-level hard-point damage previews
@@ -26,7 +27,6 @@ count as an in-game verification.
 
 ### Amazon
 
-- [ ] Dodge: test at hard level 4; expect 11% current and 13% next.
 - [ ] Evade: test at hard level 4; expect 11% current and 13% next.
 - [ ] Pierce: test at hard level 3; expect 13% current and 15% next.
 - [ ] Jab: test at hard level 4; expect 9% physical damage reduction current
