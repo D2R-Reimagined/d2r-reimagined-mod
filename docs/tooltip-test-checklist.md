@@ -26,6 +26,8 @@ count as an in-game verification.
   13% and the next-level section remained present without duplicate lines.
 - [x] Necromancer — Golem Mastery: at level 1, current and next life, damage,
   attack rating and movement speed appeared correctly.
+- [x] Necromancer — Clay Golem: at level 7, Defiance shows +100% defense and
+  previews +110% at level 8, matching the summoned aura progression.
 
 ## Implemented; live test still needed
 
@@ -46,7 +48,6 @@ count as an in-game verification.
 
 ### Necromancer
 
-- [ ] Clay Golem: Defiance display follows the summoned aura level.
 - [ ] Poison Explosion: hard-point-limited preview advances correctly up to
   its cap.
 
