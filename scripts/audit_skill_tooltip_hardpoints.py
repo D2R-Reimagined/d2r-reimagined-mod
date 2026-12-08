@@ -23,6 +23,16 @@ BARE_BLVL = re.compile(r"(?<![.A-Za-z0-9_])blvl\b")
 STAT_ALIAS = re.compile(r"\b(pst|ast)([1-9])\b")
 
 
+def has_preview_guard(formula: str, skill: str) -> bool:
+    """Accept equivalent preview guards regardless of formula spacing."""
+    return bool(
+        re.search(
+            rf"\blvl\s*>\s*skill\(\s*'{re.escape(skill)}'\s*\.lvl\s*\)",
+            formula,
+        )
+    )
+
+
 def records(path: Path) -> list[dict]:
     with path.open(encoding="utf-8") as source:
         return json.load(source)["records"]
@@ -43,12 +53,11 @@ def main() -> int:
             continue
 
         self_blvl = f"skill('{skill}'.blvl)"
-        preview_guard = f"lvl > skill('{skill}'.lvl)"
         for field, formula in description.items():
             if not field.startswith("desccalc") or not isinstance(formula, str):
                 continue
             uses_hard_points = BARE_BLVL.search(formula) or self_blvl in formula
-            if uses_hard_points and preview_guard not in formula:
+            if uses_hard_points and not has_preview_guard(formula, skill):
                 findings.append((skill, field, formula, "direct hard-point reference"))
 
             for match in STAT_ALIAS.finditer(formula):
