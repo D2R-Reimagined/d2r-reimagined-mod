@@ -24,6 +24,10 @@ count as an in-game verification.
   8.8 seconds current and 9.2 seconds next.
 - [x] Barbarian — Melee Mastery: at level 3, current critical chance showed
   13% and the next-level section remained present without duplicate lines.
+- [x] Barbarian — Iron Skin: base level 3 showed 40% current and 50% next;
+  with +2 bonus levels it showed 46% current and 56% next.
+- [x] Barbarian — Battle Orders: base level 4 showed 26% current and 30% next;
+  with +2 bonus levels, life, mana and stamina showed 30% current and 34% next.
 - [x] Necromancer — Golem Mastery: at level 1, current and next life, damage,
   attack rating and movement speed appeared correctly.
 - [x] Necromancer — Clay Golem: at level 7, Defiance shows +100% defense and
@@ -64,13 +68,6 @@ count as an in-game verification.
 - [ ] Blessed Aim: check at base level 3, recording current and next values.
 - [ ] Conviction: check at base level 3, first without +skills and then with a
   +skill item, recording current and next values.
-
-### Barbarian
-
-- [ ] Iron Skin: check at base level 3, first without +skills and then with a
-  +skill item; compare current and next defense values.
-- [ ] Battle Orders: check at base level 4, first without +skills and then with
-  a +skill item; compare current and next life, mana and stamina values.
 
 ### Druid
 
