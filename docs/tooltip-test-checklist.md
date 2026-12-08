@@ -28,6 +28,9 @@ count as an in-game verification.
   attack rating and movement speed appeared correctly.
 - [x] Necromancer — Clay Golem: at level 7, Defiance shows +100% defense and
   previews +110% at level 8, matching the summoned aura progression.
+- [x] Necromancer — Poison Volley (internal name: Poison Explosion): level 14
+  showed 14% pierce current and 15% next; at level 15, both current and next
+  remained capped at 15%. Level 25 also retained the 15% current-value cap.
 
 ## Implemented; live test still needed
 
@@ -51,13 +54,6 @@ count as an in-game verification.
   with a +skill item, recording current and next values.
 - [ ] Cold Mastery: check at base level 3, first without +skills and then with
   a +skill item, recording current and next values.
-
-### Necromancer
-
-- [ ] Poison Volley (internal name: Poison Explosion): check at base level 14;
-  pierce should show 14% current and 15% next. Then check level 15; current
-  and next should both remain capped at 15%. Level 25 has already confirmed
-  that the current value remains capped at 15%.
 
 ### Paladin
 
