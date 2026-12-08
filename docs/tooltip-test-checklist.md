@@ -53,21 +53,15 @@ appear as `Current Skill Level: 5 (Base: 3)`.
 - [x] Sorceress — Fire, Lightning and Cold Mastery: each at base level 3 with
   +2 skills showed 22% damage and -3% enemy resistance current, then 28%
   damage and -4% resistance next.
+- [x] Paladin — Resist Fire, Resist Cold and Resist Lightning: each at base
+  level 3 with +2 skills showed 92% resistance, +3% active maximum resistance
+  and +1.5% passive maximum resistance current; next showed 98%, +4% and +2%.
+- [x] Paladin — Blessed Aim: base level 3 with +2 skills showed 135% active and
+  15% passive attack rating current, then 150% active and 20% passive next.
+- [x] Paladin — Conviction: base level 3 with +2 skills showed -19% defense
+  and -35% all resistance current, then -20% and -37% next.
 
 ## Implemented; live test still needed
-
-### Paladin
-
-- [ ] Resist Fire: with Shako equipped, check at base level 3 (total level 5),
-  recording current and next values.
-- [ ] Resist Cold: with Shako equipped, check at base level 3 (total level 5),
-  recording current and next values.
-- [ ] Resist Lightning: with Shako equipped, check at base level 3 (total
-  level 5), recording current and next values.
-- [ ] Blessed Aim: with Shako equipped, check at base level 3 (total level 5),
-  recording current and next values.
-- [ ] Conviction: with Shako equipped, check at base level 3 (total level 5),
-  recording current and next values.
 
 ### Druid
 
