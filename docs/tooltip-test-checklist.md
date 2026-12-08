@@ -60,19 +60,17 @@ appear as `Current Skill Level: 5 (Base: 3)`.
   15% passive attack rating current, then 150% active and 20% passive next.
 - [x] Paladin — Conviction: base level 3 with +2 skills showed -19% defense
   and -35% all resistance current, then -20% and -37% next.
+- [x] Druid — Spirit of Barbs: base level 3 with +2 skills showed -7% enemy
+  all and physical resistance current, then -9% next.
+- [x] Druid — Werebear: base level 3 with +2 skills showed 60% damage and 69%
+  defense current, then 70% damage and 74% defense next.
+- [x] Druid — Cyclone Armor: base level 3 with +2 skills absorbed 88 damage
+  current and 93 damage next.
+- [x] Druid — Summon Grizzly: base level 3 with +2 skills showed the expected
+  total-level summon values, and every current value advanced in the next
+  hard-point preview without losing the two bonus levels.
 
 ## Implemented; live test still needed
-
-### Druid
-
-- [ ] Spirit of Barbs: with Shako equipped, check at base level 3 (total level
-  5), recording current and next values.
-- [ ] Werebear: with Shako equipped, check at base level 3 (total level 5),
-  recording current and next values.
-- [ ] Cyclone Armor: with Shako equipped, check at base level 3 (total level
-  5), recording current and next values.
-- [ ] Summon Grizzly: with Shako equipped, check at base level 3 (total level
-  5), recording current and next values.
 
 ### Warlock
 
