@@ -84,10 +84,16 @@ must not replace names such as Poison Volley or Shock Web in release notes.
   the Amazon's maximum elemental resistances and -10% to enemy elemental
   resistances current, then -11% enemy resistance next.
 
+## Implemented; live test still needed
+
+### Amazon
+
+- [ ] Titans Covenant: with Shako equipped, check at base level 3 (total level
+  5). Damage should show 9% current and 10% next; crushing blow should show 0%
+  current and 1% next.
+
 ## Reviewed; no live change to verify
 
 - [x] Necromancer — Skeleton Mastery: gameplay intentionally uses total skill
   level, so the proposed hard-point-only change was reverted.
-- [x] Amazon — Titans Covenant: the flagged expression algebraically reduces
-  to total skill level, so no preview correction was required.
 
