@@ -72,13 +72,12 @@ appear as `Current Skill Level: 5 (Base: 3)`.
 - [x] Assassin — Ice Barrage: base level 3 with +2 skills showed one projectile
   current and next, correctly retaining its one-projectile-per-six-hard-points
   progression while damage advanced from 12–16 to 14–19.
+- [x] Assassin — Shock Web (internal name: Shock Field): base level 3 with +2
+  skills showed five spikes current and next, correctly retaining its
+  one-spike-per-five-hard-points progression while damage advanced from 1–11
+  to 1–13 per second.
 
 ## Implemented; live test still needed
-
-### Assassin
-
-- [ ] Shock Web (internal name: Shock Field): with Shako equipped, check at
-  base level 3 (total level 5), recording current and next values.
 
 ### Amazon
 
