@@ -171,7 +171,7 @@ def _build_sanguine_reliquary(spec: dict) -> Tuple[bytes, bytes]:
         scene.add("FX_Catacombs_DustMotes_20x20.particles", rng.uniform(10 * lo, 10 * hi + 10), rng.uniform(10 * lo, 10 * hi + 10))
 
     _add_red_return_portal(room, scene, spec)
-    room.add_object(1, 0, *spec["boss_spawn_subtile"])
+    # No preset monster here: Act 5 monpreset index 0 is Larzuk. The plugin spawns the boss.
     return room.to_bytes(), scene.to_bytes()
 
 
@@ -225,7 +225,7 @@ def _build_sundered_foundry(spec: dict) -> Tuple[bytes, bytes]:
             )
 
     _add_red_return_portal(room, scene, spec)
-    room.add_object(1, 0, *spec["boss_spawn_subtile"])
+    # No preset monster here: Act 5 monpreset index 0 is Larzuk. The plugin spawns the boss.
     return room.to_bytes(), scene.to_bytes()
 
 
@@ -285,7 +285,7 @@ def _build_worldstone_arena(spec: dict, seed: int, pillar_coords: List[Tuple[int
             scene.add_named(key, bx * 2.0, by * 2.0, rng.uniform(0, 360))
 
     _add_red_return_portal(room, scene, spec)
-    room.add_object(1, 0, *spec["boss_spawn_subtile"])
+    # No preset monster here: Act 5 monpreset index 0 is Larzuk. The plugin spawns the boss.
     return room.to_bytes(), scene.to_bytes()
 
 
@@ -366,12 +366,12 @@ def stage_studio_tables_and_strings(manifest: dict, project: StudioProject) -> D
             "*StringName": a["display_name"],
             "Id": str(a["level_id"]),
             "Act": "4",
-            "SizeX": str(a["size_tiles"][0]),
-            "SizeY": str(a["size_tiles"][1]),
-            "SizeX(N)": str(a["size_tiles"][0]),
-            "SizeY(N)": str(a["size_tiles"][1]),
-            "SizeX(H)": str(a["size_tiles"][0]),
-            "SizeY(H)": str(a["size_tiles"][1]),
+            "SizeX": str(a["size_tiles"][0] - 1),
+            "SizeY": str(a["size_tiles"][1] - 1),
+            "SizeX(N)": str(a["size_tiles"][0] - 1),
+            "SizeY(N)": str(a["size_tiles"][1] - 1),
+            "SizeX(H)": str(a["size_tiles"][0] - 1),
+            "SizeY(H)": str(a["size_tiles"][1] - 1),
             "OffsetX": str(a["act5_offset"]["x"]),
             "OffsetY": str(a["act5_offset"]["y"]),
             "LevelType": str(a["level_type"]),
@@ -406,8 +406,8 @@ def stage_studio_tables_and_strings(manifest: dict, project: StudioProject) -> D
             "Name": f"{ARENA_ROW_PREFIX}{a['display_name']}",
             "Def": str(a["lvlprest_def"]),
             "LevelId": str(a["level_id"]),
-            "SizeX": str(a["size_tiles"][0]),
-            "SizeY": str(a["size_tiles"][1]),
+            "SizeX": str(a["size_tiles"][0] - 1),
+            "SizeY": str(a["size_tiles"][1] - 1),
             "File1": a["ds1_rel"],
             "Dt1Mask": str(a["dt1_mask"]),
         }

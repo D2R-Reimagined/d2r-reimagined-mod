@@ -333,6 +333,36 @@ class Season2AssetsTests(unittest.TestCase):
                 self.assertIn(p, self.generated)
                 self.assertEqual(p.read_bytes(), self.generated[p], f"Stale generated fragment sprite: {rel}")
 
+    def test_season2_unique_authored_art(self) -> None:
+        unique_items = [
+            it for it in self.manifest["icon_and_sprite_manifest"]["items"] if it.get("unique_slug")
+        ]
+        self.assertEqual(len(unique_items), 8)
+        for it in unique_items:
+            asset = it["asset"]
+            gw, gh = it["grid"]
+            art_path = builder.ART_DIR / f"{asset}.png"
+            self.assertTrue(art_path.exists(), f"Missing authored unique art: {art_path}")
+            with Image.open(art_path) as img:
+                self.assertEqual(img.mode, "RGBA")
+                self.assertEqual(img.size, (gw * 196, gh * 196))
+                self.assertEqual(img.getpixel((0, 0))[3], 0)
+                self.assertEqual(img.getpixel((img.width - 1, img.height - 1))[3], 0)
+            eng_dir = "armor/uniquearmor" if it.get("hd_class") == "armor" else "misc/season2"
+            for rel, expected_size in (
+                (f"data/hd/global/ui/items/{eng_dir}/{asset}.sprite", (gw * 98, gh * 98)),
+                (f"data/hd/global/ui/items/{eng_dir}/{asset}.lowend.sprite", (gw * 49, gh * 49)),
+                (f"data/hd/global/ui/season2/items/{asset}.sprite", (gw * 98, gh * 98)),
+                (f"data/hd/global/ui/season2/items/{asset}.lowend.sprite", (gw * 49, gh * 49)),
+            ):
+                p = MOD_ROOT / rel
+                self.assertIn(p, self.generated)
+                raw = p.read_bytes()
+                self.assertEqual(raw, self.generated[p], f"Stale generated unique sprite: {rel}")
+                _magic, _ver, w1, w2, h, *_rest = struct.unpack_from("<4sHH8I", raw)
+                self.assertEqual((w1, h), expected_size, f"Unexpected dimensions for {rel}")
+                self.assertEqual((w2, h), expected_size, f"Unexpected atlas dimensions for {rel}")
+
     def test_hellrift_earth_crack_tendrils_and_dependencies(self) -> None:
         stock_fissure = builder._load_stock_json(builder.DEFAULT_BASE_FILES, "hd/objects/vfx_only/fissure.json")
         stock_fissure_skels = {e["path"] for e in stock_fissure["dependencies"].get("skeletons", [])}
