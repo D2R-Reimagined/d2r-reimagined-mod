@@ -313,6 +313,26 @@ class Season2AssetsTests(unittest.TestCase):
             self.assertIn(f'"{expected_vfs}"', header_text)
             self.assertIn(MOD_ROOT / expected_vfs, self.generated)
 
+    def test_hellrift_fragment_authored_art(self) -> None:
+        for family in ("blood", "iron", "storm", "quicksilver"):
+            asset = f"s2_frag_{family}"
+            art_path = builder.ART_DIR / f"{asset}.png"
+            self.assertTrue(art_path.exists(), f"Missing authored fragment art: {art_path}")
+            with Image.open(art_path) as img:
+                self.assertEqual(img.mode, "RGBA")
+                self.assertEqual(img.size, (256, 256))
+                self.assertEqual(img.getpixel((0, 0))[3], 0)
+                self.assertEqual(img.getpixel((255, 255))[3], 0)
+            for rel in (
+                f"data/hd/global/ui/items/misc/season2/{asset}.sprite",
+                f"data/hd/global/ui/items/misc/season2/{asset}.lowend.sprite",
+                f"data/hd/global/ui/season2/items/{asset}.sprite",
+                f"data/hd/global/ui/season2/items/{asset}.lowend.sprite",
+            ):
+                p = MOD_ROOT / rel
+                self.assertIn(p, self.generated)
+                self.assertEqual(p.read_bytes(), self.generated[p], f"Stale generated fragment sprite: {rel}")
+
     def test_hellrift_earth_crack_tendrils_and_dependencies(self) -> None:
         stock_fissure = builder._load_stock_json(builder.DEFAULT_BASE_FILES, "hd/objects/vfx_only/fissure.json")
         stock_fissure_skels = {e["path"] for e in stock_fissure["dependencies"].get("skeletons", [])}

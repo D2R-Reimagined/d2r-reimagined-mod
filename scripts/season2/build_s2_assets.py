@@ -32,12 +32,14 @@ import zlib
 from pathlib import Path
 from typing import Dict, List, Tuple
 
+import numpy as np
 from PIL import Image, ImageDraw
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from sigil_art import render_sigil_icon, render_socket_icon  # noqa: E402
 
 SCRIPT_DIR = Path(__file__).resolve().parent
+ART_DIR = SCRIPT_DIR / "art"
 MOD_ROOT = SCRIPT_DIR.parents[1]
 MANIFEST_PATH = SCRIPT_DIR / "season2_visuals.json"
 DEFAULT_BASE_FILES = MOD_ROOT.parent / "base-files" / "data" / "data"
@@ -1982,12 +1984,44 @@ def _render_emblem_png(fam: dict, size: int = 32, automap: bool = False, _ss: in
     return img
 
 
+def _resize_rgba_premultiplied(img: Image.Image, size: Tuple[int, int]) -> Image.Image:
+    """Downsample an RGBA image in premultiplied-alpha space to prevent dark/color edge fringing."""
+    rgba = img.convert("RGBA")
+    if rgba.size == size:
+        return rgba
+    arr = np.asarray(rgba, dtype=np.float32)
+    alpha = arr[:, :, 3:4] / 255.0
+    premul = np.dstack([arr[:, :, :3] * alpha, arr[:, :, 3:4]]).clip(0.0, 255.0).astype(np.uint8)
+    resized = np.asarray(
+        Image.fromarray(premul, "RGBA").resize(size, Image.Resampling.LANCZOS),
+        dtype=np.float32,
+    )
+    a_out = resized[:, :, 3:4] / 255.0
+    rgb_out = np.where(a_out > 1e-4, resized[:, :, :3] / np.maximum(a_out, 1e-4), 0.0).clip(0.0, 255.0)
+    return Image.fromarray(np.dstack([rgb_out, resized[:, :, 3:4]]).clip(0.0, 255.0).astype(np.uint8), "RGBA")
+
+
+def _load_authored_item_icon(asset: str, w: int, h: int) -> Image.Image | None:
+    """Load an authored transparent PNG from scripts/season2/art/<asset>.png if available."""
+    art_path = ART_DIR / f"{asset}.png"
+    if not art_path.exists():
+        return None
+    with Image.open(art_path) as src:
+        rgba = src.convert("RGBA")
+    if rgba.getpixel((0, 0))[3] != 0 or rgba.getpixel((rgba.width - 1, rgba.height - 1))[3] != 0:
+        raise ValueError(f"Authored sprite {art_path.name} must have genuine transparent corners")
+    return _resize_rgba_premultiplied(rgba, (w, h))
+
+
 def _render_item_icon(item: dict, fam: dict) -> Image.Image:
+    gw, gh = item["grid"]
+    w, h = gw * 98, gh * 98
+    authored = _load_authored_item_icon(item["asset"], w, h)
+    if authored is not None:
+        return authored
     if item.get("category") == "itemized_craft":
         # Rift Sigils: painted-look seals, one material per family (see sigil_art.py).
         return render_sigil_icon(item["family"], fam["emblem"]["shape"], _draw_emblem_glyph)
-    gw, gh = item["grid"]
-    w, h = gw * 98, gh * 98
     img = Image.new("RGBA", (w, h), (0, 0, 0, 0))
     draw = ImageDraw.Draw(img)
     p = tuple(fam["palette"]["primary_rgba"])
@@ -2688,11 +2722,12 @@ def build_sprites_and_ground_items(manifest: dict, base_files: Path) -> Dict[Pat
 
     for item in im["items"]:
         fam = fam_by_key[item["family"]]
+        asset = item["asset"]
         hi_img = _render_item_icon(item, fam)
-        lo_img = hi_img.resize((hi_img.width // 2, hi_img.height // 2), Image.Resampling.LANCZOS)
+        lo_authored = _load_authored_item_icon(asset, hi_img.width // 2, hi_img.height // 2)
+        lo_img = lo_authored if lo_authored is not None else hi_img.resize((hi_img.width // 2, hi_img.height // 2), Image.Resampling.LANCZOS)
         hi_bytes = encode_sprite_v31(hi_img)
         lo_bytes = encode_sprite_v31(lo_img)
-        asset = item["asset"]
 
         # UI sprite folder (used by craftingtablehd.json & plugin widgets)
         outputs[MOD_ROOT / ui_sprite_root / f"{asset}.sprite"] = hi_bytes
