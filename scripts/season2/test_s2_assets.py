@@ -333,6 +333,26 @@ class Season2AssetsTests(unittest.TestCase):
                 self.assertIn(p, self.generated)
                 self.assertEqual(p.read_bytes(), self.generated[p], f"Stale generated fragment sprite: {rel}")
 
+    def test_pinnacle_trophy_authored_art(self) -> None:
+        for family in ("blood", "iron", "storm"):
+            asset = f"s2_trophy_{family}"
+            art_path = builder.ART_DIR / f"{asset}.png"
+            self.assertTrue(art_path.exists(), f"Missing authored trophy art: {art_path}")
+            with Image.open(art_path) as img:
+                self.assertEqual(img.mode, "RGBA")
+                self.assertEqual(img.size, (256, 256))
+                self.assertEqual(img.getpixel((0, 0))[3], 0)
+                self.assertEqual(img.getpixel((255, 255))[3], 0)
+            for rel in (
+                f"data/hd/global/ui/items/misc/season2/{asset}.sprite",
+                f"data/hd/global/ui/items/misc/season2/{asset}.lowend.sprite",
+                f"data/hd/global/ui/season2/items/{asset}.sprite",
+                f"data/hd/global/ui/season2/items/{asset}.lowend.sprite",
+            ):
+                p = MOD_ROOT / rel
+                self.assertIn(p, self.generated)
+                self.assertEqual(p.read_bytes(), self.generated[p], f"Stale generated trophy sprite: {rel}")
+
     def test_season2_unique_authored_art(self) -> None:
         unique_items = [
             it for it in self.manifest["icon_and_sprite_manifest"]["items"] if it.get("unique_slug")
