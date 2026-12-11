@@ -239,6 +239,7 @@ def apply_specs(check_only: bool = False) -> int:
     ms_hdr, ms_rows = proj.read_table("global/excel/monstats.txt")
     ms_col = {name: i for i, name in enumerate(ms_hdr)}
     ms_index = _idx_map(ms_hdr, ms_rows, "Id")
+    next_compiled_mon_id = sum(1 for r in ms_rows if r[ms_col["Id"]] and r[ms_col["Id"]] != "Expansion")
 
     ms2_hdr, ms2_rows = proj.read_table("global/excel/monstats2.txt")
     ms2_col = {name: i for i, name in enumerate(ms2_hdr)}
@@ -264,35 +265,60 @@ def apply_specs(check_only: bool = False) -> int:
 
         for mon in doc.get("monsters", []):
             mid = mon["id"]
-            if mid not in ms_index:
+            ms_clone = mon.get("monstats_clone_from")
+            if ms_clone:
+                if ms_clone not in ms_index:
+                    errors.append(f"{sp.name}: monstats_clone_from {ms_clone!r} not found")
+                    continue
+                row = list(ms_rows[ms_index[ms_clone]])
+                row[ms_col["Id"]] = mid
+                if mid in ms_index:
+                    row[ms_col["*hcIdx"]] = ms_rows[ms_index[mid]][ms_col["*hcIdx"]]
+                else:
+                    row[ms_col["*hcIdx"]] = str(next_compiled_mon_id)
+                    next_compiled_mon_id += 1
+            elif mid in ms_index:
+                row = list(ms_rows[ms_index[mid]])
+            else:
                 errors.append(f"{sp.name}: monstats Id {mid!r} not found")
                 continue
-            row = list(ms_rows[ms_index[mid]])
+
             for k, v in mon.get("monstats_patch", {}).items():
                 if k not in ms_col:
                     errors.append(f"{sp.name}: monstats {mid!r} unknown column {k!r}")
                     continue
                 row[ms_col[k]] = str(v)
-            ms_rows[ms_index[mid]] = row
+
+            if mid in ms_index:
+                ms_rows[ms_index[mid]] = row
+            else:
+                ms_index[mid] = len(ms_rows)
+                ms_rows.append(row)
 
             ms2_clone = mon.get("monstats2_clone_from")
-            if mid not in ms2_index:
-                errors.append(f"{sp.name}: monstats2 Id {mid!r} not found")
-                continue
             if ms2_clone:
                 if ms2_clone not in ms2_index:
                     errors.append(f"{sp.name}: monstats2_clone_from {ms2_clone!r} not found")
                     continue
                 row2 = list(ms2_rows[ms2_index[ms2_clone]])
                 row2[ms2_col["Id"]] = mid
-            else:
+            elif mid in ms2_index:
                 row2 = list(ms2_rows[ms2_index[mid]])
+            else:
+                errors.append(f"{sp.name}: monstats2 Id {mid!r} not found")
+                continue
+
             for k, v in mon.get("monstats2_patch", {}).items():
                 if k not in ms2_col:
                     errors.append(f"{sp.name}: monstats2 {mid!r} unknown column {k!r}")
                     continue
                 row2[ms2_col[k]] = str(v)
-            ms2_rows[ms2_index[mid]] = row2
+
+            if mid in ms2_index:
+                ms2_rows[ms2_index[mid]] = row2
+            else:
+                ms2_index[mid] = len(ms2_rows)
+                ms2_rows.append(row2)
 
             hd_entry = mon.get("hd_monster_entry")
             if hd_entry:

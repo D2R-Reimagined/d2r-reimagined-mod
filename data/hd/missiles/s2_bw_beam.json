@@ -3,6 +3,12 @@
         "particles": [
             {
                 "path": "data/hd/vfx/particles/season2/boss_bw_beam.particles"
+            },
+            {
+                "path": "data/hd/vfx/particles/season2/boss_bw_siphon.particles"
+            },
+            {
+                "path": "data/hd/vfx/particles/character/enemy/bloodgolem/spawn/vfx_bloodgolem_spawn_bloodspray.particles"
             }
         ],
         "models": [],
@@ -10,10 +16,94 @@
         "animations": [],
         "textures": [
             {
-                "path": "data/hd/vfx/textures/gradient/T_FX_Max_Grad_01.texture"
+                "path": "data/hd/vfx/textures/mask/FX_T_HOGM_Trail_01_rotated_padded_faded_256.texture"
             },
             {
                 "path": "data/hd/vfx/textures/default/White.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/season2/boss_bw_siphon_grad.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/mask/T_FX_trailgradient_fromleft_mask_02.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/noise/T_FX_gaussian_noise_gray.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/mask/T_FX_trailgradient_fromleft_mask_03.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/fluid/T_FX_fluid_blood_tile_04_Mono.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/season2/boss_bw_blood_ribbon_grad.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/fluid/T_FX_fluid_blood_tile_04_NRM.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/fluid/T_FX_fluid_blood_decal_atlas_2x2_mono.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/fluid/T_FX_fluid_blood_tile_03_Mono.texture"
+            },
+            {
+                "path": "data/hd/vfx/Library/PopcornFXCore/Materials/DefaultTextures/Distort.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/mask/T_FX_guitarPick_01.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/volumetric/T_FX_vol_smoke_wispy_atlas_4x4.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/fluid/T_FX_fluid_blood_tile_Mono.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/distortion/T_FX_goopy_distortion_02.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/default/Black.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/fluid/T_FX_fluid_blood_tile_N.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/fluid/T_FX_fluid_lava_ropes_03a.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/fluid/T_FX_BloodDroplet_Mono.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/fluid/T_FX_fluid_blood_tile_03_NRM.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/distortion/T_FX_cloudy_distortion.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/fluid/T_FX_BloodDroplet_02_Mono.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/fluid/T_FX_BloodDroplet_02_NRM.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/decal/T_FX_blood_pool_decal_02_ALB.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/decal/T_FX_blood_pool_decal_02_NRM.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/decal/T_FX_blood_pool_decal_organic_ORM.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/decal/T_FX_blood_pool_decal_03_ALB.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/decal/T_FX_blood_pool_decal_03_NRM.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/decal/T_FX_blood_pool_decal_organic_02_ORM.texture"
             }
         ],
         "physics": [],
@@ -51,7 +141,7 @@
         {
             "type": "Entity",
             "name": "entity_vfx1",
-            "id": 3545103956,
+            "id": 1355506438,
             "components": [
                 {
                     "type": "VfxDefinitionComponent",
@@ -64,7 +154,7 @@
                     "name": "component_transform1",
                     "position": {
                         "x": 0.0,
-                        "y": 5.5,
+                        "y": 4.5,
                         "z": 0.0
                     },
                     "orientation": {
@@ -74,9 +164,77 @@
                         "w": 1.0
                     },
                     "scale": {
-                        "x": 1.15,
-                        "y": 1.15,
-                        "z": 1.15
+                        "x": 1.85,
+                        "y": 1.85,
+                        "z": 1.85
+                    },
+                    "inheritOnlyPosition": false
+                }
+            ]
+        },
+        {
+            "type": "Entity",
+            "name": "entity_vfx2",
+            "id": 1355506439,
+            "components": [
+                {
+                    "type": "VfxDefinitionComponent",
+                    "name": "component_vfx2",
+                    "filename": "data/hd/vfx/particles/season2/boss_bw_siphon.particles",
+                    "hardKillOnDestroy": false
+                },
+                {
+                    "type": "TransformDefinitionComponent",
+                    "name": "component_transform2",
+                    "position": {
+                        "x": 0.0,
+                        "y": 4.5,
+                        "z": 0.0
+                    },
+                    "orientation": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.0,
+                        "w": 1.0
+                    },
+                    "scale": {
+                        "x": 1.65,
+                        "y": 1.65,
+                        "z": 1.65
+                    },
+                    "inheritOnlyPosition": false
+                }
+            ]
+        },
+        {
+            "type": "Entity",
+            "name": "entity_vfx3",
+            "id": 1355506440,
+            "components": [
+                {
+                    "type": "VfxDefinitionComponent",
+                    "name": "component_vfx3",
+                    "filename": "data/hd/vfx/particles/character/enemy/bloodgolem/spawn/vfx_bloodgolem_spawn_bloodspray.particles",
+                    "hardKillOnDestroy": false
+                },
+                {
+                    "type": "TransformDefinitionComponent",
+                    "name": "component_transform3",
+                    "position": {
+                        "x": 0.0,
+                        "y": 3.5,
+                        "z": 0.0
+                    },
+                    "orientation": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.0,
+                        "w": 1.0
+                    },
+                    "scale": {
+                        "x": 0.85,
+                        "y": 0.85,
+                        "z": 0.85
                     },
                     "inheritOnlyPosition": false
                 }
@@ -85,14 +243,14 @@
         {
             "type": "Entity",
             "name": "entity_light_crimson",
-            "id": 3884916638,
+            "id": 1355506441,
             "components": [
                 {
                     "type": "TransformDefinitionComponent",
                     "name": "entity_light_crimson_Transform",
                     "position": {
                         "x": 0.0,
-                        "y": 5.5,
+                        "y": 4.5,
                         "z": 0.0
                     },
                     "orientation": {
@@ -113,16 +271,16 @@
                     "name": "entity_light_crimson_Light",
                     "color": {
                         "x": 1.0,
-                        "y": 0.1,
-                        "z": 0.12
+                        "y": 0.04,
+                        "z": 0.08
                     },
-                    "power": 5200.0,
-                    "radius": 9.0,
+                    "power": 5400.0,
+                    "radius": 9.5,
                     "attenuation": 16.0,
                     "lightMask": 19,
                     "isLocalLight": true,
                     "diffuseContribution": 1.0,
-                    "specularContribution": 0.4
+                    "specularContribution": 0.42
                 }
             ]
         }

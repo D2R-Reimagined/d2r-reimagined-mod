@@ -3,6 +3,9 @@
         "particles": [
             {
                 "path": "data/hd/vfx/particles/season2/boss_bw_lance.particles"
+            },
+            {
+                "path": "data/hd/vfx/particles/season2/boss_bw_siphon.particles"
             }
         ],
         "models": [
@@ -57,6 +60,51 @@
             },
             {
                 "path": "data/hd/vfx/textures/noise/T_FX_billowy_cloud_noise_blurred.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/gradient/T_FX_ExpoGrad_BtmTop01.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/mask/T_FX_thornMask_03.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/mask/T_FX_trailgradient_fromleft_mask_03.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/fluid/T_FX_fluid_blood_tile_04_Mono.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/season2/boss_bw_blood_ribbon_grad.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/fluid/T_FX_fluid_blood_tile_04_NRM.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/fluid/T_FX_fluid_blood_decal_atlas_2x2_mono.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/fluid/T_FX_fluid_blood_tile_03_Mono.texture"
+            },
+            {
+                "path": "data/hd/vfx/Library/PopcornFXCore/Materials/DefaultTextures/Distort.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/mask/T_FX_guitarPick_01.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/volumetric/T_FX_vol_smoke_wispy_atlas_4x4.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/fluid/T_FX_fluid_blood_tile_Mono.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/distortion/T_FX_goopy_distortion_02.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/default/Black.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/fluid/T_FX_fluid_blood_tile_N.texture"
             }
         ],
         "physics": [],
@@ -71,7 +119,7 @@
         {
             "type": "Entity",
             "name": "entity_root",
-            "id": 2708766840,
+            "id": 3120410301,
             "components": [
                 {
                     "type": "UnitRootComponent",
@@ -94,7 +142,7 @@
         {
             "type": "Entity",
             "name": "entity_vfx1",
-            "id": 586292521,
+            "id": 3120410302,
             "components": [
                 {
                     "type": "VfxDefinitionComponent",
@@ -107,8 +155,8 @@
                     "name": "component_transform1",
                     "position": {
                         "x": 0.0,
-                        "y": 4.0,
-                        "z": -3.0
+                        "y": 4.2,
+                        "z": 0.0
                     },
                     "orientation": {
                         "x": 0.0,
@@ -117,9 +165,43 @@
                         "w": 1.0
                     },
                     "scale": {
-                        "x": 1.0,
-                        "y": 1.0,
-                        "z": 1.0
+                        "x": 1.18,
+                        "y": 1.18,
+                        "z": 1.18
+                    },
+                    "inheritOnlyPosition": false
+                }
+            ]
+        },
+        {
+            "type": "Entity",
+            "name": "entity_vfx2",
+            "id": 3120410303,
+            "components": [
+                {
+                    "type": "VfxDefinitionComponent",
+                    "name": "component_vfx2",
+                    "filename": "data/hd/vfx/particles/season2/boss_bw_siphon.particles",
+                    "hardKillOnDestroy": false
+                },
+                {
+                    "type": "TransformDefinitionComponent",
+                    "name": "component_transform2",
+                    "position": {
+                        "x": 0.0,
+                        "y": 4.2,
+                        "z": 0.0
+                    },
+                    "orientation": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.0,
+                        "w": 1.0
+                    },
+                    "scale": {
+                        "x": 0.9,
+                        "y": 0.9,
+                        "z": 0.9
                     },
                     "inheritOnlyPosition": false
                 }
@@ -128,14 +210,14 @@
         {
             "type": "Entity",
             "name": "entity_light_crimson",
-            "id": 3385503228,
+            "id": 3120410304,
             "components": [
                 {
                     "type": "TransformDefinitionComponent",
                     "name": "entity_light_crimson_Transform",
                     "position": {
                         "x": 0.0,
-                        "y": 4.0,
+                        "y": 4.2,
                         "z": 0.0
                     },
                     "orientation": {
@@ -156,16 +238,16 @@
                     "name": "entity_light_crimson_Light",
                     "color": {
                         "x": 1.0,
-                        "y": 0.1,
-                        "z": 0.12
+                        "y": 0.05,
+                        "z": 0.08
                     },
-                    "power": 3200.0,
-                    "radius": 6.0,
+                    "power": 3600.0,
+                    "radius": 7.0,
                     "attenuation": 16.0,
                     "lightMask": 19,
                     "isLocalLight": true,
                     "diffuseContribution": 1.0,
-                    "specularContribution": 0.4
+                    "specularContribution": 0.42
                 }
             ]
         }

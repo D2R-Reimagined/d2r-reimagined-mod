@@ -3,6 +3,18 @@
     "display_name": "The Bloodwright",
     "missiles": [
         {
+            "Missile": "s2_bw_blood_splash",
+            "clone_from": "teethexplode",
+            "fields": {
+                "Range": "14",
+                "Red": "225",
+                "Green": "16",
+                "Blue": "26",
+                "Light": "4",
+                "ClientSend": "1"
+            }
+        },
+        {
             "Missile": "s2_bw_lance_msl",
             "clone_from": "bonespear",
             "fields": {
@@ -16,8 +28,9 @@
                 "Light": "5",
                 "ClientSend": "1",
                 "CltSubMissile1": "",
-                "CltHitSubMissile1": "s2_bw_guillotine_center",
-                "ExplosionMissile": ""
+                "CltHitSubMissile1": "s2_bw_blood_splash",
+                "ExplosionMissile": "",
+                "HitSound": "Warlock_Skill_Blood_Boil_03"
             }
         },
         {
@@ -25,7 +38,7 @@
             "clone_from": "vampirefirewall",
             "fields": {
                 "Range": "100",
-                "EType": "fire",
+                "EType": "mag",
                 "HitShift": "2",
                 "EMin": "4",
                 "EMax": "6",
@@ -36,10 +49,12 @@
                 "MaxELev2": "110",
                 "MaxELev3": "110",
                 "Red": "220",
-                "Green": "24",
-                "Blue": "32",
+                "Green": "18",
+                "Blue": "28",
                 "Light": "4",
-                "ClientSend": "1"
+                "ClientSend": "1",
+                "TravelSound": "Warlock_Skill_Blood_Boil_03",
+                "HitSound": ""
             }
         },
         {
@@ -48,11 +63,13 @@
             "fields": {
                 "SubMissile1": "s2_bw_blood_pool",
                 "CltSubMissile1": "s2_bw_blood_pool",
+                "EType": "mag",
                 "Red": "220",
-                "Green": "24",
-                "Blue": "32",
+                "Green": "18",
+                "Blue": "28",
                 "Light": "6",
-                "ClientSend": "1"
+                "ClientSend": "1",
+                "TravelSound": ""
             }
         },
         {
@@ -60,11 +77,13 @@
             "clone_from": "meteor",
             "fields": {
                 "Range": "30",
-                "Red": "220",
-                "Green": "24",
-                "Blue": "32",
+                "EType": "mag",
+                "Red": "225",
+                "Green": "16",
+                "Blue": "26",
                 "Light": "6",
-                "ClientSend": "1"
+                "ClientSend": "1",
+                "TravelSound": ""
             }
         },
         {
@@ -72,12 +91,14 @@
             "clone_from": "meteorcenter",
             "fields": {
                 "Skill": "s2_bw_guillotine",
+                "EType": "mag",
                 "CltSubMissile1": "s2_bw_guillotine_drop",
                 "HitSubMissile1": "s2_bw_blood_pool",
                 "CltHitSubMissile1": "s2_bw_blood_pool",
-                "Red": "220",
-                "Green": "24",
-                "Blue": "32",
+                "ProgSound": "Warlock_Skill_Blood_Boil_03",
+                "Red": "225",
+                "Green": "16",
+                "Blue": "26",
                 "Light": "6",
                 "ClientSend": "1"
             }
@@ -87,11 +108,12 @@
             "clone_from": "azm_bilepool_ball",
             "fields": {
                 "Skill": "s2_bw_coagulate_orb",
+                "EType": "mag",
                 "HitSubMissile1": "s2_bw_blood_pool",
                 "CltHitSubMissile1": "s2_bw_blood_pool",
                 "Red": "220",
-                "Green": "24",
-                "Blue": "32",
+                "Green": "18",
+                "Blue": "28",
                 "Light": "6",
                 "ClientSend": "1"
             }
@@ -106,8 +128,8 @@
                 "Range": "32",
                 "EType": "",
                 "Red": "220",
-                "Green": "24",
-                "Blue": "32",
+                "Green": "18",
+                "Blue": "28",
                 "Light": "5",
                 "ClientSend": "1"
             }
@@ -121,8 +143,8 @@
                 "MaxVel": "40",
                 "Range": "2048",
                 "Red": "235",
-                "Green": "20",
-                "Blue": "28",
+                "Green": "16",
+                "Blue": "26",
                 "Light": "6",
                 "ClientSend": "1"
             }
@@ -136,8 +158,8 @@
                 "MaxVel": "16",
                 "Range": "4 + (lvl * 1)",
                 "Red": "235",
-                "Green": "18",
-                "Blue": "28",
+                "Green": "16",
+                "Blue": "26",
                 "Light": "5",
                 "ClientSend": "1",
                 "CollideType": "",
@@ -162,6 +184,27 @@
                 "HitSound": "",
                 "ExplosionMissile": ""
             }
+        },
+        {
+            "Missile": "s2_bw_thrall_bolt_msl",
+            "clone_from": "bonespear",
+            "fields": {
+                "Skill": "s2_bw_thrall_bolt",
+                "Vel": "18",
+                "MaxVel": "18",
+                "Range": "36",
+                "Pierce": "",
+                "Red": "225",
+                "Green": "16",
+                "Blue": "26",
+                "Light": "5",
+                "ClientSend": "1",
+                "CltSubMissile1": "",
+                "CltHitSubMissile1": "s2_bw_blood_splash",
+                "ExplosionMissile": "",
+                "TravelSound": "",
+                "HitSound": "Warlock_Skill_Blood_Boil_03"
+            }
         }
     ],
     "skills": [
@@ -169,6 +212,9 @@
             "skill": "s2_bw_arterial_lance",
             "clone_from": "Bone Spear",
             "fields": {
+                "charclass": "",
+                "localdelay": "",
+                "castoverlay": "vampiresteal",
                 "anim": "SC",
                 "monanim": "SC",
                 "seqtrans": "SC",
@@ -200,6 +246,11 @@
             "skill": "s2_bw_blood_wall",
             "clone_from": "VampireFirewall",
             "fields": {
+                "charclass": "",
+                "localdelay": "",
+                "stsound": "necromancer_poison_cast",
+                "castoverlay": "tentacleheadbloodripple",
+                "EType": "mag",
                 "anim": "SC",
                 "monanim": "SC",
                 "seqtrans": "SC",
@@ -214,6 +265,10 @@
             "skill": "s2_bw_guillotine",
             "clone_from": "Meteor",
             "fields": {
+                "charclass": "",
+                "localdelay": "",
+                "stsound": "necromancer_poison_cast",
+                "castoverlay": "vampiresteal",
                 "anim": "SC",
                 "monanim": "SC",
                 "seqtrans": "SC",
@@ -230,7 +285,7 @@
                 "MaxLevDam1": "14",
                 "MaxLevDam2": "18",
                 "MaxLevDam3": "24",
-                "EType": "fire",
+                "EType": "mag",
                 "EMin": "120",
                 "EMinLev1": "22",
                 "EMinLev2": "36",
@@ -238,13 +293,18 @@
                 "EMax": "170",
                 "EMaxLev1": "26",
                 "EMaxLev2": "42",
-                "EMaxLev3": "78"
+                "EMaxLev3": "78",
+                "Param3": "100",
+                "Param4": "0"
             }
         },
         {
             "skill": "s2_bw_coagulate_orb",
             "clone_from": "azm_bilepool",
             "fields": {
+                "charclass": "",
+                "localdelay": "",
+                "castoverlay": "vampiresteal",
                 "anim": "A2",
                 "monanim": "A2",
                 "seqtrans": "A2",
@@ -268,6 +328,9 @@
             "skill": "s2_bw_exsanguinate",
             "clone_from": "Poison Nova",
             "fields": {
+                "charclass": "",
+                "localdelay": "",
+                "castoverlay": "vampiresteal",
                 "anim": "SC",
                 "monanim": "SC",
                 "seqtrans": "SC",
@@ -292,6 +355,8 @@
             "skill": "s2_bw_ossuary_cage",
             "clone_from": "DiabPrison",
             "fields": {
+                "charclass": "",
+                "localdelay": "",
                 "anim": "SC",
                 "monanim": "SC",
                 "seqtrans": "SC",
@@ -302,6 +367,10 @@
             "skill": "s2_bw_conduit_beam",
             "clone_from": "azm_beam",
             "fields": {
+                "charclass": "",
+                "localdelay": "",
+                "stsound": "necromancer_poison_cast",
+                "castoverlay": "blood_mana",
                 "anim": "A2",
                 "monanim": "A2",
                 "seqtrans": "A2",
@@ -326,9 +395,10 @@
             "clone_from": "Fire Bolt",
             "fields": {
                 "charclass": "",
+                "localdelay": "",
                 "skilldesc": "",
                 "stsound": "",
-                "castoverlay": "",
+                "castoverlay": "vampiresteal",
                 "ItemCastSound": "",
                 "anim": "SC",
                 "monanim": "SC",
@@ -373,9 +443,45 @@
                 "EMaxLev5": "0",
                 "EDmgSymPerCalc": ""
             }
+        },
+        {
+            "skill": "s2_bw_thrall_bolt",
+            "clone_from": "Bone Spear",
+            "fields": {
+                "charclass": "",
+                "localdelay": "",
+                "stsound": "necromancer_poison_cast",
+                "castoverlay": "vampiresteal",
+                "anim": "SC",
+                "monanim": "SC",
+                "seqtrans": "SC",
+                "srvmissilea": "s2_bw_thrall_bolt_msl",
+                "cltmissilea": "s2_bw_thrall_bolt_msl",
+                "cltmissileb": "s2_bw_thrall_bolt_msl",
+                "cltmissilec": "",
+                "HitShift": "8",
+                "MinDam": "42",
+                "MinLevDam1": "5",
+                "MinLevDam2": "6",
+                "MinLevDam3": "8",
+                "MaxDam": "68",
+                "MaxLevDam1": "6",
+                "MaxLevDam2": "8",
+                "MaxLevDam3": "10",
+                "EType": "mag",
+                "EMin": "38",
+                "EMinLev1": "4",
+                "EMinLev2": "6",
+                "EMinLev3": "8",
+                "EMax": "62",
+                "EMaxLev1": "6",
+                "EMaxLev2": "8",
+                "EMaxLev3": "10"
+            }
         }
     ],
     "hd_missiles": {
+        "s2_bw_blood_splash": "s2_bw_splash",
         "s2_bw_lance_msl": "s2_bw_lance",
         "s2_bw_blood_pool": "s2_bw_pool",
         "s2_bw_wall_maker": "s2_bw_pool",
@@ -384,7 +490,8 @@
         "s2_bw_orb_ball": "s2_bw_orb",
         "s2_bw_exsanguinate_msl": "s2_bw_exsanguinate",
         "s2_bw_beam_msl": "s2_bw_beam",
-        "s2_bw_siphon_msl": "s2_bw_siphon"
+        "s2_bw_siphon_msl": "s2_bw_siphon",
+        "s2_bw_thrall_bolt_msl": "s2_bw_thrall_bolt"
     },
     "monsters": [
         {
@@ -431,6 +538,35 @@
             "hd_monster_entry": "s2_bloodwright",
             "model_folder": "hd/character/enemy/s2_bloodwright",
             "vessel_folder": "hd/character/enemy/radament"
+        },
+        {
+            "id": "s2_bw_thrall",
+            "monstats_clone_from": "vampire4",
+            "monstats_patch": {
+                "BaseId": "s2_bw_thrall",
+                "NextInClass": "",
+                "MonStatsEx": "s2_bw_thrall",
+                "Skill1": "s2_bw_thrall_bolt",
+                "Sk1mode": "SC",
+                "Sk1lvl": "6",
+                "Skill2": "s2_bw_blood_wall",
+                "Sk2mode": "SC",
+                "Sk2lvl": "4",
+                "Skill3": "s2_bw_coagulate_orb",
+                "Sk3mode": "SC",
+                "Sk3lvl": "4",
+                "Skill4": "s2_bw_thrall_bolt",
+                "Sk4mode": "SC",
+                "Sk4lvl": "6"
+            },
+            "monstats2_clone_from": "vampire4",
+            "monstats2_patch": {
+                "Light": "10",
+                "light-r": "220",
+                "light-g": "20",
+                "light-b": "30"
+            },
+            "hd_monster_entry": "s2_bw_thrall"
         }
     ]
 }

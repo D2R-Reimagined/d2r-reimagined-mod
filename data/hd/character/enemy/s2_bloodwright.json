@@ -8,10 +8,7 @@
                 "path": "data/hd/vfx/particles/character/hit_react/vfx_AttackSuccess_Slash.particles"
             },
             {
-                "path": "data/hd/vfx/particles/overlays/common/blood_mana/vfx_bloodmana.particles"
-            },
-            {
-                "path": "data/hd/vfx/particles/character/enemy/skmage_fire1/vfx_skmage_fire1_wrist.particles"
+                "path": "data/hd/vfx/particles/season2/boss_bw_censer_blood.particles"
             }
         ],
         "models": [
@@ -52,6 +49,27 @@
             },
             {
                 "path": "data/hd/vfx/textures/noise/T_FX_cloud_noise_03.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/default/White.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/mask/T_FX_trailgradient_fromleft_mask_02.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/noise/T_FX_billowy_cloud_noise.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/noise/T_FX_Noise_stringy_liquid_Tile_Mono_Bright.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/mask/FX_T_HOGM_Trail_01_rotated.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/noise/T_FX_Noise_Plasma_Caustic_mono.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/season2/boss_bw_blood_pool_grad.texture"
             }
         ],
         "physics": [],
@@ -81,10 +99,25 @@
                 "path": "data/hd/missiles/s2_bw_beam.json"
             },
             {
-                "path": "data/hd/overlays/amazon/receiving.json"
+                "path": "data/hd/missiles/s2_bw_siphon.json"
+            },
+            {
+                "path": "data/hd/missiles/s2_bw_splash.json"
             },
             {
                 "path": "data/hd/overlays/common/healing.json"
+            },
+            {
+                "path": "data/hd/overlays/amazon/receiving.json"
+            },
+            {
+                "path": "data/hd/overlays/common/vampiresteal.json"
+            },
+            {
+                "path": "data/hd/overlays/monster/tentacleheadbloodripple.json"
+            },
+            {
+                "path": "data/hd/overlays/common/blood_mana.json"
             }
         ],
         "variantdata": [
@@ -168,6 +201,16 @@
                             "type": "UnitDefinitionListEntry",
                             "name": "Root_UnitDefinitionList_Entry7",
                             "filename": "data/hd/missiles/s2_bw_beam.json"
+                        },
+                        {
+                            "type": "UnitDefinitionListEntry",
+                            "name": "Root_UnitDefinitionList_Entry8",
+                            "filename": "data/hd/missiles/s2_bw_siphon.json"
+                        },
+                        {
+                            "type": "UnitDefinitionListEntry",
+                            "name": "Root_UnitDefinitionList_Entry9",
+                            "filename": "data/hd/missiles/s2_bw_splash.json"
                         }
                     ],
                     "overlays": [
@@ -180,6 +223,21 @@
                             "type": "OverlayDefinitionListEntry",
                             "name": "Root_OverlayDefinitionList_Entry2",
                             "filename": "data/hd/overlays/amazon/receiving.json"
+                        },
+                        {
+                            "type": "OverlayDefinitionListEntry",
+                            "name": "Root_OverlayDefinitionList_Entry3",
+                            "filename": "data/hd/overlays/common/vampiresteal.json"
+                        },
+                        {
+                            "type": "OverlayDefinitionListEntry",
+                            "name": "Root_OverlayDefinitionList_Entry4",
+                            "filename": "data/hd/overlays/monster/tentacleheadbloodripple.json"
+                        },
+                        {
+                            "type": "OverlayDefinitionListEntry",
+                            "name": "Root_OverlayDefinitionList_Entry5",
+                            "filename": "data/hd/overlays/common/blood_mana.json"
                         }
                     ],
                     "minions": []
@@ -476,8 +534,8 @@
                     "name": "entity_light_censer_left_Light",
                     "color": {
                         "x": 1.0,
-                        "y": 0.22,
-                        "z": 0.12
+                        "y": 0.06,
+                        "z": 0.1
                     },
                     "power": 2400.0,
                     "radius": 3.8,
@@ -525,8 +583,8 @@
                     "name": "entity_light_censer_right_Light",
                     "color": {
                         "x": 1.0,
-                        "y": 0.22,
-                        "z": 0.12
+                        "y": 0.06,
+                        "z": 0.1
                     },
                     "power": 2400.0,
                     "radius": 3.8,
@@ -572,7 +630,7 @@
                 {
                     "type": "VfxDefinitionComponent",
                     "name": "entity_vfx_blood_heart_VfxDefinition",
-                    "filename": "data/hd/vfx/particles/overlays/common/blood_mana/vfx_bloodmana.particles",
+                    "filename": "data/hd/vfx/particles/season2/boss_bw_censer_blood.particles",
                     "hardKillOnDestroy": true
                 }
             ]
@@ -611,7 +669,7 @@
                 {
                     "type": "VfxDefinitionComponent",
                     "name": "entity_vfx_censer_left_VfxDefinition",
-                    "filename": "data/hd/vfx/particles/character/enemy/skmage_fire1/vfx_skmage_fire1_wrist.particles",
+                    "filename": "data/hd/vfx/particles/season2/boss_bw_censer_blood.particles",
                     "hardKillOnDestroy": true
                 }
             ]
@@ -650,7 +708,7 @@
                 {
                     "type": "VfxDefinitionComponent",
                     "name": "entity_vfx_censer_right_VfxDefinition",
-                    "filename": "data/hd/vfx/particles/character/enemy/skmage_fire1/vfx_skmage_fire1_wrist.particles",
+                    "filename": "data/hd/vfx/particles/season2/boss_bw_censer_blood.particles",
                     "hardKillOnDestroy": true
                 }
             ]

@@ -3,6 +3,9 @@
         "particles": [
             {
                 "path": "data/hd/vfx/particles/season2/boss_bw_exsanguinate.particles"
+            },
+            {
+                "path": "data/hd/vfx/particles/missiles/blood_large_01/vfx_BloodLarge_1.particles"
             }
         ],
         "models": [],
@@ -38,6 +41,30 @@
             },
             {
                 "path": "data/hd/vfx/textures/light/T_FX_light_basic_glow.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/fluid/T_FX_BloodDroplet_02_Mono.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/noise/T_FX_noise_goopy_mono.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/fluid/T_FX_BloodDroplet_02_NRM.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/default/Black.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/distortion/T_FX_gaussian_distortion.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/decal/T_FX_blood_pool_decal_03_ALB.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/decal/T_FX_blood_pool_decal_03_NRM.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/decal/T_FX_blood_pool_decal_03_ORM.texture"
             }
         ],
         "physics": [],
@@ -75,7 +102,7 @@
         {
             "type": "Entity",
             "name": "entity_vfx1",
-            "id": 4220988319,
+            "id": 2014426831,
             "components": [
                 {
                     "type": "VfxDefinitionComponent",
@@ -88,7 +115,41 @@
                     "name": "component_transform1",
                     "position": {
                         "x": 0.0,
-                        "y": 4.5,
+                        "y": 4.0,
+                        "z": 0.0
+                    },
+                    "orientation": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.0,
+                        "w": 1.0
+                    },
+                    "scale": {
+                        "x": 1.22,
+                        "y": 1.22,
+                        "z": 1.22
+                    },
+                    "inheritOnlyPosition": false
+                }
+            ]
+        },
+        {
+            "type": "Entity",
+            "name": "entity_vfx2",
+            "id": 2014426832,
+            "components": [
+                {
+                    "type": "VfxDefinitionComponent",
+                    "name": "component_vfx2",
+                    "filename": "data/hd/vfx/particles/missiles/blood_large_01/vfx_BloodLarge_1.particles",
+                    "hardKillOnDestroy": false
+                },
+                {
+                    "type": "TransformDefinitionComponent",
+                    "name": "component_transform2",
+                    "position": {
+                        "x": 0.0,
+                        "y": 2.0,
                         "z": 0.0
                     },
                     "orientation": {
@@ -109,14 +170,14 @@
         {
             "type": "Entity",
             "name": "entity_light_crimson",
-            "id": 3943816819,
+            "id": 2014426833,
             "components": [
                 {
                     "type": "TransformDefinitionComponent",
                     "name": "entity_light_crimson_Transform",
                     "position": {
                         "x": 0.0,
-                        "y": 4.5,
+                        "y": 4.0,
                         "z": 0.0
                     },
                     "orientation": {
@@ -136,17 +197,17 @@
                     "type": "PointLightDefinitionComponent",
                     "name": "entity_light_crimson_Light",
                     "color": {
-                        "x": 1.0,
-                        "y": 0.1,
-                        "z": 0.12
+                        "x": 0.96,
+                        "y": 0.04,
+                        "z": 0.08
                     },
-                    "power": 3800.0,
+                    "power": 3900.0,
                     "radius": 7.5,
                     "attenuation": 16.0,
                     "lightMask": 19,
                     "isLocalLight": true,
                     "diffuseContribution": 1.0,
-                    "specularContribution": 0.4
+                    "specularContribution": 0.42
                 }
             ]
         }
