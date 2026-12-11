@@ -33,7 +33,7 @@ from pathlib import Path
 from typing import Dict, List, Tuple
 
 import numpy as np
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageEnhance
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from sigil_art import render_sigil_icon, render_socket_icon  # noqa: E402
@@ -238,7 +238,7 @@ def _btn(
     on_click: str,
     *,
     text: str = "",
-    filename: str = "FrontEnd/HD/Final/FrontEnd_ButtonMed",
+    filename: str = "season2/ui/btn_forge",
     hovered_frame: int = 3,
     point_size: int = 24,
     text_color: str = "$LightButtonTextColor",
@@ -249,7 +249,9 @@ def _btn(
     fields: dict = {
         "rect": rect,
         "filename": filename,
+        "pressedFrame": 1,
         "hoveredFrame": hovered_frame,
+        "disabledFrame": 2,
         "onClickMessage": on_click,
     }
     if not visible:
@@ -258,6 +260,7 @@ def _btn(
         fields["textString"] = text
         fields["pointSize"] = point_size
         fields["textColor"] = text_color
+        fields["text/style"] = "$StyleFEButtonText"
     if tooltip:
         fields["tooltipString"] = tooltip
     if extra_fields:
@@ -269,7 +272,7 @@ def _textbox(
     name: str,
     rect: dict,
     text: str,
-    style: dict,
+    style: dict | str,
     *,
     visible: bool = True,
 ) -> dict:
@@ -279,7 +282,9 @@ def _textbox(
     return {"type": "TextBoxWidget", "name": name, "fields": fields}
 
 
-FORGE_GRID_SCALE = 0.68  # 2x4 cells of 98 px -> 134 x 267, fits the staging bay
+# 2x4 cells of 98 px -> 113.68 x 227.36 inside the 143 x 256 Horadric Cube 2x4 slot sprite
+# (whose hammered-gold outer bezel maps the inner 2x4 grid to exact offset (+15, +12)).
+FORGE_GRID_SCALE = 0.58
 
 
 def _forge_grid_holder(holder_name: str, grid_name: str, x: int, y: int, *, visible: bool = True) -> dict:
@@ -289,8 +294,8 @@ def _forge_grid_holder(holder_name: str, grid_name: str, x: int, y: int, *, visi
     is taller than the staging bay.
     """
     # The scale sits on the grid itself (as the Chronicle vault tiles do). On the holder it
-    # also shrank the holder's own 134 x 267 box, so only part of the grid took the mouse.
-    fields: dict = {"rect": {"x": x, "y": y, "width": 134, "height": 267}}
+    # also shrank the holder's own 114 x 228 box, so only part of the grid took the mouse.
+    fields: dict = {"rect": {"x": x, "y": y, "width": 114, "height": 228}}
     if not visible:
         fields["visible"] = False
     return {
@@ -342,24 +347,18 @@ def build_kbm_layout(manifest: dict) -> dict:
 
     offer_cards = []
     for i in range(3):
-        card_y = i * 276
-        emblem_rect = {"x": 24, "y": 24, "width": 72, "height": 72}
+        card_y = i * 260
+        emblem_rect = {"x": 28, "y": 78, "width": 68, "height": 68}
         card_children = [
-            {
-                "type": "RectangleWidget",
-                "name": f"OfferCardBg{i}",
-                "fields": {
-                    "rect": {"x": 0, "y": 0, "width": 1066, "height": 260},
-                    "color": [0.055, 0.05, 0.046, 0.94],
-                },
-            },
             {
                 "type": "ButtonWidget",
                 "name": f"OfferSelectHit{i}",
                 "fields": {
-                    "rect": {"x": 0, "y": 0, "width": 1066, "height": 260},
+                    "rect": {"x": 0, "y": 0, "width": 984, "height": 248},
                     "filename": "season2/ui/offer_card_bg",
+                    "pressedFrame": 1,
                     "hoveredFrame": 3,
+                    "disabledFrame": 2,
                     "onClickMessage": msg(f"SelectOffer{i}"),
                 },
             },
@@ -375,52 +374,52 @@ def build_kbm_layout(manifest: dict) -> dict:
             *_affinity_emblem_widgets(f"Offer{i}Emblem", emblem_rect),
             _textbox(
                 f"OfferTitle{i}",
-                {"x": 112, "y": 18, "width": 700, "height": 42},
+                {"x": 26, "y": 14, "width": 700, "height": 38},
                 f"Rift Craft Offer #{i + 1}",
-                _text_style("$FontColorLightGold", 28, "left", "center"),
+                _text_style("$FontColorLightGold", 26, "left", "center"),
             ),
             _textbox(
                 f"OfferRarityBadge{i}",
-                {"x": 824, "y": 18, "width": 218, "height": 42},
+                {"x": 738, "y": 14, "width": 220, "height": 38},
                 "COMMON",
-                _text_style("$FontColorGoldYellow", 22, "right", "center"),
+                _text_style("$FontColorGoldYellow", 21, "right", "center"),
             ),
             _textbox(
                 f"OfferDesc{i}",
-                {"x": 112, "y": 64, "width": 930, "height": 72},
+                {"x": 114, "y": 70, "width": 844, "height": 62},
                 "Select this craft to forge on your staged item or Take it as a tradeable Rift Sigil.",
-                _text_style("$FontColorWhite", 22, "left", "top", line_wrap=True),
+                _text_style("$FontColorWhite", 21, "left", "top", line_wrap=True),
             ),
             _textbox(
                 f"OfferFamilyTag{i}",
-                {"x": 112, "y": 140, "width": 488, "height": 28},
+                {"x": 114, "y": 136, "width": 418, "height": 26},
                 "Affinity-weighted Hellrift craft",
-                _text_style("$FontColorBeige", 20, "left", "center"),
+                _text_style("$FontColorBeige", 19, "left", "center"),
             ),
             _textbox(
                 f"OfferUses{i}",
-                {"x": 112, "y": 170, "width": 488, "height": 28},
+                {"x": 114, "y": 164, "width": 418, "height": 26},
                 "1 Use Remaining",
-                _text_style("$FontColorDarkGrayGold", 20, "left", "center"),
+                _text_style("$FontColorDarkGrayGold", 19, "left", "center"),
             ),
             {
                 "type": "Widget",
                 "name": f"VolatileOddsStrip{i}",
                 "fields": {
                     "visible": False,
-                    "rect": {"x": 112, "y": 198, "width": 488, "height": 4},
+                    "rect": {"x": 114, "y": 190, "width": 418, "height": 4},
                 },
             },
             _textbox(
                 f"VolatileOddsText{i}",
-                {"x": 112, "y": 202, "width": 488, "height": 52},
+                {"x": 114, "y": 194, "width": 418, "height": 44},
                 "10% Great Surge | 65% Surge | 25% RUIN",
-                _text_style("$FontColorWhite", 19, "left", "top", line_wrap=True, handle_color_codes=True),
+                _text_style("$FontColorWhite", 18, "left", "top", line_wrap=True, handle_color_codes=True),
                 visible=False,
             ),
             _btn(
                 f"ApplyBtn{i}",
-                {"x": 616, "y": 180, "width": 206, "height": 56},
+                {"x": 544, "y": 174, "width": 206, "height": 56},
                 msg(f"ApplyOffer{i}"),
                 text="Forge",
                 filename="season2/ui/btn_forge",
@@ -430,7 +429,7 @@ def build_kbm_layout(manifest: dict) -> dict:
             ),
             _btn(
                 f"ItemizeBtn{i}",
-                {"x": 836, "y": 180, "width": 206, "height": 56},
+                {"x": 762, "y": 174, "width": 206, "height": 56},
                 msg(f"ItemizeOffer{i}"),
                 text="Take",
                 filename="season2/ui/btn_take",
@@ -443,7 +442,7 @@ def build_kbm_layout(manifest: dict) -> dict:
             {
                 "type": "Widget",
                 "name": f"OfferCard{i}",
-                "fields": {"rect": {"x": 0, "y": card_y, "width": 1066, "height": 260}},
+                "fields": {"rect": {"x": 0, "y": card_y, "width": 984, "height": 248}},
                 "children": card_children,
             }
         )
@@ -451,7 +450,7 @@ def build_kbm_layout(manifest: dict) -> dict:
     graft_candidates = [
         _btn(
             f"GraftCandidateBtn{k}",
-            {"x": 452, "y": 42 + k * 46, "width": 602, "height": 42},
+            {"x": 358, "y": 44 + k * 44, "width": 624, "height": 40},
             msg(f"PickGraftProp{k}"),
             text=f"Candidate Property #{k + 1}",
             filename="season2/ui/btn_wide_row",
@@ -464,7 +463,7 @@ def build_kbm_layout(manifest: dict) -> dict:
     affix_options = [
         _btn(
             f"AffixOptionBtn{k}",
-            {"x": 24, "y": 78 + k * 102, "width": 1018, "height": 84},
+            {"x": 14, "y": 78 + k * 96, "width": 956, "height": 82},
             msg(f"PickAffix{k}"),
             text=f"Affix Option #{k + 1}",
             filename="season2/ui/btn_affix_row",
@@ -474,7 +473,7 @@ def build_kbm_layout(manifest: dict) -> dict:
         for k in range(6)
     ]
 
-    header_emblem_rect = {"x": 42, "y": 34, "width": 76, "height": 76}
+    header_emblem_rect = {"x": 92, "y": 154, "width": 44, "height": 44}
 
     return {
         "type": "Panel",
@@ -498,6 +497,21 @@ def build_kbm_layout(manifest: dict) -> dict:
                     "rect": {"x": 0, "y": 0, "width": 1162, "height": 1507},
                 },
             },
+            _textbox(
+                "HeaderTitle",
+                {"x": 91, "y": 64, "width": 972, "height": 71},
+                "RIFT ALTAR",
+                "$StyleTitleBlock",
+            ),
+            _btn(
+                "CloseBtn",
+                {"x": 1075, "y": 9, "width": 83, "height": 84},
+                close_msg,
+                filename="PANEL\\closebtn_4x",
+                hovered_frame=3,
+                tooltip="@strClose",
+                extra_fields={"sound": "cursor_close_window_hd"},
+            ),
             {
                 "type": "ImageWidget",
                 "name": "HeaderEmblem",
@@ -509,49 +523,27 @@ def build_kbm_layout(manifest: dict) -> dict:
             },
             *_affinity_emblem_widgets("HeaderEmblem", header_emblem_rect),
             _textbox(
-                "HeaderTitle",
-                {"x": 132, "y": 28, "width": 910, "height": 48},
-                "HELLRIFT ALTAR",
-                _text_style("$FontColorGoldYellow", 34, "left", "center"),
-            ),
-            _textbox(
                 "FavouredPill",
-                {"x": 132, "y": 80, "width": 910, "height": 38},
+                {"x": 148, "y": 154, "width": 920, "height": 44},
                 "Stage equipment to forge, or click Take to itemize a Rift Sigil",
                 _text_style("$FontColorBeige", 22, "left", "center"),
-            ),
-            _btn(
-                "CloseBtn",
-                {"x": 1062, "y": 24, "width": 68, "height": 68},
-                close_msg,
-                filename="PANEL\\closebtn_4x",
-                hovered_frame=3,
-                tooltip="@strClose",
             ),
             {
                 "type": "Widget",
                 "name": "SingleTargetGroup",
-                "fields": {"rect": {"x": 48, "y": 158, "width": 1066, "height": 304}},
+                "fields": {"rect": {"x": 79, "y": 208, "width": 1004, "height": 298}},
                 "children": [
-                    {
-                        "type": "RectangleWidget",
-                        "name": "TargetSlotBacking",
-                        "fields": {
-                            "rect": {"x": 16, "y": 18, "width": 220, "height": 268},
-                            "color": [0.04, 0.036, 0.033, 0.96],
-                        },
-                    },
                     {
                         "type": "ImageWidget",
                         "name": "TargetSlotFrame",
                         "fields": {
-                            "rect": {"x": 16, "y": 18, "width": 220, "height": 268},
+                            "rect": {"x": 20, "y": 12, "width": 143, "height": 256},
                             "filename": "season2/ui/slot_frame",
                         },
                     },
                     _btn(
                         "TargetItemDropCatcher",
-                        {"x": 16, "y": 18, "width": 220, "height": 268},
+                        {"x": 20, "y": 12, "width": 143, "height": 256},
                         msg("ClickTargetSlot"),
                         filename="season2/ui/slot_frame",
                         hovered_frame=3,
@@ -562,31 +554,31 @@ def build_kbm_layout(manifest: dict) -> dict:
                         "name": "TargetItemSprite",
                         "fields": {
                             "visible": False,
-                            "rect": {"x": 30, "y": 32, "width": 192, "height": 240},
+                            "rect": {"x": 35, "y": 24, "width": 114, "height": 227},
                             "filename": "season2/items/s2_craft_blood",
                         },
                     },
                     _textbox(
                         "TargetItemTitle",
-                        {"x": 258, "y": 22, "width": 790, "height": 44},
+                        {"x": 188, "y": 20, "width": 792, "height": 42},
                         "Stage Equipment",
                         _text_style("$FontColorLightGold", 30, "left", "center"),
                     ),
                     _textbox(
                         "TargetItemStatus",
-                        {"x": 258, "y": 72, "width": 790, "height": 38},
+                        {"x": 188, "y": 68, "width": 792, "height": 36},
                         "No item staged",
                         _text_style("$FontColorWhite", 24, "left", "center", handle_color_codes=True),
                     ),
                     _textbox(
                         "TargetItemEligibility",
-                        {"x": 258, "y": 116, "width": 790, "height": 114},
+                        {"x": 188, "y": 112, "width": 792, "height": 108},
                         "Click the Forging Socket with an item on your cursor to inspect eligibility, or click Take on any offer to save it as a tradeable Sigil.",
                         _text_style("$FontColorBeige", 21, "left", "top", line_wrap=True),
                     ),
                     _textbox(
                         "TargetItemHint",
-                        {"x": 258, "y": 238, "width": 790, "height": 44},
+                        {"x": 188, "y": 228, "width": 792, "height": 40},
                         "Click socket to stage or clear cursor item",
                         _text_style("$FontColorDarkGrayGold", 20, "left", "center"),
                     ),
@@ -597,28 +589,20 @@ def build_kbm_layout(manifest: dict) -> dict:
                 "name": "GraftPreviewGroup",
                 "fields": {
                     "visible": False,
-                    "rect": {"x": 48, "y": 158, "width": 1066, "height": 304},
+                    "rect": {"x": 79, "y": 208, "width": 1004, "height": 298},
                 },
                 "children": [
-                    {
-                        "type": "RectangleWidget",
-                        "name": "GraftRareBacking",
-                        "fields": {
-                            "rect": {"x": 34, "y": 18, "width": 184, "height": 248},
-                            "color": [0.05, 0.045, 0.036, 0.96],
-                        },
-                    },
                     {
                         "type": "ImageWidget",
                         "name": "GraftRareFrame",
                         "fields": {
-                            "rect": {"x": 34, "y": 18, "width": 184, "height": 248},
+                            "rect": {"x": 20, "y": 12, "width": 143, "height": 256},
                             "filename": "season2/ui/slot_frame_graft",
                         },
                     },
                     _btn(
                         "GraftRareSlot",
-                        {"x": 34, "y": 18, "width": 184, "height": 248},
+                        {"x": 20, "y": 12, "width": 143, "height": 256},
                         msg("ClickTargetSlot"),
                         filename="season2/ui/slot_frame_graft",
                         hovered_frame=3,
@@ -629,41 +613,33 @@ def build_kbm_layout(manifest: dict) -> dict:
                         "name": "GraftRareSprite",
                         "fields": {
                             "visible": False,
-                            "rect": {"x": 46, "y": 30, "width": 160, "height": 224},
+                            "rect": {"x": 35, "y": 24, "width": 114, "height": 227},
                             "filename": "season2/items/s2_craft_quicksilver",
                         },
                     },
                     _textbox(
                         "GraftRareLabel",
-                        {"x": 34, "y": 286, "width": 184, "height": 18},
+                        {"x": 20, "y": 270, "width": 143, "height": 22},
                         "Target Rare",
-                        _text_style("$FontColorYellow", 20, "center", "center"),
+                        _text_style("$FontColorYellow", 19, "center", "center"),
                     ),
                     _textbox(
                         "GraftArrow",
-                        {"x": 220, "y": 114, "width": 26, "height": 44},
+                        {"x": 166, "y": 118, "width": 28, "height": 40},
                         "\u2190",
-                        _text_style("$FontColorGoldYellow", 34, "center", "center", font_face="BlizzardGlobal"),
+                        _text_style("$FontColorGoldYellow", 32, "center", "center", font_face="BlizzardGlobal"),
                     ),
-                    {
-                        "type": "RectangleWidget",
-                        "name": "GraftUniqueBacking",
-                        "fields": {
-                            "rect": {"x": 248, "y": 18, "width": 184, "height": 248},
-                            "color": [0.10, 0.03, 0.03, 0.96],
-                        },
-                    },
                     {
                         "type": "ImageWidget",
                         "name": "GraftUniqueFrame",
                         "fields": {
-                            "rect": {"x": 248, "y": 18, "width": 184, "height": 248},
+                            "rect": {"x": 196, "y": 12, "width": 143, "height": 256},
                             "filename": "season2/ui/slot_frame_sacrifice",
                         },
                     },
                     _btn(
                         "GraftUniqueSlot",
-                        {"x": 248, "y": 18, "width": 184, "height": 248},
+                        {"x": 196, "y": 12, "width": 143, "height": 256},
                         msg("ClickSacrificeSlot"),
                         filename="season2/ui/slot_frame_sacrifice",
                         hovered_frame=3,
@@ -674,44 +650,44 @@ def build_kbm_layout(manifest: dict) -> dict:
                         "name": "GraftUniqueSprite",
                         "fields": {
                             "visible": False,
-                            "rect": {"x": 260, "y": 30, "width": 160, "height": 224},
+                            "rect": {"x": 211, "y": 24, "width": 114, "height": 227},
                             "filename": "season2/items/s2_craft_blood",
                         },
                     },
                     _textbox(
                         "GraftUniqueLabel",
-                        {"x": 248, "y": 286, "width": 184, "height": 18},
+                        {"x": 196, "y": 270, "width": 143, "height": 22},
                         "Sacrifice Unique",
-                        _text_style("$FontColorRed", 20, "center", "center"),
+                        _text_style("$FontColorRed", 19, "center", "center"),
                     ),
                     _textbox(
                         "GraftPreviewHeader",
-                        {"x": 452, "y": 6, "width": 602, "height": 34},
+                        {"x": 358, "y": 10, "width": 624, "height": 30},
                         "Eligible Graft Properties (Pick 1):",
                         _text_style("$FontColorGoldYellow", 22, "left", "center"),
                     ),
                     *graft_candidates,
                     _textbox(
                         "GraftWarningLine",
-                        {"x": 452, "y": 272, "width": 602, "height": 30},
+                        {"x": 358, "y": 266, "width": 624, "height": 24},
                         "Warning: Sacrificed Unique is permanently destroyed!",
-                        _text_style("$FontColorRed", 19, "left", "center"),
+                        _text_style("$FontColorRed", 18, "left", "center"),
                     ),
                 ],
             },
-            # Real item grids over the slot frames (panel coords = group origin (48,158) + slot).
-            _forge_grid_holder("ForgeGridHolder", "ForgeGrid", 48 + 59, 158 + 18),
-            _forge_grid_holder("SacrificeGridHolder", "SacrificeGrid", 48 + 273, 158 + 18, visible=False),
+            # Real item grids over the Horadric Cube 2x4 slot frames (group origin (79,208) + slot (20,12) + bezel (15,12)).
+            _forge_grid_holder("ForgeGridHolder", "ForgeGrid", 79 + 20 + 15, 208 + 12 + 12),
+            _forge_grid_holder("SacrificeGridHolder", "SacrificeGrid", 79 + 196 + 15, 208 + 12 + 12, visible=False),
             _textbox(
                 "OffersHeader",
-                {"x": 56, "y": 474, "width": 1050, "height": 36},
-                "RIFT OFFERS — FORGE NOW OR TAKE AS SIGIL",
-                _text_style("$FontColorGoldYellow", 23, "left", "center"),
+                {"x": 236, "y": 514, "width": 690, "height": 44},
+                "AVAILABLE RIFT CRAFTS",
+                _text_style("$FontColorGoldYellow", 23, "center", "center"),
             ),
             {
                 "type": "Widget",
                 "name": "OffersListGroup",
-                "fields": {"rect": {"x": 48, "y": 516, "width": 1066, "height": 868}},
+                "fields": {"rect": {"x": 89, "y": 576, "width": 984, "height": 776}},
                 "children": offer_cards,
             },
             {
@@ -719,18 +695,18 @@ def build_kbm_layout(manifest: dict) -> dict:
                 "name": "AffixPickerGroup",
                 "fields": {
                     "visible": False,
-                    "rect": {"x": 48, "y": 516, "width": 1066, "height": 868},
+                    "rect": {"x": 89, "y": 576, "width": 984, "height": 776},
                 },
                 "children": [
                     _textbox(
                         "AffixPickerTitle",
-                        {"x": 24, "y": 14, "width": 800, "height": 48},
+                        {"x": 16, "y": 10, "width": 740, "height": 48},
                         "Choose Target Affix",
                         _text_style("$FontColorGoldYellow", 28, "left", "center"),
                     ),
                     _btn(
                         "AffixPickerBackBtn",
-                        {"x": 844, "y": 12, "width": 206, "height": 56},
+                        {"x": 764, "y": 8, "width": 206, "height": 56},
                         msg("AffixPickerBack"),
                         text="Back",
                         filename="season2/ui/btn_take",
@@ -740,7 +716,7 @@ def build_kbm_layout(manifest: dict) -> dict:
                     *affix_options,
                     _btn(
                         "AffixPickerConfirmBtn",
-                        {"x": 704, "y": 776, "width": 340, "height": 56},
+                        {"x": 630, "y": 706, "width": 340, "height": 56},
                         msg("ConfirmAffixPick"),
                         text="Confirm Choice",
                         filename="season2/ui/btn_forge_token",
@@ -751,18 +727,18 @@ def build_kbm_layout(manifest: dict) -> dict:
             },
             _textbox(
                 "FooterStatusText",
-                {"x": 56, "y": 1418, "width": 690, "height": 56},
+                {"x": 98, "y": 1378, "width": 620, "height": 54},
                 "Ready to forge — select an offer above.",
-                _text_style("$FontColorBeige", 21, "left", "center", handle_color_codes=True),
+                _text_style("$FontColorBeige", 20, "left", "center", handle_color_codes=True),
             ),
             _btn(
                 "ForgeTokenSlotBtn",
-                {"x": 766, "y": 1416, "width": 340, "height": 56},
+                {"x": 732, "y": 1377, "width": 340, "height": 56},
                 msg("ClickForgeTokenSlot"),
                 text="Stage Rift Sigil",
                 filename="season2/ui/btn_forge_token",
                 hovered_frame=3,
-                point_size=22,
+                point_size=20,
                 visible=False,
                 tooltip="Stage an itemized Rift Sigil or Soulstone from your cursor",
             ),
@@ -798,28 +774,22 @@ def build_controller_layout(manifest: dict) -> dict:
     for i in range(3):
         up_target = "TargetItemDropCatcher" if i == 0 else f"OfferSelectHit{i - 1}"
         down_target = f"OfferSelectHit{i + 1}" if i < 2 else "ForgeTokenSlotBtn"
-        emblem_rect = {"x": 24, "y": 22, "width": 72, "height": 72}
+        emblem_rect = {"x": 28, "y": 76, "width": 68, "height": 68}
         offer_cards.append(
             {
                 "type": "Widget",
                 "name": f"OfferCard{i}",
-                "fields": {"rect": {"x": 0, "y": i * 260, "width": 1217, "height": 248}},
+                "fields": {"rect": {"x": 0, "y": i * 256, "width": 1177, "height": 244}},
                 "children": [
-                    {
-                        "type": "RectangleWidget",
-                        "name": f"OfferCardBg{i}",
-                        "fields": {
-                            "rect": {"x": 0, "y": 0, "width": 1217, "height": 248},
-                            "color": [0.055, 0.05, 0.046, 0.94],
-                        },
-                    },
                     {
                         "type": "ButtonWidget",
                         "name": f"OfferSelectHit{i}",
                         "fields": {
-                            "rect": {"x": 0, "y": 0, "width": 1217, "height": 248},
+                            "rect": {"x": 0, "y": 0, "width": 1177, "height": 244},
                             "filename": "season2/ui/offer_card_ctrl_bg",
+                            "pressedFrame": 1,
                             "hoveredFrame": 3,
+                            "disabledFrame": 2,
                             "focusIndicatorFilename": focus_img,
                             "focusIndicatorOffset": {"x": 0, "y": 0},
                             "onClickMessage": msg(f"SelectOffer{i}"),
@@ -835,45 +805,47 @@ def build_controller_layout(manifest: dict) -> dict:
                     {
                         "type": "TextBoxWidget",
                         "name": f"OfferTitle{i}",
-                        "fields": {"rect": {"x": 112, "y": 14, "width": 830, "height": 42}},
+                        "fields": {"rect": {"x": 26, "y": 14, "width": 860, "height": 38}},
                     },
                     {
                         "type": "TextBoxWidget",
                         "name": f"OfferRarityBadge{i}",
-                        "fields": {"rect": {"x": 960, "y": 14, "width": 235, "height": 42}},
+                        "fields": {"rect": {"x": 920, "y": 14, "width": 230, "height": 38}},
                     },
                     {
                         "type": "TextBoxWidget",
                         "name": f"OfferDesc{i}",
-                        "fields": {"rect": {"x": 112, "y": 60, "width": 1080, "height": 64}},
+                        "fields": {"rect": {"x": 114, "y": 68, "width": 1036, "height": 60}},
                     },
                     {
                         "type": "TextBoxWidget",
                         "name": f"OfferFamilyTag{i}",
-                        "fields": {"rect": {"x": 112, "y": 128, "width": 620, "height": 28}},
+                        "fields": {"rect": {"x": 114, "y": 132, "width": 608, "height": 26}},
                     },
                     {
                         "type": "TextBoxWidget",
                         "name": f"OfferUses{i}",
-                        "fields": {"rect": {"x": 112, "y": 158, "width": 620, "height": 28}},
+                        "fields": {"rect": {"x": 114, "y": 160, "width": 608, "height": 26}},
                     },
                     {
                         "type": "Widget",
                         "name": f"VolatileOddsStrip{i}",
-                        "fields": {"visible": False, "rect": {"x": 112, "y": 186, "width": 620, "height": 4}},
+                        "fields": {"visible": False, "rect": {"x": 114, "y": 186, "width": 608, "height": 4}},
                     },
                     {
                         "type": "TextBoxWidget",
                         "name": f"VolatileOddsText{i}",
-                        "fields": {"visible": False, "rect": {"x": 112, "y": 190, "width": 620, "height": 46}},
+                        "fields": {"visible": False, "rect": {"x": 114, "y": 190, "width": 608, "height": 44}},
                     },
                     {
                         "type": "ButtonWidget",
                         "name": f"ApplyBtn{i}",
                         "fields": {
-                            "rect": {"x": 768, "y": 176, "width": 206, "height": 56},
+                            "rect": {"x": 736, "y": 170, "width": 206, "height": 56},
                             "filename": "season2/ui/btn_forge",
+                            "pressedFrame": 1,
                             "hoveredFrame": 3,
+                            "disabledFrame": 2,
                             "focusIndicatorFilename": focus_img,
                             "onClickMessage": msg(f"ApplyOffer{i}"),
                             "navigation": ctrl_nav(up=f"OfferSelectHit{i}", right=f"ItemizeBtn{i}"),
@@ -883,9 +855,11 @@ def build_controller_layout(manifest: dict) -> dict:
                         "type": "ButtonWidget",
                         "name": f"ItemizeBtn{i}",
                         "fields": {
-                            "rect": {"x": 990, "y": 176, "width": 206, "height": 56},
+                            "rect": {"x": 954, "y": 170, "width": 206, "height": 56},
                             "filename": "season2/ui/btn_take",
+                            "pressedFrame": 1,
                             "hoveredFrame": 3,
+                            "disabledFrame": 2,
                             "focusIndicatorFilename": focus_img,
                             "onClickMessage": msg(f"ItemizeOffer{i}"),
                             "navigation": ctrl_nav(up=f"OfferSelectHit{i}", left=f"ApplyBtn{i}", right=panel_right),
@@ -902,9 +876,11 @@ def build_controller_layout(manifest: dict) -> dict:
                 "type": "ButtonWidget",
                 "name": f"GraftCandidateBtn{k}",
                 "fields": {
-                    "rect": {"x": 452, "y": 42 + k * 44, "width": 745, "height": 40},
+                    "rect": {"x": 358, "y": 44 + k * 44, "width": 816, "height": 40},
                     "filename": "season2/ui/btn_wide_row",
+                    "pressedFrame": 1,
                     "hoveredFrame": 3,
+                    "disabledFrame": 2,
                     "focusIndicatorFilename": focus_img,
                     "onClickMessage": msg(f"PickGraftProp{k}"),
                     "navigation": ctrl_nav(
@@ -924,9 +900,11 @@ def build_controller_layout(manifest: dict) -> dict:
                 "type": "ButtonWidget",
                 "name": f"AffixOptionBtn{k}",
                 "fields": {
-                    "rect": {"x": 24, "y": 72 + k * 96, "width": 1169, "height": 84},
+                    "rect": {"x": 14, "y": 72 + k * 96, "width": 1146, "height": 82},
                     "filename": "season2/ui/btn_affix_row",
+                    "pressedFrame": 1,
                     "hoveredFrame": 3,
+                    "disabledFrame": 2,
                     "focusIndicatorFilename": focus_img,
                     "onClickMessage": msg(f"PickAffix{k}"),
                     "navigation": ctrl_nav(
@@ -938,7 +916,7 @@ def build_controller_layout(manifest: dict) -> dict:
             }
         )
 
-    ctrl_header_emblem_rect = {"x": 44, "y": 24, "width": 76, "height": 76}
+    ctrl_header_emblem_rect = {"x": 74, "y": 58, "width": 60, "height": 60}
 
     return {
         "basedOn": ui_cfg["controller_layout"]["based_on"],
@@ -971,36 +949,34 @@ def build_controller_layout(manifest: dict) -> dict:
             {
                 "type": "TextBoxWidget",
                 "name": "HeaderTitle",
-                "fields": {"rect": {"x": 136, "y": 24, "width": 1060, "height": 48}},
+                "fields": {
+                    "rect": {"x": 150, "y": 50, "width": 990, "height": 42},
+                    "style": _text_style("$FontColorGoldYellow", 34, "left", "center"),
+                },
             },
             {
                 "type": "TextBoxWidget",
                 "name": "FavouredPill",
-                "fields": {"rect": {"x": 136, "y": 74, "width": 1060, "height": 34}},
+                "fields": {"rect": {"x": 150, "y": 94, "width": 990, "height": 34}},
             },
             {
                 "type": "ButtonWidget",
                 "name": "CloseBtn",
                 "fields": {
-                    "rect": {"x": 1220, "y": 16, "width": 64, "height": 64},
+                    "rect": {"x": 1168, "y": 54, "width": 68, "height": 68},
                     "onClickMessage": close_msg,
                 },
             },
             {
                 "type": "Widget",
                 "name": "SingleTargetGroup",
-                "fields": {"rect": {"x": 44, "y": 122, "width": 1217, "height": 304}},
+                "fields": {"rect": {"x": 54, "y": 140, "width": 1197, "height": 298}},
                 "children": [
-                    {
-                        "type": "RectangleWidget",
-                        "name": "TargetSlotBacking",
-                        "fields": {"rect": {"x": 12, "y": 18, "width": 220, "height": 268}},
-                    },
                     {
                         "type": "ImageWidget",
                         "name": "TargetSlotFrame",
                         "fields": {
-                            "rect": {"x": 12, "y": 18, "width": 220, "height": 268},
+                            "rect": {"x": 20, "y": 12, "width": 143, "height": 256},
                             "filename": "season2/ui/slot_frame",
                         },
                     },
@@ -1008,9 +984,11 @@ def build_controller_layout(manifest: dict) -> dict:
                         "type": "ButtonWidget",
                         "name": "TargetItemDropCatcher",
                         "fields": {
-                            "rect": {"x": 12, "y": 18, "width": 220, "height": 268},
+                            "rect": {"x": 20, "y": 12, "width": 143, "height": 256},
                             "filename": "season2/ui/slot_frame",
+                            "pressedFrame": 1,
                             "hoveredFrame": 3,
+                            "disabledFrame": 2,
                             "focusIndicatorFilename": focus_img,
                             "onClickMessage": msg("ClickTargetSlot"),
                             "navigation": ctrl_nav(down="OfferSelectHit0", right=panel_right),
@@ -1019,45 +997,40 @@ def build_controller_layout(manifest: dict) -> dict:
                     {
                         "type": "ImageWidget",
                         "name": "TargetItemSprite",
-                        "fields": {"visible": False, "rect": {"x": 26, "y": 32, "width": 192, "height": 240}},
+                        "fields": {"visible": False, "rect": {"x": 35, "y": 24, "width": 114, "height": 227}},
                     },
                     {
                         "type": "TextBoxWidget",
                         "name": "TargetItemTitle",
-                        "fields": {"rect": {"x": 252, "y": 18, "width": 948, "height": 44}},
+                        "fields": {"rect": {"x": 188, "y": 20, "width": 986, "height": 42}},
                     },
                     {
                         "type": "TextBoxWidget",
                         "name": "TargetItemStatus",
-                        "fields": {"rect": {"x": 252, "y": 66, "width": 948, "height": 38}},
+                        "fields": {"rect": {"x": 188, "y": 68, "width": 986, "height": 36}},
                     },
                     {
                         "type": "TextBoxWidget",
                         "name": "TargetItemEligibility",
-                        "fields": {"rect": {"x": 252, "y": 110, "width": 948, "height": 114}},
+                        "fields": {"rect": {"x": 188, "y": 112, "width": 986, "height": 108}},
                     },
                     {
                         "type": "TextBoxWidget",
                         "name": "TargetItemHint",
-                        "fields": {"rect": {"x": 252, "y": 236, "width": 948, "height": 44}},
+                        "fields": {"rect": {"x": 188, "y": 228, "width": 986, "height": 40}},
                     },
                 ],
             },
             {
                 "type": "Widget",
                 "name": "GraftPreviewGroup",
-                "fields": {"visible": False, "rect": {"x": 44, "y": 122, "width": 1217, "height": 304}},
+                "fields": {"visible": False, "rect": {"x": 54, "y": 140, "width": 1197, "height": 298}},
                 "children": [
-                    {
-                        "type": "RectangleWidget",
-                        "name": "GraftRareBacking",
-                        "fields": {"rect": {"x": 30, "y": 18, "width": 184, "height": 248}},
-                    },
                     {
                         "type": "ImageWidget",
                         "name": "GraftRareFrame",
                         "fields": {
-                            "rect": {"x": 30, "y": 18, "width": 184, "height": 248},
+                            "rect": {"x": 20, "y": 12, "width": 143, "height": 256},
                             "filename": "season2/ui/slot_frame_graft",
                         },
                     },
@@ -1065,9 +1038,11 @@ def build_controller_layout(manifest: dict) -> dict:
                         "type": "ButtonWidget",
                         "name": "GraftRareSlot",
                         "fields": {
-                            "rect": {"x": 30, "y": 18, "width": 184, "height": 248},
+                            "rect": {"x": 20, "y": 12, "width": 143, "height": 256},
                             "filename": "season2/ui/slot_frame_graft",
+                            "pressedFrame": 1,
                             "hoveredFrame": 3,
+                            "disabledFrame": 2,
                             "focusIndicatorFilename": focus_img,
                             "onClickMessage": msg("ClickTargetSlot"),
                             "navigation": ctrl_nav(right="GraftUniqueSlot", down="OfferSelectHit0"),
@@ -1076,28 +1051,23 @@ def build_controller_layout(manifest: dict) -> dict:
                     {
                         "type": "ImageWidget",
                         "name": "GraftRareSprite",
-                        "fields": {"visible": False, "rect": {"x": 42, "y": 30, "width": 160, "height": 224}},
+                        "fields": {"visible": False, "rect": {"x": 35, "y": 24, "width": 114, "height": 227}},
                     },
                     {
                         "type": "TextBoxWidget",
                         "name": "GraftRareLabel",
-                        "fields": {"rect": {"x": 30, "y": 286, "width": 184, "height": 18}},
+                        "fields": {"rect": {"x": 20, "y": 270, "width": 143, "height": 22}},
                     },
                     {
                         "type": "TextBoxWidget",
                         "name": "GraftArrow",
-                        "fields": {"rect": {"x": 216, "y": 114, "width": 30, "height": 44}},
-                    },
-                    {
-                        "type": "RectangleWidget",
-                        "name": "GraftUniqueBacking",
-                        "fields": {"rect": {"x": 248, "y": 18, "width": 184, "height": 248}},
+                        "fields": {"rect": {"x": 166, "y": 118, "width": 28, "height": 40}},
                     },
                     {
                         "type": "ImageWidget",
                         "name": "GraftUniqueFrame",
                         "fields": {
-                            "rect": {"x": 248, "y": 18, "width": 184, "height": 248},
+                            "rect": {"x": 196, "y": 12, "width": 143, "height": 256},
                             "filename": "season2/ui/slot_frame_sacrifice",
                         },
                     },
@@ -1105,9 +1075,11 @@ def build_controller_layout(manifest: dict) -> dict:
                         "type": "ButtonWidget",
                         "name": "GraftUniqueSlot",
                         "fields": {
-                            "rect": {"x": 248, "y": 18, "width": 184, "height": 248},
+                            "rect": {"x": 196, "y": 12, "width": 143, "height": 256},
                             "filename": "season2/ui/slot_frame_sacrifice",
+                            "pressedFrame": 1,
                             "hoveredFrame": 3,
+                            "disabledFrame": 2,
                             "focusIndicatorFilename": focus_img,
                             "onClickMessage": msg("ClickSacrificeSlot"),
                             "navigation": ctrl_nav(left="GraftRareSlot", right="GraftCandidateBtn0", down="OfferSelectHit0"),
@@ -1116,56 +1088,58 @@ def build_controller_layout(manifest: dict) -> dict:
                     {
                         "type": "ImageWidget",
                         "name": "GraftUniqueSprite",
-                        "fields": {"visible": False, "rect": {"x": 260, "y": 30, "width": 160, "height": 224}},
+                        "fields": {"visible": False, "rect": {"x": 211, "y": 24, "width": 114, "height": 227}},
                     },
                     {
                         "type": "TextBoxWidget",
                         "name": "GraftUniqueLabel",
-                        "fields": {"rect": {"x": 248, "y": 286, "width": 184, "height": 18}},
+                        "fields": {"rect": {"x": 196, "y": 270, "width": 143, "height": 22}},
                     },
                     {
                         "type": "TextBoxWidget",
                         "name": "GraftPreviewHeader",
-                        "fields": {"rect": {"x": 452, "y": 6, "width": 745, "height": 34}},
+                        "fields": {"rect": {"x": 358, "y": 10, "width": 816, "height": 30}},
                     },
                     *graft_candidates,
                     {
                         "type": "TextBoxWidget",
                         "name": "GraftWarningLine",
-                        "fields": {"rect": {"x": 452, "y": 266, "width": 745, "height": 32}},
+                        "fields": {"rect": {"x": 358, "y": 266, "width": 816, "height": 24}},
                     },
                 ],
             },
-            _forge_grid_holder("ForgeGridHolder", "ForgeGrid", 44 + 55, 122 + 18),
-            _forge_grid_holder("SacrificeGridHolder", "SacrificeGrid", 44 + 273, 122 + 18, visible=False),
+            _forge_grid_holder("ForgeGridHolder", "ForgeGrid", 54 + 20 + 15, 140 + 12 + 12),
+            _forge_grid_holder("SacrificeGridHolder", "SacrificeGrid", 54 + 196 + 15, 140 + 12 + 12, visible=False),
             {
                 "type": "TextBoxWidget",
                 "name": "OffersHeader",
-                "fields": {"rect": {"x": 48, "y": 438, "width": 1208, "height": 34}},
+                "fields": {"rect": {"x": 240, "y": 444, "width": 825, "height": 44}},
             },
             {
                 "type": "Widget",
                 "name": "OffersListGroup",
-                "fields": {"rect": {"x": 44, "y": 480, "width": 1217, "height": 790}},
+                "fields": {"rect": {"x": 64, "y": 504, "width": 1177, "height": 764}},
                 "children": offer_cards,
             },
             {
                 "type": "Widget",
                 "name": "AffixPickerGroup",
-                "fields": {"visible": False, "rect": {"x": 44, "y": 480, "width": 1217, "height": 790}},
+                "fields": {"visible": False, "rect": {"x": 64, "y": 504, "width": 1177, "height": 764}},
                 "children": [
                     {
                         "type": "TextBoxWidget",
                         "name": "AffixPickerTitle",
-                        "fields": {"rect": {"x": 24, "y": 12, "width": 940, "height": 44}},
+                        "fields": {"rect": {"x": 16, "y": 10, "width": 920, "height": 44}},
                     },
                     {
                         "type": "ButtonWidget",
                         "name": "AffixPickerBackBtn",
                         "fields": {
-                            "rect": {"x": 987, "y": 8, "width": 206, "height": 56},
+                            "rect": {"x": 954, "y": 8, "width": 206, "height": 56},
                             "filename": "season2/ui/btn_take",
+                            "pressedFrame": 1,
                             "hoveredFrame": 3,
+                            "disabledFrame": 2,
                             "focusIndicatorFilename": focus_img,
                             "onClickMessage": msg("AffixPickerBack"),
                             "navigation": ctrl_nav(down="AffixOptionBtn0", right=panel_right),
@@ -1176,9 +1150,11 @@ def build_controller_layout(manifest: dict) -> dict:
                         "type": "ButtonWidget",
                         "name": "AffixPickerConfirmBtn",
                         "fields": {
-                            "rect": {"x": 853, "y": 710, "width": 340, "height": 56},
+                            "rect": {"x": 820, "y": 696, "width": 340, "height": 56},
                             "filename": "season2/ui/btn_forge_token",
+                            "pressedFrame": 1,
                             "hoveredFrame": 3,
+                            "disabledFrame": 2,
                             "focusIndicatorFilename": focus_img,
                             "onClickMessage": msg("ConfirmAffixPick"),
                             "navigation": ctrl_nav(up="AffixOptionBtn5", right=panel_right),
@@ -1189,16 +1165,18 @@ def build_controller_layout(manifest: dict) -> dict:
             {
                 "type": "TextBoxWidget",
                 "name": "FooterStatusText",
-                "fields": {"rect": {"x": 48, "y": 1296, "width": 840, "height": 52}},
+                "fields": {"rect": {"x": 74, "y": 1294, "width": 790, "height": 54}},
             },
             {
                 "type": "ButtonWidget",
                 "name": "ForgeTokenSlotBtn",
                 "fields": {
                     "visible": False,
-                    "rect": {"x": 920, "y": 1292, "width": 340, "height": 56},
+                    "rect": {"x": 896, "y": 1293, "width": 340, "height": 56},
                     "filename": "season2/ui/btn_forge_token",
+                    "pressedFrame": 1,
                     "hoveredFrame": 3,
+                    "disabledFrame": 2,
                     "focusIndicatorFilename": focus_img,
                     "onClickMessage": msg("ClickForgeTokenSlot"),
                     "navigation": ctrl_nav(up="OfferSelectHit2", right=panel_right),
@@ -2104,100 +2082,367 @@ def _render_item_icon(item: dict, fam: dict) -> Image.Image:
     return img
 
 
-def _draw_rivet(draw: ImageDraw.ImageDraw, cx: int, cy: int, r: int = 5) -> None:
-    draw.ellipse((cx - r, cy - r, cx + r, cy + r), fill=(42, 34, 26, 255), outline=(146, 118, 72, 255), width=1)
-    draw.ellipse((cx - r + 2, cy - r + 2, cx + r - 2, cy + r - 2), fill=(102, 82, 50, 255))
+# ---------------------------------------------------------------------------
+# Authentic D2R In-Game UI Sprite Compositing (sourced from base-files)
+# ---------------------------------------------------------------------------
+
+def _load_base_ui_sprite(base_files: Path, rel: str) -> Tuple[Image.Image, int, int, int]:
+    """Decode an uncompressed vanilla D2R SpA1 v31 RGBA sprite from base-files/hd/global/ui/."""
+    path = base_files / "hd/global/ui" / rel
+    if not path.exists():
+        raise FileNotFoundError(f"Missing vanilla D2R UI sprite: {path}")
+    raw = path.read_bytes()
+    magic, ver, fw, aw, h, _u0, frames, _u1, _u2, blen, _fmt = struct.unpack_from("<4sHH8I", raw)
+    if magic != b"SpA1" or ver != 31 or blen != aw * h * 4:
+        raise ValueError(f"Unsupported D2R sprite header in {rel}: magic={magic!r}, ver={ver}, dims=({fw},{aw},{h}), blen={blen}")
+    return Image.frombytes("RGBA", (aw, h), raw[40 : 40 + blen]), fw, h, frames
 
 
-def _render_gothic_panel_bg(w: int, h: int, *, controller: bool = False) -> Image.Image:
-    """Render a dark carved-obsidian & hammered wrought-iron gothic panel background (exact pixel size)."""
-    img = Image.new("RGBA", (w, h), (0, 0, 0, 0))
-    draw = ImageDraw.Draw(img)
-
-    # Outer dark iron plate with 2px chamfered corners (keeps corner alpha == 0 for crisp edges)
-    draw.rounded_rectangle((2, 2, w - 3, h - 3), radius=10, fill=(14, 12, 11, 246), outline=(54, 46, 38, 255), width=4)
-    # Subtle vertical stone gradient bands (dark obsidian top/bottom, warm charcoal mid)
-    for y in range(10, h - 10, 4):
-        t = abs((y / max(1, h)) - 0.45)
-        shade = int(max(11, min(22, 21 - t * 14)))
-        draw.line([(10, y), (w - 11, y)], fill=(shade, shade - 2, shade - 3, 255), width=4)
-
-    # Subtle deterministic forged-stone grain stipple (zero randomness!)
-    for gy in range(18, h - 18, 24):
-        for gx in range(18, w - 18, 32):
-            v = ((gx * 73 + gy * 151) & 15) - 7
-            c = max(8, min(32, 18 + v))
-            draw.point((gx, gy), fill=(c, c - 1, c - 2, 255))
-
-    # Double wrought-iron & tarnished brass gothic frame
-    draw.rounded_rectangle((6, 6, w - 7, h - 7), radius=8, outline=(92, 74, 46, 255), width=3)
-    draw.rounded_rectangle((12, 12, w - 13, h - 13), radius=6, outline=(36, 30, 24, 255), width=2)
-    draw.rounded_rectangle((16, 16, w - 17, h - 17), radius=5, outline=(138, 112, 68, 220), width=1)
-
-    # Corner iron rivets
-    for rx, ry in ((26, 26), (w - 27, 26), (26, h - 27), (w - 27, h - 27)):
-        _draw_rivet(draw, rx, ry, 6)
-
-    # Structural recessed gothic bays matching exact KBM / Controller widget coordinates
-    if not controller:
-        # Header plate (y = 18..146)
-        draw.rectangle((22, 18, w - 23, 144), fill=(22, 18, 15, 255))
-        draw.line([(22, 145), (w - 23, 145)], fill=(154, 124, 72, 255), width=3)
-        draw.line([(22, 148), (w - 23, 148)], fill=(48, 38, 28, 255), width=2)
-        # Forge Staging Bay (y = 154..464)
-        draw.rounded_rectangle((38, 154, w - 39, 464), radius=6, fill=(10, 9, 9, 240), outline=(88, 72, 46, 230), width=2)
-        # Offers Vault Bay (y = 510..1390)
-        draw.rounded_rectangle((38, 510, w - 39, 1390), radius=6, fill=(9, 8, 8, 235), outline=(76, 62, 40, 220), width=2)
-        # Footer Trench (y = 1404..1484)
-        draw.rounded_rectangle((38, 1404, w - 39, 1484), radius=5, fill=(12, 10, 9, 245), outline=(104, 84, 52, 220), width=2)
-    else:
-        draw.rectangle((22, 18, w - 23, 114), fill=(22, 18, 15, 255))
-        draw.line([(22, 115), (w - 23, 115)], fill=(154, 124, 72, 255), width=3)
-        draw.rounded_rectangle((34, 120, w - 35, 428), radius=6, fill=(10, 9, 9, 240), outline=(88, 72, 46, 230), width=2)
-        draw.rounded_rectangle((34, 474, w - 35, 1274), radius=6, fill=(9, 8, 8, 235), outline=(76, 62, 40, 220), width=2)
-        draw.rounded_rectangle((34, 1286, w - 35, 1368), radius=5, fill=(12, 10, 9, 245), outline=(104, 84, 52, 220), width=2)
-
-    return img
+def _extract_base_ui_frames(base_files: Path, rel: str) -> List[Image.Image]:
+    """Extract individual frames from a horizontal vanilla D2R multi-frame sprite atlas (handling 1px gaps)."""
+    atlas, fw, h, n = _load_base_ui_sprite(base_files, rel)
+    if n <= 1:
+        return [atlas]
+    aw = atlas.width
+    gap = (aw - fw * n) / max(1, n - 1)
+    return [
+        atlas.crop((int(round(i * (fw + gap))), 0, min(aw, int(round(i * (fw + gap))) + fw), h))
+        for i in range(n)
+    ]
 
 
-def _render_gothic_button_states(
+def _slice3_h(img: Image.Image, target_w: int, target_h: int, left_cap: int, right_cap: int) -> Image.Image:
+    """Scale proportionally to target_h, then horizontally 3-slice preserving ornate left/right caps."""
+    scale = target_h / img.height
+    scaled_w = max(4, int(round(img.width * scale)))
+    scaled = img.resize((scaled_w, target_h), Image.Resampling.LANCZOS)
+    lc = min(int(round(left_cap * scale)), target_w // 2 - 2)
+    rc = min(int(round(right_cap * scale)), target_w - lc - 2)
+    mid_src = scaled.crop((lc, 0, scaled.width - rc, target_h))
+    mid_w = target_w - lc - rc
+    out = Image.new("RGBA", (target_w, target_h), (0, 0, 0, 0))
+    out.paste(scaled.crop((0, 0, lc, target_h)), (0, 0))
+    if mid_w > 0:
+        out.paste(mid_src.resize((mid_w, target_h), Image.Resampling.LANCZOS), (lc, 0))
+    out.paste(scaled.crop((scaled.width - rc, 0, scaled.width, target_h)), (target_w - rc, 0))
+    return out
+
+
+def _slice9(img: Image.Image, target_w: int, target_h: int, l: int, t: int, r: int, b: int) -> Image.Image:
+    """Classic 9-slice preserving carved stone corners while stretching border edges cleanly."""
+    sw, sh = img.size
+    out = Image.new("RGBA", (target_w, target_h), (0, 0, 0, 0))
+    mw = max(1, target_w - l - r)
+    mh = max(1, target_h - t - b)
+    out.paste(img.crop((0, 0, l, t)), (0, 0))
+    out.paste(img.crop((sw - r, 0, sw, t)), (target_w - r, 0))
+    out.paste(img.crop((0, sh - b, l, sh)), (0, target_h - b))
+    out.paste(img.crop((sw - r, sh - b, sw, sh)), (target_w - r, target_h - b))
+    out.paste(img.crop((l, 0, sw - r, t)).resize((mw, t), Image.Resampling.LANCZOS), (l, 0))
+    out.paste(img.crop((l, sh - b, sw - r, sh)).resize((mw, b), Image.Resampling.LANCZOS), (l, target_h - b))
+    out.paste(img.crop((0, t, l, sh - b)).resize((l, mh), Image.Resampling.LANCZOS), (0, t))
+    out.paste(img.crop((sw - r, t, sw, sh - b)).resize((r, mh), Image.Resampling.LANCZOS), (target_w - r, t))
+    out.paste(img.crop((l, t, sw - r, sh - b)).resize((mw, mh), Image.Resampling.LANCZOS), (l, t))
+    return out
+
+
+def _crop_stone(stone_slab: Image.Image, w: int, h: int, ox: int = 0, oy: int = 0) -> Image.Image:
+    """Extract a seamless non-tiled crop from D2R's unbroken 1746x1250 dark chiseled stone slab."""
+    sw, sh = stone_slab.size
+    if w <= sw and h <= sh:
+        x0 = min(ox, sw - w)
+        y0 = min(oy, sh - h)
+        return stone_slab.crop((x0, y0, x0 + w, y0 + h)).copy()
+    return stone_slab.resize((w, h), Image.Resampling.LANCZOS)
+
+
+def _ensure_transparent_corners(img: Image.Image) -> Image.Image:
+    out = img.copy()
+    w, h = out.size
+    for cx, cy in ((0, 0), (w - 1, 0), (0, h - 1), (w - 1, h - 1)):
+        r, g, b, _ = out.getpixel((cx, cy))
+        out.putpixel((cx, cy), (r, g, b, 0))
+    return out
+
+
+def _apply_inner_shadow(img: Image.Image, inset: int, top_px: int = 12, bottom_px: int = 6, max_alpha: int = 115) -> None:
+    """Alpha-composite genuine dark inner cast shadows onto an RGBA stone bay."""
+    w, h = img.size
+    sh = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    dr = ImageDraw.Draw(sh)
+    for dy in range(top_px):
+        a = int(max_alpha * ((1.0 - dy / top_px) ** 1.4))
+        dr.line([(inset, inset + dy), (w - 1 - inset, inset + dy)], fill=(0, 0, 0, a), width=1)
+    for dy in range(bottom_px):
+        a = int((max_alpha * 0.55) * ((1.0 - dy / bottom_px) ** 1.4))
+        dr.line([(inset, h - 1 - inset - dy), (w - 1 - inset, h - 1 - inset - dy)], fill=(0, 0, 0, a), width=1)
+    for dx in range(min(8, top_px)):
+        a = int((max_alpha * 0.65) * ((1.0 - dx / 8.0) ** 1.4))
+        dr.line([(inset + dx, inset), (inset + dx, h - 1 - inset)], fill=(0, 0, 0, a), width=1)
+        dr.line([(w - 1 - inset - dx, inset), (w - 1 - inset - dx, h - 1 - inset)], fill=(0, 0, 0, a), width=1)
+    img.alpha_composite(sh)
+
+
+def _tint_blue_gems_to_ruby(img: Image.Image, *, boost_ruby: float = 1.0, warm_body: float = 0.0) -> Image.Image:
+    """Remap vanilla D2R sapphire cabochon gems on FrontEnd/Modal buttons to Diablo crimson rubies."""
+    arr = np.asarray(img, dtype=np.float32).copy()
+    r, g, b = arr[:, :, 0], arr[:, :, 1], arr[:, :, 2]
+    blueness = np.clip((b - np.maximum(r, g * 0.85)) / 32.0, 0.0, 1.0)
+    ruby_r = np.clip((b * 1.18 + g * 0.15) * boost_ruby + 28.0 * (boost_ruby - 1.0), 0.0, 255.0)
+    ruby_g = np.clip((g * 0.22 + r * 0.30) * (0.9 + 0.1 * boost_ruby), 0.0, 255.0)
+    ruby_b = np.clip(r * 0.32 + g * 0.08, 0.0, 255.0)
+    arr[:, :, 0] = r * (1.0 - blueness) + ruby_r * blueness
+    arr[:, :, 1] = g * (1.0 - blueness) + ruby_g * blueness
+    arr[:, :, 2] = b * (1.0 - blueness) + ruby_b * blueness
+    if warm_body > 0.0:
+        arr[:, :, 0] = np.clip(arr[:, :, 0] * (1.0 + 0.12 * warm_body), 0.0, 255.0)
+        arr[:, :, 1] = np.clip(arr[:, :, 1] * (1.0 - 0.04 * warm_body), 0.0, 255.0)
+        arr[:, :, 2] = np.clip(arr[:, :, 2] * (1.0 - 0.09 * warm_body), 0.0, 255.0)
+    return Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8), "RGBA")
+
+
+def _tint_frame_for_secondary(img: Image.Image) -> Image.Image:
+    """Cool hammered-gold trim slightly toward tarnished pewter for secondary D2R buttons (Take / Back)."""
+    arr = np.asarray(img, dtype=np.float32).copy()
+    r, g, b = arr[:, :, 0], arr[:, :, 1], arr[:, :, 2]
+    goldness = np.clip((np.minimum(r - b, g - b) - 12.0) / 38.0, 0.0, 1.0)
+    lum = 0.299 * r + 0.587 * g + 0.114 * b
+    mix = goldness * 0.50
+    arr[:, :, 0] = r * (1.0 - mix) + (lum * 0.96) * mix
+    arr[:, :, 1] = g * (1.0 - mix) + (lum * 0.95) * mix
+    arr[:, :, 2] = b * (1.0 - mix) + (lum * 0.93) * mix
+    return Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8), "RGBA")
+
+
+def _tint_gold_to_blood_iron(img: Image.Image) -> Image.Image:
+    """Shift hammered Horadric gold bezel into tarnished crimson blood-iron for Sacrifice Unique slots."""
+    arr = np.asarray(img, dtype=np.float32).copy()
+    r, g, b = arr[:, :, 0], arr[:, :, 1], arr[:, :, 2]
+    goldness = np.clip((r - b - 4.0) / 28.0, 0.0, 1.0)
+    arr[:, :, 0] = np.clip(r * (1.0 + 0.26 * goldness), 0.0, 255.0)
+    arr[:, :, 1] = np.clip(g * (1.0 - 0.50 * goldness), 0.0, 255.0)
+    arr[:, :, 2] = np.clip(b * (1.0 - 0.46 * goldness), 0.0, 255.0)
+    return Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8), "RGBA")
+
+
+def _tint_gold_warm(img: Image.Image) -> Image.Image:
+    """Give the Target Rare graft slot a subtle burnished-gold highlight over the base Horadric grid."""
+    arr = np.asarray(img, dtype=np.float32).copy()
+    r, g, b = arr[:, :, 0], arr[:, :, 1], arr[:, :, 2]
+    goldness = np.clip((r - b - 6.0) / 32.0, 0.0, 1.0)
+    arr[:, :, 0] = np.clip(r * (1.0 + 0.10 * goldness), 0.0, 255.0)
+    arr[:, :, 1] = np.clip(g * (1.0 + 0.06 * goldness), 0.0, 255.0)
+    arr[:, :, 2] = np.clip(b * (1.0 - 0.08 * goldness), 0.0, 255.0)
+    return Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8), "RGBA")
+
+
+def _build_recessed_stone_bay(
+    w: int,
+    h: int,
+    stone_slab: Image.Image,
+    *,
+    ox: int = 40,
+    oy: int = 40,
+    gold_hairline: bool = True,
+    brightness: float = 0.78,
+) -> Image.Image:
+    bg = _crop_stone(stone_slab, w, h, ox, oy)
+    bg = ImageEnhance.Brightness(bg).enhance(brightness)
+    dr = ImageDraw.Draw(bg)
+    dr.rectangle((0, 0, w - 1, h - 1), outline=(7, 7, 8, 255), width=2)
+    dr.line([(2, 2), (w - 3, 2)], fill=(12, 12, 13, 255), width=2)
+    dr.line([(2, 2), (2, h - 3)], fill=(14, 14, 15, 255), width=2)
+    dr.line([(2, h - 3), (w - 3, h - 3)], fill=(64, 63, 60, 255), width=2)
+    dr.line([(w - 3, 2), (w - 3, h - 3)], fill=(56, 55, 52, 255), width=2)
+    dr.rectangle((4, 4, w - 5, h - 5), outline=(10, 10, 11, 255), width=2)
+    if gold_hairline:
+        dr.rectangle((6, 6, w - 7, h - 7), outline=(116, 100, 68, 255), width=1)
+        dr.line([(7, 7), (w - 8, 7)], fill=(148, 128, 86, 255), width=1)
+    _apply_inner_shadow(bg, inset=7, top_px=14, bottom_px=8, max_alpha=125)
+    return bg
+
+
+def _build_d2_cube_2x4_slot(
+    cube_bg: Image.Image,
+    grid_scale: float,
+    *,
+    variant: str = "standard",
+) -> List[Image.Image]:
+    """Slice an authentic 2x4 Horadric Cube grid (246x441 -> scaled to 143x256) with 4 hover/press states."""
+    left_two = cube_bg.crop((406, 513, 627, 954))    # 221 x 441 (left bezel + 2 cols of 98px cells)
+    right_frame = cube_bg.crop((725, 513, 750, 954))  # 25 x 441 (right hammered-gold bezel)
+    raw_2x4 = Image.new("RGBA", (246, 441), (0, 0, 0, 255))
+    raw_2x4.paste(left_two, (0, 0))
+    raw_2x4.paste(right_frame, (221, 0))
+
+    tw = int(round(raw_2x4.width * grid_scale))
+    th = int(round(raw_2x4.height * grid_scale))
+    base = raw_2x4.resize((tw, th), Image.Resampling.LANCZOS)
+    if variant == "sacrifice":
+        base = _tint_gold_to_blood_iron(base)
+    elif variant == "graft":
+        base = _tint_gold_warm(base)
+
+    f0 = _ensure_transparent_corners(base)
+    f1 = _ensure_transparent_corners(ImageEnhance.Brightness(base).enhance(0.80))
+    f2 = _ensure_transparent_corners(ImageEnhance.Color(ImageEnhance.Brightness(base).enhance(0.65)).enhance(0.25))
+    f3 = _ensure_transparent_corners(ImageEnhance.Brightness(base).enhance(1.24))
+    return [f0, f1, f2, f3]
+
+
+def _build_d2_offer_card(
+    w: int,
+    h: int,
+    modal_bg: Image.Image,
+    stone_slab: Image.Image,
+) -> List[Image.Image]:
+    """Build 4-state carved D2R gothic stone offer tablet using vanilla Modal_BG frame & corner medallions."""
+    base = _crop_stone(stone_slab, w, h, ox=120, oy=260)
+    base = ImageEnhance.Brightness(base).enhance(0.88)
+
+    hdr_h = 48
+    hdr_strip = _crop_stone(stone_slab, w - 24, hdr_h, ox=200, oy=60)
+    hdr_strip = ImageEnhance.Brightness(hdr_strip).enhance(1.38)
+    base.paste(hdr_strip, (12, 10))
+    _apply_inner_shadow(base, inset=12, top_px=6, bottom_px=8, max_alpha=85)
+
+    orig_arr = np.asarray(modal_bg, dtype=np.uint8)
+    mb_arr = orig_arr.copy()
+    mb_arr[24:-24, 24:-24, 3] = 0
+    for cy0, cy1 in ((0, 52), (453 - 52, 453)):
+        for cx0, cx1 in ((0, 52), (1245 - 52, 1245)):
+            mb_arr[cy0:cy1, cx0:cx1] = orig_arr[cy0:cy1, cx0:cx1]
+    fs_scaled = Image.fromarray(mb_arr, "RGBA").resize((int(1245 * 0.52), int(453 * 0.52)), Image.Resampling.LANCZOS)
+    frame_9 = _slice9(fs_scaled, w, h, 28, 28, 28, 28)
+    base.alpha_composite(frame_9, (0, 0))
+
+    dr = ImageDraw.Draw(base)
+    dr.line([(13, 10 + hdr_h), (w - 14, 10 + hdr_h)], fill=(9, 9, 10, 255), width=2)
+    dr.line([(13, 12 + hdr_h), (w - 14, 12 + hdr_h)], fill=(94, 82, 58, 255), width=1)
+    dr.rectangle((12, 10, w - 13, h - 11), outline=(108, 92, 62, 255), width=1)
+
+    f0 = _ensure_transparent_corners(base)
+
+    f1 = ImageEnhance.Brightness(base).enhance(0.84)
+    ImageDraw.Draw(f1).rectangle((5, 5, w - 6, h - 6), outline=(176, 144, 82, 255), width=2)
+    f1 = _ensure_transparent_corners(f1)
+
+    f2 = ImageEnhance.Color(ImageEnhance.Brightness(base).enhance(0.68)).enhance(0.25)
+    f2 = _ensure_transparent_corners(f2)
+
+    f3 = ImageEnhance.Brightness(base).enhance(1.18)
+    dr3 = ImageDraw.Draw(f3)
+    dr3.rectangle((4, 4, w - 5, h - 5), outline=(218, 182, 104, 255), width=2)
+    dr3.rectangle((7, 7, w - 8, h - 8), outline=(146, 118, 66, 255), width=1)
+    f3 = _ensure_transparent_corners(f3)
+
+    return [f0, f1, f2, f3]
+
+
+def _build_d2_row_button(w: int, h: int, slot_list: Image.Image) -> List[Image.Image]:
+    """Build 4-state selectable D2R stone list row preserving the un-stretched left gold ornament."""
+    base = _slice3_h(slot_list, w, h, left_cap=30, right_cap=20)
+    base = ImageEnhance.Brightness(base).enhance(0.86)
+    dr = ImageDraw.Draw(base)
+    dr.rectangle((0, 0, w - 1, h - 1), outline=(12, 12, 13, 255), width=1)
+    dr.rectangle((2, 2, w - 3, h - 3), outline=(92, 80, 58, 255), width=1)
+
+    f0 = _ensure_transparent_corners(base)
+
+    f1 = ImageEnhance.Brightness(base).enhance(0.80)
+    ImageDraw.Draw(f1).rectangle((2, 2, w - 3, h - 3), outline=(188, 154, 88, 255), width=2)
+    f1 = _ensure_transparent_corners(f1)
+
+    f2 = ImageEnhance.Color(ImageEnhance.Brightness(base).enhance(0.65)).enhance(0.25)
+    f2 = _ensure_transparent_corners(f2)
+
+    f3 = ImageEnhance.Brightness(base).enhance(1.24)
+    ImageDraw.Draw(f3).rectangle((1, 1, w - 2, h - 2), outline=(224, 188, 108, 255), width=2)
+    f3 = _ensure_transparent_corners(f3)
+
+    return [f0, f1, f2, f3]
+
+
+def _build_d2_panel_bg(
     w: int,
     h: int,
     *,
-    fill_normal: Tuple[int, int, int, int],
-    border_normal: Tuple[int, int, int, int],
-    accent_hover: Tuple[int, int, int, int],
-    inner_recess: bool = False,
-) -> List[Image.Image]:
-    """Render 4 crisp D2R button states: 0=normal, 1=pressed, 2=disabled, 3=hovered."""
-    r = min(8, max(3, min(w, h) // 8))
-    frames: List[Image.Image] = []
-    state_specs = (
-        # (fill, outer_border, inner_highlight, bevel_top)
-        (fill_normal, border_normal, (min(255, border_normal[0] + 24), min(255, border_normal[1] + 20), min(255, border_normal[2] + 12), 200), True),
-        ((max(4, fill_normal[0] - 12), max(4, fill_normal[1] - 10), max(4, fill_normal[2] - 8), fill_normal[3]), accent_hover, border_normal, False),
-        ((24, 22, 21, 220), (62, 58, 54, 210), (42, 40, 38, 180), False),
-        ((min(255, fill_normal[0] + 22), min(255, fill_normal[1] + 16), min(255, fill_normal[2] + 10), min(255, fill_normal[3] + 12)), accent_hover, (245, 218, 146, 235), True),
-    )
-    for fill_c, bdr_c, hi_c, raised in state_specs:
-        im = Image.new("RGBA", (w, h), (0, 0, 0, 0))
-        dr = ImageDraw.Draw(im)
-        dr.rounded_rectangle((2, 2, w - 3, h - 3), radius=max(5, r), fill=fill_c, outline=bdr_c, width=2)
-        if inner_recess:
-            dr.rounded_rectangle((5, 5, w - 6, h - 6), radius=max(2, r - 2), fill=(8, 7, 7, 230), outline=hi_c, width=1)
-            # Subtle inner anvil crosshairs at center
-            cx, cy = w // 2, h // 2
-            dr.line([(cx - 16, cy), (cx + 16, cy)], fill=(bdr_c[0], bdr_c[1], bdr_c[2], 70), width=1)
-            dr.line([(cx, cy - 16), (cx, cy + 16)], fill=(bdr_c[0], bdr_c[1], bdr_c[2], 70), width=1)
-        else:
-            dr.rounded_rectangle((4, 4, w - 5, h - 5), radius=max(2, r - 2), outline=hi_c, width=1)
-            if raised and h >= 36:
-                dr.line([(8, 4), (w - 9, 4)], fill=hi_c, width=1)
-        if w >= 120 and h >= 48:
-            for rx, ry in ((10, 10), (w - 11, 10), (10, h - 11), (w - 11, h - 11)):
-                dr.ellipse((rx - 2, ry - 2, rx + 2, ry + 2), fill=bdr_c)
-        frames.append(im)
-    return frames
+    controller: bool,
+    panel_bg: Image.Image,
+    quest_bg: Image.Image,
+    party_bg: Image.Image,
+    stone_slab: Image.Image,
+) -> Image.Image:
+    """Composite KBM (1162x1507) or Controller (1305x1421) crafting panel from authentic D2R stone frames."""
+    quest_div = quest_bg.crop((76, 850, 1086, 978))
+    party_hdr_stone = party_bg.crop((76, 152, 1086, 294))
+
+    if not controller:
+        img = panel_bg.copy()
+
+        # 1. Carved Affinity Sub-Header Ribbon (x=76..1086, y=150..202)
+        ribbon = party_hdr_stone.resize((1010, 52), Image.Resampling.LANCZOS)
+        ribbon = ImageEnhance.Brightness(ribbon).enhance(0.76)
+        dr_r = ImageDraw.Draw(ribbon)
+        dr_r.line([(0, 0), (1009, 0)], fill=(12, 11, 11, 255), width=2)
+        dr_r.line([(0, 50), (1009, 50)], fill=(138, 118, 78, 255), width=1)
+        dr_r.line([(0, 51), (1009, 51)], fill=(10, 10, 11, 255), width=1)
+        _apply_inner_shadow(ribbon, inset=1, top_px=6, bottom_px=4, max_alpha=75)
+        img.paste(ribbon, (76, 150))
+
+        # 2. Recessed Stone Staging Bay (x=79..1083, y=208..506, 1004x298)
+        staging = _build_recessed_stone_bay(1004, 298, stone_slab, ox=160, oy=80, gold_hairline=True, brightness=0.82)
+        img.paste(staging, (79, 208))
+
+        # 3. Genuine QuestLog Carved Floral Stone Divider Plaque (x=76..1086, y=510..562, 1010x52)
+        div_bar = _slice3_h(quest_div, 1010, 52, left_cap=210, right_cap=210)
+        img.paste(div_bar, (76, 510))
+
+        # 4. Recessed Stone Offers / Picker Vault (x=79..1083, y=566..1360, 1004x794)
+        vault = _build_recessed_stone_bay(1004, 794, stone_slab, ox=180, oy=320, gold_hairline=False, brightness=0.66)
+        img.paste(vault, (79, 566))
+
+        # 5. Carved Stone Footer Bar (x=76..1086, y=1366..1444, 1010x78)
+        footer = _build_recessed_stone_bay(1010, 78, stone_slab, ox=120, oy=1000, gold_hairline=True, brightness=0.92)
+        img.paste(footer, (76, 1366))
+
+        return _ensure_transparent_corners(img)
+
+    # Controller (1305 x 1421): symmetric braided stone border without KBM close-button cutout
+    sym_panel = panel_bg.copy()
+    top_left_corner = panel_bg.crop((0, 0, 160, 150)).transpose(Image.Transpose.FLIP_LEFT_RIGHT)
+    sym_panel.paste(top_left_corner, (1162 - 160, 0))
+    sp_arr = np.asarray(sym_panel, dtype=np.uint8).copy()
+    sp_arr[52:-52, 66:-66, 3] = 0
+    ctrl_border = _slice9(Image.fromarray(sp_arr, "RGBA"), w, h, 66, 52, 66, 52)
+
+    img = _crop_stone(stone_slab, w, h, ox=80, oy=20)
+    img = ImageEnhance.Brightness(img).enhance(0.84)
+    img.alpha_composite(ctrl_border, (0, 0))
+
+    # Top Carved Title + Affinity Plaque (cropped cleanly inside corner medallions, x=130..1032)
+    title_plaque = sym_panel.crop((130, 56, 1032, 144)).resize((1197, 94), Image.Resampling.LANCZOS)
+    dr_tp = ImageDraw.Draw(title_plaque)
+    dr_tp.rectangle((0, 0, 1196, 93), outline=(10, 10, 11, 255), width=1)
+    img.paste(title_plaque, (54, 42))
+
+    # Staging Bay (x=54..1251, y=140..438, 1197x298)
+    staging = _build_recessed_stone_bay(1197, 298, stone_slab, ox=100, oy=120, gold_hairline=True, brightness=0.82)
+    img.paste(staging, (54, 140))
+
+    # Ornate QuestLog Carved Floral Stone Divider (x=50..1255, y=442..490, 1205x48)
+    div_bar = _slice3_h(quest_div, 1205, 48, left_cap=210, right_cap=210)
+    img.paste(div_bar, (50, 442))
+
+    # Offers / Picker Vault (x=54..1251, y=494..1274, 1197x780)
+    vault = _build_recessed_stone_bay(1197, 780, stone_slab, ox=120, oy=360, gold_hairline=False, brightness=0.66)
+    img.paste(vault, (54, 494))
+
+    # Footer Bar (x=54..1251, y=1280..1362, 1197x82)
+    footer = _build_recessed_stone_bay(1197, 82, stone_slab, ox=120, oy=1000, gold_hairline=True, brightness=0.92)
+    img.paste(footer, (54, 1280))
+
+    return _ensure_transparent_corners(img)
 
 
 def _clamp_u8(v: float) -> int:
@@ -2585,119 +2830,103 @@ def build_compass_textures() -> Dict[Path, bytes]:
     return outputs
 
 
-def build_ui_frame_sprites() -> Dict[Path, bytes]:
-    """Generate bespoke Season 2 gothic obsidian/wrought-iron SpA1 v31 UI sprites at exact layout pixel sizes."""
+def build_ui_frame_sprites(base_files: Path) -> Dict[Path, bytes]:
+    """Generate authentic D2R-themed Season 2 SpA1 v31 UI sprites composited from vanilla base-files art."""
     outputs: Dict[Path, bytes] = {}
     ui_dir = MOD_ROOT / "data/hd/global/ui/season2/ui"
 
+    panel_bg, _, _, _ = _load_base_ui_sprite(base_files, "panel/panel_bg.sprite")
+    quest_bg, _, _, _ = _load_base_ui_sprite(base_files, "panel/quest_log/questlog_bg.sprite")
+    party_bg, _, _, _ = _load_base_ui_sprite(base_files, "panel/party/party_bg.sprite")
+    cube_bg, _, _, _ = _load_base_ui_sprite(base_files, "panel/horadric_cube/horadriccube_bg.sprite")
+    modal_bg, _, _, _ = _load_base_ui_sprite(base_files, "panel/modals/modal_bg.sprite")
+    slot_list, _, _, _ = _load_base_ui_sprite(base_files, "panel/loot_filter/slot_large_list.sprite")
+    ctrl_opt, _, _, _ = _load_base_ui_sprite(base_files, "controller/panel/options/panel_options_bg.sprite")
+    fe_small_frames = _extract_base_ui_frames(base_files, "frontend/hd/final/frontend_buttonsmall.sprite")
+    modal_btn_frames = _extract_base_ui_frames(base_files, "panel/modals/modalbutton.sprite")
+
+    stone_slab = ctrl_opt.crop((24, 140, 1770, 1390))
+
     def emit_single(name: str, img: Image.Image) -> None:
-        lo = img.resize((max(2, img.width // 2), max(2, img.height // 2)), Image.Resampling.BILINEAR)
-        outputs[ui_dir / f"{name}.sprite"] = encode_sprite_v31(img)
+        hi = _ensure_transparent_corners(img)
+        lo = _ensure_transparent_corners(
+            hi.resize((max(2, hi.width // 2), max(2, hi.height // 2)), Image.Resampling.LANCZOS)
+        )
+        outputs[ui_dir / f"{name}.sprite"] = encode_sprite_v31(hi)
         outputs[ui_dir / f"{name}.lowend.sprite"] = encode_sprite_v31(lo)
 
     def emit_4frame(name: str, frames: List[Image.Image]) -> None:
+        hi_frames = [_ensure_transparent_corners(fr) for fr in frames]
         lo_frames = [
-            fr.resize((max(2, fr.width // 2), max(2, fr.height // 2)), Image.Resampling.BILINEAR)
-            for fr in frames
+            _ensure_transparent_corners(
+                fr.resize((max(2, fr.width // 2), max(2, fr.height // 2)), Image.Resampling.LANCZOS)
+            )
+            for fr in hi_frames
         ]
-        outputs[ui_dir / f"{name}.sprite"] = encode_sprite_v31_frames(frames)
+        outputs[ui_dir / f"{name}.sprite"] = encode_sprite_v31_frames(hi_frames)
         outputs[ui_dir / f"{name}.lowend.sprite"] = encode_sprite_v31_frames(lo_frames)
 
-    emit_single("crafting_table_bg", _render_gothic_panel_bg(1162, 1507, controller=False))
-    emit_single("crafting_table_ctrl_bg", _render_gothic_panel_bg(1305, 1421, controller=True))
+    emit_single(
+        "crafting_table_bg",
+        _build_d2_panel_bg(
+            1162, 1507,
+            controller=False,
+            panel_bg=panel_bg,
+            quest_bg=quest_bg,
+            party_bg=party_bg,
+            stone_slab=stone_slab,
+        ),
+    )
+    emit_single(
+        "crafting_table_ctrl_bg",
+        _build_d2_panel_bg(
+            1305, 1421,
+            controller=True,
+            panel_bg=panel_bg,
+            quest_bg=quest_bg,
+            party_bg=party_bg,
+            stone_slab=stone_slab,
+        ),
+    )
 
-    emit_4frame(
-        "slot_frame",
-        _render_gothic_button_states(
-            220, 268,
-            fill_normal=(18, 15, 13, 240),
-            border_normal=(132, 106, 64, 255),
-            accent_hover=(232, 196, 108, 255),
-            inner_recess=True,
-        ),
-    )
-    emit_4frame(
-        "slot_frame_graft",
-        _render_gothic_button_states(
-            184, 248,
-            fill_normal=(18, 16, 12, 240),
-            border_normal=(190, 158, 72, 255),
-            accent_hover=(248, 218, 118, 255),
-            inner_recess=True,
-        ),
-    )
-    emit_4frame(
-        "slot_frame_sacrifice",
-        _render_gothic_button_states(
-            184, 248,
-            fill_normal=(28, 10, 10, 240),
-            border_normal=(176, 44, 44, 255),
-            accent_hover=(242, 78, 68, 255),
-            inner_recess=True,
-        ),
-    )
-    emit_4frame(
-        "offer_card_bg",
-        _render_gothic_button_states(
-            1066, 260,
-            fill_normal=(20, 17, 15, 240),
-            border_normal=(108, 88, 56, 245),
-            accent_hover=(224, 184, 96, 255),
-        ),
-    )
-    emit_4frame(
-        "offer_card_ctrl_bg",
-        _render_gothic_button_states(
-            1217, 248,
-            fill_normal=(20, 17, 15, 240),
-            border_normal=(108, 88, 56, 245),
-            accent_hover=(224, 184, 96, 255),
-        ),
-    )
+    emit_4frame("slot_frame", _build_d2_cube_2x4_slot(cube_bg, FORGE_GRID_SCALE, variant="standard"))
+    emit_4frame("slot_frame_graft", _build_d2_cube_2x4_slot(cube_bg, FORGE_GRID_SCALE, variant="graft"))
+    emit_4frame("slot_frame_sacrifice", _build_d2_cube_2x4_slot(cube_bg, FORGE_GRID_SCALE, variant="sacrifice"))
+
+    emit_4frame("offer_card_bg", _build_d2_offer_card(984, 248, modal_bg, stone_slab))
+    emit_4frame("offer_card_ctrl_bg", _build_d2_offer_card(1177, 244, modal_bg, stone_slab))
+
+    # Primary Forge button: vanilla FrontEnd_ButtonSmall 3-sliced with Diablo crimson rubies
     emit_4frame(
         "btn_forge",
-        _render_gothic_button_states(
-            206, 56,
-            fill_normal=(84, 26, 20, 248),
-            border_normal=(198, 150, 74, 255),
-            accent_hover=(250, 208, 106, 255),
-        ),
+        [
+            _tint_blue_gems_to_ruby(
+                _slice3_h(fr, 206, 56, 62, 62),
+                boost_ruby=1.45 if idx == 0 else (1.15 if idx != 2 else 1.0),
+                warm_body=0.45 if idx != 2 else 0.0,
+            )
+            for idx, fr in enumerate(fe_small_frames)
+        ],
     )
+    # Secondary Take / Back button: vanilla FrontEnd_ButtonSmall sapphire gems + tarnished pewter trim
     emit_4frame(
         "btn_take",
-        _render_gothic_button_states(
-            206, 56,
-            fill_normal=(34, 36, 40, 248),
-            border_normal=(126, 132, 140, 255),
-            accent_hover=(210, 218, 228, 255),
-        ),
+        [_tint_frame_for_secondary(_slice3_h(fr, 206, 56, 62, 62)) for fr in fe_small_frames],
     )
-    emit_4frame(
-        "btn_wide_row",
-        _render_gothic_button_states(
-            602, 42,
-            fill_normal=(28, 24, 20, 242),
-            border_normal=(116, 96, 62, 245),
-            accent_hover=(232, 196, 108, 255),
-        ),
-    )
-    emit_4frame(
-        "btn_affix_row",
-        _render_gothic_button_states(
-            1018, 84,
-            fill_normal=(26, 22, 19, 244),
-            border_normal=(116, 96, 62, 245),
-            accent_hover=(232, 196, 108, 255),
-        ),
-    )
+    # Selectable list rows (Graft candidates & Affix picker): vanilla Slot_Large_List 3-sliced
+    emit_4frame("btn_wide_row", _build_d2_row_button(624, 40, slot_list))
+    emit_4frame("btn_affix_row", _build_d2_row_button(956, 82, slot_list))
+    # Wide Confirm / Stage Sigil button: vanilla ModalButton 3-sliced with crimson rubies
     emit_4frame(
         "btn_forge_token",
-        _render_gothic_button_states(
-            340, 56,
-            fill_normal=(72, 44, 18, 248),
-            border_normal=(206, 162, 78, 255),
-            accent_hover=(252, 216, 118, 255),
-        ),
+        [
+            _tint_blue_gems_to_ruby(
+                _slice3_h(fr, 340, 56, 68, 68),
+                boost_ruby=1.35 if idx == 0 else 1.0,
+                warm_body=0.25 if idx != 2 else 0.0,
+            )
+            for idx, fr in enumerate(modal_btn_frames)
+        ],
     )
 
     return outputs
@@ -2760,7 +2989,7 @@ def build_sprites_and_ground_items(manifest: dict, base_files: Path) -> Dict[Pat
         outputs[MOD_ROOT / ui_sprite_root / f"s2_icon_socket_{kind}.sprite"] = encode_sprite_v31(hi_img)
         outputs[MOD_ROOT / ui_sprite_root / f"s2_icon_socket_{kind}.lowend.sprite"] = encode_sprite_v31(lo_img)
 
-    outputs.update(build_ui_frame_sprites())
+    outputs.update(build_ui_frame_sprites(base_files))
     outputs.update(build_compass_textures())
     return outputs
 

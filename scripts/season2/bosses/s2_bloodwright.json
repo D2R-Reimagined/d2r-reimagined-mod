@@ -126,6 +126,42 @@
                 "Light": "6",
                 "ClientSend": "1"
             }
+        },
+        {
+            "Missile": "s2_bw_siphon_msl",
+            "clone_from": "firebolt",
+            "fields": {
+                "Skill": "s2_bw_siphon_stream",
+                "Vel": "16",
+                "MaxVel": "16",
+                "Range": "4 + (lvl * 1)",
+                "Red": "235",
+                "Green": "18",
+                "Blue": "28",
+                "Light": "5",
+                "ClientSend": "1",
+                "CollideType": "",
+                "CollideKill": "",
+                "CollideFriend": "",
+                "LastCollide": "",
+                "ClientCol": "",
+                "NextHit": "",
+                "NextDelay": "",
+                "CanSlow": "",
+                "ReturnFire": "",
+                "GetHit": "",
+                "Pierce": "1",
+                "ResultFlags": "",
+                "HitShift": "",
+                "MinDamage": "",
+                "MaxDamage": "",
+                "EType": "",
+                "EMin": "",
+                "EMax": "",
+                "TravelSound": "",
+                "HitSound": "",
+                "ExplosionMissile": ""
+            }
         }
     ],
     "skills": [
@@ -170,7 +206,8 @@
                 "srvmissilea": "s2_bw_wall_maker",
                 "srvmissileb": "s2_bw_blood_pool",
                 "cltmissilea": "s2_bw_wall_maker",
-                "cltmissileb": "s2_bw_blood_pool"
+                "cltmissileb": "s2_bw_blood_pool",
+                "ItemEffect": "1"
             }
         },
         {
@@ -223,7 +260,8 @@
                 "EMax": "130",
                 "EMaxLev1": "10",
                 "EMaxLev2": "16",
-                "EMaxLev3": "22"
+                "EMaxLev3": "22",
+                "ItemEffect": "1"
             }
         },
         {
@@ -252,13 +290,12 @@
         },
         {
             "skill": "s2_bw_ossuary_cage",
-            "clone_from": "Bone Prison",
+            "clone_from": "DiabPrison",
             "fields": {
                 "anim": "SC",
                 "monanim": "SC",
                 "seqtrans": "SC",
-                "Param1": "25",
-                "Param2": "250"
+                "ItemEffect": "1"
             }
         },
         {
@@ -280,7 +317,61 @@
                 "EMaxLev1": "22",
                 "EMaxLev2": "24",
                 "EMaxLev3": "28",
-                "Param1": "20"
+                "Param1": "20",
+                "ItemEffect": "1"
+            }
+        },
+        {
+            "skill": "s2_bw_siphon_stream",
+            "clone_from": "Fire Bolt",
+            "fields": {
+                "charclass": "",
+                "skilldesc": "",
+                "stsound": "",
+                "castoverlay": "",
+                "ItemCastSound": "",
+                "anim": "SC",
+                "monanim": "SC",
+                "seqtrans": "SC",
+                "srvmissilea": "s2_bw_siphon_msl",
+                "cltmissilea": "s2_bw_siphon_msl",
+                "cltmissileb": "s2_bw_siphon_msl",
+                "ItemEffect": "1",
+                "calc1": "1",
+                "calc2": "0",
+                "calc3": "0",
+                "Param1": "1",
+                "Param2": "0",
+                "Param3": "1",
+                "Param4": "1",
+                "Param8": "0",
+                "HitShift": "0",
+                "MinDam": "0",
+                "MinLevDam1": "0",
+                "MinLevDam2": "0",
+                "MinLevDam3": "0",
+                "MinLevDam4": "0",
+                "MinLevDam5": "0",
+                "MaxDam": "0",
+                "MaxLevDam1": "0",
+                "MaxLevDam2": "0",
+                "MaxLevDam3": "0",
+                "MaxLevDam4": "0",
+                "MaxLevDam5": "0",
+                "EType": "",
+                "EMin": "0",
+                "EMinLev1": "0",
+                "EMinLev2": "0",
+                "EMinLev3": "0",
+                "EMinLev4": "0",
+                "EMinLev5": "0",
+                "EMax": "0",
+                "EMaxLev1": "0",
+                "EMaxLev2": "0",
+                "EMaxLev3": "0",
+                "EMaxLev4": "0",
+                "EMaxLev5": "0",
+                "EDmgSymPerCalc": ""
             }
         }
     ],
@@ -292,7 +383,8 @@
         "s2_bw_guillotine_center": "s2_bw_guillotine_center",
         "s2_bw_orb_ball": "s2_bw_orb",
         "s2_bw_exsanguinate_msl": "s2_bw_exsanguinate",
-        "s2_bw_beam_msl": "s2_bw_beam"
+        "s2_bw_beam_msl": "s2_bw_beam",
+        "s2_bw_siphon_msl": "s2_bw_siphon"
     },
     "monsters": [
         {
@@ -322,7 +414,10 @@
                 "Sk6lvl": "12",
                 "Skill7": "s2_bw_conduit_beam",
                 "Sk7mode": "A2",
-                "Sk7lvl": "20"
+                "Sk7lvl": "20",
+                "Skill8": "s2_bw_siphon_stream",
+                "Sk8mode": "SC",
+                "Sk8lvl": "1"
             },
             "monstats2_clone_from": "radament",
             "monstats2_patch": {

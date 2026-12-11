@@ -1,6 +1,19 @@
 {
     "dependencies": {
-        "particles": [],
+        "particles": [
+            {
+                "path": "data/hd/vfx/particles/character/enemy/valkyrie/valkyrie_aura.particles"
+            },
+            {
+                "path": "data/hd/vfx/particles/character/enemy/wraith1/vfx_wraith1_neutral_lwing.particles"
+            },
+            {
+                "path": "data/hd/vfx/particles/character/enemy/wraith1/vfx_wraith1_neutral_rwing.particles"
+            },
+            {
+                "path": "data/hd/vfx/particles/character/npc/tyrael1/vfx_tyrael_lights.particles"
+            }
+        ],
         "models": [
             {
                 "path": "data/hd/character/enemy/s2_mercurial/torso.model"
@@ -8,7 +21,7 @@
         ],
         "skeletons": [
             {
-                "path": "data/hd/character/enemy/izual/skeleton/izual.skeleton"
+                "path": "data/hd/character/enemy/succubuswitch1/skeleton/succubuswitch1.skeleton"
             }
         ],
         "animations": [],
@@ -24,18 +37,12 @@
             },
             {
                 "path": "data/hd/character/enemy/s2_mercurial/textures/d2rr_s2_mercurial_orm.texture"
-            },
-            {
-                "path": "data/hd/character/enemy/s2_mercurial/textures/d2rr_s2_mercurial_sss.texture"
-            },
-            {
-                "path": "data/hd/vfx/textures/noise/T_FX_cloud_noise_03.texture"
             }
         ],
         "physics": [],
         "json": [
             {
-                "path": "data/hd/character/enemy/izual/izual_state_machine.json"
+                "path": "data/hd/character/enemy/s2_mercurial/s2_mercurial_state_machine.json"
             },
             {
                 "path": "data/hd/missiles/curse_area.json"
@@ -91,12 +98,12 @@
         {
             "type": "Entity",
             "name": "entity_root",
-            "id": 2023932368,
+            "id": 2772546106,
             "components": [
                 {
                     "type": "UnitRootComponent",
                     "name": "component_root",
-                    "state_machine_filename": "data/hd/character/enemy/izual/izual_state_machine.json",
+                    "state_machine_filename": "data/hd/character/enemy/s2_mercurial/s2_mercurial_state_machine.json",
                     "doNotInheritRotation": false,
                     "rotationOverride": {
                         "x": 0.0,
@@ -112,7 +119,7 @@
                 {
                     "type": "SkeletonDefinitionComponent",
                     "name": "component_skeleton",
-                    "filename": "data/hd/character/enemy/izual/skeleton/izual.skeleton",
+                    "filename": "data/hd/character/enemy/succubuswitch1/skeleton/succubuswitch1.skeleton",
                     "enableWeaponAttachInertialization": false
                 },
                 {
@@ -209,9 +216,9 @@
                         "w": 1.0
                     },
                     "scale": {
-                        "x": 1.0,
-                        "y": 1.0,
-                        "z": 1.0
+                        "x": 1.38,
+                        "y": 1.4,
+                        "z": 1.38
                     },
                     "inheritOnlyPosition": false
                 },
@@ -227,8 +234,8 @@
                             "validInsideTown": true,
                             "validOutsideTown": true,
                             "minMoveSpeed": 0.0,
-                            "maxMoveSpeed": 13.0,
-                            "baseMoveSpeed": 9.0,
+                            "maxMoveSpeed": 99.0,
+                            "baseMoveSpeed": 13.0,
                             "animationName": "Walk"
                         }
                     ],
@@ -244,7 +251,7 @@
         {
             "type": "Entity",
             "name": "entity_torso",
-            "id": 2879256200,
+            "id": 492394496,
             "components": [
                 {
                     "type": "UnitPartComponent",
@@ -269,15 +276,15 @@
         {
             "type": "Entity",
             "name": "entity_light_chest_core",
-            "id": 1528001001,
+            "id": 2378347697,
             "components": [
                 {
                     "type": "TransformDefinitionComponent",
                     "name": "entity_light_chest_core_Transform",
                     "position": {
-                        "x": 0.0,
-                        "y": 0.2,
-                        "z": 0.85
+                        "x": 0.244,
+                        "y": -0.655,
+                        "z": -0.0
                     },
                     "orientation": {
                         "x": 0.0,
@@ -295,38 +302,38 @@
                 {
                     "type": "EntityAttachmentDefinitionComponent",
                     "name": "entity_light_chest_core_Attach",
-                    "targetbone": "chest"
+                    "targetbone": "spine_03_M_JNT"
                 },
                 {
                     "type": "PointLightDefinitionComponent",
                     "name": "entity_light_chest_core_Light",
                     "color": {
-                        "x": 0.95,
-                        "y": 0.86,
-                        "z": 0.52
+                        "x": 0.98,
+                        "y": 0.88,
+                        "z": 0.5
                     },
-                    "power": 7500.0,
-                    "radius": 6.5,
+                    "power": 4800.0,
+                    "radius": 6.0,
                     "attenuation": 16.0,
                     "lightMask": 19,
                     "isLocalLight": true,
                     "diffuseContribution": 1.0,
-                    "specularContribution": 0.55
+                    "specularContribution": 0.45
                 }
             ]
         },
         {
             "type": "Entity",
             "name": "entity_light_crown_halo",
-            "id": 1528001002,
+            "id": 2598705586,
             "components": [
                 {
                     "type": "TransformDefinitionComponent",
                     "name": "entity_light_crown_halo_Transform",
                     "position": {
-                        "x": 0.0,
-                        "y": 0.9,
-                        "z": -0.3
+                        "x": 0.767,
+                        "y": 0.409,
+                        "z": -0.0
                     },
                     "orientation": {
                         "x": 0.0,
@@ -344,37 +351,37 @@
                 {
                     "type": "EntityAttachmentDefinitionComponent",
                     "name": "entity_light_crown_halo_Attach",
-                    "targetbone": "DemonNeck_neck2"
+                    "targetbone": "head_M_JNT"
                 },
                 {
                     "type": "PointLightDefinitionComponent",
                     "name": "entity_light_crown_halo_Light",
                     "color": {
-                        "x": 0.82,
-                        "y": 0.90,
+                        "x": 0.86,
+                        "y": 0.92,
                         "z": 1.0
                     },
-                    "power": 4500.0,
+                    "power": 3200.0,
                     "radius": 4.5,
                     "attenuation": 16.0,
                     "lightMask": 19,
                     "isLocalLight": true,
                     "diffuseContribution": 1.0,
-                    "specularContribution": 0.5
+                    "specularContribution": 0.45
                 }
             ]
         },
         {
             "type": "Entity",
             "name": "entity_light_wing_left",
-            "id": 1528001003,
+            "id": 179705948,
             "components": [
                 {
                     "type": "TransformDefinitionComponent",
                     "name": "entity_light_wing_left_Transform",
                     "position": {
-                        "x": 1.8,
-                        "y": 0.6,
+                        "x": 0.0,
+                        "y": 0.0,
                         "z": 0.0
                     },
                     "orientation": {
@@ -393,37 +400,37 @@
                 {
                     "type": "EntityAttachmentDefinitionComponent",
                     "name": "entity_light_wing_left_Attach",
-                    "targetbone": "L_DemonWing_ForeLimb"
+                    "targetbone": "wing_elbow_L_JNT"
                 },
                 {
                     "type": "PointLightDefinitionComponent",
                     "name": "entity_light_wing_left_Light",
                     "color": {
-                        "x": 0.95,
-                        "y": 0.88,
-                        "z": 0.60
+                        "x": 0.96,
+                        "y": 0.86,
+                        "z": 0.58
                     },
-                    "power": 4200.0,
-                    "radius": 5.5,
+                    "power": 2800.0,
+                    "radius": 5.0,
                     "attenuation": 16.0,
                     "lightMask": 19,
                     "isLocalLight": true,
                     "diffuseContribution": 1.0,
-                    "specularContribution": 0.5
+                    "specularContribution": 0.45
                 }
             ]
         },
         {
             "type": "Entity",
             "name": "entity_light_wing_right",
-            "id": 1528001004,
+            "id": 2500743262,
             "components": [
                 {
                     "type": "TransformDefinitionComponent",
                     "name": "entity_light_wing_right_Transform",
                     "position": {
-                        "x": -1.8,
-                        "y": 0.6,
+                        "x": 0.0,
+                        "y": 0.0,
                         "z": 0.0
                     },
                     "orientation": {
@@ -442,23 +449,179 @@
                 {
                     "type": "EntityAttachmentDefinitionComponent",
                     "name": "entity_light_wing_right_Attach",
-                    "targetbone": "R_DemonWing_ForeLimb"
+                    "targetbone": "wing_elbow_R_JNT"
                 },
                 {
                     "type": "PointLightDefinitionComponent",
                     "name": "entity_light_wing_right_Light",
                     "color": {
-                        "x": 0.95,
-                        "y": 0.88,
-                        "z": 0.60
+                        "x": 0.96,
+                        "y": 0.86,
+                        "z": 0.58
                     },
-                    "power": 4200.0,
-                    "radius": 5.5,
+                    "power": 2800.0,
+                    "radius": 5.0,
                     "attenuation": 16.0,
                     "lightMask": 19,
                     "isLocalLight": true,
                     "diffuseContribution": 1.0,
-                    "specularContribution": 0.5
+                    "specularContribution": 0.45
+                }
+            ]
+        },
+        {
+            "type": "Entity",
+            "name": "entity_vfx_astral_aura",
+            "id": 799387841,
+            "components": [
+                {
+                    "type": "TransformDefinitionComponent",
+                    "name": "entity_vfx_astral_aura_Transform",
+                    "position": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.0
+                    },
+                    "orientation": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.0,
+                        "w": 1.0
+                    },
+                    "scale": {
+                        "x": 0.9,
+                        "y": 0.9,
+                        "z": 0.9
+                    },
+                    "inheritOnlyPosition": false
+                },
+                {
+                    "type": "EntityAttachmentDefinitionComponent",
+                    "name": "entity_vfx_astral_aura_Attach",
+                    "targetbone": "root_main_00_M_JNT"
+                },
+                {
+                    "type": "VfxDefinitionComponent",
+                    "name": "entity_vfx_astral_aura_Vfx",
+                    "filename": "data/hd/vfx/particles/character/enemy/valkyrie/valkyrie_aura.particles",
+                    "hardKillOnDestroy": false
+                }
+            ]
+        },
+        {
+            "type": "Entity",
+            "name": "entity_vfx_starlight_motes",
+            "id": 3974028047,
+            "components": [
+                {
+                    "type": "TransformDefinitionComponent",
+                    "name": "entity_vfx_starlight_motes_Transform",
+                    "position": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.0
+                    },
+                    "orientation": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.0,
+                        "w": 1.0
+                    },
+                    "scale": {
+                        "x": 0.85,
+                        "y": 0.85,
+                        "z": 0.85
+                    },
+                    "inheritOnlyPosition": false
+                },
+                {
+                    "type": "EntityAttachmentDefinitionComponent",
+                    "name": "entity_vfx_starlight_motes_Attach",
+                    "targetbone": "spine_03_M_JNT"
+                },
+                {
+                    "type": "VfxDefinitionComponent",
+                    "name": "entity_vfx_starlight_motes_Vfx",
+                    "filename": "data/hd/vfx/particles/character/npc/tyrael1/vfx_tyrael_lights.particles",
+                    "hardKillOnDestroy": false
+                }
+            ]
+        },
+        {
+            "type": "Entity",
+            "name": "entity_vfx_wing_left",
+            "id": 3201840044,
+            "components": [
+                {
+                    "type": "TransformDefinitionComponent",
+                    "name": "entity_vfx_wing_left_Transform",
+                    "position": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.0
+                    },
+                    "orientation": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.0,
+                        "w": 1.0
+                    },
+                    "scale": {
+                        "x": 0.75,
+                        "y": 0.75,
+                        "z": 0.75
+                    },
+                    "inheritOnlyPosition": false
+                },
+                {
+                    "type": "EntityAttachmentDefinitionComponent",
+                    "name": "entity_vfx_wing_left_Attach",
+                    "targetbone": "wing_elbow_L_JNT"
+                },
+                {
+                    "type": "VfxDefinitionComponent",
+                    "name": "entity_vfx_wing_left_Vfx",
+                    "filename": "data/hd/vfx/particles/character/enemy/wraith1/vfx_wraith1_neutral_lwing.particles",
+                    "hardKillOnDestroy": false
+                }
+            ]
+        },
+        {
+            "type": "Entity",
+            "name": "entity_vfx_wing_right",
+            "id": 671599721,
+            "components": [
+                {
+                    "type": "TransformDefinitionComponent",
+                    "name": "entity_vfx_wing_right_Transform",
+                    "position": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.0
+                    },
+                    "orientation": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.0,
+                        "w": 1.0
+                    },
+                    "scale": {
+                        "x": 0.75,
+                        "y": 0.75,
+                        "z": 0.75
+                    },
+                    "inheritOnlyPosition": false
+                },
+                {
+                    "type": "EntityAttachmentDefinitionComponent",
+                    "name": "entity_vfx_wing_right_Attach",
+                    "targetbone": "wing_elbow_R_JNT"
+                },
+                {
+                    "type": "VfxDefinitionComponent",
+                    "name": "entity_vfx_wing_right_Vfx",
+                    "filename": "data/hd/vfx/particles/character/enemy/wraith1/vfx_wraith1_neutral_rwing.particles",
+                    "hardKillOnDestroy": false
                 }
             ]
         }

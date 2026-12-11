@@ -3,6 +3,9 @@
         "particles": [
             {
                 "path": "data/hd/vfx/particles/season2/boss_tc_lash.particles"
+            },
+            {
+                "path": "data/hd/vfx/particles/season2/boss_tc_lash_core.particles"
             }
         ],
         "models": [
@@ -14,6 +17,48 @@
         "animations": [],
         "textures": [
             {
+                "path": "data/hd/vfx/textures/noise/T_FX_gaussian_noise_gray.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/noise/T_FX_Noise_Wispy_Spectral_Magic_Tile_Mono.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/noise/T_FX_Noise_Cells_Conviction_glow_02.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/energy/FX_T_LightningMask_01.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/gradient/T_FX_AlphaRemapLinear.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/season2/boss_tc_venom_grad.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/mask/FX_T_HOGM_Trail_01_rotated_padded.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/default/White.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/default/Default_AlphaMap.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/particulate/T_FX_Spore_Atlas_2x2_Alpha.texture"
+            },
+            {
+                "path": "data/hd/vfx/Library/PopcornFXCore/Materials/DefaultTextures/Distort.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/volumetric/T_FX_Vol_Puffy_Cloud_Tile_Mono.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/noise/T_FX_smokey_01.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/mask/T_FX_Blurry_Smoke_Mask_01.texture"
+            },
+            {
                 "path": "data/hd/vfx/textures/noise/holybolt_T_FX_noise_swirl_01.texture"
             },
             {
@@ -21,9 +66,6 @@
             },
             {
                 "path": "data/hd/vfx/textures/mask/T_FX_softFlame_mask_.texture"
-            },
-            {
-                "path": "data/hd/vfx/textures/season2/boss_tc_harmonic_grad.texture"
             },
             {
                 "path": "data/hd/vfx/textures/pyro/T_FX_fire_plate_med_03.texture"
@@ -38,13 +80,7 @@
                 "path": "data/hd/vfx/textures/gradient/T_FX_AlphaRemapLinear_invert_02.texture"
             },
             {
-                "path": "data/hd/vfx/textures/default/White.texture"
-            },
-            {
                 "path": "data/hd/vfx/textures/debris/T_FX_debris_basic.texture"
-            },
-            {
-                "path": "data/hd/vfx/Library/PopcornFXCore/Materials/DefaultTextures/Distort.texture"
             }
         ],
         "physics": [],
@@ -82,7 +118,7 @@
         {
             "type": "Entity",
             "name": "entity_vfx1",
-            "id": 3259222077,
+            "id": 339685701,
             "components": [
                 {
                     "type": "TransformDefinitionComponent",
@@ -99,9 +135,9 @@
                         "w": 1.0
                     },
                     "scale": {
-                        "x": 1.1,
-                        "y": 1.1,
-                        "z": 1.1
+                        "x": 1.25,
+                        "y": 1.25,
+                        "z": 1.25
                     },
                     "inheritOnlyPosition": false
                 },
@@ -110,10 +146,40 @@
                     "name": "entity_vfx1_VfxDefinition",
                     "filename": "data/hd/vfx/particles/season2/boss_tc_lash.particles",
                     "hardKillOnDestroy": false
+                }
+            ]
+        },
+        {
+            "type": "Entity",
+            "name": "entity_vfx2",
+            "id": 2369151231,
+            "components": [
+                {
+                    "type": "TransformDefinitionComponent",
+                    "name": "component_transform2",
+                    "position": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.0
+                    },
+                    "orientation": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.0,
+                        "w": 1.0
+                    },
+                    "scale": {
+                        "x": 1.2,
+                        "y": 1.2,
+                        "z": 1.2
+                    },
+                    "inheritOnlyPosition": false
                 },
                 {
-                    "type": "TrackReleasePointDefinitionComponent",
-                    "name": "entity_vfx1_TrackReleasePointDefinition"
+                    "type": "VfxDefinitionComponent",
+                    "name": "entity_vfx2_VfxDefinition",
+                    "filename": "data/hd/vfx/particles/season2/boss_tc_lash_core.particles",
+                    "hardKillOnDestroy": false
                 }
             ]
         }

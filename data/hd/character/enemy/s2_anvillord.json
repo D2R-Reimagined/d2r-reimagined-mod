@@ -1,6 +1,13 @@
 {
     "dependencies": {
-        "particles": [],
+        "particles": [
+            {
+                "path": "data/hd/vfx/particles/character/enemy/skmage_fire1/vfx_skmage_fire1_wrist.particles"
+            },
+            {
+                "path": "data/hd/vfx/particles/objects/vfx_only/hell_smoke/vfx_hell_smoke.particles"
+            }
+        ],
         "models": [
             {
                 "path": "data/hd/character/enemy/s2_anvillord/torso.model"
@@ -32,7 +39,7 @@
         "physics": [],
         "json": [
             {
-                "path": "data/hd/character/enemy/smith/smith_state_machine.json"
+                "path": "data/hd/character/enemy/s2_anvillord/s2_anvillord_state_machine.json"
             },
             {
                 "path": "data/hd/missiles/s2_al_cleave.json"
@@ -75,7 +82,7 @@
                 {
                     "type": "UnitRootComponent",
                     "name": "component_root",
-                    "state_machine_filename": "data/hd/character/enemy/smith/smith_state_machine.json",
+                    "state_machine_filename": "data/hd/character/enemy/s2_anvillord/s2_anvillord_state_machine.json",
                     "doNotInheritRotation": false,
                     "rotationOverride": {
                         "x": 0.0,
@@ -154,8 +161,8 @@
                             "validInsideTown": true,
                             "validOutsideTown": true,
                             "minMoveSpeed": 0.0,
-                            "maxMoveSpeed": 10.0,
-                            "baseMoveSpeed": 8.0,
+                            "maxMoveSpeed": 99.0,
+                            "baseMoveSpeed": 16.5,
                             "animationName": "Walk"
                         }
                     ],
@@ -284,9 +291,9 @@
                     "type": "TransformDefinitionComponent",
                     "name": "entity_light_chest_furnace_Transform",
                     "position": {
-                        "x": 0.0,
-                        "y": 0.25,
-                        "z": 0.95
+                        "x": 0.17,
+                        "y": -2.04,
+                        "z": 0.0
                     },
                     "orientation": {
                         "x": 0.0,
@@ -311,16 +318,16 @@
                     "name": "entity_light_chest_furnace_Light",
                     "color": {
                         "x": 1.0,
-                        "y": 0.48,
+                        "y": 0.46,
                         "z": 0.1
                     },
-                    "power": 8500.0,
-                    "radius": 6.5,
+                    "power": 5200.0,
+                    "radius": 6.0,
                     "attenuation": 16.0,
                     "lightMask": 19,
                     "isLocalLight": true,
                     "diffuseContribution": 1.0,
-                    "specularContribution": 0.4
+                    "specularContribution": 0.45
                 }
             ]
         },
@@ -333,9 +340,9 @@
                     "type": "TransformDefinitionComponent",
                     "name": "entity_light_helm_visor_Transform",
                     "position": {
-                        "x": 0.0,
-                        "y": 0.12,
-                        "z": 0.68
+                        "x": 0.07,
+                        "y": -1.01,
+                        "z": 0.0
                     },
                     "orientation": {
                         "x": 0.0,
@@ -360,11 +367,11 @@
                     "name": "entity_light_helm_visor_Light",
                     "color": {
                         "x": 1.0,
-                        "y": 0.62,
-                        "z": 0.18
+                        "y": 0.56,
+                        "z": 0.14
                     },
-                    "power": 3600.0,
-                    "radius": 3.5,
+                    "power": 2400.0,
+                    "radius": 3.2,
                     "attenuation": 16.0,
                     "lightMask": 19,
                     "isLocalLight": true,
@@ -382,9 +389,9 @@
                     "type": "TransformDefinitionComponent",
                     "name": "entity_light_anvil_hammer_Transform",
                     "position": {
-                        "x": 0.65,
-                        "y": 0.25,
-                        "z": 1.95
+                        "x": -0.83,
+                        "y": -0.55,
+                        "z": -2.49
                     },
                     "orientation": {
                         "x": 0.0,
@@ -409,11 +416,11 @@
                     "name": "entity_light_anvil_hammer_Light",
                     "color": {
                         "x": 1.0,
-                        "y": 0.42,
+                        "y": 0.44,
                         "z": 0.08
                     },
-                    "power": 5500.0,
-                    "radius": 5.0,
+                    "power": 3800.0,
+                    "radius": 4.8,
                     "attenuation": 16.0,
                     "lightMask": 19,
                     "isLocalLight": true,
@@ -424,16 +431,16 @@
         },
         {
             "type": "Entity",
-            "name": "entity_light_dorsal_vents",
+            "name": "entity_light_steel_rim",
             "id": 2110400013,
             "components": [
                 {
                     "type": "TransformDefinitionComponent",
-                    "name": "entity_light_dorsal_vents_Transform",
+                    "name": "entity_light_steel_rim_Transform",
                     "position": {
-                        "x": 0.0,
-                        "y": 1.85,
-                        "z": -1.05
+                        "x": 2.82,
+                        "y": 1.26,
+                        "z": 0.0
                     },
                     "orientation": {
                         "x": 0.0,
@@ -450,24 +457,219 @@
                 },
                 {
                     "type": "EntityAttachmentDefinitionComponent",
-                    "name": "entity_light_dorsal_vents_Attach",
+                    "name": "entity_light_steel_rim_Attach",
                     "targetbone": "spine_03_M_JNT"
                 },
                 {
                     "type": "PointLightDefinitionComponent",
-                    "name": "entity_light_dorsal_vents_Light",
+                    "name": "entity_light_steel_rim_Light",
                     "color": {
-                        "x": 1.0,
-                        "y": 0.35,
-                        "z": 0.06
+                        "x": 0.62,
+                        "y": 0.78,
+                        "z": 1.0
                     },
-                    "power": 4500.0,
-                    "radius": 5.5,
+                    "power": 3200.0,
+                    "radius": 7.0,
                     "attenuation": 16.0,
                     "lightMask": 19,
                     "isLocalLight": true,
-                    "diffuseContribution": 1.0,
-                    "specularContribution": 0.35
+                    "diffuseContribution": 0.65,
+                    "specularContribution": 0.55
+                }
+            ]
+        },
+        {
+            "type": "Entity",
+            "name": "entity_vfx_chest_furnace",
+            "id": 2110400020,
+            "components": [
+                {
+                    "type": "TransformDefinitionComponent",
+                    "name": "entity_vfx_chest_furnace_Transform",
+                    "position": {
+                        "x": 0.17,
+                        "y": -1.74,
+                        "z": 0.0
+                    },
+                    "orientation": {
+                        "x": 0.5,
+                        "y": 0.5,
+                        "z": -0.5,
+                        "w": 0.5
+                    },
+                    "scale": {
+                        "x": 0.85,
+                        "y": 0.85,
+                        "z": 0.85
+                    },
+                    "inheritOnlyPosition": false
+                },
+                {
+                    "type": "EntityAttachmentDefinitionComponent",
+                    "name": "entity_vfx_chest_furnace_Attach",
+                    "targetbone": "spine_03_M_JNT"
+                },
+                {
+                    "type": "VfxDefinitionComponent",
+                    "name": "entity_vfx_chest_furnace_Vfx",
+                    "filename": "data/hd/vfx/particles/character/enemy/skmage_fire1/vfx_skmage_fire1_wrist.particles",
+                    "hardKillOnDestroy": true
+                }
+            ]
+        },
+        {
+            "type": "Entity",
+            "name": "entity_vfx_chimney_smoke_left",
+            "id": 2110400021,
+            "components": [
+                {
+                    "type": "TransformDefinitionComponent",
+                    "name": "entity_vfx_chimney_smoke_left_Transform",
+                    "position": {
+                        "x": 3.17,
+                        "y": 0.97,
+                        "z": -1.48
+                    },
+                    "orientation": {
+                        "x": 0.5,
+                        "y": 0.5,
+                        "z": -0.5,
+                        "w": 0.5
+                    },
+                    "scale": {
+                        "x": 0.42,
+                        "y": 0.48,
+                        "z": 0.42
+                    },
+                    "inheritOnlyPosition": false
+                },
+                {
+                    "type": "EntityAttachmentDefinitionComponent",
+                    "name": "entity_vfx_chimney_smoke_left_Attach",
+                    "targetbone": "spine_03_M_JNT"
+                },
+                {
+                    "type": "VfxDefinitionComponent",
+                    "name": "entity_vfx_chimney_smoke_left_Vfx",
+                    "filename": "data/hd/vfx/particles/objects/vfx_only/hell_smoke/vfx_hell_smoke.particles",
+                    "hardKillOnDestroy": true
+                }
+            ]
+        },
+        {
+            "type": "Entity",
+            "name": "entity_vfx_chimney_smoke_right",
+            "id": 2110400022,
+            "components": [
+                {
+                    "type": "TransformDefinitionComponent",
+                    "name": "entity_vfx_chimney_smoke_right_Transform",
+                    "position": {
+                        "x": 3.17,
+                        "y": 0.97,
+                        "z": 1.48
+                    },
+                    "orientation": {
+                        "x": 0.5,
+                        "y": 0.5,
+                        "z": -0.5,
+                        "w": 0.5
+                    },
+                    "scale": {
+                        "x": 0.42,
+                        "y": 0.48,
+                        "z": 0.42
+                    },
+                    "inheritOnlyPosition": false
+                },
+                {
+                    "type": "EntityAttachmentDefinitionComponent",
+                    "name": "entity_vfx_chimney_smoke_right_Attach",
+                    "targetbone": "spine_03_M_JNT"
+                },
+                {
+                    "type": "VfxDefinitionComponent",
+                    "name": "entity_vfx_chimney_smoke_right_Vfx",
+                    "filename": "data/hd/vfx/particles/objects/vfx_only/hell_smoke/vfx_hell_smoke.particles",
+                    "hardKillOnDestroy": true
+                }
+            ]
+        },
+        {
+            "type": "Entity",
+            "name": "entity_vfx_chimney_ember_left",
+            "id": 2110400023,
+            "components": [
+                {
+                    "type": "TransformDefinitionComponent",
+                    "name": "entity_vfx_chimney_ember_left_Transform",
+                    "position": {
+                        "x": 3.17,
+                        "y": 0.97,
+                        "z": -1.48
+                    },
+                    "orientation": {
+                        "x": 0.5,
+                        "y": 0.5,
+                        "z": -0.5,
+                        "w": 0.5
+                    },
+                    "scale": {
+                        "x": 0.65,
+                        "y": 0.65,
+                        "z": 0.65
+                    },
+                    "inheritOnlyPosition": false
+                },
+                {
+                    "type": "EntityAttachmentDefinitionComponent",
+                    "name": "entity_vfx_chimney_ember_left_Attach",
+                    "targetbone": "spine_03_M_JNT"
+                },
+                {
+                    "type": "VfxDefinitionComponent",
+                    "name": "entity_vfx_chimney_ember_left_Vfx",
+                    "filename": "data/hd/vfx/particles/character/enemy/skmage_fire1/vfx_skmage_fire1_wrist.particles",
+                    "hardKillOnDestroy": true
+                }
+            ]
+        },
+        {
+            "type": "Entity",
+            "name": "entity_vfx_chimney_ember_right",
+            "id": 2110400024,
+            "components": [
+                {
+                    "type": "TransformDefinitionComponent",
+                    "name": "entity_vfx_chimney_ember_right_Transform",
+                    "position": {
+                        "x": 3.17,
+                        "y": 0.97,
+                        "z": 1.48
+                    },
+                    "orientation": {
+                        "x": 0.5,
+                        "y": 0.5,
+                        "z": -0.5,
+                        "w": 0.5
+                    },
+                    "scale": {
+                        "x": 0.65,
+                        "y": 0.65,
+                        "z": 0.65
+                    },
+                    "inheritOnlyPosition": false
+                },
+                {
+                    "type": "EntityAttachmentDefinitionComponent",
+                    "name": "entity_vfx_chimney_ember_right_Attach",
+                    "targetbone": "spine_03_M_JNT"
+                },
+                {
+                    "type": "VfxDefinitionComponent",
+                    "name": "entity_vfx_chimney_ember_right_Vfx",
+                    "filename": "data/hd/vfx/particles/character/enemy/skmage_fire1/vfx_skmage_fire1_wrist.particles",
+                    "hardKillOnDestroy": true
                 }
             ]
         }

@@ -33,15 +33,48 @@
       }
     },
     {
+      "type": "TextBoxWidget",
+      "name": "HeaderTitle",
+      "fields": {
+        "rect": {
+          "x": 91,
+          "y": 64,
+          "width": 972,
+          "height": 71
+        },
+        "text": "RIFT ALTAR",
+        "style": "$StyleTitleBlock"
+      }
+    },
+    {
+      "type": "ButtonWidget",
+      "name": "CloseBtn",
+      "fields": {
+        "rect": {
+          "x": 1075,
+          "y": 9,
+          "width": 83,
+          "height": 84
+        },
+        "filename": "PANEL\\closebtn_4x",
+        "pressedFrame": 1,
+        "hoveredFrame": 3,
+        "disabledFrame": 2,
+        "onClickMessage": "PanelManager:ClosePanel:season2-crafting/CraftingTable",
+        "tooltipString": "@strClose",
+        "sound": "cursor_close_window_hd"
+      }
+    },
+    {
       "type": "ImageWidget",
       "name": "HeaderEmblem",
       "fields": {
         "visible": false,
         "rect": {
-          "x": 42,
-          "y": 34,
-          "width": 76,
-          "height": 76
+          "x": 92,
+          "y": 154,
+          "width": 44,
+          "height": 44
         },
         "filename": "season2/items/s2_craft_blood"
       }
@@ -51,10 +84,10 @@
       "name": "HeaderEmblemBlood",
       "fields": {
         "rect": {
-          "x": 42,
-          "y": 34,
-          "width": 76,
-          "height": 76
+          "x": 92,
+          "y": 154,
+          "width": 44,
+          "height": 44
         },
         "filename": "season2/items/s2_craft_blood"
       }
@@ -64,10 +97,10 @@
       "name": "HeaderEmblemIron",
       "fields": {
         "rect": {
-          "x": 42,
-          "y": 34,
-          "width": 76,
-          "height": 76
+          "x": 92,
+          "y": 154,
+          "width": 44,
+          "height": 44
         },
         "filename": "season2/items/s2_craft_iron",
         "visible": false
@@ -78,10 +111,10 @@
       "name": "HeaderEmblemStorm",
       "fields": {
         "rect": {
-          "x": 42,
-          "y": 34,
-          "width": 76,
-          "height": 76
+          "x": 92,
+          "y": 154,
+          "width": 44,
+          "height": 44
         },
         "filename": "season2/items/s2_craft_storm",
         "visible": false
@@ -92,10 +125,10 @@
       "name": "HeaderEmblemQuicksilver",
       "fields": {
         "rect": {
-          "x": 42,
-          "y": 34,
-          "width": 76,
-          "height": 76
+          "x": 92,
+          "y": 154,
+          "width": 44,
+          "height": 44
         },
         "filename": "season2/items/s2_craft_quicksilver",
         "visible": false
@@ -106,10 +139,10 @@
       "name": "HeaderEmblemCoven",
       "fields": {
         "rect": {
-          "x": 42,
-          "y": 34,
-          "width": 76,
-          "height": 76
+          "x": 92,
+          "y": 154,
+          "width": 44,
+          "height": 44
         },
         "filename": "season2/items/s2_craft_coven",
         "visible": false
@@ -120,10 +153,10 @@
       "name": "HeaderEmblemAether",
       "fields": {
         "rect": {
-          "x": 42,
-          "y": 34,
-          "width": 76,
-          "height": 76
+          "x": 92,
+          "y": 154,
+          "width": 44,
+          "height": 44
         },
         "filename": "season2/items/s2_craft_aether",
         "visible": false
@@ -131,35 +164,13 @@
     },
     {
       "type": "TextBoxWidget",
-      "name": "HeaderTitle",
-      "fields": {
-        "rect": {
-          "x": 132,
-          "y": 28,
-          "width": 910,
-          "height": 48
-        },
-        "text": "HELLRIFT ALTAR",
-        "style": {
-          "fontColor": "$FontColorGoldYellow",
-          "pointSize": 34,
-          "alignment": {
-            "h": "left",
-            "v": "center"
-          },
-          "dropShadow": "$DefaultDropShadow"
-        }
-      }
-    },
-    {
-      "type": "TextBoxWidget",
       "name": "FavouredPill",
       "fields": {
         "rect": {
-          "x": 132,
-          "y": 80,
-          "width": 910,
-          "height": 38
+          "x": 148,
+          "y": 154,
+          "width": 920,
+          "height": 44
         },
         "text": "Stage equipment to forge, or click Take to itemize a Rift Sigil",
         "style": {
@@ -174,60 +185,26 @@
       }
     },
     {
-      "type": "ButtonWidget",
-      "name": "CloseBtn",
-      "fields": {
-        "rect": {
-          "x": 1062,
-          "y": 24,
-          "width": 68,
-          "height": 68
-        },
-        "filename": "PANEL\\closebtn_4x",
-        "hoveredFrame": 3,
-        "onClickMessage": "PanelManager:ClosePanel:season2-crafting/CraftingTable",
-        "tooltipString": "@strClose"
-      }
-    },
-    {
       "type": "Widget",
       "name": "SingleTargetGroup",
       "fields": {
         "rect": {
-          "x": 48,
-          "y": 158,
-          "width": 1066,
-          "height": 304
+          "x": 79,
+          "y": 208,
+          "width": 1004,
+          "height": 298
         }
       },
       "children": [
-        {
-          "type": "RectangleWidget",
-          "name": "TargetSlotBacking",
-          "fields": {
-            "rect": {
-              "x": 16,
-              "y": 18,
-              "width": 220,
-              "height": 268
-            },
-            "color": [
-              0.04,
-              0.036,
-              0.033,
-              0.96
-            ]
-          }
-        },
         {
           "type": "ImageWidget",
           "name": "TargetSlotFrame",
           "fields": {
             "rect": {
-              "x": 16,
-              "y": 18,
-              "width": 220,
-              "height": 268
+              "x": 20,
+              "y": 12,
+              "width": 143,
+              "height": 256
             },
             "filename": "season2/ui/slot_frame"
           }
@@ -237,13 +214,15 @@
           "name": "TargetItemDropCatcher",
           "fields": {
             "rect": {
-              "x": 16,
-              "y": 18,
-              "width": 220,
-              "height": 268
+              "x": 20,
+              "y": 12,
+              "width": 143,
+              "height": 256
             },
             "filename": "season2/ui/slot_frame",
+            "pressedFrame": 1,
             "hoveredFrame": 3,
+            "disabledFrame": 2,
             "onClickMessage": "PanelManager:TogglePanel:season2-crafting/ClickTargetSlot",
             "tooltipString": "Click with an item on your cursor to stage it, or click empty-handed to clear"
           }
@@ -254,10 +233,10 @@
           "fields": {
             "visible": false,
             "rect": {
-              "x": 30,
-              "y": 32,
-              "width": 192,
-              "height": 240
+              "x": 35,
+              "y": 24,
+              "width": 114,
+              "height": 227
             },
             "filename": "season2/items/s2_craft_blood"
           }
@@ -267,10 +246,10 @@
           "name": "TargetItemTitle",
           "fields": {
             "rect": {
-              "x": 258,
-              "y": 22,
-              "width": 790,
-              "height": 44
+              "x": 188,
+              "y": 20,
+              "width": 792,
+              "height": 42
             },
             "text": "Stage Equipment",
             "style": {
@@ -289,10 +268,10 @@
           "name": "TargetItemStatus",
           "fields": {
             "rect": {
-              "x": 258,
-              "y": 72,
-              "width": 790,
-              "height": 38
+              "x": 188,
+              "y": 68,
+              "width": 792,
+              "height": 36
             },
             "text": "No item staged",
             "style": {
@@ -313,10 +292,10 @@
           "name": "TargetItemEligibility",
           "fields": {
             "rect": {
-              "x": 258,
-              "y": 116,
-              "width": 790,
-              "height": 114
+              "x": 188,
+              "y": 112,
+              "width": 792,
+              "height": 108
             },
             "text": "Click the Forging Socket with an item on your cursor to inspect eligibility, or click Take on any offer to save it as a tradeable Sigil.",
             "style": {
@@ -338,10 +317,10 @@
           "name": "TargetItemHint",
           "fields": {
             "rect": {
-              "x": 258,
-              "y": 238,
-              "width": 790,
-              "height": 44
+              "x": 188,
+              "y": 228,
+              "width": 792,
+              "height": 40
             },
             "text": "Click socket to stage or clear cursor item",
             "style": {
@@ -363,40 +342,22 @@
       "fields": {
         "visible": false,
         "rect": {
-          "x": 48,
-          "y": 158,
-          "width": 1066,
-          "height": 304
+          "x": 79,
+          "y": 208,
+          "width": 1004,
+          "height": 298
         }
       },
       "children": [
-        {
-          "type": "RectangleWidget",
-          "name": "GraftRareBacking",
-          "fields": {
-            "rect": {
-              "x": 34,
-              "y": 18,
-              "width": 184,
-              "height": 248
-            },
-            "color": [
-              0.05,
-              0.045,
-              0.036,
-              0.96
-            ]
-          }
-        },
         {
           "type": "ImageWidget",
           "name": "GraftRareFrame",
           "fields": {
             "rect": {
-              "x": 34,
-              "y": 18,
-              "width": 184,
-              "height": 248
+              "x": 20,
+              "y": 12,
+              "width": 143,
+              "height": 256
             },
             "filename": "season2/ui/slot_frame_graft"
           }
@@ -406,13 +367,15 @@
           "name": "GraftRareSlot",
           "fields": {
             "rect": {
-              "x": 34,
-              "y": 18,
-              "width": 184,
-              "height": 248
+              "x": 20,
+              "y": 12,
+              "width": 143,
+              "height": 256
             },
             "filename": "season2/ui/slot_frame_graft",
+            "pressedFrame": 1,
             "hoveredFrame": 3,
+            "disabledFrame": 2,
             "onClickMessage": "PanelManager:TogglePanel:season2-crafting/ClickTargetSlot",
             "tooltipString": "Target Rare equipment that receives the grafted Unique property"
           }
@@ -423,10 +386,10 @@
           "fields": {
             "visible": false,
             "rect": {
-              "x": 46,
-              "y": 30,
-              "width": 160,
-              "height": 224
+              "x": 35,
+              "y": 24,
+              "width": 114,
+              "height": 227
             },
             "filename": "season2/items/s2_craft_quicksilver"
           }
@@ -436,15 +399,15 @@
           "name": "GraftRareLabel",
           "fields": {
             "rect": {
-              "x": 34,
-              "y": 286,
-              "width": 184,
-              "height": 18
+              "x": 20,
+              "y": 270,
+              "width": 143,
+              "height": 22
             },
             "text": "Target Rare",
             "style": {
               "fontColor": "$FontColorYellow",
-              "pointSize": 20,
+              "pointSize": 19,
               "alignment": {
                 "h": "center",
                 "v": "center"
@@ -458,15 +421,15 @@
           "name": "GraftArrow",
           "fields": {
             "rect": {
-              "x": 220,
-              "y": 114,
-              "width": 26,
-              "height": 44
+              "x": 166,
+              "y": 118,
+              "width": 28,
+              "height": 40
             },
             "text": "←",
             "style": {
               "fontColor": "$FontColorGoldYellow",
-              "pointSize": 34,
+              "pointSize": 32,
               "alignment": {
                 "h": "center",
                 "v": "center"
@@ -477,32 +440,14 @@
           }
         },
         {
-          "type": "RectangleWidget",
-          "name": "GraftUniqueBacking",
-          "fields": {
-            "rect": {
-              "x": 248,
-              "y": 18,
-              "width": 184,
-              "height": 248
-            },
-            "color": [
-              0.1,
-              0.03,
-              0.03,
-              0.96
-            ]
-          }
-        },
-        {
           "type": "ImageWidget",
           "name": "GraftUniqueFrame",
           "fields": {
             "rect": {
-              "x": 248,
-              "y": 18,
-              "width": 184,
-              "height": 248
+              "x": 196,
+              "y": 12,
+              "width": 143,
+              "height": 256
             },
             "filename": "season2/ui/slot_frame_sacrifice"
           }
@@ -512,13 +457,15 @@
           "name": "GraftUniqueSlot",
           "fields": {
             "rect": {
-              "x": 248,
-              "y": 18,
-              "width": 184,
-              "height": 248
+              "x": 196,
+              "y": 12,
+              "width": 143,
+              "height": 256
             },
             "filename": "season2/ui/slot_frame_sacrifice",
+            "pressedFrame": 1,
             "hoveredFrame": 3,
+            "disabledFrame": 2,
             "onClickMessage": "PanelManager:TogglePanel:season2-crafting/ClickSacrificeSlot",
             "tooltipString": "Matching-slot Unique to sacrifice (DESTROYED on Graft)"
           }
@@ -529,10 +476,10 @@
           "fields": {
             "visible": false,
             "rect": {
-              "x": 260,
-              "y": 30,
-              "width": 160,
-              "height": 224
+              "x": 211,
+              "y": 24,
+              "width": 114,
+              "height": 227
             },
             "filename": "season2/items/s2_craft_blood"
           }
@@ -542,15 +489,15 @@
           "name": "GraftUniqueLabel",
           "fields": {
             "rect": {
-              "x": 248,
-              "y": 286,
-              "width": 184,
-              "height": 18
+              "x": 196,
+              "y": 270,
+              "width": 143,
+              "height": 22
             },
             "text": "Sacrifice Unique",
             "style": {
               "fontColor": "$FontColorRed",
-              "pointSize": 20,
+              "pointSize": 19,
               "alignment": {
                 "h": "center",
                 "v": "center"
@@ -564,10 +511,10 @@
           "name": "GraftPreviewHeader",
           "fields": {
             "rect": {
-              "x": 452,
-              "y": 6,
-              "width": 602,
-              "height": 34
+              "x": 358,
+              "y": 10,
+              "width": 624,
+              "height": 30
             },
             "text": "Eligible Graft Properties (Pick 1):",
             "style": {
@@ -586,17 +533,20 @@
           "name": "GraftCandidateBtn0",
           "fields": {
             "rect": {
-              "x": 452,
-              "y": 42,
-              "width": 602,
-              "height": 42
+              "x": 358,
+              "y": 44,
+              "width": 624,
+              "height": 40
             },
             "filename": "season2/ui/btn_wide_row",
+            "pressedFrame": 1,
             "hoveredFrame": 3,
+            "disabledFrame": 2,
             "onClickMessage": "PanelManager:TogglePanel:season2-crafting/PickGraftProp0",
             "textString": "Candidate Property #1",
             "pointSize": 20,
-            "textColor": "$LightButtonTextColor"
+            "textColor": "$LightButtonTextColor",
+            "text/style": "$StyleFEButtonText"
           }
         },
         {
@@ -604,17 +554,20 @@
           "name": "GraftCandidateBtn1",
           "fields": {
             "rect": {
-              "x": 452,
+              "x": 358,
               "y": 88,
-              "width": 602,
-              "height": 42
+              "width": 624,
+              "height": 40
             },
             "filename": "season2/ui/btn_wide_row",
+            "pressedFrame": 1,
             "hoveredFrame": 3,
+            "disabledFrame": 2,
             "onClickMessage": "PanelManager:TogglePanel:season2-crafting/PickGraftProp1",
             "textString": "Candidate Property #2",
             "pointSize": 20,
-            "textColor": "$LightButtonTextColor"
+            "textColor": "$LightButtonTextColor",
+            "text/style": "$StyleFEButtonText"
           }
         },
         {
@@ -622,17 +575,20 @@
           "name": "GraftCandidateBtn2",
           "fields": {
             "rect": {
-              "x": 452,
-              "y": 134,
-              "width": 602,
-              "height": 42
+              "x": 358,
+              "y": 132,
+              "width": 624,
+              "height": 40
             },
             "filename": "season2/ui/btn_wide_row",
+            "pressedFrame": 1,
             "hoveredFrame": 3,
+            "disabledFrame": 2,
             "onClickMessage": "PanelManager:TogglePanel:season2-crafting/PickGraftProp2",
             "textString": "Candidate Property #3",
             "pointSize": 20,
-            "textColor": "$LightButtonTextColor"
+            "textColor": "$LightButtonTextColor",
+            "text/style": "$StyleFEButtonText"
           }
         },
         {
@@ -640,17 +596,20 @@
           "name": "GraftCandidateBtn3",
           "fields": {
             "rect": {
-              "x": 452,
-              "y": 180,
-              "width": 602,
-              "height": 42
+              "x": 358,
+              "y": 176,
+              "width": 624,
+              "height": 40
             },
             "filename": "season2/ui/btn_wide_row",
+            "pressedFrame": 1,
             "hoveredFrame": 3,
+            "disabledFrame": 2,
             "onClickMessage": "PanelManager:TogglePanel:season2-crafting/PickGraftProp3",
             "textString": "Candidate Property #4",
             "pointSize": 20,
-            "textColor": "$LightButtonTextColor"
+            "textColor": "$LightButtonTextColor",
+            "text/style": "$StyleFEButtonText"
           }
         },
         {
@@ -658,17 +617,20 @@
           "name": "GraftCandidateBtn4",
           "fields": {
             "rect": {
-              "x": 452,
-              "y": 226,
-              "width": 602,
-              "height": 42
+              "x": 358,
+              "y": 220,
+              "width": 624,
+              "height": 40
             },
             "filename": "season2/ui/btn_wide_row",
+            "pressedFrame": 1,
             "hoveredFrame": 3,
+            "disabledFrame": 2,
             "onClickMessage": "PanelManager:TogglePanel:season2-crafting/PickGraftProp4",
             "textString": "Candidate Property #5",
             "pointSize": 20,
-            "textColor": "$LightButtonTextColor"
+            "textColor": "$LightButtonTextColor",
+            "text/style": "$StyleFEButtonText"
           }
         },
         {
@@ -676,15 +638,15 @@
           "name": "GraftWarningLine",
           "fields": {
             "rect": {
-              "x": 452,
-              "y": 272,
-              "width": 602,
-              "height": 30
+              "x": 358,
+              "y": 266,
+              "width": 624,
+              "height": 24
             },
             "text": "Warning: Sacrificed Unique is permanently destroyed!",
             "style": {
               "fontColor": "$FontColorRed",
-              "pointSize": 19,
+              "pointSize": 18,
               "alignment": {
                 "h": "left",
                 "v": "center"
@@ -700,10 +662,10 @@
       "name": "ForgeGridHolder",
       "fields": {
         "rect": {
-          "x": 107,
-          "y": 176,
-          "width": 134,
-          "height": 267
+          "x": 114,
+          "y": 232,
+          "width": 114,
+          "height": 228
         }
       },
       "children": [
@@ -716,7 +678,7 @@
               "y": 0,
               "width": 196,
               "height": 392,
-              "scale": 0.68
+              "scale": 0.58
             },
             "cellCount": {
               "x": 2,
@@ -733,10 +695,10 @@
       "name": "SacrificeGridHolder",
       "fields": {
         "rect": {
-          "x": 321,
-          "y": 176,
-          "width": 134,
-          "height": 267
+          "x": 290,
+          "y": 232,
+          "width": 114,
+          "height": 228
         },
         "visible": false
       },
@@ -750,7 +712,7 @@
               "y": 0,
               "width": 196,
               "height": 392,
-              "scale": 0.68
+              "scale": 0.58
             },
             "cellCount": {
               "x": 2,
@@ -767,17 +729,17 @@
       "name": "OffersHeader",
       "fields": {
         "rect": {
-          "x": 56,
-          "y": 474,
-          "width": 1050,
-          "height": 36
+          "x": 236,
+          "y": 514,
+          "width": 690,
+          "height": 44
         },
-        "text": "RIFT OFFERS — FORGE NOW OR TAKE AS SIGIL",
+        "text": "AVAILABLE RIFT CRAFTS",
         "style": {
           "fontColor": "$FontColorGoldYellow",
           "pointSize": 23,
           "alignment": {
-            "h": "left",
+            "h": "center",
             "v": "center"
           },
           "dropShadow": "$DefaultDropShadow"
@@ -789,10 +751,10 @@
       "name": "OffersListGroup",
       "fields": {
         "rect": {
-          "x": 48,
-          "y": 516,
-          "width": 1066,
-          "height": 868
+          "x": 89,
+          "y": 576,
+          "width": 984,
+          "height": 776
         }
       },
       "children": [
@@ -803,29 +765,11 @@
             "rect": {
               "x": 0,
               "y": 0,
-              "width": 1066,
-              "height": 260
+              "width": 984,
+              "height": 248
             }
           },
           "children": [
-            {
-              "type": "RectangleWidget",
-              "name": "OfferCardBg0",
-              "fields": {
-                "rect": {
-                  "x": 0,
-                  "y": 0,
-                  "width": 1066,
-                  "height": 260
-                },
-                "color": [
-                  0.055,
-                  0.05,
-                  0.046,
-                  0.94
-                ]
-              }
-            },
             {
               "type": "ButtonWidget",
               "name": "OfferSelectHit0",
@@ -833,11 +777,13 @@
                 "rect": {
                   "x": 0,
                   "y": 0,
-                  "width": 1066,
-                  "height": 260
+                  "width": 984,
+                  "height": 248
                 },
                 "filename": "season2/ui/offer_card_bg",
+                "pressedFrame": 1,
                 "hoveredFrame": 3,
+                "disabledFrame": 2,
                 "onClickMessage": "PanelManager:TogglePanel:season2-crafting/SelectOffer0"
               }
             },
@@ -847,10 +793,10 @@
               "fields": {
                 "visible": false,
                 "rect": {
-                  "x": 24,
-                  "y": 24,
-                  "width": 72,
-                  "height": 72
+                  "x": 28,
+                  "y": 78,
+                  "width": 68,
+                  "height": 68
                 },
                 "filename": "season2/items/s2_craft_blood"
               }
@@ -860,10 +806,10 @@
               "name": "Offer0EmblemBlood",
               "fields": {
                 "rect": {
-                  "x": 24,
-                  "y": 24,
-                  "width": 72,
-                  "height": 72
+                  "x": 28,
+                  "y": 78,
+                  "width": 68,
+                  "height": 68
                 },
                 "filename": "season2/items/s2_craft_blood"
               }
@@ -873,10 +819,10 @@
               "name": "Offer0EmblemIron",
               "fields": {
                 "rect": {
-                  "x": 24,
-                  "y": 24,
-                  "width": 72,
-                  "height": 72
+                  "x": 28,
+                  "y": 78,
+                  "width": 68,
+                  "height": 68
                 },
                 "filename": "season2/items/s2_craft_iron",
                 "visible": false
@@ -887,10 +833,10 @@
               "name": "Offer0EmblemStorm",
               "fields": {
                 "rect": {
-                  "x": 24,
-                  "y": 24,
-                  "width": 72,
-                  "height": 72
+                  "x": 28,
+                  "y": 78,
+                  "width": 68,
+                  "height": 68
                 },
                 "filename": "season2/items/s2_craft_storm",
                 "visible": false
@@ -901,10 +847,10 @@
               "name": "Offer0EmblemQuicksilver",
               "fields": {
                 "rect": {
-                  "x": 24,
-                  "y": 24,
-                  "width": 72,
-                  "height": 72
+                  "x": 28,
+                  "y": 78,
+                  "width": 68,
+                  "height": 68
                 },
                 "filename": "season2/items/s2_craft_quicksilver",
                 "visible": false
@@ -915,10 +861,10 @@
               "name": "Offer0EmblemCoven",
               "fields": {
                 "rect": {
-                  "x": 24,
-                  "y": 24,
-                  "width": 72,
-                  "height": 72
+                  "x": 28,
+                  "y": 78,
+                  "width": 68,
+                  "height": 68
                 },
                 "filename": "season2/items/s2_craft_coven",
                 "visible": false
@@ -929,10 +875,10 @@
               "name": "Offer0EmblemAether",
               "fields": {
                 "rect": {
-                  "x": 24,
-                  "y": 24,
-                  "width": 72,
-                  "height": 72
+                  "x": 28,
+                  "y": 78,
+                  "width": 68,
+                  "height": 68
                 },
                 "filename": "season2/items/s2_craft_aether",
                 "visible": false
@@ -943,15 +889,15 @@
               "name": "OfferTitle0",
               "fields": {
                 "rect": {
-                  "x": 112,
-                  "y": 18,
+                  "x": 26,
+                  "y": 14,
                   "width": 700,
-                  "height": 42
+                  "height": 38
                 },
                 "text": "Rift Craft Offer #1",
                 "style": {
                   "fontColor": "$FontColorLightGold",
-                  "pointSize": 28,
+                  "pointSize": 26,
                   "alignment": {
                     "h": "left",
                     "v": "center"
@@ -965,15 +911,15 @@
               "name": "OfferRarityBadge0",
               "fields": {
                 "rect": {
-                  "x": 824,
-                  "y": 18,
-                  "width": 218,
-                  "height": 42
+                  "x": 738,
+                  "y": 14,
+                  "width": 220,
+                  "height": 38
                 },
                 "text": "COMMON",
                 "style": {
                   "fontColor": "$FontColorGoldYellow",
-                  "pointSize": 22,
+                  "pointSize": 21,
                   "alignment": {
                     "h": "right",
                     "v": "center"
@@ -987,15 +933,15 @@
               "name": "OfferDesc0",
               "fields": {
                 "rect": {
-                  "x": 112,
-                  "y": 64,
-                  "width": 930,
-                  "height": 72
+                  "x": 114,
+                  "y": 70,
+                  "width": 844,
+                  "height": 62
                 },
                 "text": "Select this craft to forge on your staged item or Take it as a tradeable Rift Sigil.",
                 "style": {
                   "fontColor": "$FontColorWhite",
-                  "pointSize": 22,
+                  "pointSize": 21,
                   "alignment": {
                     "h": "left",
                     "v": "top"
@@ -1012,15 +958,15 @@
               "name": "OfferFamilyTag0",
               "fields": {
                 "rect": {
-                  "x": 112,
-                  "y": 140,
-                  "width": 488,
-                  "height": 28
+                  "x": 114,
+                  "y": 136,
+                  "width": 418,
+                  "height": 26
                 },
                 "text": "Affinity-weighted Hellrift craft",
                 "style": {
                   "fontColor": "$FontColorBeige",
-                  "pointSize": 20,
+                  "pointSize": 19,
                   "alignment": {
                     "h": "left",
                     "v": "center"
@@ -1034,15 +980,15 @@
               "name": "OfferUses0",
               "fields": {
                 "rect": {
-                  "x": 112,
-                  "y": 170,
-                  "width": 488,
-                  "height": 28
+                  "x": 114,
+                  "y": 164,
+                  "width": 418,
+                  "height": 26
                 },
                 "text": "1 Use Remaining",
                 "style": {
                   "fontColor": "$FontColorDarkGrayGold",
-                  "pointSize": 20,
+                  "pointSize": 19,
                   "alignment": {
                     "h": "left",
                     "v": "center"
@@ -1057,9 +1003,9 @@
               "fields": {
                 "visible": false,
                 "rect": {
-                  "x": 112,
-                  "y": 198,
-                  "width": 488,
+                  "x": 114,
+                  "y": 190,
+                  "width": 418,
                   "height": 4
                 }
               }
@@ -1069,15 +1015,15 @@
               "name": "VolatileOddsText0",
               "fields": {
                 "rect": {
-                  "x": 112,
-                  "y": 202,
-                  "width": 488,
-                  "height": 52
+                  "x": 114,
+                  "y": 194,
+                  "width": 418,
+                  "height": 44
                 },
                 "text": "10% Great Surge | 65% Surge | 25% RUIN",
                 "style": {
                   "fontColor": "$FontColorWhite",
-                  "pointSize": 19,
+                  "pointSize": 18,
                   "alignment": {
                     "h": "left",
                     "v": "top"
@@ -1095,17 +1041,20 @@
               "name": "ApplyBtn0",
               "fields": {
                 "rect": {
-                  "x": 616,
-                  "y": 180,
+                  "x": 544,
+                  "y": 174,
                   "width": 206,
                   "height": 56
                 },
                 "filename": "season2/ui/btn_forge",
+                "pressedFrame": 1,
                 "hoveredFrame": 3,
+                "disabledFrame": 2,
                 "onClickMessage": "PanelManager:TogglePanel:season2-crafting/ApplyOffer0",
                 "textString": "Forge",
                 "pointSize": 24,
                 "textColor": "$LightButtonTextColor",
+                "text/style": "$StyleFEButtonText",
                 "tooltipString": "Apply this craft immediately to the staged equipment"
               }
             },
@@ -1114,17 +1063,20 @@
               "name": "ItemizeBtn0",
               "fields": {
                 "rect": {
-                  "x": 836,
-                  "y": 180,
+                  "x": 762,
+                  "y": 174,
                   "width": 206,
                   "height": 56
                 },
                 "filename": "season2/ui/btn_take",
+                "pressedFrame": 1,
                 "hoveredFrame": 3,
+                "disabledFrame": 2,
                 "onClickMessage": "PanelManager:TogglePanel:season2-crafting/ItemizeOffer0",
                 "textString": "Take",
                 "pointSize": 24,
                 "textColor": "$LightButtonTextColor",
+                "text/style": "$StyleFEButtonText",
                 "tooltipString": "Store this craft as a tradeable 1x1 Rift Sigil in your inventory"
               }
             }
@@ -1136,30 +1088,12 @@
           "fields": {
             "rect": {
               "x": 0,
-              "y": 276,
-              "width": 1066,
-              "height": 260
+              "y": 260,
+              "width": 984,
+              "height": 248
             }
           },
           "children": [
-            {
-              "type": "RectangleWidget",
-              "name": "OfferCardBg1",
-              "fields": {
-                "rect": {
-                  "x": 0,
-                  "y": 0,
-                  "width": 1066,
-                  "height": 260
-                },
-                "color": [
-                  0.055,
-                  0.05,
-                  0.046,
-                  0.94
-                ]
-              }
-            },
             {
               "type": "ButtonWidget",
               "name": "OfferSelectHit1",
@@ -1167,11 +1101,13 @@
                 "rect": {
                   "x": 0,
                   "y": 0,
-                  "width": 1066,
-                  "height": 260
+                  "width": 984,
+                  "height": 248
                 },
                 "filename": "season2/ui/offer_card_bg",
+                "pressedFrame": 1,
                 "hoveredFrame": 3,
+                "disabledFrame": 2,
                 "onClickMessage": "PanelManager:TogglePanel:season2-crafting/SelectOffer1"
               }
             },
@@ -1181,10 +1117,10 @@
               "fields": {
                 "visible": false,
                 "rect": {
-                  "x": 24,
-                  "y": 24,
-                  "width": 72,
-                  "height": 72
+                  "x": 28,
+                  "y": 78,
+                  "width": 68,
+                  "height": 68
                 },
                 "filename": "season2/items/s2_craft_blood"
               }
@@ -1194,10 +1130,10 @@
               "name": "Offer1EmblemBlood",
               "fields": {
                 "rect": {
-                  "x": 24,
-                  "y": 24,
-                  "width": 72,
-                  "height": 72
+                  "x": 28,
+                  "y": 78,
+                  "width": 68,
+                  "height": 68
                 },
                 "filename": "season2/items/s2_craft_blood"
               }
@@ -1207,10 +1143,10 @@
               "name": "Offer1EmblemIron",
               "fields": {
                 "rect": {
-                  "x": 24,
-                  "y": 24,
-                  "width": 72,
-                  "height": 72
+                  "x": 28,
+                  "y": 78,
+                  "width": 68,
+                  "height": 68
                 },
                 "filename": "season2/items/s2_craft_iron",
                 "visible": false
@@ -1221,10 +1157,10 @@
               "name": "Offer1EmblemStorm",
               "fields": {
                 "rect": {
-                  "x": 24,
-                  "y": 24,
-                  "width": 72,
-                  "height": 72
+                  "x": 28,
+                  "y": 78,
+                  "width": 68,
+                  "height": 68
                 },
                 "filename": "season2/items/s2_craft_storm",
                 "visible": false
@@ -1235,10 +1171,10 @@
               "name": "Offer1EmblemQuicksilver",
               "fields": {
                 "rect": {
-                  "x": 24,
-                  "y": 24,
-                  "width": 72,
-                  "height": 72
+                  "x": 28,
+                  "y": 78,
+                  "width": 68,
+                  "height": 68
                 },
                 "filename": "season2/items/s2_craft_quicksilver",
                 "visible": false
@@ -1249,10 +1185,10 @@
               "name": "Offer1EmblemCoven",
               "fields": {
                 "rect": {
-                  "x": 24,
-                  "y": 24,
-                  "width": 72,
-                  "height": 72
+                  "x": 28,
+                  "y": 78,
+                  "width": 68,
+                  "height": 68
                 },
                 "filename": "season2/items/s2_craft_coven",
                 "visible": false
@@ -1263,10 +1199,10 @@
               "name": "Offer1EmblemAether",
               "fields": {
                 "rect": {
-                  "x": 24,
-                  "y": 24,
-                  "width": 72,
-                  "height": 72
+                  "x": 28,
+                  "y": 78,
+                  "width": 68,
+                  "height": 68
                 },
                 "filename": "season2/items/s2_craft_aether",
                 "visible": false
@@ -1277,15 +1213,15 @@
               "name": "OfferTitle1",
               "fields": {
                 "rect": {
-                  "x": 112,
-                  "y": 18,
+                  "x": 26,
+                  "y": 14,
                   "width": 700,
-                  "height": 42
+                  "height": 38
                 },
                 "text": "Rift Craft Offer #2",
                 "style": {
                   "fontColor": "$FontColorLightGold",
-                  "pointSize": 28,
+                  "pointSize": 26,
                   "alignment": {
                     "h": "left",
                     "v": "center"
@@ -1299,15 +1235,15 @@
               "name": "OfferRarityBadge1",
               "fields": {
                 "rect": {
-                  "x": 824,
-                  "y": 18,
-                  "width": 218,
-                  "height": 42
+                  "x": 738,
+                  "y": 14,
+                  "width": 220,
+                  "height": 38
                 },
                 "text": "COMMON",
                 "style": {
                   "fontColor": "$FontColorGoldYellow",
-                  "pointSize": 22,
+                  "pointSize": 21,
                   "alignment": {
                     "h": "right",
                     "v": "center"
@@ -1321,15 +1257,15 @@
               "name": "OfferDesc1",
               "fields": {
                 "rect": {
-                  "x": 112,
-                  "y": 64,
-                  "width": 930,
-                  "height": 72
+                  "x": 114,
+                  "y": 70,
+                  "width": 844,
+                  "height": 62
                 },
                 "text": "Select this craft to forge on your staged item or Take it as a tradeable Rift Sigil.",
                 "style": {
                   "fontColor": "$FontColorWhite",
-                  "pointSize": 22,
+                  "pointSize": 21,
                   "alignment": {
                     "h": "left",
                     "v": "top"
@@ -1346,15 +1282,15 @@
               "name": "OfferFamilyTag1",
               "fields": {
                 "rect": {
-                  "x": 112,
-                  "y": 140,
-                  "width": 488,
-                  "height": 28
+                  "x": 114,
+                  "y": 136,
+                  "width": 418,
+                  "height": 26
                 },
                 "text": "Affinity-weighted Hellrift craft",
                 "style": {
                   "fontColor": "$FontColorBeige",
-                  "pointSize": 20,
+                  "pointSize": 19,
                   "alignment": {
                     "h": "left",
                     "v": "center"
@@ -1368,15 +1304,15 @@
               "name": "OfferUses1",
               "fields": {
                 "rect": {
-                  "x": 112,
-                  "y": 170,
-                  "width": 488,
-                  "height": 28
+                  "x": 114,
+                  "y": 164,
+                  "width": 418,
+                  "height": 26
                 },
                 "text": "1 Use Remaining",
                 "style": {
                   "fontColor": "$FontColorDarkGrayGold",
-                  "pointSize": 20,
+                  "pointSize": 19,
                   "alignment": {
                     "h": "left",
                     "v": "center"
@@ -1391,9 +1327,9 @@
               "fields": {
                 "visible": false,
                 "rect": {
-                  "x": 112,
-                  "y": 198,
-                  "width": 488,
+                  "x": 114,
+                  "y": 190,
+                  "width": 418,
                   "height": 4
                 }
               }
@@ -1403,15 +1339,15 @@
               "name": "VolatileOddsText1",
               "fields": {
                 "rect": {
-                  "x": 112,
-                  "y": 202,
-                  "width": 488,
-                  "height": 52
+                  "x": 114,
+                  "y": 194,
+                  "width": 418,
+                  "height": 44
                 },
                 "text": "10% Great Surge | 65% Surge | 25% RUIN",
                 "style": {
                   "fontColor": "$FontColorWhite",
-                  "pointSize": 19,
+                  "pointSize": 18,
                   "alignment": {
                     "h": "left",
                     "v": "top"
@@ -1429,17 +1365,20 @@
               "name": "ApplyBtn1",
               "fields": {
                 "rect": {
-                  "x": 616,
-                  "y": 180,
+                  "x": 544,
+                  "y": 174,
                   "width": 206,
                   "height": 56
                 },
                 "filename": "season2/ui/btn_forge",
+                "pressedFrame": 1,
                 "hoveredFrame": 3,
+                "disabledFrame": 2,
                 "onClickMessage": "PanelManager:TogglePanel:season2-crafting/ApplyOffer1",
                 "textString": "Forge",
                 "pointSize": 24,
                 "textColor": "$LightButtonTextColor",
+                "text/style": "$StyleFEButtonText",
                 "tooltipString": "Apply this craft immediately to the staged equipment"
               }
             },
@@ -1448,17 +1387,20 @@
               "name": "ItemizeBtn1",
               "fields": {
                 "rect": {
-                  "x": 836,
-                  "y": 180,
+                  "x": 762,
+                  "y": 174,
                   "width": 206,
                   "height": 56
                 },
                 "filename": "season2/ui/btn_take",
+                "pressedFrame": 1,
                 "hoveredFrame": 3,
+                "disabledFrame": 2,
                 "onClickMessage": "PanelManager:TogglePanel:season2-crafting/ItemizeOffer1",
                 "textString": "Take",
                 "pointSize": 24,
                 "textColor": "$LightButtonTextColor",
+                "text/style": "$StyleFEButtonText",
                 "tooltipString": "Store this craft as a tradeable 1x1 Rift Sigil in your inventory"
               }
             }
@@ -1470,30 +1412,12 @@
           "fields": {
             "rect": {
               "x": 0,
-              "y": 552,
-              "width": 1066,
-              "height": 260
+              "y": 520,
+              "width": 984,
+              "height": 248
             }
           },
           "children": [
-            {
-              "type": "RectangleWidget",
-              "name": "OfferCardBg2",
-              "fields": {
-                "rect": {
-                  "x": 0,
-                  "y": 0,
-                  "width": 1066,
-                  "height": 260
-                },
-                "color": [
-                  0.055,
-                  0.05,
-                  0.046,
-                  0.94
-                ]
-              }
-            },
             {
               "type": "ButtonWidget",
               "name": "OfferSelectHit2",
@@ -1501,11 +1425,13 @@
                 "rect": {
                   "x": 0,
                   "y": 0,
-                  "width": 1066,
-                  "height": 260
+                  "width": 984,
+                  "height": 248
                 },
                 "filename": "season2/ui/offer_card_bg",
+                "pressedFrame": 1,
                 "hoveredFrame": 3,
+                "disabledFrame": 2,
                 "onClickMessage": "PanelManager:TogglePanel:season2-crafting/SelectOffer2"
               }
             },
@@ -1515,10 +1441,10 @@
               "fields": {
                 "visible": false,
                 "rect": {
-                  "x": 24,
-                  "y": 24,
-                  "width": 72,
-                  "height": 72
+                  "x": 28,
+                  "y": 78,
+                  "width": 68,
+                  "height": 68
                 },
                 "filename": "season2/items/s2_craft_blood"
               }
@@ -1528,10 +1454,10 @@
               "name": "Offer2EmblemBlood",
               "fields": {
                 "rect": {
-                  "x": 24,
-                  "y": 24,
-                  "width": 72,
-                  "height": 72
+                  "x": 28,
+                  "y": 78,
+                  "width": 68,
+                  "height": 68
                 },
                 "filename": "season2/items/s2_craft_blood"
               }
@@ -1541,10 +1467,10 @@
               "name": "Offer2EmblemIron",
               "fields": {
                 "rect": {
-                  "x": 24,
-                  "y": 24,
-                  "width": 72,
-                  "height": 72
+                  "x": 28,
+                  "y": 78,
+                  "width": 68,
+                  "height": 68
                 },
                 "filename": "season2/items/s2_craft_iron",
                 "visible": false
@@ -1555,10 +1481,10 @@
               "name": "Offer2EmblemStorm",
               "fields": {
                 "rect": {
-                  "x": 24,
-                  "y": 24,
-                  "width": 72,
-                  "height": 72
+                  "x": 28,
+                  "y": 78,
+                  "width": 68,
+                  "height": 68
                 },
                 "filename": "season2/items/s2_craft_storm",
                 "visible": false
@@ -1569,10 +1495,10 @@
               "name": "Offer2EmblemQuicksilver",
               "fields": {
                 "rect": {
-                  "x": 24,
-                  "y": 24,
-                  "width": 72,
-                  "height": 72
+                  "x": 28,
+                  "y": 78,
+                  "width": 68,
+                  "height": 68
                 },
                 "filename": "season2/items/s2_craft_quicksilver",
                 "visible": false
@@ -1583,10 +1509,10 @@
               "name": "Offer2EmblemCoven",
               "fields": {
                 "rect": {
-                  "x": 24,
-                  "y": 24,
-                  "width": 72,
-                  "height": 72
+                  "x": 28,
+                  "y": 78,
+                  "width": 68,
+                  "height": 68
                 },
                 "filename": "season2/items/s2_craft_coven",
                 "visible": false
@@ -1597,10 +1523,10 @@
               "name": "Offer2EmblemAether",
               "fields": {
                 "rect": {
-                  "x": 24,
-                  "y": 24,
-                  "width": 72,
-                  "height": 72
+                  "x": 28,
+                  "y": 78,
+                  "width": 68,
+                  "height": 68
                 },
                 "filename": "season2/items/s2_craft_aether",
                 "visible": false
@@ -1611,15 +1537,15 @@
               "name": "OfferTitle2",
               "fields": {
                 "rect": {
-                  "x": 112,
-                  "y": 18,
+                  "x": 26,
+                  "y": 14,
                   "width": 700,
-                  "height": 42
+                  "height": 38
                 },
                 "text": "Rift Craft Offer #3",
                 "style": {
                   "fontColor": "$FontColorLightGold",
-                  "pointSize": 28,
+                  "pointSize": 26,
                   "alignment": {
                     "h": "left",
                     "v": "center"
@@ -1633,15 +1559,15 @@
               "name": "OfferRarityBadge2",
               "fields": {
                 "rect": {
-                  "x": 824,
-                  "y": 18,
-                  "width": 218,
-                  "height": 42
+                  "x": 738,
+                  "y": 14,
+                  "width": 220,
+                  "height": 38
                 },
                 "text": "COMMON",
                 "style": {
                   "fontColor": "$FontColorGoldYellow",
-                  "pointSize": 22,
+                  "pointSize": 21,
                   "alignment": {
                     "h": "right",
                     "v": "center"
@@ -1655,15 +1581,15 @@
               "name": "OfferDesc2",
               "fields": {
                 "rect": {
-                  "x": 112,
-                  "y": 64,
-                  "width": 930,
-                  "height": 72
+                  "x": 114,
+                  "y": 70,
+                  "width": 844,
+                  "height": 62
                 },
                 "text": "Select this craft to forge on your staged item or Take it as a tradeable Rift Sigil.",
                 "style": {
                   "fontColor": "$FontColorWhite",
-                  "pointSize": 22,
+                  "pointSize": 21,
                   "alignment": {
                     "h": "left",
                     "v": "top"
@@ -1680,15 +1606,15 @@
               "name": "OfferFamilyTag2",
               "fields": {
                 "rect": {
-                  "x": 112,
-                  "y": 140,
-                  "width": 488,
-                  "height": 28
+                  "x": 114,
+                  "y": 136,
+                  "width": 418,
+                  "height": 26
                 },
                 "text": "Affinity-weighted Hellrift craft",
                 "style": {
                   "fontColor": "$FontColorBeige",
-                  "pointSize": 20,
+                  "pointSize": 19,
                   "alignment": {
                     "h": "left",
                     "v": "center"
@@ -1702,15 +1628,15 @@
               "name": "OfferUses2",
               "fields": {
                 "rect": {
-                  "x": 112,
-                  "y": 170,
-                  "width": 488,
-                  "height": 28
+                  "x": 114,
+                  "y": 164,
+                  "width": 418,
+                  "height": 26
                 },
                 "text": "1 Use Remaining",
                 "style": {
                   "fontColor": "$FontColorDarkGrayGold",
-                  "pointSize": 20,
+                  "pointSize": 19,
                   "alignment": {
                     "h": "left",
                     "v": "center"
@@ -1725,9 +1651,9 @@
               "fields": {
                 "visible": false,
                 "rect": {
-                  "x": 112,
-                  "y": 198,
-                  "width": 488,
+                  "x": 114,
+                  "y": 190,
+                  "width": 418,
                   "height": 4
                 }
               }
@@ -1737,15 +1663,15 @@
               "name": "VolatileOddsText2",
               "fields": {
                 "rect": {
-                  "x": 112,
-                  "y": 202,
-                  "width": 488,
-                  "height": 52
+                  "x": 114,
+                  "y": 194,
+                  "width": 418,
+                  "height": 44
                 },
                 "text": "10% Great Surge | 65% Surge | 25% RUIN",
                 "style": {
                   "fontColor": "$FontColorWhite",
-                  "pointSize": 19,
+                  "pointSize": 18,
                   "alignment": {
                     "h": "left",
                     "v": "top"
@@ -1763,17 +1689,20 @@
               "name": "ApplyBtn2",
               "fields": {
                 "rect": {
-                  "x": 616,
-                  "y": 180,
+                  "x": 544,
+                  "y": 174,
                   "width": 206,
                   "height": 56
                 },
                 "filename": "season2/ui/btn_forge",
+                "pressedFrame": 1,
                 "hoveredFrame": 3,
+                "disabledFrame": 2,
                 "onClickMessage": "PanelManager:TogglePanel:season2-crafting/ApplyOffer2",
                 "textString": "Forge",
                 "pointSize": 24,
                 "textColor": "$LightButtonTextColor",
+                "text/style": "$StyleFEButtonText",
                 "tooltipString": "Apply this craft immediately to the staged equipment"
               }
             },
@@ -1782,17 +1711,20 @@
               "name": "ItemizeBtn2",
               "fields": {
                 "rect": {
-                  "x": 836,
-                  "y": 180,
+                  "x": 762,
+                  "y": 174,
                   "width": 206,
                   "height": 56
                 },
                 "filename": "season2/ui/btn_take",
+                "pressedFrame": 1,
                 "hoveredFrame": 3,
+                "disabledFrame": 2,
                 "onClickMessage": "PanelManager:TogglePanel:season2-crafting/ItemizeOffer2",
                 "textString": "Take",
                 "pointSize": 24,
                 "textColor": "$LightButtonTextColor",
+                "text/style": "$StyleFEButtonText",
                 "tooltipString": "Store this craft as a tradeable 1x1 Rift Sigil in your inventory"
               }
             }
@@ -1806,10 +1738,10 @@
       "fields": {
         "visible": false,
         "rect": {
-          "x": 48,
-          "y": 516,
-          "width": 1066,
-          "height": 868
+          "x": 89,
+          "y": 576,
+          "width": 984,
+          "height": 776
         }
       },
       "children": [
@@ -1818,9 +1750,9 @@
           "name": "AffixPickerTitle",
           "fields": {
             "rect": {
-              "x": 24,
-              "y": 14,
-              "width": 800,
+              "x": 16,
+              "y": 10,
+              "width": 740,
               "height": 48
             },
             "text": "Choose Target Affix",
@@ -1840,17 +1772,20 @@
           "name": "AffixPickerBackBtn",
           "fields": {
             "rect": {
-              "x": 844,
-              "y": 12,
+              "x": 764,
+              "y": 8,
               "width": 206,
               "height": 56
             },
             "filename": "season2/ui/btn_take",
+            "pressedFrame": 1,
             "hoveredFrame": 3,
+            "disabledFrame": 2,
             "onClickMessage": "PanelManager:TogglePanel:season2-crafting/AffixPickerBack",
             "textString": "Back",
             "pointSize": 24,
-            "textColor": "$LightButtonTextColor"
+            "textColor": "$LightButtonTextColor",
+            "text/style": "$StyleFEButtonText"
           }
         },
         {
@@ -1858,17 +1793,20 @@
           "name": "AffixOptionBtn0",
           "fields": {
             "rect": {
-              "x": 24,
+              "x": 14,
               "y": 78,
-              "width": 1018,
-              "height": 84
+              "width": 956,
+              "height": 82
             },
             "filename": "season2/ui/btn_affix_row",
+            "pressedFrame": 1,
             "hoveredFrame": 3,
+            "disabledFrame": 2,
             "onClickMessage": "PanelManager:TogglePanel:season2-crafting/PickAffix0",
             "textString": "Affix Option #1",
             "pointSize": 22,
-            "textColor": "$LightButtonTextColor"
+            "textColor": "$LightButtonTextColor",
+            "text/style": "$StyleFEButtonText"
           }
         },
         {
@@ -1876,17 +1814,20 @@
           "name": "AffixOptionBtn1",
           "fields": {
             "rect": {
-              "x": 24,
-              "y": 180,
-              "width": 1018,
-              "height": 84
+              "x": 14,
+              "y": 174,
+              "width": 956,
+              "height": 82
             },
             "filename": "season2/ui/btn_affix_row",
+            "pressedFrame": 1,
             "hoveredFrame": 3,
+            "disabledFrame": 2,
             "onClickMessage": "PanelManager:TogglePanel:season2-crafting/PickAffix1",
             "textString": "Affix Option #2",
             "pointSize": 22,
-            "textColor": "$LightButtonTextColor"
+            "textColor": "$LightButtonTextColor",
+            "text/style": "$StyleFEButtonText"
           }
         },
         {
@@ -1894,17 +1835,20 @@
           "name": "AffixOptionBtn2",
           "fields": {
             "rect": {
-              "x": 24,
-              "y": 282,
-              "width": 1018,
-              "height": 84
+              "x": 14,
+              "y": 270,
+              "width": 956,
+              "height": 82
             },
             "filename": "season2/ui/btn_affix_row",
+            "pressedFrame": 1,
             "hoveredFrame": 3,
+            "disabledFrame": 2,
             "onClickMessage": "PanelManager:TogglePanel:season2-crafting/PickAffix2",
             "textString": "Affix Option #3",
             "pointSize": 22,
-            "textColor": "$LightButtonTextColor"
+            "textColor": "$LightButtonTextColor",
+            "text/style": "$StyleFEButtonText"
           }
         },
         {
@@ -1912,17 +1856,20 @@
           "name": "AffixOptionBtn3",
           "fields": {
             "rect": {
-              "x": 24,
-              "y": 384,
-              "width": 1018,
-              "height": 84
+              "x": 14,
+              "y": 366,
+              "width": 956,
+              "height": 82
             },
             "filename": "season2/ui/btn_affix_row",
+            "pressedFrame": 1,
             "hoveredFrame": 3,
+            "disabledFrame": 2,
             "onClickMessage": "PanelManager:TogglePanel:season2-crafting/PickAffix3",
             "textString": "Affix Option #4",
             "pointSize": 22,
-            "textColor": "$LightButtonTextColor"
+            "textColor": "$LightButtonTextColor",
+            "text/style": "$StyleFEButtonText"
           }
         },
         {
@@ -1930,17 +1877,20 @@
           "name": "AffixOptionBtn4",
           "fields": {
             "rect": {
-              "x": 24,
-              "y": 486,
-              "width": 1018,
-              "height": 84
+              "x": 14,
+              "y": 462,
+              "width": 956,
+              "height": 82
             },
             "filename": "season2/ui/btn_affix_row",
+            "pressedFrame": 1,
             "hoveredFrame": 3,
+            "disabledFrame": 2,
             "onClickMessage": "PanelManager:TogglePanel:season2-crafting/PickAffix4",
             "textString": "Affix Option #5",
             "pointSize": 22,
-            "textColor": "$LightButtonTextColor"
+            "textColor": "$LightButtonTextColor",
+            "text/style": "$StyleFEButtonText"
           }
         },
         {
@@ -1948,17 +1898,20 @@
           "name": "AffixOptionBtn5",
           "fields": {
             "rect": {
-              "x": 24,
-              "y": 588,
-              "width": 1018,
-              "height": 84
+              "x": 14,
+              "y": 558,
+              "width": 956,
+              "height": 82
             },
             "filename": "season2/ui/btn_affix_row",
+            "pressedFrame": 1,
             "hoveredFrame": 3,
+            "disabledFrame": 2,
             "onClickMessage": "PanelManager:TogglePanel:season2-crafting/PickAffix5",
             "textString": "Affix Option #6",
             "pointSize": 22,
-            "textColor": "$LightButtonTextColor"
+            "textColor": "$LightButtonTextColor",
+            "text/style": "$StyleFEButtonText"
           }
         },
         {
@@ -1966,17 +1919,20 @@
           "name": "AffixPickerConfirmBtn",
           "fields": {
             "rect": {
-              "x": 704,
-              "y": 776,
+              "x": 630,
+              "y": 706,
               "width": 340,
               "height": 56
             },
             "filename": "season2/ui/btn_forge_token",
+            "pressedFrame": 1,
             "hoveredFrame": 3,
+            "disabledFrame": 2,
             "onClickMessage": "PanelManager:TogglePanel:season2-crafting/ConfirmAffixPick",
             "textString": "Confirm Choice",
             "pointSize": 24,
-            "textColor": "$LightButtonTextColor"
+            "textColor": "$LightButtonTextColor",
+            "text/style": "$StyleFEButtonText"
           }
         }
       ]
@@ -1986,15 +1942,15 @@
       "name": "FooterStatusText",
       "fields": {
         "rect": {
-          "x": 56,
-          "y": 1418,
-          "width": 690,
-          "height": 56
+          "x": 98,
+          "y": 1378,
+          "width": 620,
+          "height": 54
         },
         "text": "Ready to forge — select an offer above.",
         "style": {
           "fontColor": "$FontColorBeige",
-          "pointSize": 21,
+          "pointSize": 20,
           "alignment": {
             "h": "left",
             "v": "center"
@@ -2010,18 +1966,21 @@
       "name": "ForgeTokenSlotBtn",
       "fields": {
         "rect": {
-          "x": 766,
-          "y": 1416,
+          "x": 732,
+          "y": 1377,
           "width": 340,
           "height": 56
         },
         "filename": "season2/ui/btn_forge_token",
+        "pressedFrame": 1,
         "hoveredFrame": 3,
+        "disabledFrame": 2,
         "onClickMessage": "PanelManager:TogglePanel:season2-crafting/ClickForgeTokenSlot",
         "visible": false,
         "textString": "Stage Rift Sigil",
-        "pointSize": 22,
+        "pointSize": 20,
         "textColor": "$LightButtonTextColor",
+        "text/style": "$StyleFEButtonText",
         "tooltipString": "Stage an itemized Rift Sigil or Soulstone from your cursor"
       }
     }

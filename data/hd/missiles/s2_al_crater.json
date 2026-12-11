@@ -20,16 +20,85 @@
         "animations": [],
         "textures": [
             {
-                "path": "data/hd/vfx/textures/gradient/t_fx_orangeyellow_gradient_03.texture"
+                "path": "data/hd/vfx/textures/decal/T_FX_dirt_base_decal_ALB.texture"
             },
             {
-                "path": "data/hd/vfx/textures/gradient/t_fx_orangeyellow_gradient.texture"
+                "path": "data/hd/vfx/textures/decal/T_FX_dirt_base_decal_NRM.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/decal/T_FX_dirt_base_decal_ORM.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/noise/T_FX_Noise_01.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/noise/T_FX_gaussian_noise_02.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/default/White.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/gradient/T_FX_ExpoGrad_BtmTop01.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/noise/T_FX_gaussian_noise_01.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/distortion/T_FX_gaussian_distortion_strong.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/gradient/T_FX_AlphaRemapLinear_Hard.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/gradient/T_FX_redyellow_Gradient.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/noise/T_FX_cloudnoise_dark.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/noise/T_FX_cloud_noise_03.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/volumetric/T_FX_Vol_ChunkyCloud_Mask.texture"
             },
             {
                 "path": "data/hd/vfx/textures/noise/T_FX_cloudnoise_generic.texture"
             },
             {
-                "path": "data/hd/vfx/textures/decal/T_FX_dirt_base_decal_ALB.texture"
+                "path": "data/hd/vfx/textures/gradient/t_fx_orangeyellow_gradient_03.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/volumetric/T_FX_Vol_Puffy_Cloud_Tile_Mono.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/pyro/T_FX_fire_plate_06.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/gradient/T_FX_linearGradient.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/mask/T_FX_CircleSoft_Mask_01.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/distortion/T_FX_paraboloid_distortion.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/distortion/T_FX_cloudy_distortion.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/gradient/T_FX_AlphaRemapCurve.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/gradient/T_FX_flame_gradient_09.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/light/T_FX_light_glowFlash_gritty.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/mask/T_FX_CircleMask_01.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/gradient/t_fx_orangeyellow_gradient.texture"
             }
         ],
         "physics": [],
@@ -84,9 +153,9 @@
                         "w": 1.0
                     },
                     "scale": {
-                        "x": 1.2,
-                        "y": 1.2,
-                        "z": 1.2
+                        "x": 1.25,
+                        "y": 1.25,
+                        "z": 1.25
                     },
                     "inheritOnlyPosition": false
                 },
@@ -108,7 +177,7 @@
                     "name": "component_transform2",
                     "position": {
                         "x": 0.0,
-                        "y": 1.5,
+                        "y": 1.4,
                         "z": 0.0
                     },
                     "orientation": {
@@ -118,9 +187,9 @@
                         "w": 1.0
                     },
                     "scale": {
-                        "x": 1.05,
-                        "y": 1.05,
-                        "z": 1.05
+                        "x": 1.15,
+                        "y": 1.15,
+                        "z": 1.15
                     },
                     "inheritOnlyPosition": false
                 },
@@ -129,6 +198,50 @@
                     "name": "entity_vfx_crater_burst_VfxDefinition",
                     "filename": "data/hd/vfx/particles/season2/boss_al_burst.particles",
                     "hardKillOnDestroy": false
+                }
+            ]
+        },
+        {
+            "type": "Entity",
+            "name": "entity_light_crater",
+            "id": 2110404004,
+            "components": [
+                {
+                    "type": "TransformDefinitionComponent",
+                    "name": "entity_light_crater_Transform",
+                    "position": {
+                        "x": 0.0,
+                        "y": 1.8,
+                        "z": 0.0
+                    },
+                    "orientation": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.0,
+                        "w": 1.0
+                    },
+                    "scale": {
+                        "x": 1.0,
+                        "y": 1.0,
+                        "z": 1.0
+                    },
+                    "inheritOnlyPosition": false
+                },
+                {
+                    "type": "PointLightDefinitionComponent",
+                    "name": "entity_light_crater_Light",
+                    "color": {
+                        "x": 1.0,
+                        "y": 0.45,
+                        "z": 0.08
+                    },
+                    "power": 4600.0,
+                    "radius": 8.5,
+                    "attenuation": 16.0,
+                    "lightMask": 19,
+                    "isLocalLight": true,
+                    "diffuseContribution": 1.0,
+                    "specularContribution": 0.4
                 }
             ]
         }
