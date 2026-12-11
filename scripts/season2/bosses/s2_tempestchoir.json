@@ -1,0 +1,417 @@
+{
+  "boss": "s2_tempestchoir",
+  "display_name": "The Tempest Choir",
+  "missiles": [
+    {
+      "Missile": "s2_tc_solar_center",
+      "clone_from": "meteorcenter",
+      "fields": {
+        "Skill": "s2_tc_solar_cadence",
+        "Range": "24",
+        "HitSubMissile1": "s2_tc_solar_fire",
+        "CltSubMissile1": "s2_tc_solar_orb",
+        "CltSubMissile2": "meteortail",
+        "CltHitSubMissile1": "meteorexplode",
+        "CltHitSubMissile2": "whitelightmissile",
+        "Light": "6",
+        "Red": "255",
+        "Green": "155",
+        "Blue": "40",
+        "ClientSend": "1"
+      }
+    },
+    {
+      "Missile": "s2_tc_solar_orb",
+      "clone_from": "meteor",
+      "fields": {
+        "Range": "24",
+        "Light": "6",
+        "Red": "255",
+        "Green": "165",
+        "Blue": "45",
+        "ClientSend": "1"
+      }
+    },
+    {
+      "Missile": "s2_tc_solar_fire",
+      "clone_from": "meteorfire",
+      "fields": {
+        "Range": "75",
+        "Light": "4",
+        "Red": "255",
+        "Green": "140",
+        "Blue": "36",
+        "EType": "fire",
+        "HitShift": "3",
+        "EMin": "28",
+        "EMax": "44",
+        "ClientSend": "1"
+      }
+    },
+    {
+      "Missile": "s2_tc_voltaic_msl",
+      "clone_from": "chainlightning",
+      "fields": {
+        "Skill": "s2_tc_voltaic_arpeggio",
+        "Vel": "46",
+        "MaxVel": "46",
+        "Range": "24",
+        "Light": "6",
+        "Red": "255",
+        "Green": "230",
+        "Blue": "110",
+        "ClientSend": "1"
+      }
+    },
+    {
+      "Missile": "s2_tc_glacial_center",
+      "clone_from": "blizzardcenter",
+      "fields": {
+        "Range": "70",
+        "SubMissile1": "s2_tc_glacial_shard",
+        "CltSubMissile1": "s2_tc_glacial_shard",
+        "CltSubMissile2": "s2_tc_glacial_shard",
+        "Light": "8",
+        "Red": "90",
+        "Green": "225",
+        "Blue": "255",
+        "ClientSend": "1"
+      }
+    },
+    {
+      "Missile": "s2_tc_glacial_shard",
+      "clone_from": "blizzard1",
+      "fields": {
+        "Skill": "s2_tc_glacial_crescendo",
+        "Light": "5",
+        "Red": "90",
+        "Green": "225",
+        "Blue": "255",
+        "ClientSend": "1"
+      }
+    },
+    {
+      "Missile": "s2_tc_harmonic_msl",
+      "clone_from": "nova",
+      "fields": {
+        "Skill": "s2_tc_harmonic_nova",
+        "Vel": "26",
+        "MaxVel": "26",
+        "Range": "16",
+        "Light": "6",
+        "Red": "165",
+        "Green": "210",
+        "Blue": "255",
+        "ClientSend": "1"
+      }
+    },
+    {
+      "Missile": "s2_tc_deluge_msl",
+      "clone_from": "frostnova",
+      "fields": {
+        "Skill": "s2_tc_choir_deluge",
+        "Vel": "22",
+        "MaxVel": "22",
+        "Range": "15",
+        "Light": "6",
+        "Red": "135",
+        "Green": "220",
+        "Blue": "255",
+        "ClientSend": "1"
+      }
+    },
+    {
+      "Missile": "s2_tc_blight_msl",
+      "clone_from": "poisonnova",
+      "fields": {
+        "Skill": "s2_tc_blight_requiem",
+        "Vel": "16",
+        "MaxVel": "16",
+        "Range": "28",
+        "Light": "6",
+        "Red": "72",
+        "Green": "245",
+        "Blue": "112",
+        "ClientSend": "1"
+      }
+    },
+    {
+      "Missile": "s2_tc_lash_msl",
+      "clone_from": "andarielspray",
+      "fields": {
+        "Vel": "22",
+        "MaxVel": "22",
+        "Range": "38",
+        "Light": "5",
+        "Red": "160",
+        "Green": "205",
+        "Blue": "255",
+        "EType": "ltng",
+        "EMin": "140",
+        "EMax": "230",
+        "ELen": "",
+        "ClientSend": "1"
+      }
+    }
+  ],
+  "skills": [
+    {
+      "skill": "s2_tc_solar_cadence",
+      "clone_from": "Meteor",
+      "fields": {
+        "charclass": "",
+        "anim": "SC",
+        "monanim": "SC",
+        "seqtrans": "SC",
+        "srvmissilea": "s2_tc_solar_center",
+        "srvmissileb": "s2_tc_solar_center",
+        "srvmissilec": "s2_tc_solar_center",
+        "cltmissilea": "s2_tc_solar_center",
+        "EType": "fire",
+        "HitShift": "8",
+        "EMin": "65",
+        "EMax": "90",
+        "EMinLev1": "12",
+        "EMinLev2": "16",
+        "EMinLev3": "22",
+        "EMinLev4": "26",
+        "EMinLev5": "30",
+        "EMaxLev1": "15",
+        "EMaxLev2": "20",
+        "EMaxLev3": "28",
+        "EMaxLev4": "32",
+        "EMaxLev5": "36",
+        "Param3": "24"
+      }
+    },
+    {
+      "skill": "s2_tc_voltaic_arpeggio",
+      "clone_from": "Chain Lightning",
+      "fields": {
+        "charclass": "",
+        "anim": "SC",
+        "monanim": "SC",
+        "seqtrans": "SC",
+        "srvmissilea": "s2_tc_voltaic_msl",
+        "srvmissileb": "s2_tc_voltaic_msl",
+        "srvmissilec": "s2_tc_voltaic_msl",
+        "cltmissilea": "s2_tc_voltaic_msl",
+        "cltmissileb": "s2_tc_voltaic_msl",
+        "cltmissilec": "s2_tc_voltaic_msl",
+        "EType": "ltng",
+        "HitShift": "8",
+        "EMin": "25",
+        "EMax": "75",
+        "EMinLev1": "5",
+        "EMinLev2": "7",
+        "EMinLev3": "10",
+        "EMinLev4": "12",
+        "EMinLev5": "15",
+        "EMaxLev1": "12",
+        "EMaxLev2": "18",
+        "EMaxLev3": "24",
+        "EMaxLev4": "30",
+        "EMaxLev5": "36"
+      }
+    },
+    {
+      "skill": "s2_tc_glacial_crescendo",
+      "clone_from": "Blizzard",
+      "fields": {
+        "charclass": "",
+        "anim": "SC",
+        "monanim": "SC",
+        "seqtrans": "SC",
+        "srvmissilea": "s2_tc_glacial_center",
+        "srvmissileb": "s2_tc_glacial_center",
+        "srvmissilec": "s2_tc_glacial_center",
+        "cltmissilea": "s2_tc_glacial_center",
+        "EType": "cold",
+        "HitShift": "8",
+        "ELen": "85",
+        "EMin": "50",
+        "EMax": "78",
+        "EMinLev1": "10",
+        "EMinLev2": "14",
+        "EMinLev3": "18",
+        "EMinLev4": "22",
+        "EMinLev5": "26",
+        "EMaxLev1": "12",
+        "EMaxLev2": "16",
+        "EMaxLev3": "22",
+        "EMaxLev4": "26",
+        "EMaxLev5": "32"
+      }
+    },
+    {
+      "skill": "s2_tc_harmonic_nova",
+      "clone_from": "Nova",
+      "fields": {
+        "charclass": "",
+        "anim": "SC",
+        "monanim": "SC",
+        "seqtrans": "SC",
+        "srvmissilea": "s2_tc_harmonic_msl",
+        "srvmissileb": "s2_tc_harmonic_msl",
+        "srvmissilec": "s2_tc_harmonic_msl",
+        "cltmissilea": "s2_tc_harmonic_msl",
+        "EType": "ltng",
+        "HitShift": "8",
+        "EMin": "40",
+        "EMax": "85",
+        "EMinLev1": "8",
+        "EMinLev2": "12",
+        "EMinLev3": "16",
+        "EMinLev4": "20",
+        "EMinLev5": "24",
+        "EMaxLev1": "12",
+        "EMaxLev2": "18",
+        "EMaxLev3": "24",
+        "EMaxLev4": "28",
+        "EMaxLev5": "34"
+      }
+    },
+    {
+      "skill": "s2_tc_choir_deluge",
+      "clone_from": "Frost Nova",
+      "fields": {
+        "charclass": "",
+        "anim": "SC",
+        "monanim": "SC",
+        "seqtrans": "SC",
+        "srvmissilea": "s2_tc_deluge_msl",
+        "srvmissileb": "s2_tc_deluge_msl",
+        "srvmissilec": "s2_tc_deluge_msl",
+        "cltmissilea": "s2_tc_deluge_msl",
+        "EType": "cold",
+        "HitShift": "8",
+        "ELen": "100",
+        "EMin": "55",
+        "EMax": "95",
+        "EMinLev1": "10",
+        "EMinLev2": "14",
+        "EMinLev3": "18",
+        "EMinLev4": "22",
+        "EMinLev5": "26",
+        "EMaxLev1": "14",
+        "EMaxLev2": "18",
+        "EMaxLev3": "24",
+        "EMaxLev4": "28",
+        "EMaxLev5": "34"
+      }
+    },
+    {
+      "skill": "s2_tc_blight_requiem",
+      "clone_from": "Poison Nova",
+      "fields": {
+        "charclass": "",
+        "anim": "SC",
+        "monanim": "SC",
+        "seqtrans": "SC",
+        "srvmissilea": "s2_tc_blight_msl",
+        "srvmissileb": "s2_tc_blight_msl",
+        "srvmissilec": "s2_tc_blight_msl",
+        "cltmissilea": "s2_tc_blight_msl",
+        "EType": "pois",
+        "HitShift": "4",
+        "ELen": "75",
+        "EMin": "14",
+        "EMax": "22",
+        "EMinLev1": "6",
+        "EMinLev2": "10",
+        "EMinLev3": "16",
+        "EMinLev4": "22",
+        "EMinLev5": "28",
+        "EMaxLev1": "8",
+        "EMaxLev2": "14",
+        "EMaxLev3": "22",
+        "EMaxLev4": "30",
+        "EMaxLev5": "36"
+      }
+    },
+    {
+      "skill": "s2_tc_prismatic_lash",
+      "clone_from": "AndarielSpray",
+      "fields": {
+        "charclass": "",
+        "anim": "A1",
+        "monanim": "A1",
+        "seqtrans": "A1",
+        "ItemEffect": "1",
+        "srvmissilea": "s2_tc_lash_msl",
+        "cltmissilea": "s2_tc_lash_msl",
+        "stsound": "sorceress_cast_lightning"
+      }
+    }
+  ],
+  "hd_missiles": {
+    "s2_tc_solar_center": "s2_tc_solar_center",
+    "s2_tc_solar_orb": "s2_tc_solar",
+    "s2_tc_solar_fire": "s2_tc_solar_fire",
+    "s2_tc_voltaic_msl": "s2_tc_voltaic",
+    "s2_tc_glacial_center": "s2_tc_glacial",
+    "s2_tc_glacial_shard": "s2_tc_glacial",
+    "s2_tc_harmonic_msl": "s2_tc_harmonic",
+    "s2_tc_deluge_msl": "s2_tc_deluge",
+    "s2_tc_blight_msl": "s2_tc_blight",
+    "s2_tc_lash_msl": "s2_tc_lash"
+  },
+  "monsters": [
+    {
+      "id": "s2_tempestchoir",
+      "monstats_patch": {
+        "Code": "AN",
+        "MonSound": "andariel",
+        "UMonSound": "andariel",
+        "Skill1": "s2_tc_solar_cadence",
+        "Sk1mode": "SC",
+        "Sk1lvl": "20",
+        "Skill2": "s2_tc_voltaic_arpeggio",
+        "Sk2mode": "SC",
+        "Sk2lvl": "20",
+        "Skill3": "s2_tc_glacial_crescendo",
+        "Sk3mode": "SC",
+        "Sk3lvl": "20",
+        "Skill4": "s2_tc_harmonic_nova",
+        "Sk4mode": "SC",
+        "Sk4lvl": "22",
+        "Skill5": "s2_tc_choir_deluge",
+        "Sk5mode": "SC",
+        "Sk5lvl": "22",
+        "Skill6": "s2_tc_blight_requiem",
+        "Sk6mode": "SC",
+        "Sk6lvl": "20",
+        "Skill7": "s2_tc_prismatic_lash",
+        "Sk7mode": "A1",
+        "Sk7lvl": "20",
+        "Skill8": "",
+        "Sk8mode": "",
+        "Sk8lvl": "",
+        "ResFi": "25",
+        "ResLi": "25",
+        "ResCo": "25",
+        "ResPo": "25",
+        "ResFi(N)": "25",
+        "ResLi(N)": "25",
+        "ResCo(N)": "25",
+        "ResPo(N)": "25",
+        "ResFi(H)": "25",
+        "ResLi(H)": "25",
+        "ResCo(H)": "25",
+        "ResPo(H)": "25"
+      },
+      "monstats2_clone_from": "andariel",
+      "monstats2_patch": {
+        "SizeX": "2",
+        "SizeY": "2",
+        "Light": "14",
+        "light-r": "140",
+        "light-g": "210",
+        "light-b": "255"
+      },
+      "hd_monster_entry": "s2_tempestchoir",
+      "model_folder": "hd/character/enemy/s2_tempestchoir",
+      "vessel_folder": "hd/character/enemy/andariel"
+    }
+  ]
+}

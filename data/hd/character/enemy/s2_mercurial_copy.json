@@ -1,0 +1,402 @@
+{
+    "dependencies": {
+        "particles": [],
+        "models": [
+            {
+                "path": "data/hd/character/enemy/s2_mercurial_copy/torso.model"
+            }
+        ],
+        "skeletons": [
+            {
+                "path": "data/hd/character/enemy/izual/skeleton/izual.skeleton"
+            }
+        ],
+        "animations": [],
+        "textures": [
+            {
+                "path": "data/hd/character/enemy/s2_mercurial_copy/textures/d2rr_s2_mercurial_copy_alb.texture"
+            },
+            {
+                "path": "data/hd/character/enemy/s2_mercurial_copy/textures/d2rr_s2_mercurial_copy_ktint.texture"
+            },
+            {
+                "path": "data/hd/character/enemy/s2_mercurial_copy/textures/d2rr_s2_mercurial_copy_nrm.texture"
+            },
+            {
+                "path": "data/hd/character/enemy/s2_mercurial_copy/textures/d2rr_s2_mercurial_copy_orm.texture"
+            },
+            {
+                "path": "data/hd/character/enemy/s2_mercurial_copy/textures/d2rr_s2_mercurial_copy_sss.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/noise/T_FX_cloud_noise_03.texture"
+            }
+        ],
+        "physics": [],
+        "json": [
+            {
+                "path": "data/hd/character/enemy/izual/izual_state_machine.json"
+            },
+            {
+                "path": "data/hd/missiles/s2_mc_needle.json"
+            },
+            {
+                "path": "data/hd/missiles/s2_mc_orb.json"
+            },
+            {
+                "path": "data/hd/missiles/s2_mc_shatter.json"
+            },
+            {
+                "path": "data/hd/overlays/sorceress/ice_cast_2.json"
+            },
+            {
+                "path": "data/hd/overlays/sorceress/light_cast_1.json"
+            }
+        ],
+        "variantdata": [
+            {
+                "path": "data/hd/character/enemy/s2_mercurial_copy/s2_mercurial_copy_variant.json"
+            }
+        ],
+        "objecteffects": [],
+        "other": []
+    },
+    "type": "UnitDefinition",
+    "name": "s2_mercurial_copy",
+    "entities": [
+        {
+            "type": "Entity",
+            "name": "entity_root",
+            "id": 2023932369,
+            "components": [
+                {
+                    "type": "UnitRootComponent",
+                    "name": "component_root",
+                    "state_machine_filename": "data/hd/character/enemy/izual/izual_state_machine.json",
+                    "doNotInheritRotation": false,
+                    "rotationOverride": {
+                        "x": 0.0,
+                        "y": 0.3826834,
+                        "z": 0.0,
+                        "w": 0.9238795
+                    },
+                    "doNotUseHDHeight": false,
+                    "hideAllMeshWhenInOpenedMode": false,
+                    "onCreateEventName": "",
+                    "animations": []
+                },
+                {
+                    "type": "SkeletonDefinitionComponent",
+                    "name": "component_skeleton",
+                    "filename": "data/hd/character/enemy/izual/skeleton/izual.skeleton",
+                    "enableWeaponAttachInertialization": false
+                },
+                {
+                    "type": "VariantDefinitionComponent",
+                    "name": "component_variant",
+                    "filename": "data/hd/character/enemy/s2_mercurial_copy/s2_mercurial_copy_variant.json"
+                },
+                {
+                    "type": "DefinitionPreloadComponent",
+                    "name": "Root_DefinitionPreloadComponent",
+                    "missiles": [
+                        {
+                            "type": "UnitDefinitionListEntry",
+                            "name": "Root_UnitDefinitionList_Entry1",
+                            "filename": "data/hd/missiles/s2_mc_needle.json"
+                        },
+                        {
+                            "type": "UnitDefinitionListEntry",
+                            "name": "Root_UnitDefinitionList_Entry2",
+                            "filename": "data/hd/missiles/s2_mc_orb.json"
+                        },
+                        {
+                            "type": "UnitDefinitionListEntry",
+                            "name": "Root_UnitDefinitionList_Entry3",
+                            "filename": "data/hd/missiles/s2_mc_shatter.json"
+                        }
+                    ],
+                    "overlays": [
+                        {
+                            "type": "OverlayDefinitionListEntry",
+                            "name": "Root_OverlayDefinitionList_Entry1",
+                            "filename": "data/hd/overlays/sorceress/ice_cast_2.json"
+                        },
+                        {
+                            "type": "OverlayDefinitionListEntry",
+                            "name": "Root_OverlayDefinitionList_Entry2",
+                            "filename": "data/hd/overlays/sorceress/light_cast_1.json"
+                        }
+                    ],
+                    "minions": []
+                },
+                {
+                    "type": "TransformDefinitionComponent",
+                    "name": "entity_root_TransformDefinition",
+                    "position": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.0
+                    },
+                    "orientation": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.0,
+                        "w": 1.0
+                    },
+                    "scale": {
+                        "x": 0.90,
+                        "y": 0.90,
+                        "z": 0.90
+                    },
+                    "inheritOnlyPosition": false
+                },
+                {
+                    "type": "MoveAnimationSelectComponent",
+                    "name": "entity_root_MoveAnimationSelect",
+                    "animationOptions": [
+                        {
+                            "type": "MoveAnimationOption",
+                            "name": "entity_root_MoveAnimationSelect_animationOptions_0",
+                            "validForWalk": true,
+                            "validForRun": true,
+                            "validInsideTown": true,
+                            "validOutsideTown": true,
+                            "minMoveSpeed": 0.0,
+                            "maxMoveSpeed": 13.0,
+                            "baseMoveSpeed": 9.0,
+                            "animationName": "Walk"
+                        }
+                    ],
+                    "defaultAnimationName": "Walk"
+                },
+                {
+                    "type": "DeadAnimationSpeedOverrideComponent",
+                    "name": "entity_root_DeadAnimationSpeedOverrideComponent",
+                    "speed": 1.0
+                }
+            ]
+        },
+        {
+            "type": "Entity",
+            "name": "entity_torso",
+            "id": 2879256201,
+            "components": [
+                {
+                    "type": "UnitPartComponent",
+                    "name": "component_part_torso",
+                    "part": "torso",
+                    "variant": "lit"
+                },
+                {
+                    "type": "ModelDefinitionComponent",
+                    "name": "component_model_torso",
+                    "filename": "data/hd/character/enemy/s2_mercurial_copy/torso.model",
+                    "visibleLayers": 9,
+                    "lightMask": 19,
+                    "shadowMask": 3,
+                    "ghostShadows": false,
+                    "floorModel": false,
+                    "terrainBlendEnableYUpBlend": false,
+                    "terrainBlendMode": 1
+                }
+            ]
+        },
+        {
+            "type": "Entity",
+            "name": "entity_light_mirror_core",
+            "id": 1528002001,
+            "components": [
+                {
+                    "type": "TransformDefinitionComponent",
+                    "name": "entity_light_mirror_core_Transform",
+                    "position": {
+                        "x": 0.0,
+                        "y": 0.2,
+                        "z": 0.85
+                    },
+                    "orientation": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.0,
+                        "w": 1.0
+                    },
+                    "scale": {
+                        "x": 1.0,
+                        "y": 1.0,
+                        "z": 1.0
+                    },
+                    "inheritOnlyPosition": false
+                },
+                {
+                    "type": "EntityAttachmentDefinitionComponent",
+                    "name": "entity_light_mirror_core_Attach",
+                    "targetbone": "chest"
+                },
+                {
+                    "type": "PointLightDefinitionComponent",
+                    "name": "entity_light_mirror_core_Light",
+                    "color": {
+                        "x": 0.62,
+                        "y": 0.36,
+                        "z": 1.0
+                    },
+                    "power": 5800.0,
+                    "radius": 5.5,
+                    "attenuation": 16.0,
+                    "lightMask": 19,
+                    "isLocalLight": true,
+                    "diffuseContribution": 1.0,
+                    "specularContribution": 0.55
+                }
+            ]
+        },
+        {
+            "type": "Entity",
+            "name": "entity_light_mirror_halo",
+            "id": 1528002002,
+            "components": [
+                {
+                    "type": "TransformDefinitionComponent",
+                    "name": "entity_light_mirror_halo_Transform",
+                    "position": {
+                        "x": 0.0,
+                        "y": 0.9,
+                        "z": -0.3
+                    },
+                    "orientation": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.0,
+                        "w": 1.0
+                    },
+                    "scale": {
+                        "x": 1.0,
+                        "y": 1.0,
+                        "z": 1.0
+                    },
+                    "inheritOnlyPosition": false
+                },
+                {
+                    "type": "EntityAttachmentDefinitionComponent",
+                    "name": "entity_light_mirror_halo_Attach",
+                    "targetbone": "DemonNeck_neck2"
+                },
+                {
+                    "type": "PointLightDefinitionComponent",
+                    "name": "entity_light_mirror_halo_Light",
+                    "color": {
+                        "x": 0.42,
+                        "y": 0.80,
+                        "z": 1.0
+                    },
+                    "power": 3800.0,
+                    "radius": 4.5,
+                    "attenuation": 16.0,
+                    "lightMask": 19,
+                    "isLocalLight": true,
+                    "diffuseContribution": 1.0,
+                    "specularContribution": 0.5
+                }
+            ]
+        },
+        {
+            "type": "Entity",
+            "name": "entity_light_mirror_wing_l",
+            "id": 1528002003,
+            "components": [
+                {
+                    "type": "TransformDefinitionComponent",
+                    "name": "entity_light_mirror_wing_l_Transform",
+                    "position": {
+                        "x": 1.6,
+                        "y": 0.5,
+                        "z": 0.0
+                    },
+                    "orientation": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.0,
+                        "w": 1.0
+                    },
+                    "scale": {
+                        "x": 1.0,
+                        "y": 1.0,
+                        "z": 1.0
+                    },
+                    "inheritOnlyPosition": false
+                },
+                {
+                    "type": "EntityAttachmentDefinitionComponent",
+                    "name": "entity_light_mirror_wing_l_Attach",
+                    "targetbone": "L_DemonWing_ForeLimb"
+                },
+                {
+                    "type": "PointLightDefinitionComponent",
+                    "name": "entity_light_mirror_wing_l_Light",
+                    "color": {
+                        "x": 0.58,
+                        "y": 0.34,
+                        "z": 1.0
+                    },
+                    "power": 3400.0,
+                    "radius": 5.0,
+                    "attenuation": 16.0,
+                    "lightMask": 19,
+                    "isLocalLight": true,
+                    "diffuseContribution": 1.0,
+                    "specularContribution": 0.5
+                }
+            ]
+        },
+        {
+            "type": "Entity",
+            "name": "entity_light_mirror_wing_r",
+            "id": 1528002004,
+            "components": [
+                {
+                    "type": "TransformDefinitionComponent",
+                    "name": "entity_light_mirror_wing_r_Transform",
+                    "position": {
+                        "x": -1.6,
+                        "y": 0.5,
+                        "z": 0.0
+                    },
+                    "orientation": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.0,
+                        "w": 1.0
+                    },
+                    "scale": {
+                        "x": 1.0,
+                        "y": 1.0,
+                        "z": 1.0
+                    },
+                    "inheritOnlyPosition": false
+                },
+                {
+                    "type": "EntityAttachmentDefinitionComponent",
+                    "name": "entity_light_mirror_wing_r_Attach",
+                    "targetbone": "R_DemonWing_ForeLimb"
+                },
+                {
+                    "type": "PointLightDefinitionComponent",
+                    "name": "entity_light_mirror_wing_r_Light",
+                    "color": {
+                        "x": 0.58,
+                        "y": 0.34,
+                        "z": 1.0
+                    },
+                    "power": 3400.0,
+                    "radius": 5.0,
+                    "attenuation": 16.0,
+                    "lightMask": 19,
+                    "isLocalLight": true,
+                    "diffuseContribution": 1.0,
+                    "specularContribution": 0.5
+                }
+            ]
+        }
+    ]
+}

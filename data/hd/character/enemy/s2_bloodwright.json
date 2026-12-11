@@ -1,0 +1,515 @@
+{
+    "dependencies": {
+        "particles": [
+            {
+                "path": "data/hd/vfx/particles/character/hit_react/vfx_AttackSuccess_Point.particles"
+            },
+            {
+                "path": "data/hd/vfx/particles/character/hit_react/vfx_AttackSuccess_Slash.particles"
+            }
+        ],
+        "models": [
+            {
+                "path": "data/hd/character/enemy/s2_bloodwright/torso.model"
+            }
+        ],
+        "skeletons": [
+            {
+                "path": "data/hd/character/enemy/radament/skeleton/radament.skeleton"
+            }
+        ],
+        "animations": [],
+        "textures": [
+            {
+                "path": "data/hd/character/enemy/s2_bloodwright/textures/d2rr_s2_bloodwright_alb.texture"
+            },
+            {
+                "path": "data/hd/character/enemy/s2_bloodwright/textures/d2rr_s2_bloodwright_ktint.texture"
+            },
+            {
+                "path": "data/hd/character/enemy/s2_bloodwright/textures/d2rr_s2_bloodwright_nrm.texture"
+            },
+            {
+                "path": "data/hd/character/enemy/s2_bloodwright/textures/d2rr_s2_bloodwright_orm.texture"
+            },
+            {
+                "path": "data/hd/character/enemy/s2_bloodwright/textures/d2rr_s2_bloodwright_sss.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/gradient/T_FX_AlphaRemapCurve_blinkfix.texture"
+            }
+        ],
+        "physics": [],
+        "json": [
+            {
+                "path": "data/hd/character/enemy/s2_bloodwright/s2_bloodwright_state_machine.json"
+            },
+            {
+                "path": "data/hd/missiles/s2_bw_lance.json"
+            },
+            {
+                "path": "data/hd/missiles/s2_bw_orb.json"
+            },
+            {
+                "path": "data/hd/missiles/s2_bw_pool.json"
+            },
+            {
+                "path": "data/hd/missiles/s2_bw_guillotine.json"
+            },
+            {
+                "path": "data/hd/missiles/s2_bw_guillotine_center.json"
+            },
+            {
+                "path": "data/hd/missiles/s2_bw_exsanguinate.json"
+            },
+            {
+                "path": "data/hd/missiles/s2_bw_beam.json"
+            },
+            {
+                "path": "data/hd/overlays/amazon/receiving.json"
+            },
+            {
+                "path": "data/hd/overlays/common/healing.json"
+            }
+        ],
+        "variantdata": [
+            {
+                "path": "data/hd/character/enemy/s2_bloodwright/s2_bloodwright_variant.json"
+            }
+        ],
+        "objecteffects": [],
+        "other": []
+    },
+    "type": "UnitDefinition",
+    "name": "s2_bloodwright",
+    "entities": [
+        {
+            "type": "Entity",
+            "name": "entity_root",
+            "id": 2064953875,
+            "components": [
+                {
+                    "type": "UnitRootComponent",
+                    "name": "component_root",
+                    "state_machine_filename": "data/hd/character/enemy/s2_bloodwright/s2_bloodwright_state_machine.json",
+                    "doNotInheritRotation": false,
+                    "rotationOverride": {
+                        "x": 0.0,
+                        "y": 0.3826834,
+                        "z": 0.0,
+                        "w": 0.9238795
+                    },
+                    "doNotUseHDHeight": false,
+                    "hideAllMeshWhenInOpenedMode": false,
+                    "onCreateEventName": "",
+                    "animations": []
+                },
+                {
+                    "type": "SkeletonDefinitionComponent",
+                    "name": "component_skeleton",
+                    "filename": "data/hd/character/enemy/radament/skeleton/radament.skeleton",
+                    "enableWeaponAttachInertialization": false
+                },
+                {
+                    "type": "VariantDefinitionComponent",
+                    "name": "component_variant",
+                    "filename": "data/hd/character/enemy/s2_bloodwright/s2_bloodwright_variant.json"
+                },
+                {
+                    "type": "DefinitionPreloadComponent",
+                    "name": "Root_DefinitionPreloadComponent",
+                    "missiles": [
+                        {
+                            "type": "UnitDefinitionListEntry",
+                            "name": "Root_UnitDefinitionList_Entry1",
+                            "filename": "data/hd/missiles/s2_bw_lance.json"
+                        },
+                        {
+                            "type": "UnitDefinitionListEntry",
+                            "name": "Root_UnitDefinitionList_Entry2",
+                            "filename": "data/hd/missiles/s2_bw_orb.json"
+                        },
+                        {
+                            "type": "UnitDefinitionListEntry",
+                            "name": "Root_UnitDefinitionList_Entry3",
+                            "filename": "data/hd/missiles/s2_bw_pool.json"
+                        },
+                        {
+                            "type": "UnitDefinitionListEntry",
+                            "name": "Root_UnitDefinitionList_Entry4",
+                            "filename": "data/hd/missiles/s2_bw_guillotine.json"
+                        },
+                        {
+                            "type": "UnitDefinitionListEntry",
+                            "name": "Root_UnitDefinitionList_Entry5",
+                            "filename": "data/hd/missiles/s2_bw_guillotine_center.json"
+                        },
+                        {
+                            "type": "UnitDefinitionListEntry",
+                            "name": "Root_UnitDefinitionList_Entry6",
+                            "filename": "data/hd/missiles/s2_bw_exsanguinate.json"
+                        },
+                        {
+                            "type": "UnitDefinitionListEntry",
+                            "name": "Root_UnitDefinitionList_Entry7",
+                            "filename": "data/hd/missiles/s2_bw_beam.json"
+                        }
+                    ],
+                    "overlays": [
+                        {
+                            "type": "OverlayDefinitionListEntry",
+                            "name": "Root_OverlayDefinitionList_Entry1",
+                            "filename": "data/hd/overlays/common/healing.json"
+                        },
+                        {
+                            "type": "OverlayDefinitionListEntry",
+                            "name": "Root_OverlayDefinitionList_Entry2",
+                            "filename": "data/hd/overlays/amazon/receiving.json"
+                        }
+                    ],
+                    "minions": []
+                },
+                {
+                    "type": "DamageFXComponent",
+                    "name": "entity_root_DamageFX",
+                    "vfxSpawnBones": [],
+                    "attackAttemptVfxOverrides": {},
+                    "disableAttemptVfx": false,
+                    "attackSuccessVfxOverrides": {
+                        "type": "AttackVFXTable",
+                        "name": "AttackSuccess_Blood",
+                        "rules": [
+                            {
+                                "type": "AttackVFXRule",
+                                "name": "AttackSuccess_Blood_rules_0",
+                                "acceptedHitClasses": 828,
+                                "acceptedVictims": 15,
+                                "acceptedBloodTypes": 7,
+                                "vfxFile": "data/hd/vfx/particles/character/hit_react/vfx_AttackSuccess_Slash.particles",
+                                "soundId": "player_impact_gore_blood_hd2"
+                            },
+                            {
+                                "type": "AttackVFXRule",
+                                "name": "AttackSuccess_Blood_rules_1",
+                                "acceptedHitClasses": 7362,
+                                "acceptedVictims": 15,
+                                "acceptedBloodTypes": 7,
+                                "vfxFile": "data/hd/vfx/particles/character/hit_react/vfx_AttackSuccess_Point.particles",
+                                "soundId": "player_impact_gore_blood_hd2"
+                            }
+                        ],
+                        "defaultVfxFile": "",
+                        "defaultSoundId": "player_impact_gore_blood_hd2"
+                    },
+                    "disableSuccessVfx": false,
+                    "attackFailVfxOverrides": {},
+                    "disableFailVfx": false
+                },
+                {
+                    "type": "DeadAnimationSpeedOverrideComponent",
+                    "name": "entity_root_DeadAnimationSpeedOverrideComponent",
+                    "speed": 1.0
+                },
+                {
+                    "type": "MoveAnimationSelectComponent",
+                    "name": "entity_root_MoveAnimationSelect",
+                    "animationOptions": [
+                        {
+                            "type": "MoveAnimationOption",
+                            "name": "entity_root_MoveAnimationSelect_animationOptions_0",
+                            "validForWalk": true,
+                            "validForRun": true,
+                            "validInsideTown": true,
+                            "validOutsideTown": true,
+                            "minMoveSpeed": 0.0,
+                            "maxMoveSpeed": 99.0,
+                            "baseMoveSpeed": 2.0,
+                            "animationName": "Walk"
+                        }
+                    ],
+                    "defaultAnimationName": "Walk"
+                },
+                {
+                    "type": "IKComponent",
+                    "name": "entity_root_IK",
+                    "preset": {
+                        "type": "IKPreset",
+                        "name": "Blizzard",
+                        "footIKSetup": [
+                            {
+                                "type": "FootIKSetup",
+                                "name": "Blizzard_footIKSetup_0",
+                                "footBoneName": "leg_ankle_00_R_JNT",
+                                "kneeBoneName": "leg_knee_00_R_JNT",
+                                "hipBoneName": "leg_hip_00_R_JNT",
+                                "locationTrackName": "R_IK_position",
+                                "enabledTrackName": "R_FKIK",
+                                "hyperExtensionStart": 0.0,
+                                "hyperExtensionScale": 0.0,
+                                "defaultEnabled": false,
+                                "kneeRotationAxis": 0,
+                                "flipKneeRotationAxis": true
+                            },
+                            {
+                                "type": "FootIKSetup",
+                                "name": "Blizzard_footIKSetup_1",
+                                "footBoneName": "leg_ankle_00_L_JNT",
+                                "kneeBoneName": "leg_knee_00_L_JNT",
+                                "hipBoneName": "leg_hip_00_L_JNT",
+                                "locationTrackName": "L_IK_position",
+                                "enabledTrackName": "L_FKIK",
+                                "hyperExtensionStart": 0.0,
+                                "hyperExtensionScale": 0.0,
+                                "defaultEnabled": false,
+                                "kneeRotationAxis": 0,
+                                "flipKneeRotationAxis": true
+                            }
+                        ]
+                    }
+                },
+                {
+                    "type": "TransformDefinitionComponent",
+                    "name": "entity_root_TransformDefinition",
+                    "position": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.0
+                    },
+                    "orientation": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.0,
+                        "w": 1.0
+                    },
+                    "scale": {
+                        "x": 1.12,
+                        "y": 1.15,
+                        "z": 1.12
+                    },
+                    "inheritOnlyPosition": false
+                }
+            ]
+        },
+        {
+            "type": "Entity",
+            "name": "entity_torso",
+            "id": 2630886559,
+            "components": [
+                {
+                    "type": "UnitPartComponent",
+                    "name": "component_part_torso",
+                    "part": "torso",
+                    "variant": "lit"
+                },
+                {
+                    "type": "ModelDefinitionComponent",
+                    "name": "component_model_torso",
+                    "filename": "data/hd/character/enemy/s2_bloodwright/torso.model",
+                    "visibleLayers": 9,
+                    "lightMask": 19,
+                    "shadowMask": 3,
+                    "ghostShadows": false,
+                    "floorModel": false,
+                    "terrainBlendEnableYUpBlend": false,
+                    "terrainBlendMode": 1
+                }
+            ]
+        },
+        {
+            "type": "Entity",
+            "name": "entity_light_blood_heart",
+            "id": 1870854840,
+            "components": [
+                {
+                    "type": "TransformDefinitionComponent",
+                    "name": "entity_light_blood_heart_Transform",
+                    "position": {
+                        "x": 0.0,
+                        "y": -0.35,
+                        "z": 0.72
+                    },
+                    "orientation": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.0,
+                        "w": 1.0
+                    },
+                    "scale": {
+                        "x": 1.0,
+                        "y": 1.0,
+                        "z": 1.0
+                    },
+                    "inheritOnlyPosition": false
+                },
+                {
+                    "type": "EntityAttachmentDefinitionComponent",
+                    "name": "entity_light_blood_heart_Attach",
+                    "targetbone": "spine_main_02_M_JNT"
+                },
+                {
+                    "type": "PointLightDefinitionComponent",
+                    "name": "entity_light_blood_heart_Light",
+                    "color": {
+                        "x": 1.0,
+                        "y": 0.14,
+                        "z": 0.16
+                    },
+                    "power": 6800.0,
+                    "radius": 5.5,
+                    "attenuation": 16.0,
+                    "lightMask": 19,
+                    "isLocalLight": true,
+                    "diffuseContribution": 1.0,
+                    "specularContribution": 0.35
+                }
+            ]
+        },
+        {
+            "type": "Entity",
+            "name": "entity_light_ruby_gaze",
+            "id": 1832018903,
+            "components": [
+                {
+                    "type": "TransformDefinitionComponent",
+                    "name": "entity_light_ruby_gaze_Transform",
+                    "position": {
+                        "x": 0.0,
+                        "y": -0.15,
+                        "z": 0.52
+                    },
+                    "orientation": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.0,
+                        "w": 1.0
+                    },
+                    "scale": {
+                        "x": 1.0,
+                        "y": 1.0,
+                        "z": 1.0
+                    },
+                    "inheritOnlyPosition": false
+                },
+                {
+                    "type": "EntityAttachmentDefinitionComponent",
+                    "name": "entity_light_ruby_gaze_Attach",
+                    "targetbone": "head_main_00_M_JNT"
+                },
+                {
+                    "type": "PointLightDefinitionComponent",
+                    "name": "entity_light_ruby_gaze_Light",
+                    "color": {
+                        "x": 1.0,
+                        "y": 0.12,
+                        "z": 0.14
+                    },
+                    "power": 3800.0,
+                    "radius": 3.5,
+                    "attenuation": 16.0,
+                    "lightMask": 19,
+                    "isLocalLight": true,
+                    "diffuseContribution": 1.0,
+                    "specularContribution": 0.35
+                }
+            ]
+        },
+        {
+            "type": "Entity",
+            "name": "entity_light_censer_left",
+            "id": 882734940,
+            "components": [
+                {
+                    "type": "TransformDefinitionComponent",
+                    "name": "entity_light_censer_left_Transform",
+                    "position": {
+                        "x": -0.35,
+                        "y": -0.45,
+                        "z": 0.65
+                    },
+                    "orientation": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.0,
+                        "w": 1.0
+                    },
+                    "scale": {
+                        "x": 1.0,
+                        "y": 1.0,
+                        "z": 1.0
+                    },
+                    "inheritOnlyPosition": false
+                },
+                {
+                    "type": "EntityAttachmentDefinitionComponent",
+                    "name": "entity_light_censer_left_Attach",
+                    "targetbone": "arm_elbowBendy_01_L_JNT"
+                },
+                {
+                    "type": "PointLightDefinitionComponent",
+                    "name": "entity_light_censer_left_Light",
+                    "color": {
+                        "x": 1.0,
+                        "y": 0.22,
+                        "z": 0.14
+                    },
+                    "power": 2800.0,
+                    "radius": 4.0,
+                    "attenuation": 16.0,
+                    "lightMask": 19,
+                    "isLocalLight": true,
+                    "diffuseContribution": 1.0,
+                    "specularContribution": 0.35
+                }
+            ]
+        },
+        {
+            "type": "Entity",
+            "name": "entity_light_censer_right",
+            "id": 2502982449,
+            "components": [
+                {
+                    "type": "TransformDefinitionComponent",
+                    "name": "entity_light_censer_right_Transform",
+                    "position": {
+                        "x": 0.35,
+                        "y": -0.45,
+                        "z": 0.65
+                    },
+                    "orientation": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.0,
+                        "w": 1.0
+                    },
+                    "scale": {
+                        "x": 1.0,
+                        "y": 1.0,
+                        "z": 1.0
+                    },
+                    "inheritOnlyPosition": false
+                },
+                {
+                    "type": "EntityAttachmentDefinitionComponent",
+                    "name": "entity_light_censer_right_Attach",
+                    "targetbone": "arm_elbowBendy_01_R_JNT"
+                },
+                {
+                    "type": "PointLightDefinitionComponent",
+                    "name": "entity_light_censer_right_Light",
+                    "color": {
+                        "x": 1.0,
+                        "y": 0.22,
+                        "z": 0.14
+                    },
+                    "power": 2800.0,
+                    "radius": 4.0,
+                    "attenuation": 16.0,
+                    "lightMask": 19,
+                    "isLocalLight": true,
+                    "diffuseContribution": 1.0,
+                    "specularContribution": 0.35
+                }
+            ]
+        }
+    ]
+}

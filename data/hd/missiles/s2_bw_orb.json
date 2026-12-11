@@ -1,0 +1,179 @@
+{
+    "dependencies": {
+        "particles": [
+            {
+                "path": "data/hd/vfx/particles/season2/boss_bw_orb.particles"
+            }
+        ],
+        "models": [
+            {
+                "path": "data/hd/vfx/meshes/fx_mesh_gooball.model"
+            },
+            {
+                "path": "data/hd/vfx/meshes/fx_mesh_baal_tadpole.model"
+            }
+        ],
+        "skeletons": [],
+        "animations": [],
+        "textures": [
+            {
+                "path": "data/hd/vfx/textures/mask/T_FX_softFlame_mask_.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/default/White.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/season2/boss_bw_crimson_grad.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/noise/T_FX_Noise_Generic_Magic_Tile_Mono_SandEdit_quaterRez.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/gradient/T_FX_Linear_Gradient_Mirrored_Horizontal_Imbalanced_02_nomirror.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/noise/T_FX_perlin_noise_bigger_01.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/default/Default_AlphaMap.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/season2/boss_bw_blood_pool_grad.texture"
+            },
+            {
+                "path": "data/hd/character/enemy/baalcrab/textures/baalcrab_body_ALB.texture"
+            },
+            {
+                "path": "data/hd/character/enemy/baalcrab/textures/baalcrab_body_NRM.texture"
+            },
+            {
+                "path": "data/hd/character/enemy/baalcrab/textures/baalcrab_body_ORM.texture"
+            },
+            {
+                "path": "data/hd/vfx/Library/PopcornFXCore/Materials/DefaultTextures/White.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/mask/TriangleMask_FX_T_NovaMask_01.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/noise/T_FX_billowy_cloud_noise.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/mask/T_FX_trailgradient_fromleft_mask_02.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/noise/T_FX_Noise_Plasma_Caustic_mono.texture"
+            }
+        ],
+        "physics": [],
+        "json": [],
+        "variantdata": [],
+        "objecteffects": [],
+        "other": []
+    },
+    "type": "UnitDefinition",
+    "name": "s2_bw_orb",
+    "entities": [
+        {
+            "type": "Entity",
+            "name": "entity_root",
+            "id": 882382555,
+            "components": [
+                {
+                    "type": "UnitRootComponent",
+                    "name": "component_root",
+                    "state_machine_filename": "",
+                    "doNotInheritRotation": false,
+                    "rotationOverride": {
+                        "x": 0.0,
+                        "y": 0.3826834,
+                        "z": 0.0,
+                        "w": 0.9238795
+                    },
+                    "doNotUseHDHeight": false,
+                    "hideAllMeshWhenInOpenedMode": false,
+                    "onCreateEventName": "",
+                    "animations": []
+                }
+            ]
+        },
+        {
+            "type": "Entity",
+            "name": "entity_vfx1",
+            "id": 3072232330,
+            "components": [
+                {
+                    "type": "VfxDefinitionComponent",
+                    "name": "component_vfx1",
+                    "filename": "data/hd/vfx/particles/season2/boss_bw_orb.particles",
+                    "hardKillOnDestroy": false
+                },
+                {
+                    "type": "TransformDefinitionComponent",
+                    "name": "component_transform1",
+                    "position": {
+                        "x": 0.0,
+                        "y": 3.8,
+                        "z": 0.0
+                    },
+                    "orientation": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.0,
+                        "w": 1.0
+                    },
+                    "scale": {
+                        "x": 1.25,
+                        "y": 1.25,
+                        "z": 1.25
+                    },
+                    "inheritOnlyPosition": false
+                }
+            ]
+        },
+        {
+            "type": "Entity",
+            "name": "entity_light_crimson",
+            "id": 2256581432,
+            "components": [
+                {
+                    "type": "TransformDefinitionComponent",
+                    "name": "entity_light_crimson_Transform",
+                    "position": {
+                        "x": 0.0,
+                        "y": 3.8,
+                        "z": 0.0
+                    },
+                    "orientation": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.0,
+                        "w": 1.0
+                    },
+                    "scale": {
+                        "x": 1.0,
+                        "y": 1.0,
+                        "z": 1.0
+                    },
+                    "inheritOnlyPosition": false
+                },
+                {
+                    "type": "PointLightDefinitionComponent",
+                    "name": "entity_light_crimson_Light",
+                    "color": {
+                        "x": 0.92,
+                        "y": 0.06,
+                        "z": 0.08
+                    },
+                    "power": 3600.0,
+                    "radius": 7.0,
+                    "attenuation": 16.0,
+                    "lightMask": 19,
+                    "isLocalLight": true,
+                    "diffuseContribution": 1.0,
+                    "specularContribution": 0.4
+                }
+            ]
+        }
+    ]
+}

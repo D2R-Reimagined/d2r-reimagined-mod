@@ -383,6 +383,26 @@ class Season2AssetsTests(unittest.TestCase):
                 self.assertEqual((w1, h), expected_size, f"Unexpected dimensions for {rel}")
                 self.assertEqual((w2, h), expected_size, f"Unexpected atlas dimensions for {rel}")
 
+        # Verify uniqueitems.json rows have non-empty invfile (required by D2R to route through
+        # hd/items/uniques.json) and no invtransform tint washing out authored full-color sprites.
+        tbl = json.loads((MOD_ROOT / "source/tables/uniqueitems.json").read_text(encoding="utf-8-sig"))
+        rows_by_slug = {
+            (r["fields"].get("index") or "").lower().replace(" ", "_").replace("'", ""): r["fields"]
+            for r in tbl["records"]
+        }
+        for it in unique_items:
+            slug = it["unique_slug"]
+            self.assertIn(slug, rows_by_slug, f"Missing uniqueitems.json row for {slug}")
+            fields = rows_by_slug[slug]
+            self.assertTrue(
+                (fields.get("invfile") or "").strip(),
+                f"uniqueitems.json row '{slug}' must set non-empty invfile so D2R loads its uniques.json HD sprite",
+            )
+            self.assertFalse(
+                (fields.get("invtransform") or "").strip(),
+                f"uniqueitems.json row '{slug}' must omit invtransform so authored HD sprite colors are not tinted",
+            )
+
     def test_hellrift_earth_crack_tendrils_and_dependencies(self) -> None:
         stock_fissure = builder._load_stock_json(builder.DEFAULT_BASE_FILES, "hd/objects/vfx_only/fissure.json")
         stock_fissure_skels = {e["path"] for e in stock_fissure["dependencies"].get("skeletons", [])}

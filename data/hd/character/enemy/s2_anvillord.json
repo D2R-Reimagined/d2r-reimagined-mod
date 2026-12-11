@@ -1,0 +1,475 @@
+{
+    "dependencies": {
+        "particles": [],
+        "models": [
+            {
+                "path": "data/hd/character/enemy/s2_anvillord/torso.model"
+            }
+        ],
+        "skeletons": [
+            {
+                "path": "data/hd/character/enemy/smith/skeleton/smith.skeleton"
+            }
+        ],
+        "animations": [],
+        "textures": [
+            {
+                "path": "data/hd/character/enemy/s2_anvillord/textures/d2rr_s2_anvillord_alb.texture"
+            },
+            {
+                "path": "data/hd/character/enemy/s2_anvillord/textures/d2rr_s2_anvillord_ktint.texture"
+            },
+            {
+                "path": "data/hd/character/enemy/s2_anvillord/textures/d2rr_s2_anvillord_nrm.texture"
+            },
+            {
+                "path": "data/hd/character/enemy/s2_anvillord/textures/d2rr_s2_anvillord_orm.texture"
+            },
+            {
+                "path": "data/hd/character/enemy/s2_anvillord/textures/d2rr_s2_anvillord_sss.texture"
+            }
+        ],
+        "physics": [],
+        "json": [
+            {
+                "path": "data/hd/character/enemy/smith/smith_state_machine.json"
+            },
+            {
+                "path": "data/hd/missiles/s2_al_cleave.json"
+            },
+            {
+                "path": "data/hd/missiles/s2_al_crater.json"
+            },
+            {
+                "path": "data/hd/missiles/s2_al_fissure.json"
+            },
+            {
+                "path": "data/hd/missiles/s2_al_shrapnel.json"
+            },
+            {
+                "path": "data/hd/missiles/s2_al_slag.json"
+            },
+            {
+                "path": "data/hd/missiles/s2_al_slam.json"
+            },
+            {
+                "path": "data/hd/missiles/s2_al_tremor.json"
+            }
+        ],
+        "variantdata": [
+            {
+                "path": "data/hd/character/enemy/s2_anvillord/s2_anvillord_variant.json"
+            }
+        ],
+        "objecteffects": [],
+        "other": []
+    },
+    "type": "UnitDefinition",
+    "name": "s2_anvillord",
+    "entities": [
+        {
+            "type": "Entity",
+            "name": "entity_root",
+            "id": 2110400001,
+            "components": [
+                {
+                    "type": "UnitRootComponent",
+                    "name": "component_root",
+                    "state_machine_filename": "data/hd/character/enemy/smith/smith_state_machine.json",
+                    "doNotInheritRotation": false,
+                    "rotationOverride": {
+                        "x": 0.0,
+                        "y": 0.3826834,
+                        "z": 0.0,
+                        "w": 0.9238795
+                    },
+                    "doNotUseHDHeight": false,
+                    "hideAllMeshWhenInOpenedMode": false,
+                    "onCreateEventName": "",
+                    "animations": []
+                },
+                {
+                    "type": "SkeletonDefinitionComponent",
+                    "name": "component_skeleton",
+                    "filename": "data/hd/character/enemy/smith/skeleton/smith.skeleton",
+                    "enableWeaponAttachInertialization": false
+                },
+                {
+                    "type": "VariantDefinitionComponent",
+                    "name": "component_variant",
+                    "filename": "data/hd/character/enemy/s2_anvillord/s2_anvillord_variant.json"
+                },
+                {
+                    "type": "DefinitionPreloadComponent",
+                    "name": "entity_root_DefinitionPreload",
+                    "missiles": [
+                        {
+                            "type": "UnitDefinitionListEntry",
+                            "name": "Root_UnitDefinitionList_Entry1",
+                            "filename": "data/hd/missiles/s2_al_cleave.json"
+                        },
+                        {
+                            "type": "UnitDefinitionListEntry",
+                            "name": "Root_UnitDefinitionList_Entry2",
+                            "filename": "data/hd/missiles/s2_al_crater.json"
+                        },
+                        {
+                            "type": "UnitDefinitionListEntry",
+                            "name": "Root_UnitDefinitionList_Entry3",
+                            "filename": "data/hd/missiles/s2_al_fissure.json"
+                        },
+                        {
+                            "type": "UnitDefinitionListEntry",
+                            "name": "Root_UnitDefinitionList_Entry4",
+                            "filename": "data/hd/missiles/s2_al_shrapnel.json"
+                        },
+                        {
+                            "type": "UnitDefinitionListEntry",
+                            "name": "Root_UnitDefinitionList_Entry5",
+                            "filename": "data/hd/missiles/s2_al_slag.json"
+                        },
+                        {
+                            "type": "UnitDefinitionListEntry",
+                            "name": "Root_UnitDefinitionList_Entry6",
+                            "filename": "data/hd/missiles/s2_al_slam.json"
+                        },
+                        {
+                            "type": "UnitDefinitionListEntry",
+                            "name": "Root_UnitDefinitionList_Entry7",
+                            "filename": "data/hd/missiles/s2_al_tremor.json"
+                        }
+                    ],
+                    "overlays": [],
+                    "minions": []
+                },
+                {
+                    "type": "MoveAnimationSelectComponent",
+                    "name": "entity_root_MoveAnimationSelect",
+                    "animationOptions": [
+                        {
+                            "type": "MoveAnimationOption",
+                            "name": "entity_root_MoveAnimationSelect_animationOptions_0",
+                            "validForWalk": true,
+                            "validForRun": true,
+                            "validInsideTown": true,
+                            "validOutsideTown": true,
+                            "minMoveSpeed": 0.0,
+                            "maxMoveSpeed": 10.0,
+                            "baseMoveSpeed": 8.0,
+                            "animationName": "Walk"
+                        }
+                    ],
+                    "defaultAnimationName": "Walk"
+                },
+                {
+                    "type": "TransformDefinitionComponent",
+                    "name": "entity_root_TransformDefinition",
+                    "position": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.0
+                    },
+                    "orientation": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.0,
+                        "w": 1.0
+                    },
+                    "scale": {
+                        "x": 1.15,
+                        "y": 1.12,
+                        "z": 1.15
+                    },
+                    "inheritOnlyPosition": false
+                },
+                {
+                    "type": "IKComponent",
+                    "name": "entity_root_IK",
+                    "preset": {
+                        "type": "IKPreset",
+                        "name": "Outsource_Biped_Alt",
+                        "footIKSetup": [
+                            {
+                                "type": "FootIKSetup",
+                                "name": "Outsource_Biped_Alt_footIKSetup_0",
+                                "footBoneName": "ankle_L_JNT",
+                                "kneeBoneName": "knee_L_JNT",
+                                "hipBoneName": "hip_L_JNT",
+                                "locationTrackName": "L_IK_position",
+                                "enabledTrackName": "L_FKIK",
+                                "hyperExtensionStart": 0.0,
+                                "hyperExtensionScale": 1.0,
+                                "defaultEnabled": false,
+                                "kneeRotationAxis": 2,
+                                "flipKneeRotationAxis": true
+                            },
+                            {
+                                "type": "FootIKSetup",
+                                "name": "Outsource_Biped_Alt_footIKSetup_1",
+                                "footBoneName": "ankle_R_JNT",
+                                "kneeBoneName": "knee_R_JNT",
+                                "hipBoneName": "hip_R_JNT",
+                                "locationTrackName": "R_IK_position",
+                                "enabledTrackName": "R_FKIK",
+                                "hyperExtensionStart": 0.0,
+                                "hyperExtensionScale": 1.0,
+                                "defaultEnabled": false,
+                                "kneeRotationAxis": 2,
+                                "flipKneeRotationAxis": true
+                            }
+                        ]
+                    }
+                },
+                {
+                    "type": "AimLayersComponent",
+                    "name": "entity_root_AimLayers",
+                    "aimLayers": [
+                        {
+                            "type": "AimLayerSetup",
+                            "name": "entity_root_AimLayers_aimLayers_0",
+                            "layerName": "Aim_Head",
+                            "yawAnimationState": "HeadAim_Yaw",
+                            "yawOutOfRangeBehavior": 2,
+                            "yawAngleOffset": 0.0,
+                            "pitchAnimationState": "HeadAim_Pitch",
+                            "pitchOutOfRangeBehavior": 0,
+                            "pitchAngleOffset": 0.0,
+                            "aimLocationTrackName": "aim_location",
+                            "aimDampingFactor": 0.15,
+                            "aimTarget": 1
+                        }
+                    ]
+                },
+                {
+                    "type": "LookAtAnimationControlComponent",
+                    "name": "entity_root_LookAtAnimationControl",
+                    "controlOverrides": [],
+                    "aimLayerName": "Aim_Head",
+                    "blendInTime": 0.1,
+                    "blendOutTime": 0.1
+                }
+            ]
+        },
+        {
+            "type": "Entity",
+            "name": "entity_torso",
+            "id": 2110400002,
+            "components": [
+                {
+                    "type": "UnitPartComponent",
+                    "name": "component_part_torso",
+                    "part": "torso",
+                    "variant": "lit"
+                },
+                {
+                    "type": "ModelDefinitionComponent",
+                    "name": "component_model_torso",
+                    "filename": "data/hd/character/enemy/s2_anvillord/torso.model",
+                    "visibleLayers": 1,
+                    "lightMask": 19,
+                    "shadowMask": 3,
+                    "ghostShadows": false,
+                    "floorModel": false,
+                    "terrainBlendEnableYUpBlend": false,
+                    "terrainBlendMode": 1
+                }
+            ]
+        },
+        {
+            "type": "Entity",
+            "name": "entity_light_chest_furnace",
+            "id": 2110400010,
+            "components": [
+                {
+                    "type": "TransformDefinitionComponent",
+                    "name": "entity_light_chest_furnace_Transform",
+                    "position": {
+                        "x": 0.0,
+                        "y": 0.25,
+                        "z": 0.95
+                    },
+                    "orientation": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.0,
+                        "w": 1.0
+                    },
+                    "scale": {
+                        "x": 1.0,
+                        "y": 1.0,
+                        "z": 1.0
+                    },
+                    "inheritOnlyPosition": false
+                },
+                {
+                    "type": "EntityAttachmentDefinitionComponent",
+                    "name": "entity_light_chest_furnace_Attach",
+                    "targetbone": "spine_03_M_JNT"
+                },
+                {
+                    "type": "PointLightDefinitionComponent",
+                    "name": "entity_light_chest_furnace_Light",
+                    "color": {
+                        "x": 1.0,
+                        "y": 0.48,
+                        "z": 0.1
+                    },
+                    "power": 8500.0,
+                    "radius": 6.5,
+                    "attenuation": 16.0,
+                    "lightMask": 19,
+                    "isLocalLight": true,
+                    "diffuseContribution": 1.0,
+                    "specularContribution": 0.4
+                }
+            ]
+        },
+        {
+            "type": "Entity",
+            "name": "entity_light_helm_visor",
+            "id": 2110400011,
+            "components": [
+                {
+                    "type": "TransformDefinitionComponent",
+                    "name": "entity_light_helm_visor_Transform",
+                    "position": {
+                        "x": 0.0,
+                        "y": 0.12,
+                        "z": 0.68
+                    },
+                    "orientation": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.0,
+                        "w": 1.0
+                    },
+                    "scale": {
+                        "x": 1.0,
+                        "y": 1.0,
+                        "z": 1.0
+                    },
+                    "inheritOnlyPosition": false
+                },
+                {
+                    "type": "EntityAttachmentDefinitionComponent",
+                    "name": "entity_light_helm_visor_Attach",
+                    "targetbone": "head_M_JNT"
+                },
+                {
+                    "type": "PointLightDefinitionComponent",
+                    "name": "entity_light_helm_visor_Light",
+                    "color": {
+                        "x": 1.0,
+                        "y": 0.62,
+                        "z": 0.18
+                    },
+                    "power": 3600.0,
+                    "radius": 3.5,
+                    "attenuation": 16.0,
+                    "lightMask": 19,
+                    "isLocalLight": true,
+                    "diffuseContribution": 1.0,
+                    "specularContribution": 0.35
+                }
+            ]
+        },
+        {
+            "type": "Entity",
+            "name": "entity_light_anvil_hammer",
+            "id": 2110400012,
+            "components": [
+                {
+                    "type": "TransformDefinitionComponent",
+                    "name": "entity_light_anvil_hammer_Transform",
+                    "position": {
+                        "x": 0.65,
+                        "y": 0.25,
+                        "z": 1.95
+                    },
+                    "orientation": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.0,
+                        "w": 1.0
+                    },
+                    "scale": {
+                        "x": 1.0,
+                        "y": 1.0,
+                        "z": 1.0
+                    },
+                    "inheritOnlyPosition": false
+                },
+                {
+                    "type": "EntityAttachmentDefinitionComponent",
+                    "name": "entity_light_anvil_hammer_Attach",
+                    "targetbone": "wrist_R_JNT"
+                },
+                {
+                    "type": "PointLightDefinitionComponent",
+                    "name": "entity_light_anvil_hammer_Light",
+                    "color": {
+                        "x": 1.0,
+                        "y": 0.42,
+                        "z": 0.08
+                    },
+                    "power": 5500.0,
+                    "radius": 5.0,
+                    "attenuation": 16.0,
+                    "lightMask": 19,
+                    "isLocalLight": true,
+                    "diffuseContribution": 1.0,
+                    "specularContribution": 0.4
+                }
+            ]
+        },
+        {
+            "type": "Entity",
+            "name": "entity_light_dorsal_vents",
+            "id": 2110400013,
+            "components": [
+                {
+                    "type": "TransformDefinitionComponent",
+                    "name": "entity_light_dorsal_vents_Transform",
+                    "position": {
+                        "x": 0.0,
+                        "y": 1.85,
+                        "z": -1.05
+                    },
+                    "orientation": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.0,
+                        "w": 1.0
+                    },
+                    "scale": {
+                        "x": 1.0,
+                        "y": 1.0,
+                        "z": 1.0
+                    },
+                    "inheritOnlyPosition": false
+                },
+                {
+                    "type": "EntityAttachmentDefinitionComponent",
+                    "name": "entity_light_dorsal_vents_Attach",
+                    "targetbone": "spine_03_M_JNT"
+                },
+                {
+                    "type": "PointLightDefinitionComponent",
+                    "name": "entity_light_dorsal_vents_Light",
+                    "color": {
+                        "x": 1.0,
+                        "y": 0.35,
+                        "z": 0.06
+                    },
+                    "power": 4500.0,
+                    "radius": 5.5,
+                    "attenuation": 16.0,
+                    "lightMask": 19,
+                    "isLocalLight": true,
+                    "diffuseContribution": 1.0,
+                    "specularContribution": 0.35
+                }
+            ]
+        }
+    ]
+}

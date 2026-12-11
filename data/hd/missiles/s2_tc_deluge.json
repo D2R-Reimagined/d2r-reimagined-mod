@@ -1,0 +1,134 @@
+{
+    "dependencies": {
+        "particles": [
+            {
+                "path": "data/hd/vfx/particles/season2/boss_tc_deluge.particles"
+            }
+        ],
+        "models": [],
+        "skeletons": [],
+        "animations": [],
+        "textures": [
+            {
+                "path": "data/hd/vfx/textures/noise/T_FX_Noise_FluidBands_Spikey_02.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/noise/T_FX_cloud_noise_03.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/gradient/T_FX_linearGradient_SharFallOff_exponent_notinvert_tight.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/mask/T_FX_trailgradient_mask_02.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/distortion/T_FX_gaussian_distortion_verticle.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/season2/boss_tc_harmonic_grad.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/volumetric/T_FX_puffy_smoke_plate.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/noise/T_FX_smokey_02.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/noise/T_FX_Noise_01.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/mask/T_FX_Generic_Smoke_Mask_01.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/distortion/T_FX_gaussian_distortion.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/gradient/T_FX_AlphaRemapLinear.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/default/Default_AlphaMap.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/default/White.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/volumetric/T_FX_Vol_ChunkyCloud_Atlas_2x2.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/noise/T_FX_gaussian_noise_01.texture"
+            },
+            {
+                "path": "data/hd/vfx/Library/PopcornFXCore/Materials/DefaultTextures/Distort.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/debris/T_FX_Debris_DirtRock.texture"
+            }
+        ],
+        "physics": [],
+        "json": [],
+        "variantdata": [],
+        "objecteffects": [],
+        "other": []
+    },
+    "type": "UnitDefinition",
+    "name": "s2_tc_deluge",
+    "entities": [
+        {
+            "type": "Entity",
+            "name": "entity_root",
+            "id": 525386238,
+            "components": [
+                {
+                    "type": "UnitRootComponent",
+                    "name": "component_root",
+                    "state_machine_filename": "",
+                    "doNotInheritRotation": false,
+                    "rotationOverride": {
+                        "x": 0.0,
+                        "y": 0.3826834,
+                        "z": 0.0,
+                        "w": 0.9238795
+                    },
+                    "doNotUseHDHeight": false,
+                    "hideAllMeshWhenInOpenedMode": false,
+                    "onCreateEventName": "",
+                    "animations": []
+                }
+            ]
+        },
+        {
+            "type": "Entity",
+            "name": "entity_vfx1",
+            "id": 2631294127,
+            "components": [
+                {
+                    "type": "TransformDefinitionComponent",
+                    "name": "component_transform1",
+                    "position": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.0
+                    },
+                    "orientation": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.0,
+                        "w": 1.0
+                    },
+                    "scale": {
+                        "x": 1.2,
+                        "y": 1.2,
+                        "z": 1.2
+                    },
+                    "inheritOnlyPosition": false
+                },
+                {
+                    "type": "VfxDefinitionComponent",
+                    "name": "entity_vfx1_VfxDefinition",
+                    "filename": "data/hd/vfx/particles/season2/boss_tc_deluge.particles",
+                    "hardKillOnDestroy": false
+                }
+            ]
+        }
+    ]
+}

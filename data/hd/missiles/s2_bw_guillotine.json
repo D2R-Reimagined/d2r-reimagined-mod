@@ -1,0 +1,176 @@
+{
+    "dependencies": {
+        "particles": [
+            {
+                "path": "data/hd/vfx/particles/season2/boss_bw_guillotine.particles"
+            }
+        ],
+        "models": [
+            {
+                "path": "data/hd/vfx/meshes/lit_mesh/armageddon_rock/fx_mesh_armageddon_rock.model"
+            },
+            {
+                "path": "data/hd/vfx/meshes/missiles/ground_fire_big/fx_mesh_groundFireCylinder.model"
+            }
+        ],
+        "skeletons": [],
+        "animations": [],
+        "textures": [
+            {
+                "path": "data/hd/vfx/textures/default/White.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/gradient/T_FX_AlphaRemapLinear.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/pyro/T_FX_fire_plate_med_03.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/gradient/T_FX_linearGradient_SharFallOff_invert.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/noise/T_FX_gaussian_noise_01.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/gradient/T_FX_AlphaRemapLinear_inverted.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/distortion/T_FX_gaussian_distortion_strong.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/default/Black.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/season2/boss_bw_crimson_grad.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/volumetric/T_FX_puffy_smoke_plate.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/volumetric/T_FX_Vol_Misty_Coud_Tile.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/gradient/T_FX_ParaboloidGradient_01.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/distortion/T_FX_gaussian_distortion.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/gradient/T_FX_linearGradient_parabolicfalloff.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/default/Default_AlphaMap.texture"
+            }
+        ],
+        "physics": [],
+        "json": [],
+        "variantdata": [],
+        "objecteffects": [],
+        "other": []
+    },
+    "type": "UnitDefinition",
+    "name": "s2_bw_guillotine",
+    "entities": [
+        {
+            "type": "Entity",
+            "name": "entity_root",
+            "id": 2347332802,
+            "components": [
+                {
+                    "type": "UnitRootComponent",
+                    "name": "component_root",
+                    "state_machine_filename": "",
+                    "doNotInheritRotation": false,
+                    "rotationOverride": {
+                        "x": 0.0,
+                        "y": 0.3826834,
+                        "z": 0.0,
+                        "w": 0.9238795
+                    },
+                    "doNotUseHDHeight": false,
+                    "hideAllMeshWhenInOpenedMode": false,
+                    "onCreateEventName": "",
+                    "animations": []
+                }
+            ]
+        },
+        {
+            "type": "Entity",
+            "name": "entity_vfx1",
+            "id": 141552019,
+            "components": [
+                {
+                    "type": "VfxDefinitionComponent",
+                    "name": "component_vfx1",
+                    "filename": "data/hd/vfx/particles/season2/boss_bw_guillotine.particles",
+                    "hardKillOnDestroy": false
+                },
+                {
+                    "type": "TransformDefinitionComponent",
+                    "name": "component_transform1",
+                    "position": {
+                        "x": 0.0,
+                        "y": 0.5,
+                        "z": 0.0
+                    },
+                    "orientation": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.0,
+                        "w": 1.0
+                    },
+                    "scale": {
+                        "x": 1.2,
+                        "y": 1.2,
+                        "z": 1.2
+                    },
+                    "inheritOnlyPosition": false
+                }
+            ]
+        },
+        {
+            "type": "Entity",
+            "name": "entity_light_crimson",
+            "id": 3797183130,
+            "components": [
+                {
+                    "type": "TransformDefinitionComponent",
+                    "name": "entity_light_crimson_Transform",
+                    "position": {
+                        "x": 0.0,
+                        "y": 3.0,
+                        "z": 0.0
+                    },
+                    "orientation": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.0,
+                        "w": 1.0
+                    },
+                    "scale": {
+                        "x": 1.0,
+                        "y": 1.0,
+                        "z": 1.0
+                    },
+                    "inheritOnlyPosition": false
+                },
+                {
+                    "type": "PointLightDefinitionComponent",
+                    "name": "entity_light_crimson_Light",
+                    "color": {
+                        "x": 1.0,
+                        "y": 0.1,
+                        "z": 0.12
+                    },
+                    "power": 5400.0,
+                    "radius": 9.0,
+                    "attenuation": 16.0,
+                    "lightMask": 19,
+                    "isLocalLight": true,
+                    "diffuseContribution": 1.0,
+                    "specularContribution": 0.4
+                }
+            ]
+        }
+    ]
+}

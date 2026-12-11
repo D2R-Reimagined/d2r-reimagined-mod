@@ -1,0 +1,234 @@
+{
+    "dependencies": {
+        "particles": [
+            {
+                "path": "data/hd/vfx/particles/season2/boss_bw_pool.particles"
+            },
+            {
+                "path": "data/hd/vfx/particles/character/enemy/bloodlord1/vfx_bloodlord1_bloodpool.particles"
+            }
+        ],
+        "models": [
+            {
+                "path": "data/hd/vfx/meshes/fx_mesh_polarDiscLump.model"
+            },
+            {
+                "path": "data/hd/vfx/meshes/missiles/ground_fire_big/fx_mesh_groundFireCylinder.model"
+            }
+        ],
+        "skeletons": [],
+        "animations": [],
+        "textures": [
+            {
+                "path": "data/hd/vfx/textures/noise/T_FX_Noise_stringy_liquid_Tile_Mono.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/pyro/T_FX_fire_plate_med_04.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/gradient/T_FX_linearGradient_SharFallOff_exponent_notinvert.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/mask/T_FX_trailgradient_fromtop_mask_01.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/distortion/T_FX_Stringy_Caustic_Distortion_02.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/distortion/T_FX_gaussian_distortion_strong.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/gradient/T_FX_AlphaRemapCurve_blinkfix.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/season2/boss_bw_blood_pool_grad.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/mask/T_FX_soft_glowcard.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/default/White.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/noise/T_FX_Noise_Plasma_Caustic_mono_glow.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/gradient/T_FX_linearGradient_SharFallOff.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/default/Black.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/gradient/T_FX_AlphaRemapLinear.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/pyro/T_FX_fire_plate_med_03.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/gradient/T_FX_LinearGradient_Inset_portal.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/noise/T_FX_Noise_Plasma_Ropey_01.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/noise/T_FX_gaussian_noise_01.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/gradient/T_FX_AlphaRemapLinear_inverted.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/decal/T_FX_blood_pool_decal_02_ALB.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/decal/T_FX_blood_pool_decal_02_NRM.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/decal/T_FX_blood_pool_decal_organic_02_ORM.texture"
+            }
+        ],
+        "physics": [],
+        "json": [],
+        "variantdata": [],
+        "objecteffects": [],
+        "other": []
+    },
+    "type": "UnitDefinition",
+    "name": "s2_bw_pool",
+    "entities": [
+        {
+            "type": "Entity",
+            "name": "entity_root",
+            "id": 3630087618,
+            "components": [
+                {
+                    "type": "UnitRootComponent",
+                    "name": "component_root",
+                    "state_machine_filename": "",
+                    "doNotInheritRotation": false,
+                    "rotationOverride": {
+                        "x": 0.0,
+                        "y": 0.3826834,
+                        "z": 0.0,
+                        "w": 0.9238795
+                    },
+                    "doNotUseHDHeight": false,
+                    "hideAllMeshWhenInOpenedMode": false,
+                    "onCreateEventName": "",
+                    "animations": []
+                }
+            ]
+        },
+        {
+            "type": "Entity",
+            "name": "entity_vfx1",
+            "id": 1540890771,
+            "components": [
+                {
+                    "type": "VfxDefinitionComponent",
+                    "name": "component_vfx1",
+                    "filename": "data/hd/vfx/particles/season2/boss_bw_pool.particles",
+                    "hardKillOnDestroy": false
+                },
+                {
+                    "type": "TransformDefinitionComponent",
+                    "name": "component_transform1",
+                    "position": {
+                        "x": 0.0,
+                        "y": 0.2,
+                        "z": 0.0
+                    },
+                    "orientation": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.0,
+                        "w": 1.0
+                    },
+                    "scale": {
+                        "x": 1.15,
+                        "y": 1.15,
+                        "z": 1.15
+                    },
+                    "inheritOnlyPosition": false
+                }
+            ]
+        },
+        {
+            "type": "Entity",
+            "name": "entity_vfx2",
+            "id": 3268505897,
+            "components": [
+                {
+                    "type": "VfxDefinitionComponent",
+                    "name": "component_vfx2",
+                    "filename": "data/hd/vfx/particles/character/enemy/bloodlord1/vfx_bloodlord1_bloodpool.particles",
+                    "hardKillOnDestroy": false
+                },
+                {
+                    "type": "TransformDefinitionComponent",
+                    "name": "component_transform2",
+                    "position": {
+                        "x": 0.0,
+                        "y": 0.05,
+                        "z": 0.0
+                    },
+                    "orientation": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.0,
+                        "w": 1.0
+                    },
+                    "scale": {
+                        "x": 1.3,
+                        "y": 1.3,
+                        "z": 1.3
+                    },
+                    "inheritOnlyPosition": false
+                }
+            ]
+        },
+        {
+            "type": "Entity",
+            "name": "entity_light_crimson",
+            "id": 3792166227,
+            "components": [
+                {
+                    "type": "TransformDefinitionComponent",
+                    "name": "entity_light_crimson_Transform",
+                    "position": {
+                        "x": 0.0,
+                        "y": 1.5,
+                        "z": 0.0
+                    },
+                    "orientation": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.0,
+                        "w": 1.0
+                    },
+                    "scale": {
+                        "x": 1.0,
+                        "y": 1.0,
+                        "z": 1.0
+                    },
+                    "inheritOnlyPosition": false
+                },
+                {
+                    "type": "PointLightDefinitionComponent",
+                    "name": "entity_light_crimson_Light",
+                    "color": {
+                        "x": 0.92,
+                        "y": 0.06,
+                        "z": 0.08
+                    },
+                    "power": 2800.0,
+                    "radius": 6.5,
+                    "attenuation": 16.0,
+                    "lightMask": 19,
+                    "isLocalLight": true,
+                    "diffuseContribution": 1.0,
+                    "specularContribution": 0.4
+                }
+            ]
+        }
+    ]
+}

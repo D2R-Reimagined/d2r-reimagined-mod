@@ -1,0 +1,343 @@
+{
+  "boss": "s2_anvillord",
+  "display_name": "The Anvil Lord",
+  "missiles": [
+    {
+      "Missile": "s2_al_cleave_msl",
+      "clone_from": "diabfire",
+      "fields": {
+        "Vel": "26",
+        "MaxVel": "26",
+        "Range": "48",
+        "Size": "2",
+        "Light": "6",
+        "Red": "255",
+        "Green": "140",
+        "Blue": "28",
+        "ClientSend": "1",
+        "EType": "fire",
+        "MinDamage": "35",
+        "MaxDamage": "60",
+        "EMin": "55",
+        "EMax": "95",
+        "HitShift": "8"
+      }
+    },
+    {
+      "Missile": "s2_al_slag_msl",
+      "clone_from": "firestorm",
+      "fields": {
+        "Range": "28",
+        "Size": "2",
+        "Light": "5",
+        "Red": "255",
+        "Green": "140",
+        "Blue": "28",
+        "ClientSend": "1",
+        "Skill": "s2_al_slag_wave"
+      }
+    },
+    {
+      "Missile": "s2_al_slag_maker",
+      "clone_from": "firestormmaker",
+      "fields": {
+        "Vel": "13",
+        "MaxVel": "13",
+        "Range": "34",
+        "Size": "2",
+        "Light": "4",
+        "Red": "255",
+        "Green": "140",
+        "Blue": "28",
+        "ClientSend": "1",
+        "SubMissile1": "s2_al_slag_msl",
+        "CltSubMissile1": "s2_al_slag_msl"
+      }
+    },
+    {
+      "Missile": "s2_al_fissure_fire",
+      "clone_from": "meteorfire",
+      "fields": {
+        "Range": "95",
+        "Size": "2",
+        "Light": "5",
+        "Red": "255",
+        "Green": "140",
+        "Blue": "28",
+        "ClientSend": "1",
+        "EType": "fire",
+        "EMin": "24",
+        "EMax": "42",
+        "HitShift": "3"
+      }
+    },
+    {
+      "Missile": "s2_al_fissure_fall",
+      "clone_from": "meteor",
+      "fields": {
+        "Range": "26",
+        "Light": "6",
+        "Red": "255",
+        "Green": "140",
+        "Blue": "28",
+        "ClientSend": "1"
+      }
+    },
+    {
+      "Missile": "s2_al_fissure_explode",
+      "clone_from": "meteorexplode",
+      "fields": {
+        "Range": "18",
+        "Light": "12",
+        "Red": "255",
+        "Green": "140",
+        "Blue": "28",
+        "ClientSend": "1"
+      }
+    },
+    {
+      "Missile": "s2_al_fissure_center",
+      "clone_from": "meteorcenter",
+      "fields": {
+        "Range": "26",
+        "Size": "2",
+        "Light": "7",
+        "Red": "255",
+        "Green": "140",
+        "Blue": "28",
+        "ClientSend": "1",
+        "Skill": "s2_al_foundry_fissure",
+        "HitSubMissile1": "s2_al_fissure_fire",
+        "CltSubMissile1": "s2_al_fissure_fall",
+        "CltHitSubMissile1": "s2_al_fissure_explode"
+      }
+    },
+    {
+      "Missile": "s2_al_tremor_msl",
+      "clone_from": "baal nova",
+      "fields": {
+        "Vel": "22",
+        "MaxVel": "22",
+        "Range": "42",
+        "Size": "3",
+        "Light": "8",
+        "Red": "255",
+        "Green": "140",
+        "Blue": "28",
+        "ClientSend": "1",
+        "Skill": "s2_al_anvil_tremor",
+        "ExplosionMissile": "s2_al_fissure_explode"
+      }
+    },
+    {
+      "Missile": "s2_al_crater_fire",
+      "clone_from": "volcano small fire",
+      "fields": {
+        "Range": "24",
+        "Size": "2",
+        "Light": "5",
+        "Red": "255",
+        "Green": "140",
+        "Blue": "28",
+        "ClientSend": "1",
+        "Skill": "s2_al_molten_anvil"
+      }
+    },
+    {
+      "Missile": "s2_al_crater_debris",
+      "clone_from": "volcano debris 2",
+      "fields": {
+        "Vel": "15",
+        "MaxVel": "15",
+        "Range": "18",
+        "Light": "5",
+        "Red": "255",
+        "Green": "140",
+        "Blue": "28",
+        "ClientSend": "1",
+        "HitSubMissile1": "s2_al_crater_fire",
+        "CltHitSubMissile1": "s2_al_fissure_explode"
+      }
+    },
+    {
+      "Missile": "s2_al_crater_msl",
+      "clone_from": "volcano",
+      "fields": {
+        "Range": "140",
+        "Size": "3",
+        "Light": "10",
+        "Red": "255",
+        "Green": "140",
+        "Blue": "28",
+        "ClientSend": "1",
+        "Skill": "s2_al_molten_anvil",
+        "SubMissile1": "s2_al_crater_debris",
+        "CltSubMissile1": "s2_al_crater_debris"
+      }
+    },
+    {
+      "Missile": "s2_al_shrapnel_msl",
+      "clone_from": "azm_ring",
+      "fields": {
+        "Vel": "32",
+        "MaxVel": "32",
+        "Range": "52",
+        "Size": "2",
+        "Light": "6",
+        "Red": "255",
+        "Green": "150",
+        "Blue": "40",
+        "ClientSend": "1",
+        "EType": "fire",
+        "MinDamage": "45",
+        "MaxDamage": "75",
+        "EMin": "50",
+        "EMax": "85",
+        "HitShift": "8"
+      }
+    },
+    {
+      "Missile": "s2_al_slam_msl",
+      "clone_from": "vampiremeteorcenter",
+      "fields": {
+        "Range": "18",
+        "Size": "3",
+        "Light": "10",
+        "Red": "255",
+        "Green": "140",
+        "Blue": "28",
+        "ClientSend": "1",
+        "Skill": "s2_al_bellows_slam",
+        "HitSubMissile1": "s2_al_fissure_fire",
+        "CltSubMissile1": "s2_al_fissure_fall",
+        "CltHitSubMissile1": "s2_al_fissure_explode"
+      }
+    }
+  ],
+  "skills": [
+    {
+      "skill": "s2_al_crucible_ring",
+      "clone_from": "DiabFire",
+      "fields": {
+        "monanim": "A1",
+        "srvmissilea": "s2_al_cleave_msl",
+        "cltmissilea": "s2_al_cleave_msl"
+      }
+    },
+    {
+      "skill": "s2_al_slag_wave",
+      "clone_from": "Firestorm",
+      "fields": {
+        "monanim": "A1",
+        "srvmissilea": "s2_al_slag_maker",
+        "cltmissilea": "s2_al_slag_maker"
+      }
+    },
+    {
+      "skill": "s2_al_anvil_tremor",
+      "clone_from": "Baal Nova",
+      "fields": {
+        "monanim": "A1",
+        "srvmissilea": "s2_al_tremor_msl",
+        "cltmissilea": "s2_al_tremor_msl"
+      }
+    },
+    {
+      "skill": "s2_al_molten_anvil",
+      "clone_from": "Volcano",
+      "fields": {
+        "monanim": "A1",
+        "srvmissilea": "s2_al_crater_msl",
+        "cltmissilea": "s2_al_crater_msl",
+        "cltmissileb": "s2_al_crater_msl"
+      }
+    },
+    {
+      "skill": "s2_al_shrapnel_burst",
+      "clone_from": "azm_ring",
+      "fields": {
+        "monanim": "A1",
+        "srvmissilea": "s2_al_shrapnel_msl",
+        "cltmissilea": "s2_al_shrapnel_msl"
+      }
+    },
+    {
+      "skill": "s2_al_foundry_fissure",
+      "clone_from": "Meteor",
+      "fields": {
+        "monanim": "A1",
+        "srvmissilea": "s2_al_fissure_center",
+        "srvmissileb": "s2_al_fissure_center",
+        "srvmissilec": "s2_al_fissure_center",
+        "cltmissilea": "s2_al_fissure_center"
+      }
+    },
+    {
+      "skill": "s2_al_bellows_slam",
+      "clone_from": "VampireMeteor",
+      "fields": {
+        "monanim": "A1",
+        "srvmissilea": "s2_al_slam_msl",
+        "cltmissilea": "s2_al_slam_msl"
+      }
+    }
+  ],
+  "hd_missiles": {
+    "s2_al_cleave_msl": "s2_al_cleave",
+    "s2_al_slag_maker": "s2_al_slag",
+    "s2_al_slag_msl": "s2_al_slag",
+    "s2_al_tremor_msl": "s2_al_tremor",
+    "s2_al_crater_msl": "s2_al_crater",
+    "s2_al_crater_debris": "s2_al_shrapnel",
+    "s2_al_crater_fire": "s2_al_slag",
+    "s2_al_shrapnel_msl": "s2_al_shrapnel",
+    "s2_al_fissure_center": "s2_al_fissure",
+    "s2_al_fissure_fall": "s2_al_fissure",
+    "s2_al_fissure_explode": "s2_al_fissure",
+    "s2_al_fissure_fire": "s2_al_slag",
+    "s2_al_slam_msl": "s2_al_slam"
+  },
+  "monsters": [
+    {
+      "id": "s2_anvillord",
+      "monstats_patch": {
+        "Code": "5P",
+        "MonSound": "smith",
+        "UMonSound": "smith",
+        "Skill1": "s2_al_crucible_ring",
+        "Sk1mode": "A1",
+        "Sk1lvl": "18",
+        "Skill2": "s2_al_slag_wave",
+        "Sk2mode": "A1",
+        "Sk2lvl": "18",
+        "Skill3": "s2_al_anvil_tremor",
+        "Sk3mode": "A1",
+        "Sk3lvl": "20",
+        "Skill4": "s2_al_molten_anvil",
+        "Sk4mode": "A1",
+        "Sk4lvl": "20",
+        "Skill5": "s2_al_shrapnel_burst",
+        "Sk5mode": "A1",
+        "Sk5lvl": "20",
+        "Skill6": "s2_al_foundry_fissure",
+        "Sk6mode": "A1",
+        "Sk6lvl": "20",
+        "Skill7": "s2_al_bellows_slam",
+        "Sk7mode": "A1",
+        "Sk7lvl": "20"
+      },
+      "monstats2_clone_from": "smith",
+      "monstats2_patch": {
+        "SizeX": "2",
+        "SizeY": "2",
+        "Light": "14",
+        "light-r": "255",
+        "light-g": "130",
+        "light-b": "35"
+      },
+      "hd_monster_entry": "s2_anvillord",
+      "model_folder": "hd/character/enemy/s2_anvillord",
+      "vessel_folder": "hd/character/enemy/smith"
+    }
+  ]
+}

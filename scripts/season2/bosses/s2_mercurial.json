@@ -1,0 +1,439 @@
+{
+    "boss": "s2_mercurial",
+    "missiles": [
+        {
+            "Missile": "s2_mc_needle_msl",
+            "clone_from": "teeth",
+            "fields": {
+                "Skill": "s2_mc_quicksilver_needles",
+                "Vel": "22",
+                "MaxVel": "22",
+                "Range": "55",
+                "ClientSend": "1",
+                "EType": "mag",
+                "MinDamage": "140",
+                "MaxDamage": "210",
+                "EMin": "160",
+                "EMax": "240",
+                "HitShift": "8",
+                "Light": "4",
+                "Red": "220",
+                "Green": "210",
+                "Blue": "245"
+            }
+        },
+        {
+            "Missile": "s2_mc_orb_msl",
+            "clone_from": "monbonespirit",
+            "fields": {
+                "Skill": "s2_mc_time_orb",
+                "Vel": "11",
+                "MaxVel": "11",
+                "Range": "130",
+                "ClientSend": "1",
+                "EType": "cold",
+                "MinDamage": "120",
+                "MaxDamage": "185",
+                "EMin": "175",
+                "EMax": "260",
+                "ELen": "75",
+                "HitShift": "8",
+                "Light": "5",
+                "Red": "220",
+                "Green": "210",
+                "Blue": "245"
+            }
+        },
+        {
+            "Missile": "s2_mc_starfall_msl",
+            "clone_from": "meteor",
+            "fields": {
+                "Skill": "s2_mc_starfall",
+                "ClientSend": "1",
+                "Light": "6",
+                "Red": "245",
+                "Green": "225",
+                "Blue": "180"
+            }
+        },
+        {
+            "Missile": "s2_mc_starfall_fire",
+            "clone_from": "meteorfire",
+            "fields": {
+                "Skill": "s2_mc_starfall",
+                "Range": "95",
+                "ClientSend": "1",
+                "EType": "mag",
+                "EMin": "75",
+                "EMax": "115",
+                "HitShift": "4",
+                "Light": "4",
+                "Red": "240",
+                "Green": "215",
+                "Blue": "165"
+            }
+        },
+        {
+            "Missile": "s2_mc_starfall_center",
+            "clone_from": "meteorcenter",
+            "fields": {
+                "Skill": "s2_mc_starfall",
+                "Range": "30",
+                "ClientSend": "1",
+                "CltSubMissile1": "s2_mc_starfall_msl",
+                "CltSubMissile2": "",
+                "HitSubMissile1": "s2_mc_starfall_fire",
+                "CltHitSubMissile1": "s2_mc_starfall_fire",
+                "CltHitSubMissile2": "whitelightmissile",
+                "CltHitSubMissile3": "",
+                "CltHitSubMissile4": "",
+                "Light": "5",
+                "Red": "245",
+                "Green": "225",
+                "Blue": "180"
+            }
+        },
+        {
+            "Missile": "s2_mc_shatter_msl",
+            "clone_from": "nova",
+            "fields": {
+                "Skill": "s2_mc_shatter_burst",
+                "Vel": "22",
+                "MaxVel": "22",
+                "Range": "16",
+                "ClientSend": "1",
+                "EType": "ltng",
+                "MinDamage": "150",
+                "MaxDamage": "230",
+                "EMin": "190",
+                "EMax": "340",
+                "HitShift": "8",
+                "Light": "5",
+                "Red": "220",
+                "Green": "210",
+                "Blue": "245"
+            }
+        },
+        {
+            "Missile": "s2_mc_beam_msl",
+            "clone_from": "azm_beam",
+            "fields": {
+                "Skill": "s2_mc_mirror_beam",
+                "Vel": "24",
+                "MaxVel": "38",
+                "Range": "90",
+                "ClientSend": "1",
+                "EType": "mag",
+                "MinDamage": "130",
+                "MaxDamage": "210",
+                "EMin": "190",
+                "EMax": "295",
+                "HitShift": "7",
+                "Light": "6",
+                "Red": "245",
+                "Green": "230",
+                "Blue": "195"
+            }
+        },
+        {
+            "Missile": "s2_mc_chrono_impact",
+            "clone_from": "blizzardexplode1",
+            "fields": {
+                "ClientSend": "1",
+                "Light": "4",
+                "Red": "210",
+                "Green": "205",
+                "Blue": "255"
+            }
+        },
+        {
+            "Missile": "s2_mc_chrono_shard",
+            "clone_from": "blizzard1",
+            "fields": {
+                "Skill": "s2_mc_chrono_blizzard",
+                "ClientSend": "1",
+                "CltHitSubMissile1": "s2_mc_chrono_impact",
+                "EType": "cold",
+                "EMin": "165",
+                "EMax": "255",
+                "ELen": "50",
+                "HitShift": "8",
+                "Light": "5",
+                "Red": "210",
+                "Green": "210",
+                "Blue": "255"
+            }
+        },
+        {
+            "Missile": "s2_mc_chrono_center",
+            "clone_from": "blizzardcenter",
+            "fields": {
+                "Skill": "s2_mc_chrono_blizzard",
+                "Range": "100",
+                "ClientSend": "1",
+                "SubMissile1": "s2_mc_chrono_shard",
+                "CltSubMissile1": "s2_mc_chrono_shard",
+                "CltSubMissile2": "s2_mc_chrono_shard",
+                "Light": "6",
+                "Red": "210",
+                "Green": "210",
+                "Blue": "255"
+            }
+        }
+    ],
+    "skills": [
+        {
+            "skill": "s2_mc_quicksilver_needles",
+            "clone_from": "Teeth",
+            "fields": {
+                "charclass": "",
+                "monanim": "SC",
+                "anim": "SC",
+                "seqtrans": "SC",
+                "srvmissilea": "s2_mc_needle_msl",
+                "srvmissileb": "s2_mc_needle_msl",
+                "cltmissilea": "s2_mc_needle_msl",
+                "cltmissileb": "s2_mc_needle_msl",
+                "cltmissilec": "",
+                "EType": "mag",
+                "MinDam": "120",
+                "MaxDam": "185",
+                "EMin": "160",
+                "EMax": "240",
+                "HitShift": "8",
+                "Param1": "5",
+                "Param2": "1",
+                "castoverlay": ""
+            }
+        },
+        {
+            "skill": "s2_mc_time_orb",
+            "clone_from": "MonBoneSpirit",
+            "fields": {
+                "charclass": "",
+                "monanim": "SC",
+                "anim": "SC",
+                "seqtrans": "SC",
+                "srvmissilea": "s2_mc_orb_msl",
+                "srvmissileb": "s2_mc_orb_msl",
+                "cltmissilea": "s2_mc_orb_msl",
+                "cltmissileb": "s2_mc_orb_msl",
+                "EType": "cold",
+                "MinDam": "110",
+                "MaxDam": "175",
+                "EMin": "170",
+                "EMax": "260",
+                "HitShift": "8",
+                "Param1": "18"
+            }
+        },
+        {
+            "skill": "s2_mc_mirror_blink",
+            "clone_from": "MonTeleport",
+            "fields": {
+                "charclass": "",
+                "monanim": "SC",
+                "anim": "SC",
+                "seqtrans": "SC",
+                "srvmissilea": "s2_mc_shatter_msl",
+                "cltmissilea": "s2_mc_shatter_msl",
+                "castoverlay": "teleport"
+            }
+        },
+        {
+            "skill": "s2_mc_temporal_fracture",
+            "clone_from": "Decrepify",
+            "fields": {
+                "charclass": "",
+                "monanim": "SC",
+                "anim": "SC",
+                "seqtrans": "SC",
+                "srvmissilea": "cursedecrepify",
+                "cltmissilea": "cursedecrepify"
+            }
+        },
+        {
+            "skill": "s2_mc_starfall",
+            "clone_from": "Meteor",
+            "fields": {
+                "charclass": "",
+                "monanim": "SC",
+                "anim": "SC",
+                "seqtrans": "SC",
+                "srvmissilea": "s2_mc_starfall_center",
+                "srvmissileb": "s2_mc_starfall_center",
+                "srvmissilec": "s2_mc_starfall_center",
+                "cltmissilea": "s2_mc_starfall_center",
+                "cltmissileb": "s2_mc_starfall_msl",
+                "EType": "mag",
+                "EMin": "220",
+                "EMax": "340",
+                "HitShift": "8",
+                "castoverlay": "ice_cast_2"
+            }
+        },
+        {
+            "skill": "s2_mc_shatter_burst",
+            "clone_from": "Nova",
+            "fields": {
+                "charclass": "",
+                "monanim": "SC",
+                "anim": "SC",
+                "seqtrans": "SC",
+                "srvmissilea": "s2_mc_shatter_msl",
+                "srvmissileb": "s2_mc_shatter_msl",
+                "srvmissilec": "s2_mc_shatter_msl",
+                "cltmissilea": "s2_mc_shatter_msl",
+                "cltmissileb": "s2_mc_shatter_msl",
+                "EType": "ltng",
+                "MinDam": "140",
+                "MaxDam": "220",
+                "EMin": "190",
+                "EMax": "340",
+                "HitShift": "8",
+                "castoverlay": "light_cast_1"
+            }
+        },
+        {
+            "skill": "s2_mc_mirror_beam",
+            "clone_from": "azm_beam",
+            "fields": {
+                "charclass": "",
+                "monanim": "SC",
+                "anim": "SC",
+                "seqtrans": "SC",
+                "srvmissilea": "s2_mc_beam_msl",
+                "srvmissileb": "s2_mc_beam_msl",
+                "cltmissilea": "s2_mc_beam_msl",
+                "cltmissileb": "s2_mc_beam_msl",
+                "EType": "mag",
+                "EMin": "190",
+                "EMax": "295",
+                "HitShift": "7",
+                "Param1": "24"
+            }
+        },
+        {
+            "skill": "s2_mc_chrono_blizzard",
+            "clone_from": "Blizzard",
+            "fields": {
+                "charclass": "",
+                "monanim": "A1",
+                "anim": "A1",
+                "seqtrans": "A1",
+                "srvmissilea": "s2_mc_chrono_center",
+                "srvmissileb": "s2_mc_chrono_center",
+                "srvmissilec": "s2_mc_chrono_center",
+                "cltmissilea": "s2_mc_chrono_center",
+                "cltmissileb": "s2_mc_chrono_shard",
+                "EType": "cold",
+                "EMin": "165",
+                "EMax": "255",
+                "HitShift": "8",
+                "castoverlay": "ice_cast_2"
+            }
+        }
+    ],
+    "hd_missiles": {
+        "s2_mc_needle_msl": "s2_mc_needle",
+        "s2_mc_orb_msl": "s2_mc_orb",
+        "s2_mc_starfall_center": "s2_mc_starfall_center",
+        "s2_mc_starfall_msl": "s2_mc_starfall",
+        "s2_mc_starfall_fire": "s2_mc_starfall_fire",
+        "s2_mc_shatter_msl": "s2_mc_shatter",
+        "s2_mc_beam_msl": "s2_mc_beam",
+        "s2_mc_chrono_center": "null",
+        "s2_mc_chrono_shard": "s2_mc_chrono",
+        "s2_mc_chrono_impact": "s2_mc_chrono_impact"
+    },
+    "monsters": [
+        {
+            "id": "s2_mercurial",
+            "monstats_patch": {
+                "Code": "22",
+                "MonSound": "izual",
+                "UMonSound": "izual",
+                "Skill1": "s2_mc_quicksilver_needles",
+                "Sk1mode": "SC",
+                "Sk1lvl": "24",
+                "Skill2": "s2_mc_time_orb",
+                "Sk2mode": "SC",
+                "Sk2lvl": "22",
+                "Skill3": "s2_mc_mirror_blink",
+                "Sk3mode": "SC",
+                "Sk3lvl": "1",
+                "Skill4": "s2_mc_temporal_fracture",
+                "Sk4mode": "SC",
+                "Sk4lvl": "14",
+                "Skill5": "s2_mc_starfall",
+                "Sk5mode": "SC",
+                "Sk5lvl": "28",
+                "Skill6": "s2_mc_shatter_burst",
+                "Sk6mode": "SC",
+                "Sk6lvl": "30",
+                "Skill7": "s2_mc_mirror_beam",
+                "Sk7mode": "SC",
+                "Sk7lvl": "28",
+                "Skill8": "s2_mc_chrono_blizzard",
+                "Sk8mode": "A1",
+                "Sk8lvl": "26"
+            },
+            "monstats2_clone_from": "izual",
+            "monstats2_patch": {
+                "SizeX": "2",
+                "SizeY": "2",
+                "Light": "12",
+                "light-r": "245",
+                "light-g": "232",
+                "light-b": "185"
+            },
+            "hd_monster_entry": "s2_mercurial",
+            "model_folder": "hd/character/enemy/s2_mercurial",
+            "vessel_folder": "hd/character/enemy/izual"
+        },
+        {
+            "id": "s2_mercurial_copy",
+            "monstats_patch": {
+                "Code": "22",
+                "MonSound": "izual",
+                "UMonSound": "izual",
+                "Skill1": "s2_mc_quicksilver_needles",
+                "Sk1mode": "SC",
+                "Sk1lvl": "15",
+                "Skill2": "s2_mc_time_orb",
+                "Sk2mode": "SC",
+                "Sk2lvl": "14",
+                "Skill3": "s2_mc_shatter_burst",
+                "Sk3mode": "SC",
+                "Sk3lvl": "16",
+                "Skill4": "",
+                "Sk4mode": "",
+                "Sk4lvl": "",
+                "Skill5": "",
+                "Sk5mode": "",
+                "Sk5lvl": "",
+                "Skill6": "",
+                "Sk6mode": "",
+                "Sk6lvl": "",
+                "Skill7": "",
+                "Sk7mode": "",
+                "Sk7lvl": "",
+                "Skill8": "",
+                "Sk8mode": "",
+                "Sk8lvl": ""
+            },
+            "monstats2_clone_from": "izual",
+            "monstats2_patch": {
+                "SizeX": "2",
+                "SizeY": "2",
+                "Light": "10",
+                "light-r": "175",
+                "light-g": "115",
+                "light-b": "255"
+            },
+            "hd_monster_entry": "s2_mercurial_copy",
+            "model_folder": "hd/character/enemy/s2_mercurial_copy",
+            "vessel_folder": "hd/character/enemy/izual"
+        }
+    ]
+}

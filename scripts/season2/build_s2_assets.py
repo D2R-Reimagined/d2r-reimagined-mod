@@ -3272,6 +3272,9 @@ def main(argv: List[str] | None = None) -> int:
         MOD_ROOT / "data/global/ui/layouts/season2-crafting",
         MOD_ROOT / "data/global/ui/layouts/controller/season2-crafting",
     )
+    def _is_boss_vfx_owned(p: Path) -> bool:
+        return p.name.startswith("boss_") and p.parent.name == "season2"
+
     if args.check:
         mismatches = []
         for path, data in sorted(expected.items()):
@@ -3282,7 +3285,7 @@ def main(argv: List[str] | None = None) -> int:
         for root in managed_roots:
             if root.exists():
                 for existing in sorted(root.rglob("*")):
-                    if existing.is_file() and existing not in expected:
+                    if existing.is_file() and existing not in expected and not _is_boss_vfx_owned(existing):
                         mismatches.append(f"STALE:   {existing.relative_to(MOD_ROOT)}")
         if mismatches:
             for m in mismatches:
@@ -3298,7 +3301,7 @@ def main(argv: List[str] | None = None) -> int:
     for root in managed_roots:
         if root.exists():
             for existing in sorted(root.rglob("*")):
-                if existing.is_file() and existing not in expected:
+                if existing.is_file() and existing not in expected and not _is_boss_vfx_owned(existing):
                     existing.unlink()
             _prune_empty_dirs(root)
     print(f"Generated {len(expected)} Season 2 visual/UI/VFX/contract files.")

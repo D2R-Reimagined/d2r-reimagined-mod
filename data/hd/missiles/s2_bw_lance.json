@@ -1,0 +1,173 @@
+{
+    "dependencies": {
+        "particles": [
+            {
+                "path": "data/hd/vfx/particles/season2/boss_bw_lance.particles"
+            }
+        ],
+        "models": [
+            {
+                "path": "data/hd/vfx/meshes/fx_mesh_bone_spear_projectile.model"
+            },
+            {
+                "path": "data/hd/vfx/meshes/FX_Mesh_boneFrag03.model"
+            },
+            {
+                "path": "data/hd/vfx/meshes/FX_Mesh_boneFrag04.model"
+            },
+            {
+                "path": "data/hd/vfx/meshes/FX_mesh_bonespear_trail.model"
+            }
+        ],
+        "skeletons": [],
+        "animations": [],
+        "textures": [
+            {
+                "path": "data/hd/vfx/textures/default/White.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/gradient/T_FX_Linear_Gradient_Mirrored_Horizontal.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/mask/T_FX_softFlame_mask_.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/noise/T_FX_Noise_Wispy_Spectral_Magic_Tile_Mono.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/mask/T_FX_CloudyGradient_Mask_04.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/gradient/T_FX_AlphaRemapCurve.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/mask/T_FX_trailgradient_fromleft_mask_01.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/noise/T_FX_Noise_FluidBands_tight_and_blurry_wide.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/mask/T_FX_wispy_spectral_ring_mask_01.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/mask/T_FX_Generic_Smoke_Mask_01.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/season2/boss_bw_crimson_grad.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/noise/T_FX_billowy_cloud_noise_blurred.texture"
+            }
+        ],
+        "physics": [],
+        "json": [],
+        "variantdata": [],
+        "objecteffects": [],
+        "other": []
+    },
+    "type": "UnitDefinition",
+    "name": "s2_bw_lance",
+    "entities": [
+        {
+            "type": "Entity",
+            "name": "entity_root",
+            "id": 2708766840,
+            "components": [
+                {
+                    "type": "UnitRootComponent",
+                    "name": "component_root",
+                    "state_machine_filename": "",
+                    "doNotInheritRotation": false,
+                    "rotationOverride": {
+                        "x": 0.0,
+                        "y": 0.3826834,
+                        "z": 0.0,
+                        "w": 0.9238795
+                    },
+                    "doNotUseHDHeight": false,
+                    "hideAllMeshWhenInOpenedMode": false,
+                    "onCreateEventName": "",
+                    "animations": []
+                }
+            ]
+        },
+        {
+            "type": "Entity",
+            "name": "entity_vfx1",
+            "id": 586292521,
+            "components": [
+                {
+                    "type": "VfxDefinitionComponent",
+                    "name": "component_vfx1",
+                    "filename": "data/hd/vfx/particles/season2/boss_bw_lance.particles",
+                    "hardKillOnDestroy": false
+                },
+                {
+                    "type": "TransformDefinitionComponent",
+                    "name": "component_transform1",
+                    "position": {
+                        "x": 0.0,
+                        "y": 4.0,
+                        "z": -3.0
+                    },
+                    "orientation": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.0,
+                        "w": 1.0
+                    },
+                    "scale": {
+                        "x": 1.0,
+                        "y": 1.0,
+                        "z": 1.0
+                    },
+                    "inheritOnlyPosition": false
+                }
+            ]
+        },
+        {
+            "type": "Entity",
+            "name": "entity_light_crimson",
+            "id": 3385503228,
+            "components": [
+                {
+                    "type": "TransformDefinitionComponent",
+                    "name": "entity_light_crimson_Transform",
+                    "position": {
+                        "x": 0.0,
+                        "y": 4.0,
+                        "z": 0.0
+                    },
+                    "orientation": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.0,
+                        "w": 1.0
+                    },
+                    "scale": {
+                        "x": 1.0,
+                        "y": 1.0,
+                        "z": 1.0
+                    },
+                    "inheritOnlyPosition": false
+                },
+                {
+                    "type": "PointLightDefinitionComponent",
+                    "name": "entity_light_crimson_Light",
+                    "color": {
+                        "x": 1.0,
+                        "y": 0.1,
+                        "z": 0.12
+                    },
+                    "power": 3200.0,
+                    "radius": 6.0,
+                    "attenuation": 16.0,
+                    "lightMask": 19,
+                    "isLocalLight": true,
+                    "diffuseContribution": 1.0,
+                    "specularContribution": 0.4
+                }
+            ]
+        }
+    ]
+}

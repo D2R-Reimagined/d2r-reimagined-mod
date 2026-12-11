@@ -1,0 +1,136 @@
+{
+    "dependencies": {
+        "particles": [
+            {
+                "path": "data/hd/vfx/particles/season2/boss_al_crater.particles"
+            },
+            {
+                "path": "data/hd/vfx/particles/season2/boss_al_burst.particles"
+            }
+        ],
+        "models": [
+            {
+                "path": "data/hd/vfx/meshes/missiles/volcano/volcano.model"
+            },
+            {
+                "path": "data/hd/vfx/meshes/missiles/volcano/lava.model"
+            }
+        ],
+        "skeletons": [],
+        "animations": [],
+        "textures": [
+            {
+                "path": "data/hd/vfx/textures/gradient/t_fx_orangeyellow_gradient_03.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/gradient/t_fx_orangeyellow_gradient.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/noise/T_FX_cloudnoise_generic.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/decal/T_FX_dirt_base_decal_ALB.texture"
+            }
+        ],
+        "physics": [],
+        "json": [],
+        "variantdata": [],
+        "objecteffects": [],
+        "other": []
+    },
+    "type": "UnitDefinition",
+    "name": "s2_al_crater",
+    "entities": [
+        {
+            "type": "Entity",
+            "name": "entity_root",
+            "id": 2110404001,
+            "components": [
+                {
+                    "type": "UnitRootComponent",
+                    "name": "component_root",
+                    "state_machine_filename": "",
+                    "doNotInheritRotation": false,
+                    "rotationOverride": {
+                        "x": 0.0,
+                        "y": 0.3826834,
+                        "z": 0.0,
+                        "w": 0.9238795
+                    },
+                    "doNotUseHDHeight": false,
+                    "hideAllMeshWhenInOpenedMode": false,
+                    "onCreateEventName": "",
+                    "animations": []
+                }
+            ]
+        },
+        {
+            "type": "Entity",
+            "name": "entity_vfx_crater",
+            "id": 2110404002,
+            "components": [
+                {
+                    "type": "TransformDefinitionComponent",
+                    "name": "component_transform1",
+                    "position": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.0
+                    },
+                    "orientation": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.0,
+                        "w": 1.0
+                    },
+                    "scale": {
+                        "x": 1.2,
+                        "y": 1.2,
+                        "z": 1.2
+                    },
+                    "inheritOnlyPosition": false
+                },
+                {
+                    "type": "VfxDefinitionComponent",
+                    "name": "entity_vfx_crater_VfxDefinition",
+                    "filename": "data/hd/vfx/particles/season2/boss_al_crater.particles",
+                    "hardKillOnDestroy": false
+                }
+            ]
+        },
+        {
+            "type": "Entity",
+            "name": "entity_vfx_crater_burst",
+            "id": 2110404003,
+            "components": [
+                {
+                    "type": "TransformDefinitionComponent",
+                    "name": "component_transform2",
+                    "position": {
+                        "x": 0.0,
+                        "y": 1.5,
+                        "z": 0.0
+                    },
+                    "orientation": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.0,
+                        "w": 1.0
+                    },
+                    "scale": {
+                        "x": 1.05,
+                        "y": 1.05,
+                        "z": 1.05
+                    },
+                    "inheritOnlyPosition": false
+                },
+                {
+                    "type": "VfxDefinitionComponent",
+                    "name": "entity_vfx_crater_burst_VfxDefinition",
+                    "filename": "data/hd/vfx/particles/season2/boss_al_burst.particles",
+                    "hardKillOnDestroy": false
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,341 @@
+{
+    "boss": "s2_bloodwright",
+    "display_name": "The Bloodwright",
+    "missiles": [
+        {
+            "Missile": "s2_bw_lance_msl",
+            "clone_from": "bonespear",
+            "fields": {
+                "Skill": "s2_bw_arterial_lance",
+                "Vel": "26",
+                "MaxVel": "26",
+                "Range": "48",
+                "Red": "220",
+                "Green": "24",
+                "Blue": "32",
+                "Light": "5",
+                "ClientSend": "1",
+                "CltSubMissile1": "",
+                "CltHitSubMissile1": "s2_bw_guillotine_center",
+                "ExplosionMissile": ""
+            }
+        },
+        {
+            "Missile": "s2_bw_blood_pool",
+            "clone_from": "vampirefirewall",
+            "fields": {
+                "Range": "100",
+                "EType": "fire",
+                "HitShift": "2",
+                "EMin": "4",
+                "EMax": "6",
+                "MinELev1": "18",
+                "MinELev2": "95",
+                "MinELev3": "95",
+                "MaxELev1": "22",
+                "MaxELev2": "110",
+                "MaxELev3": "110",
+                "Red": "220",
+                "Green": "24",
+                "Blue": "32",
+                "Light": "4",
+                "ClientSend": "1"
+            }
+        },
+        {
+            "Missile": "s2_bw_wall_maker",
+            "clone_from": "vampirefirewallmaker",
+            "fields": {
+                "SubMissile1": "s2_bw_blood_pool",
+                "CltSubMissile1": "s2_bw_blood_pool",
+                "Red": "220",
+                "Green": "24",
+                "Blue": "32",
+                "Light": "6",
+                "ClientSend": "1"
+            }
+        },
+        {
+            "Missile": "s2_bw_guillotine_drop",
+            "clone_from": "meteor",
+            "fields": {
+                "Range": "30",
+                "Red": "220",
+                "Green": "24",
+                "Blue": "32",
+                "Light": "6",
+                "ClientSend": "1"
+            }
+        },
+        {
+            "Missile": "s2_bw_guillotine_center",
+            "clone_from": "meteorcenter",
+            "fields": {
+                "Skill": "s2_bw_guillotine",
+                "CltSubMissile1": "s2_bw_guillotine_drop",
+                "HitSubMissile1": "s2_bw_blood_pool",
+                "CltHitSubMissile1": "s2_bw_blood_pool",
+                "Red": "220",
+                "Green": "24",
+                "Blue": "32",
+                "Light": "6",
+                "ClientSend": "1"
+            }
+        },
+        {
+            "Missile": "s2_bw_orb_ball",
+            "clone_from": "azm_bilepool_ball",
+            "fields": {
+                "Skill": "s2_bw_coagulate_orb",
+                "HitSubMissile1": "s2_bw_blood_pool",
+                "CltHitSubMissile1": "s2_bw_blood_pool",
+                "Red": "220",
+                "Green": "24",
+                "Blue": "32",
+                "Light": "6",
+                "ClientSend": "1"
+            }
+        },
+        {
+            "Missile": "s2_bw_exsanguinate_msl",
+            "clone_from": "poisonnova",
+            "fields": {
+                "Skill": "s2_bw_exsanguinate",
+                "Vel": "14",
+                "MaxVel": "14",
+                "Range": "32",
+                "EType": "",
+                "Red": "220",
+                "Green": "24",
+                "Blue": "32",
+                "Light": "5",
+                "ClientSend": "1"
+            }
+        },
+        {
+            "Missile": "s2_bw_beam_msl",
+            "clone_from": "azm_beam",
+            "fields": {
+                "Skill": "s2_bw_conduit_beam",
+                "Vel": "24",
+                "MaxVel": "40",
+                "Range": "2048",
+                "Red": "235",
+                "Green": "20",
+                "Blue": "28",
+                "Light": "6",
+                "ClientSend": "1"
+            }
+        }
+    ],
+    "skills": [
+        {
+            "skill": "s2_bw_arterial_lance",
+            "clone_from": "Bone Spear",
+            "fields": {
+                "anim": "SC",
+                "monanim": "SC",
+                "seqtrans": "SC",
+                "srvmissilea": "s2_bw_lance_msl",
+                "cltmissilea": "s2_bw_lance_msl",
+                "cltmissileb": "s2_bw_lance_msl",
+                "cltmissilec": "",
+                "HitShift": "8",
+                "MinDam": "110",
+                "MinLevDam1": "8",
+                "MinLevDam2": "10",
+                "MinLevDam3": "14",
+                "MaxDam": "170",
+                "MaxLevDam1": "10",
+                "MaxLevDam2": "14",
+                "MaxLevDam3": "18",
+                "EType": "mag",
+                "EMin": "90",
+                "EMinLev1": "8",
+                "EMinLev2": "12",
+                "EMinLev3": "16",
+                "EMax": "140",
+                "EMaxLev1": "10",
+                "EMaxLev2": "14",
+                "EMaxLev3": "20"
+            }
+        },
+        {
+            "skill": "s2_bw_blood_wall",
+            "clone_from": "VampireFirewall",
+            "fields": {
+                "anim": "SC",
+                "monanim": "SC",
+                "seqtrans": "SC",
+                "srvmissilea": "s2_bw_wall_maker",
+                "srvmissileb": "s2_bw_blood_pool",
+                "cltmissilea": "s2_bw_wall_maker",
+                "cltmissileb": "s2_bw_blood_pool"
+            }
+        },
+        {
+            "skill": "s2_bw_guillotine",
+            "clone_from": "Meteor",
+            "fields": {
+                "anim": "SC",
+                "monanim": "SC",
+                "seqtrans": "SC",
+                "srvmissilea": "s2_bw_guillotine_center",
+                "srvmissileb": "s2_bw_guillotine_center",
+                "srvmissilec": "s2_bw_guillotine_center",
+                "cltmissilea": "s2_bw_guillotine_center",
+                "HitShift": "8",
+                "MinDam": "140",
+                "MinLevDam1": "10",
+                "MinLevDam2": "14",
+                "MinLevDam3": "18",
+                "MaxDam": "220",
+                "MaxLevDam1": "14",
+                "MaxLevDam2": "18",
+                "MaxLevDam3": "24",
+                "EType": "fire",
+                "EMin": "120",
+                "EMinLev1": "22",
+                "EMinLev2": "36",
+                "EMinLev3": "68",
+                "EMax": "170",
+                "EMaxLev1": "26",
+                "EMaxLev2": "42",
+                "EMaxLev3": "78"
+            }
+        },
+        {
+            "skill": "s2_bw_coagulate_orb",
+            "clone_from": "azm_bilepool",
+            "fields": {
+                "anim": "A2",
+                "monanim": "A2",
+                "seqtrans": "A2",
+                "srvmissilea": "s2_bw_orb_ball",
+                "cltmissilea": "s2_bw_orb_ball",
+                "HitShift": "8",
+                "EType": "mag",
+                "ELen": "",
+                "EMin": "80",
+                "EMinLev1": "8",
+                "EMinLev2": "12",
+                "EMinLev3": "16",
+                "EMax": "130",
+                "EMaxLev1": "10",
+                "EMaxLev2": "16",
+                "EMaxLev3": "22"
+            }
+        },
+        {
+            "skill": "s2_bw_exsanguinate",
+            "clone_from": "Poison Nova",
+            "fields": {
+                "anim": "SC",
+                "monanim": "SC",
+                "seqtrans": "SC",
+                "srvmissilea": "s2_bw_exsanguinate_msl",
+                "cltmissilea": "s2_bw_exsanguinate_msl",
+                "HitShift": "8",
+                "MinDam": "120",
+                "MaxDam": "180",
+                "EType": "mag",
+                "ELen": "",
+                "EMin": "140",
+                "EMinLev1": "12",
+                "EMinLev2": "16",
+                "EMinLev3": "24",
+                "EMax": "210",
+                "EMaxLev1": "16",
+                "EMaxLev2": "22",
+                "EMaxLev3": "30"
+            }
+        },
+        {
+            "skill": "s2_bw_ossuary_cage",
+            "clone_from": "Bone Prison",
+            "fields": {
+                "anim": "SC",
+                "monanim": "SC",
+                "seqtrans": "SC",
+                "Param1": "25",
+                "Param2": "250"
+            }
+        },
+        {
+            "skill": "s2_bw_conduit_beam",
+            "clone_from": "azm_beam",
+            "fields": {
+                "anim": "A2",
+                "monanim": "A2",
+                "seqtrans": "A2",
+                "srvmissilea": "s2_bw_beam_msl",
+                "cltmissilea": "s2_bw_beam_msl",
+                "HitShift": "5",
+                "EType": "mag",
+                "EMin": "110",
+                "EMinLev1": "14",
+                "EMinLev2": "16",
+                "EMinLev3": "18",
+                "EMax": "180",
+                "EMaxLev1": "22",
+                "EMaxLev2": "24",
+                "EMaxLev3": "28",
+                "Param1": "20"
+            }
+        }
+    ],
+    "hd_missiles": {
+        "s2_bw_lance_msl": "s2_bw_lance",
+        "s2_bw_blood_pool": "s2_bw_pool",
+        "s2_bw_wall_maker": "s2_bw_pool",
+        "s2_bw_guillotine_drop": "s2_bw_guillotine",
+        "s2_bw_guillotine_center": "s2_bw_guillotine_center",
+        "s2_bw_orb_ball": "s2_bw_orb",
+        "s2_bw_exsanguinate_msl": "s2_bw_exsanguinate",
+        "s2_bw_beam_msl": "s2_bw_beam"
+    },
+    "monsters": [
+        {
+            "id": "s2_bloodwright",
+            "monstats_patch": {
+                "Code": "RD",
+                "MonStatsEx": "s2_bloodwright",
+                "MonSound": "radament",
+                "UMonSound": "radament",
+                "Skill1": "s2_bw_arterial_lance",
+                "Sk1mode": "SC",
+                "Sk1lvl": "18",
+                "Skill2": "s2_bw_blood_wall",
+                "Sk2mode": "SC",
+                "Sk2lvl": "18",
+                "Skill3": "s2_bw_guillotine",
+                "Sk3mode": "SC",
+                "Sk3lvl": "20",
+                "Skill4": "s2_bw_coagulate_orb",
+                "Sk4mode": "A2",
+                "Sk4lvl": "18",
+                "Skill5": "s2_bw_exsanguinate",
+                "Sk5mode": "SC",
+                "Sk5lvl": "22",
+                "Skill6": "s2_bw_ossuary_cage",
+                "Sk6mode": "SC",
+                "Sk6lvl": "12",
+                "Skill7": "s2_bw_conduit_beam",
+                "Sk7mode": "A2",
+                "Sk7lvl": "20"
+            },
+            "monstats2_clone_from": "radament",
+            "monstats2_patch": {
+                "SizeX": "2",
+                "SizeY": "2",
+                "Light": "12",
+                "light-r": "210",
+                "light-g": "35",
+                "light-b": "45"
+            },
+            "hd_monster_entry": "s2_bloodwright",
+            "model_folder": "hd/character/enemy/s2_bloodwright",
+            "vessel_folder": "hd/character/enemy/radament"
+        }
+    ]
+}

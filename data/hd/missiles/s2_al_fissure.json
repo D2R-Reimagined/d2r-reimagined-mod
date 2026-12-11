@@ -1,0 +1,96 @@
+{
+    "dependencies": {
+        "particles": [
+            {
+                "path": "data/hd/vfx/particles/season2/boss_al_fissure.particles"
+            }
+        ],
+        "models": [
+            {
+                "path": "data/hd/vfx/meshes/fx_mesh_fireballVertPaint.model"
+            }
+        ],
+        "skeletons": [],
+        "animations": [],
+        "textures": [
+            {
+                "path": "data/hd/vfx/textures/gradient/t_fx_goldcommand.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/gradient/t_fx_orangeyellow_gradient_02.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/gradient/t_fx_redgold_gradient.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/gradient/T_FX_flame_gradient_04.texture"
+            }
+        ],
+        "physics": [],
+        "json": [],
+        "variantdata": [],
+        "objecteffects": [],
+        "other": []
+    },
+    "type": "UnitDefinition",
+    "name": "s2_al_fissure",
+    "entities": [
+        {
+            "type": "Entity",
+            "name": "entity_root",
+            "id": 2110406001,
+            "components": [
+                {
+                    "type": "UnitRootComponent",
+                    "name": "component_root",
+                    "state_machine_filename": "",
+                    "doNotInheritRotation": false,
+                    "rotationOverride": {
+                        "x": 0.0,
+                        "y": 0.3826834,
+                        "z": 0.0,
+                        "w": 0.9238795
+                    },
+                    "doNotUseHDHeight": false,
+                    "hideAllMeshWhenInOpenedMode": false,
+                    "onCreateEventName": "",
+                    "animations": []
+                }
+            ]
+        },
+        {
+            "type": "Entity",
+            "name": "entity_vfx_fissure",
+            "id": 2110406002,
+            "components": [
+                {
+                    "type": "TransformDefinitionComponent",
+                    "name": "component_transform1",
+                    "position": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.0
+                    },
+                    "orientation": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.0,
+                        "w": 1.0
+                    },
+                    "scale": {
+                        "x": 1.15,
+                        "y": 1.15,
+                        "z": 1.15
+                    },
+                    "inheritOnlyPosition": false
+                },
+                {
+                    "type": "VfxDefinitionComponent",
+                    "name": "entity_vfx_fissure_VfxDefinition",
+                    "filename": "data/hd/vfx/particles/season2/boss_al_fissure.particles",
+                    "hardKillOnDestroy": false
+                }
+            ]
+        }
+    ]
+}
