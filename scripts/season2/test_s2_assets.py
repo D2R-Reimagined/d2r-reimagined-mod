@@ -594,7 +594,11 @@ class Season2AssetsTests(unittest.TestCase):
             self.assertEqual(h + 1, a["size_tiles"][1])
             act = struct.unpack_from("<I", raw_ds1, 12)[0]
             self.assertEqual(act, 4, f"{a['key']} DS1 must be Act 5 (act=4)")
-            self.assertTrue(any(o[0] == 1 for o in objs), f"{a['key']} DS1 missing boss spawn record")
+            # Server AI places the boss at the authored anchor. A DS1 preset at
+            # index zero would place Larzuk in these Act V rooms.
+            self.assertFalse(any(o[0] == 1 for o in objs), f"{a['key']} unexpected preset monster")
+            bx, by = a["boss_spawn_subtile"]
+            self.assertTrue(0 <= bx < 5*(w+1) and 0 <= by < 5*(h+1), a["key"])
 
             # Validate HD scene JSON structure & red return portal
             scene = json.loads(hd_path.read_text(encoding="utf-8"))
