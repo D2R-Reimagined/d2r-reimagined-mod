@@ -604,11 +604,11 @@ def build_expected_assets() -> Dict[Path, bytes]:
             "s2_bw_beam",
             root_id=1355506437,
             vfx_layers=[
-                {"id": 1355506438, "filename": p_beam, "scale": 1.85, "y": 4.5, "hard_kill": True},
-                {"id": 1355506439, "filename": p_siphon, "scale": 1.65, "y": 4.5},
-                {"id": 1355506440, "filename": p_bloodspray, "scale": 0.85, "y": 3.5},
+                {"id": 1355506438, "filename": p_beam, "scale": 1.48, "y": 4.5, "hard_kill": True},
+                {"id": 1355506439, "filename": p_siphon, "scale": 1.28, "y": 4.5, "hard_kill": True},
+                {"id": 1355506440, "filename": p_bloodspray, "scale": 0.65, "y": 3.5, "hard_kill": True},
             ],
-            light={"id": 1355506441, "color": (1.0, 0.04, 0.08), "power": 5400.0, "radius": 9.5, "y": 4.5},
+            light={"id": 1355506441, "color": (1.0, 0.04, 0.08), "power": 2100.0, "radius": 5.5, "y": 4.5},
             particle_bytes_map=particle_bytes_map,
         ),
         # Blood Lord -> Bloodwright 3D Siphon Stream & Windup Blood Telegraph
@@ -616,11 +616,10 @@ def build_expected_assets() -> Dict[Path, bytes]:
             "s2_bw_siphon",
             root_id=1492638411,
             vfx_layers=[
-                {"id": 1492638412, "filename": p_siphon, "scale": 1.72, "y": 4.2},
-                {"id": 1492638413, "filename": p_siphon_link, "scale": 1.55, "y": 4.2},
-                {"id": 1492638414, "filename": p_siphon_vortex, "scale": 0.88, "y": 4.2},
+                {"id": 1492638412, "filename": p_siphon, "scale": 1.10, "y": 2.0, "hard_kill": True},
+                {"id": 1492638413, "filename": p_siphon_link, "scale": 0.85, "y": 2.0, "hard_kill": True},
             ],
-            light={"id": 1492638415, "color": (1.0, 0.04, 0.08), "power": 4800.0, "radius": 8.5, "y": 4.2},
+            light={"id": 1492638415, "color": (1.0, 0.04, 0.08), "power": 850.0, "radius": 3.2, "y": 2.0},
             particle_bytes_map=particle_bytes_map,
         ),
         # Blood Lord Thrall basic ranged bolt (replaces VampireFireball / VampireMissile)

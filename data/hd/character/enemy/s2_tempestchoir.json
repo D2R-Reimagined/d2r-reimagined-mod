@@ -21,7 +21,7 @@
         ],
         "skeletons": [
             {
-                "path": "data/hd/character/enemy/andariel/skeleton/andariel.skeleton"
+                "path": "data/hd/character/enemy/s2_tempestchoir/skeleton/s2_tempestchoir.skeleton"
             }
         ],
         "animations": [],
@@ -116,7 +116,7 @@
                 {
                     "type": "SkeletonDefinitionComponent",
                     "name": "component_skeleton",
-                    "filename": "data/hd/character/enemy/andariel/skeleton/andariel.skeleton",
+                    "filename": "data/hd/character/enemy/s2_tempestchoir/skeleton/s2_tempestchoir.skeleton",
                     "enableWeaponAttachInertialization": false
                 },
                 {
@@ -205,86 +205,6 @@
                     "type": "DeadAnimationSpeedOverrideComponent",
                     "name": "entity_root_DeadAnimationSpeedOverrideComponent",
                     "speed": 1.0
-                },
-                {
-                    "type": "IKComponent",
-                    "name": "entity_root_IK",
-                    "preset": {
-                        "type": "IKPreset",
-                        "name": "Blizzard_Quad_Biped",
-                        "footIKSetup": [
-                            {
-                                "type": "FootIKSetup",
-                                "name": "Blizzard_Quad_Biped_footIKSetup_0",
-                                "footBoneName": "leg_ankle2_00_L_JNT",
-                                "kneeBoneName": "leg_ankle_00_L_JNT",
-                                "hipBoneName": "leg_knee_00_L_JNT",
-                                "locationTrackName": "L_IK_position",
-                                "enabledTrackName": "L_FKIK",
-                                "hyperExtensionStart": 0.0,
-                                "hyperExtensionScale": 1.0,
-                                "defaultEnabled": false,
-                                "kneeRotationAxis": 0,
-                                "flipKneeRotationAxis": false
-                            },
-                            {
-                                "type": "FootIKSetup",
-                                "name": "Blizzard_Quad_Biped_footIKSetup_1",
-                                "footBoneName": "leg_ankle2_00_R_JNT",
-                                "kneeBoneName": "leg_ankle_00_R_JNT",
-                                "hipBoneName": "leg_knee_00_R_JNT",
-                                "locationTrackName": "R_IK_position",
-                                "enabledTrackName": "R_FKIK",
-                                "hyperExtensionStart": 0.0,
-                                "hyperExtensionScale": 1.0,
-                                "defaultEnabled": false,
-                                "kneeRotationAxis": 0,
-                                "flipKneeRotationAxis": false
-                            }
-                        ]
-                    }
-                },
-                {
-                    "type": "LookAtAnimationControlComponent",
-                    "name": "entity_root_LookAtAnimationControl",
-                    "controlOverrides": [],
-                    "aimLayerName": "Aim_Head",
-                    "blendInTime": 0.25,
-                    "blendOutTime": 0.25
-                },
-                {
-                    "type": "AimLayersComponent",
-                    "name": "entity_root_AimLayers",
-                    "aimLayers": [
-                        {
-                            "type": "AimLayerSetup",
-                            "name": "entity_root_AimLayers_aimLayers_0",
-                            "layerName": "Aim_Head",
-                            "yawAnimationState": "HeadAim_Yaw",
-                            "yawOutOfRangeBehavior": 2,
-                            "yawAngleOffset": 0.0,
-                            "pitchAnimationState": "HeadAim_Pitch",
-                            "pitchOutOfRangeBehavior": 0,
-                            "pitchAngleOffset": 0.0,
-                            "aimLocationTrackName": "aim_location",
-                            "aimDampingFactor": 0.15,
-                            "aimTarget": 1
-                        },
-                        {
-                            "type": "AimLayerSetup",
-                            "name": "entity_root_AimLayers_aimLayers_1",
-                            "layerName": "Aim_Melee",
-                            "yawAnimationState": "",
-                            "yawOutOfRangeBehavior": 2,
-                            "yawAngleOffset": 0.0,
-                            "pitchAnimationState": "MeleeAim_Pitch",
-                            "pitchOutOfRangeBehavior": 0,
-                            "pitchAngleOffset": 0.0,
-                            "aimLocationTrackName": "aim_location",
-                            "aimDampingFactor": 0.3,
-                            "aimTarget": 1
-                        }
-                    ]
                 }
             ]
         },
@@ -322,15 +242,15 @@
                     "type": "TransformDefinitionComponent",
                     "name": "entity_vfx_spire_cold_Transform",
                     "position": {
-                        "x": -0.525,
-                        "y": 0.955,
-                        "z": 0.214
+                        "x": 0,
+                        "y": 0,
+                        "z": 0
                     },
                     "orientation": {
-                        "x": 0.0,
-                        "y": 0.0,
-                        "z": 0.0,
-                        "w": 1.0
+                        "x": 0,
+                        "y": 0,
+                        "z": 0,
+                        "w": 1
                     },
                     "scale": {
                         "x": 1.0,
@@ -342,7 +262,7 @@
                 {
                     "type": "EntityAttachmentDefinitionComponent",
                     "name": "entity_vfx_spire_cold_Attach",
-                    "targetbone": "rearArmA_main_04_L_JNT"
+                    "targetbone": "cold"
                 },
                 {
                     "type": "VfxDefinitionComponent",
@@ -361,15 +281,15 @@
                     "type": "TransformDefinitionComponent",
                     "name": "entity_vfx_spire_light_Transform",
                     "position": {
-                        "x": 0.525,
-                        "y": -0.955,
-                        "z": -0.214
+                        "x": 0,
+                        "y": 0,
+                        "z": 0
                     },
                     "orientation": {
-                        "x": 0.0,
-                        "y": 0.0,
-                        "z": 0.0,
-                        "w": 1.0
+                        "x": 0,
+                        "y": 0,
+                        "z": 0,
+                        "w": 1
                     },
                     "scale": {
                         "x": 1.0,
@@ -381,7 +301,7 @@
                 {
                     "type": "EntityAttachmentDefinitionComponent",
                     "name": "entity_vfx_spire_light_Attach",
-                    "targetbone": "rearArmA_main_04_R_JNT"
+                    "targetbone": "light"
                 },
                 {
                     "type": "VfxDefinitionComponent",
@@ -400,15 +320,15 @@
                     "type": "TransformDefinitionComponent",
                     "name": "entity_vfx_spire_boreal_Transform",
                     "position": {
-                        "x": 0.22,
-                        "y": 0.958,
-                        "z": 0.743
+                        "x": 0,
+                        "y": 0,
+                        "z": 0
                     },
                     "orientation": {
-                        "x": 0.0,
-                        "y": 0.0,
-                        "z": 0.0,
-                        "w": 1.0
+                        "x": 0,
+                        "y": 0,
+                        "z": 0,
+                        "w": 1
                     },
                     "scale": {
                         "x": 1.0,
@@ -420,7 +340,7 @@
                 {
                     "type": "EntityAttachmentDefinitionComponent",
                     "name": "entity_vfx_spire_boreal_Attach",
-                    "targetbone": "rearArmB_main_04_L_JNT"
+                    "targetbone": "boreal"
                 },
                 {
                     "type": "VfxDefinitionComponent",
@@ -439,15 +359,15 @@
                     "type": "TransformDefinitionComponent",
                     "name": "entity_vfx_spire_poison_Transform",
                     "position": {
-                        "x": -0.22,
-                        "y": -0.958,
-                        "z": -0.743
+                        "x": 0,
+                        "y": 0,
+                        "z": 0
                     },
                     "orientation": {
-                        "x": 0.0,
-                        "y": 0.0,
-                        "z": 0.0,
-                        "w": 1.0
+                        "x": 0,
+                        "y": 0,
+                        "z": 0,
+                        "w": 1
                     },
                     "scale": {
                         "x": 1.0,
@@ -459,7 +379,7 @@
                 {
                     "type": "EntityAttachmentDefinitionComponent",
                     "name": "entity_vfx_spire_poison_Attach",
-                    "targetbone": "rearArmB_main_04_R_JNT"
+                    "targetbone": "poison"
                 },
                 {
                     "type": "VfxDefinitionComponent",
@@ -478,15 +398,15 @@
                     "type": "TransformDefinitionComponent",
                     "name": "entity_light_spire_cold_Transform",
                     "position": {
-                        "x": -0.525,
-                        "y": 0.955,
-                        "z": 0.214
+                        "x": 0,
+                        "y": 0,
+                        "z": 0
                     },
                     "orientation": {
-                        "x": 0.0,
-                        "y": 0.0,
-                        "z": 0.0,
-                        "w": 1.0
+                        "x": 0,
+                        "y": 0,
+                        "z": 0,
+                        "w": 1
                     },
                     "scale": {
                         "x": 1.0,
@@ -498,7 +418,7 @@
                 {
                     "type": "EntityAttachmentDefinitionComponent",
                     "name": "entity_light_spire_cold_Attach",
-                    "targetbone": "rearArmA_main_04_L_JNT"
+                    "targetbone": "cold"
                 },
                 {
                     "type": "PointLightDefinitionComponent",
@@ -527,15 +447,15 @@
                     "type": "TransformDefinitionComponent",
                     "name": "entity_light_spire_light_Transform",
                     "position": {
-                        "x": 0.525,
-                        "y": -0.955,
-                        "z": -0.214
+                        "x": 0,
+                        "y": 0,
+                        "z": 0
                     },
                     "orientation": {
-                        "x": 0.0,
-                        "y": 0.0,
-                        "z": 0.0,
-                        "w": 1.0
+                        "x": 0,
+                        "y": 0,
+                        "z": 0,
+                        "w": 1
                     },
                     "scale": {
                         "x": 1.0,
@@ -547,7 +467,7 @@
                 {
                     "type": "EntityAttachmentDefinitionComponent",
                     "name": "entity_light_spire_light_Attach",
-                    "targetbone": "rearArmA_main_04_R_JNT"
+                    "targetbone": "light"
                 },
                 {
                     "type": "PointLightDefinitionComponent",
@@ -576,15 +496,15 @@
                     "type": "TransformDefinitionComponent",
                     "name": "entity_light_spire_boreal_Transform",
                     "position": {
-                        "x": 0.22,
-                        "y": 0.958,
-                        "z": 0.743
+                        "x": 0,
+                        "y": 0,
+                        "z": 0
                     },
                     "orientation": {
-                        "x": 0.0,
-                        "y": 0.0,
-                        "z": 0.0,
-                        "w": 1.0
+                        "x": 0,
+                        "y": 0,
+                        "z": 0,
+                        "w": 1
                     },
                     "scale": {
                         "x": 1.0,
@@ -596,7 +516,7 @@
                 {
                     "type": "EntityAttachmentDefinitionComponent",
                     "name": "entity_light_spire_boreal_Attach",
-                    "targetbone": "rearArmB_main_04_L_JNT"
+                    "targetbone": "boreal"
                 },
                 {
                     "type": "PointLightDefinitionComponent",
@@ -625,15 +545,15 @@
                     "type": "TransformDefinitionComponent",
                     "name": "entity_light_spire_poison_Transform",
                     "position": {
-                        "x": -0.22,
-                        "y": -0.958,
-                        "z": -0.743
+                        "x": 0,
+                        "y": 0,
+                        "z": 0
                     },
                     "orientation": {
-                        "x": 0.0,
-                        "y": 0.0,
-                        "z": 0.0,
-                        "w": 1.0
+                        "x": 0,
+                        "y": 0,
+                        "z": 0,
+                        "w": 1
                     },
                     "scale": {
                         "x": 1.0,
@@ -645,7 +565,7 @@
                 {
                     "type": "EntityAttachmentDefinitionComponent",
                     "name": "entity_light_spire_poison_Attach",
-                    "targetbone": "rearArmB_main_04_R_JNT"
+                    "targetbone": "poison"
                 },
                 {
                     "type": "PointLightDefinitionComponent",
@@ -674,15 +594,15 @@
                     "type": "TransformDefinitionComponent",
                     "name": "entity_light_chest_chime_Transform",
                     "position": {
-                        "x": 0.0,
-                        "y": 0.39,
-                        "z": 0.98
+                        "x": 0,
+                        "y": 0,
+                        "z": 0.12
                     },
                     "orientation": {
-                        "x": 0.0,
-                        "y": 0.0,
-                        "z": 0.0,
-                        "w": 1.0
+                        "x": 0,
+                        "y": 0,
+                        "z": 0,
+                        "w": 1
                     },
                     "scale": {
                         "x": 1.0,
@@ -694,7 +614,7 @@
                 {
                     "type": "EntityAttachmentDefinitionComponent",
                     "name": "entity_light_chest_chime_Attach",
-                    "targetbone": "spine_main_02_M_JNT"
+                    "targetbone": "heart"
                 },
                 {
                     "type": "PointLightDefinitionComponent",
@@ -723,15 +643,15 @@
                     "type": "TransformDefinitionComponent",
                     "name": "entity_light_bronze_rim_Transform",
                     "position": {
-                        "x": 0.0,
-                        "y": 1.85,
-                        "z": -0.55
+                        "x": 0,
+                        "y": 0.15,
+                        "z": -0.1
                     },
                     "orientation": {
-                        "x": 0.0,
-                        "y": 0.0,
-                        "z": 0.0,
-                        "w": 1.0
+                        "x": 0,
+                        "y": 0,
+                        "z": 0,
+                        "w": 1
                     },
                     "scale": {
                         "x": 1.0,
@@ -743,7 +663,7 @@
                 {
                     "type": "EntityAttachmentDefinitionComponent",
                     "name": "entity_light_bronze_rim_Attach",
-                    "targetbone": "head_main_00_M_JNT"
+                    "targetbone": "diadem"
                 },
                 {
                     "type": "PointLightDefinitionComponent",

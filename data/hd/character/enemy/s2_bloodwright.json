@@ -21,7 +21,7 @@
         ],
         "skeletons": [
             {
-                "path": "data/hd/character/enemy/radament/skeleton/radament.skeleton"
+                "path": "data/hd/character/enemy/s2_bloodwright/skeleton/s2_bloodwright.skeleton"
             }
         ],
         "animations": [],
@@ -155,7 +155,7 @@
                 {
                     "type": "SkeletonDefinitionComponent",
                     "name": "component_skeleton",
-                    "filename": "data/hd/character/enemy/radament/skeleton/radament.skeleton",
+                    "filename": "data/hd/character/enemy/s2_bloodwright/skeleton/s2_bloodwright.skeleton",
                     "enableWeaponAttachInertialization": false
                 },
                 {
@@ -315,44 +315,6 @@
                     "defaultAnimationName": "Walk"
                 },
                 {
-                    "type": "IKComponent",
-                    "name": "entity_root_IK",
-                    "preset": {
-                        "type": "IKPreset",
-                        "name": "Blizzard",
-                        "footIKSetup": [
-                            {
-                                "type": "FootIKSetup",
-                                "name": "Blizzard_footIKSetup_0",
-                                "footBoneName": "leg_ankle_00_R_JNT",
-                                "kneeBoneName": "leg_knee_00_R_JNT",
-                                "hipBoneName": "leg_hip_00_R_JNT",
-                                "locationTrackName": "R_IK_position",
-                                "enabledTrackName": "R_FKIK",
-                                "hyperExtensionStart": 0.0,
-                                "hyperExtensionScale": 0.0,
-                                "defaultEnabled": false,
-                                "kneeRotationAxis": 0,
-                                "flipKneeRotationAxis": true
-                            },
-                            {
-                                "type": "FootIKSetup",
-                                "name": "Blizzard_footIKSetup_1",
-                                "footBoneName": "leg_ankle_00_L_JNT",
-                                "kneeBoneName": "leg_knee_00_L_JNT",
-                                "hipBoneName": "leg_hip_00_L_JNT",
-                                "locationTrackName": "L_IK_position",
-                                "enabledTrackName": "L_FKIK",
-                                "hyperExtensionStart": 0.0,
-                                "hyperExtensionScale": 0.0,
-                                "defaultEnabled": false,
-                                "kneeRotationAxis": 0,
-                                "flipKneeRotationAxis": true
-                            }
-                        ]
-                    }
-                },
-                {
                     "type": "TransformDefinitionComponent",
                     "name": "entity_root_TransformDefinition",
                     "position": {
@@ -409,15 +371,15 @@
                     "type": "TransformDefinitionComponent",
                     "name": "entity_light_blood_heart_Transform",
                     "position": {
-                        "x": 0.0,
-                        "y": -0.4,
-                        "z": 0.88
+                        "x": 0,
+                        "y": 0,
+                        "z": 0.12
                     },
                     "orientation": {
-                        "x": 0.0,
-                        "y": 0.0,
-                        "z": 0.0,
-                        "w": 1.0
+                        "x": 0,
+                        "y": 0,
+                        "z": 0,
+                        "w": 1
                     },
                     "scale": {
                         "x": 1.0,
@@ -429,7 +391,7 @@
                 {
                     "type": "EntityAttachmentDefinitionComponent",
                     "name": "entity_light_blood_heart_Attach",
-                    "targetbone": "spine_main_02_M_JNT"
+                    "targetbone": "heart"
                 },
                 {
                     "type": "PointLightDefinitionComponent",
@@ -458,15 +420,15 @@
                     "type": "TransformDefinitionComponent",
                     "name": "entity_light_ruby_gaze_Transform",
                     "position": {
-                        "x": 0.0,
-                        "y": -0.22,
+                        "x": 0,
+                        "y": 0.03,
                         "z": 0.58
                     },
                     "orientation": {
-                        "x": 0.0,
-                        "y": 0.0,
-                        "z": 0.0,
-                        "w": 1.0
+                        "x": 0,
+                        "y": 0,
+                        "z": 0,
+                        "w": 1
                     },
                     "scale": {
                         "x": 1.0,
@@ -478,7 +440,7 @@
                 {
                     "type": "EntityAttachmentDefinitionComponent",
                     "name": "entity_light_ruby_gaze_Attach",
-                    "targetbone": "head_main_00_M_JNT"
+                    "targetbone": "head"
                 },
                 {
                     "type": "PointLightDefinitionComponent",
@@ -507,15 +469,15 @@
                     "type": "TransformDefinitionComponent",
                     "name": "entity_light_censer_left_Transform",
                     "position": {
-                        "x": 1.16,
-                        "y": -1.91,
-                        "z": 1.56
+                        "x": 0,
+                        "y": 0,
+                        "z": 0.13
                     },
                     "orientation": {
-                        "x": 0.0,
-                        "y": 0.0,
-                        "z": 0.0,
-                        "w": 1.0
+                        "x": 0,
+                        "y": 0,
+                        "z": 0,
+                        "w": 1
                     },
                     "scale": {
                         "x": 1.0,
@@ -527,7 +489,7 @@
                 {
                     "type": "EntityAttachmentDefinitionComponent",
                     "name": "entity_light_censer_left_Attach",
-                    "targetbone": "spine_main_02_M_JNT"
+                    "targetbone": "censer_l"
                 },
                 {
                     "type": "PointLightDefinitionComponent",
@@ -556,15 +518,15 @@
                     "type": "TransformDefinitionComponent",
                     "name": "entity_light_censer_right_Transform",
                     "position": {
-                        "x": -1.16,
-                        "y": -1.91,
-                        "z": 1.56
+                        "x": 0,
+                        "y": 0,
+                        "z": 0.13
                     },
                     "orientation": {
-                        "x": 0.0,
-                        "y": 0.0,
-                        "z": 0.0,
-                        "w": 1.0
+                        "x": 0,
+                        "y": 0,
+                        "z": 0,
+                        "w": 1
                     },
                     "scale": {
                         "x": 1.0,
@@ -576,7 +538,7 @@
                 {
                     "type": "EntityAttachmentDefinitionComponent",
                     "name": "entity_light_censer_right_Attach",
-                    "targetbone": "spine_main_02_M_JNT"
+                    "targetbone": "censer_r"
                 },
                 {
                     "type": "PointLightDefinitionComponent",
@@ -605,15 +567,15 @@
                     "type": "TransformDefinitionComponent",
                     "name": "entity_vfx_blood_heart_Transform",
                     "position": {
-                        "x": 0.0,
-                        "y": -0.42,
-                        "z": 0.65
+                        "x": 0,
+                        "y": 0,
+                        "z": 0.12
                     },
                     "orientation": {
-                        "x": 0.0,
-                        "y": 0.0,
-                        "z": 0.0,
-                        "w": 1.0
+                        "x": 0,
+                        "y": 0,
+                        "z": 0,
+                        "w": 1
                     },
                     "scale": {
                         "x": 0.45,
@@ -625,7 +587,7 @@
                 {
                     "type": "EntityAttachmentDefinitionComponent",
                     "name": "entity_vfx_blood_heart_Attach",
-                    "targetbone": "spine_main_02_M_JNT"
+                    "targetbone": "heart"
                 },
                 {
                     "type": "VfxDefinitionComponent",
@@ -644,15 +606,15 @@
                     "type": "TransformDefinitionComponent",
                     "name": "entity_vfx_censer_left_Transform",
                     "position": {
-                        "x": 1.16,
-                        "y": -1.91,
-                        "z": 1.56
+                        "x": 0,
+                        "y": 0,
+                        "z": 0.13
                     },
                     "orientation": {
-                        "x": 0.0,
-                        "y": 0.0,
-                        "z": 0.0,
-                        "w": 1.0
+                        "x": 0,
+                        "y": 0,
+                        "z": 0,
+                        "w": 1
                     },
                     "scale": {
                         "x": 0.55,
@@ -664,7 +626,7 @@
                 {
                     "type": "EntityAttachmentDefinitionComponent",
                     "name": "entity_vfx_censer_left_Attach",
-                    "targetbone": "spine_main_02_M_JNT"
+                    "targetbone": "censer_l"
                 },
                 {
                     "type": "VfxDefinitionComponent",
@@ -683,15 +645,15 @@
                     "type": "TransformDefinitionComponent",
                     "name": "entity_vfx_censer_right_Transform",
                     "position": {
-                        "x": -1.16,
-                        "y": -1.91,
-                        "z": 1.56
+                        "x": 0,
+                        "y": 0,
+                        "z": 0.13
                     },
                     "orientation": {
-                        "x": 0.0,
-                        "y": 0.0,
-                        "z": 0.0,
-                        "w": 1.0
+                        "x": 0,
+                        "y": 0,
+                        "z": 0,
+                        "w": 1
                     },
                     "scale": {
                         "x": 0.55,
@@ -703,7 +665,7 @@
                 {
                     "type": "EntityAttachmentDefinitionComponent",
                     "name": "entity_vfx_censer_right_Attach",
-                    "targetbone": "spine_main_02_M_JNT"
+                    "targetbone": "censer_r"
                 },
                 {
                     "type": "VfxDefinitionComponent",
