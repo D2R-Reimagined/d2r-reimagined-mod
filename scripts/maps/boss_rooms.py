@@ -230,12 +230,12 @@ def apply_kit(api, monsters, boss, p):
     if kit["drain"] is not None:
         api.set_cells(boss, monsters, {f"Drain{d}": str(kit["drain"]) for d in ("", "(N)", "(H)")})
     archetypes = cfg.MAP_MONSTERS[p["theme"]["key"]]
-    first, second, lo, hi = kit["escort"]
-    bonus = cfg.WARDEN_ESCORT_PER_TIER * step + (cfg.WARDEN_TIER6_ESCORT_BONUS if tier == 6 else 0)
+    first, second, _, _ = kit["escort"]
+    lo, hi = escort_count(p)
     api.set_cells(boss, monsters, {
         "minion1": f"rmap_{code}_{archetypes.index(first)}",
         "minion2": f"rmap_{code}_{archetypes.index(second)}",
-        "MinGrp": str(lo + bonus), "MaxGrp": str(hi + bonus),
+        "MinGrp": str(lo), "MaxGrp": str(hi),
     })
     for col in monsters.header:
         if col.startswith("Res") and col[3:5] in ("Dm", "Ma", "Fi", "Li", "Co", "Po"):
@@ -245,30 +245,18 @@ def apply_kit(api, monsters, boss, p):
 
 
 def escort_count(p):
-    """Superunique MinGrp/MaxGrp for a Warden: the theme's escort plus the
-    per-tier step and the tier 6 cliff."""
+    """Superunique MinGrp/MaxGrp for a Warden: the theme's escort plus +1 every
+    WARDEN_ESCORT_STEP_TIERS tiers and the corrupted tier cliff."""
     _, _, lo, hi = cfg.WARDENS[p["theme"]["key"]]["escort"]
-    bonus = cfg.WARDEN_ESCORT_PER_TIER * (p["tier"] - 1)
-    if p["tier"] == 6:
-        bonus += cfg.WARDEN_TIER6_ESCORT_BONUS
+    bonus = (p["tier"] - 1) // cfg.WARDEN_ESCORT_STEP_TIERS
+    if p["tier"] == cfg.CORRUPTED_TIER:
+        bonus += cfg.WARDEN_CORRUPTED_ESCORT_BONUS
     return lo + bonus, hi + bonus
 
 
-def generate(api, plans, levels, presets, monsters):
-    places = api.Table(api.EXCEL / "monpreset.txt")
-    places.drop_tagged(places.col("Place"), "rmap_")
+def generate_segment(api, plans, levels, presets, monsters, places, stats2, uniques, object_presets, assets):
     next_slot = sum(r[places.col("Act")] == "5" for r in places.head())
-    # The Warden is placed as a superunique so its escort spawns with it.
-    uniques = api.Table(api.EXCEL / "superuniques.txt")
-    uniques.drop_tagged(uniques.col("Superunique"), "rmap_")
     next_hc = 1 + max(int(r[uniques.col("hcIdx")] or 0) for r in uniques.head())
-    # Map monsters share their source monster's MonStats2 row. A Warden gets
-    # its own copy so the automap marker is not inherited by every monster
-    # of that archetype in the rest of the game.
-    stats2 = api.Table(api.EXCEL / "monstats2.txt")
-    stats2.drop_tagged(stats2.col("Id"), "rmap_")
-    object_presets = ObjectPresets(api)
-    assets = {}
     for p in plans:
         code = p["item_code"]
         body = cfg.MAP_MONSTERS[p["theme"]["key"]].index(cfg.warden_body(p["theme"]["key"]))
@@ -277,7 +265,7 @@ def generate(api, plans, levels, presets, monsters):
         api.set_cells(marker, stats2, {"Id": f"rmap_{code}_boss", "automapCel": BOSS_AUTOMAP_CEL})
         stats2.append(marker)
         api.set_cells(boss, monsters, {
-            "Id": f"rmap_{code}_boss", "*hcIdx": str(monsters.next_index),
+            "Id": f"rmap_{code}_boss", "*hcIdx": str(api.next_monster_index(monsters)),
             "MonStatsEx": f"rmap_{code}_boss",
             "MinGrp": "1", "MaxGrp": "1", "boss": "1", "primeevil": "0",
             "NameStr": f"RMapBoss{code}",
@@ -311,26 +299,14 @@ def generate(api, plans, levels, presets, monsters):
         ds1, hd = arena_bytes(api.REPO, p["theme"], p["tier"])
         target = f"Maps/{code}_boss.ds1"
         assets[api.REPO / "data/global/tiles" / target] = clone(ds1, next_slot, object_presets)
-        # D2R resolves the HD scene by the DS1 path, so a cloned room needs its
-        # own hd/env/preset entry or it renders without HD geometry. The JSON
-        # only references stock terrain assets by absolute path; a verbatim
-        # copy is the correct scene for the copied tiles.
         assets[api.REPO / "data/hd/env/preset/maps" / f"{code}_boss.json"] = hd
         if arena_spec(p["theme"], p["tier"]).startswith("custom:"):
-            # The template's size belongs to the room it was made for. Stock
-            # preset levels use the DS1 header's size (one less than its
-            # cell count), e.g. Duriel's Lair 32x47.
             width, height = struct.unpack_from("<2I", ds1, 4)
             api.set_cells(level, levels, {f"Size{axis}{diff}": str(size)
                                           for axis, size in (("X", width), ("Y", height))
                                           for diff in ("", "(N)", "(H)")})
-            # A template preset may pin its own room's size (the ice pool
-            # rooms say 32x32); 0 means "the DS1's", which stays as it is.
             if preset[presets.col("SizeX")] not in ("", "0"):
                 api.set_cells(preset, presets, {"SizeX": str(width), "SizeY": str(height)})
-            # KillEdge drops a preset's last row and column (stock rooms leave
-            # them empty to share with a neighbour); a custom room's front
-            # walls live there.
             api.set_cells(preset, presets, {"KillEdge": "0"})
             import arenas
             name = arena_spec(p["theme"], p["tier"])[len("custom:"):]
@@ -345,4 +321,20 @@ def generate(api, plans, levels, presets, monsters):
         level[levels.col("NumMon")] = "0"
     if next_slot > 256:
         raise ValueError("Act 5 preset slots exceed 8-bit range")
+
+
+def generate(api, plans, levels, presets, monsters):
+    places = api.Table(api.EXCEL / "monpreset.txt")
+    places.drop_tagged(places.col("Place"), "rmap_")
+    # The Warden is placed as a superunique so its escort spawns with it.
+    uniques = api.Table(api.EXCEL / "superuniques.txt")
+    uniques.drop_tagged(uniques.col("Superunique"), "rmap_")
+    # Map monsters share their source monster's MonStats2 row. A Warden gets
+    # its own copy so the automap marker is not inherited by every monster
+    # of that archetype in the rest of the game.
+    stats2 = api.Table(api.EXCEL / "monstats2.txt")
+    stats2.drop_tagged(stats2.col("Id"), "rmap_")
+    object_presets = ObjectPresets(api)
+    assets = {}
+    generate_segment(api, plans, levels, presets, monsters, places, stats2, uniques, object_presets, assets)
     return [places, stats2, uniques, object_presets.table], assets

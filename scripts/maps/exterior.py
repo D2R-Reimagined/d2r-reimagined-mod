@@ -163,6 +163,9 @@ def sanitize(data, *, exit_slot=None, marker=None, keep=()):
 def generate(api,plans,presets,runtime,levels,object_presets):
     assets={}; mappings=[]; layouts=[]; warped=set()
     warps=api.Table(api.EXCEL/'lvlwarp.txt')
+    saved_insert = presets.insert_at
+    if hasattr(presets, 'exterior_insert_at') and presets.exterior_insert_at is not None:
+        presets.insert_at = presets.exterior_insert_at
     next_id=1+max(int(r[presets.col('Def')] or 0) for r in presets.head())
     stock={int(r[presets.col('Def')]):r for r in presets.rows if r[presets.col('Def')]}
     for theme_index,theme in enumerate(cfg.THEMES):
@@ -266,6 +269,7 @@ def generate(api,plans,presets,runtime,levels,object_presets):
                 width,height,x,y,theme['initializer'],exit_id,theme_index,entry_id))
     runtime['exterior_layouts']=layouts;runtime['exterior_presets']=mappings
     runtime['maze_presets']=maze_presets(plans,presets,levels)
+    presets.insert_at = saved_insert
     return assets
 
 def maze_presets(plans,presets,levels):

@@ -45,8 +45,11 @@ BLINK = 'MonTeleport'
 # 100-50 keeps her repositioning without blinking every second (2026-10-12).
 TIERS = {
     1: (False, 100, False), 2: (False, 100, False),
-    3: (True, 75, False), 4: (True, 75, False),
-    5: (True, 50, True), 6: (True, 50, True),
+    3: (True, 85, False),   4: (True, 85, False),
+    5: (True, 70, False),   6: (True, 70, False),
+    7: (True, 60, True),    8: (True, 60, True),
+    9: (True, 50, True),   10: (True, 50, True),
+    11: (True, 45, True),
 }
 MELEE_CHANCE = 35      # aip1, labheirophant's (was 60)
 BLIZZARD_CHANCE = 50   # aip2 (was 25, then labheirophant's 40)

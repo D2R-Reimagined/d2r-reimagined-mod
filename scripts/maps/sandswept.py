@@ -41,11 +41,14 @@ RUSH = 'SerpentCharge'
 # population row (AI_PROFILES ClawViper, labviper's 10/14). Rush from tier 1:
 # a one-spell Warden reads as "normal attacks" in game.
 TIERS = {
-    1: (True, 85), 2: (True, 85),
-    3: (True, 90), 4: (True, 90),
-    5: (True, 95), 6: (True, 95),
+    1: (True, 85),  2: (True, 85),
+    3: (True, 88),  4: (True, 88),
+    5: (True, 90),  6: (True, 90),
+    7: (True, 93),  8: (True, 93),
+    9: (True, 95), 10: (True, 95),
+    11: (True, 98),
 }
-DEVILS = '(lvl < 5) ? 2 : 3'
+DEVILS = '(lvl < 5) ? 2 : ((lvl < 9) ? 3 : 4)'
 DEVIL_SPEED = 6        # stock 10: slow enough to walk between
 DEVIL_FRAMES = 80      # stock 50
 MELEE_CHANCE = 80      # aip1

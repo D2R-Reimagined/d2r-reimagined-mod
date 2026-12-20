@@ -41,10 +41,14 @@ CURSE = 'Lower Resist'
 # These sit between: every 3.6 s at tier 1, 2.4 s at tier 5 (2026-10-12).
 TIERS = {
     1: (90, None, None), 2: (90, None, None),
-    3: (75, 75, None), 4: (75, 75, None),
-    5: (60, 60, 1), 6: (60, 60, 2),
+    3: (80, 80, None),   4: (80, 80, None),
+    5: (70, 70, 1),      6: (70, 70, 1),
+    7: (60, 60, 2),      8: (60, 60, 2),
+    9: (55, 55, 3),     10: (55, 55, 3),
+    11: (50, 50, 4),
 }
-BOLT_FAN_TIER = 4      # Blight Bolt fires three bolts from this tier (level = tier)
+BOLT_FAN_TIER = 4      # Blight Bolt fires three bolts from tier 4, five from tier 10 (level = tier)
+BOLT_FAN_EXPR = f'(lvl < {BOLT_FAN_TIER}) ? 1 : ((lvl < 10) ? 3 : 5)'
 CAST_CHANCE = 100      # aip1, labsummoner's
 CURSE_CHANCE = 15      # aip2, only where the curse slot is filled
 PREFER_COLD = 50       # aip3; every skill here is poison, so it only orders slots
@@ -82,7 +86,7 @@ def generate(api, plans, kit, monsters):
     kit.skill('Summoner Glacial Spike', BOLT, {
         'monanim': CAST, 'srvmissilea': BOLT, 'cltmissilea': BOLT, 'cltmissileb': BOLT,
         'castoverlay': '', 'stsound': 'necromancer_poison_cast',
-        'calc1': f'(lvl < {BOLT_FAN_TIER}) ? 1 : 3', '*calc1 desc': '# of Projectiles',
+        'calc1': BOLT_FAN_EXPR, '*calc1 desc': '# of Projectiles',
         'auralencalc': '', 'aurarangecalc': '',
         **{f'Param{i}': '' for i in range(1, 9)},
         **{f'*Param{i} Description': '' for i in (1, 2, 3, 4, 7)}, **_poison(BOLT)})

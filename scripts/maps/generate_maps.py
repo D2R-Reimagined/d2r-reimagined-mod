@@ -194,26 +194,34 @@ def next_monster_index(table: Table) -> int:
 
 def plan() -> list[dict]:
     plans = []
-    level_id = cfg.FIRST_LEVEL_ID
-    prest_def = cfg.FIRST_PREST_DEF
-    for theme in cfg.THEMES:
-        for spec in cfg.TIERS:
-            tier = spec["tier"]
-            plans.append({
-                "theme": theme,
-                "tier": tier,
-                "spec": spec,
-                "body_id": level_id,
-                "boss_id": level_id + 1,
-                "prest_def": prest_def,
-                "body_key": f"RMap{theme['key'].capitalize()}T{tier}",
-                "boss_key": f"RMap{theme['key'].capitalize()}T{tier}Boss",
-                "item_code": (cfg.ITEM_CODE_PREFIX
-                              + cfg.THEME_CODE_LETTERS[theme["key"]]
-                              + str(tier)),
-            })
-            level_id += 2
-            prest_def += 1
+    # Segment 0 (Tiers 1-6): frozen IDs 166-285 / Defs 1105-1164 so Azmodan,
+    # Cydaea and Season 2 rows immediately after them never move.
+    # Segment 1 (Tiers 7-11): appended at 292-391 / Defs 1317-1366.
+    segments = (
+        (0, cfg.TIERS[:cfg.LEGACY_MAX_TIER], cfg.FIRST_LEVEL_ID, cfg.FIRST_PREST_DEF),
+        (1, cfg.TIERS[cfg.LEGACY_MAX_TIER:], cfg.SECOND_LEVEL_ID, cfg.SECOND_PREST_DEF),
+    )
+    for segment, tiers, level_id, prest_def in segments:
+        seg_index = 0
+        for theme in cfg.THEMES:
+            for spec in tiers:
+                tier = spec["tier"]
+                plans.append({
+                    "theme": theme,
+                    "tier": tier,
+                    "spec": spec,
+                    "segment": segment,
+                    "seg_index": seg_index,
+                    "body_id": level_id,
+                    "boss_id": level_id + 1,
+                    "prest_def": prest_def,
+                    "body_key": f"RMap{theme['key'].capitalize()}T{tier}",
+                    "boss_key": f"RMap{theme['key'].capitalize()}T{tier}Boss",
+                    "item_code": cfg.map_item_code(theme["key"], tier),
+                })
+                level_id += 2
+                prest_def += 1
+                seg_index += 1
     return plans
 
 
@@ -276,7 +284,7 @@ def gen_levels(plans: list[dict]) -> Table:
         body = list(body_tpl)
         boss = list(boss_tpl)
         spec = p["spec"]
-        mlvl = str(cfg.FIRST_MONLVL_ROW + spec["tier"] - 1)
+        mlvl = str(cfg.tier_area_level(spec["tier"]))
 
         for row, is_boss in ((body, False), (boss, True)):
             # Clear every warp, then re-link only this map's two levels.
@@ -364,17 +372,24 @@ def gen_levels(plans: list[dict]) -> Table:
         for row, (x, y) in ((body, world_offset(p, False)), (boss, world_offset(p, True))):
             set_cells(row, t, {"OffsetX": str(x), "OffsetY": str(y)})
 
+        if p["segment"] == 1:
+            t.insert_at = None
         t.append(body)
         t.append(boss)
-    check_world_layout(t)
+    check_world_layout(t, plans)
     return t
 
 
 def world_offset(p: dict, arena: bool) -> tuple[int, int]:
-    """The map level's own cell in Act 5 (see MAP_WORLD_ORIGIN)."""
-    x0, y0 = cfg.MAP_WORLD_ORIGIN
-    index = (p["body_id"] - cfg.FIRST_LEVEL_ID) // 2
-    body_rows = -(-len(cfg.THEMES) * len(cfg.TIERS) // cfg.MAP_BODY_COLUMNS)
+    """The map level's own cell in Act 5 (see MAP_WORLD_ORIGIN / SECOND_WORLD_ORIGIN)."""
+    if p["segment"] == 0:
+        x0, y0 = cfg.MAP_WORLD_ORIGIN
+        count = len(cfg.THEMES) * cfg.LEGACY_MAX_TIER
+    else:
+        x0, y0 = cfg.SECOND_WORLD_ORIGIN
+        count = len(cfg.THEMES) * (len(cfg.TIERS) - cfg.LEGACY_MAX_TIER)
+    index = p["seg_index"]
+    body_rows = -(-count // cfg.MAP_BODY_COLUMNS)
     if not arena:
         return (x0 + index % cfg.MAP_BODY_COLUMNS * cfg.MAP_BODY_CELL,
                 y0 + index // cfg.MAP_BODY_COLUMNS * cfg.MAP_BODY_CELL)
@@ -397,9 +412,9 @@ def level_rects(t: Table, act: str) -> list[tuple[str, int, int, int, int]]:
     return out
 
 
-def check_world_layout(t: Table) -> None:
+def check_world_layout(t: Table, plans: list[dict] | None = None) -> None:
     """No map level may share coordinates with any other Act 5 level."""
-    ours = {str(p) for p in range(cfg.FIRST_LEVEL_ID, cfg.FIRST_LEVEL_ID + 2 * len(cfg.THEMES) * len(cfg.TIERS))}
+    ours = {str(p[k]) for p in (plan() if plans is None else plans) for k in ("body_id", "boss_id")}
     rects = level_rects(t, "4")
     placed = {r[0] for r in rects}
     if missing := ours - placed:
@@ -448,7 +463,7 @@ def gen_lvlmaze(plans: list[dict]) -> Table:
         # when the stock maze is too small to put any distance between the
         # entry and the arena stairs.
         base_rooms = p["theme"].get("body_rooms")
-        per_tier = p["theme"].get("body_rooms_per_tier", 4)
+        per_tier = p["theme"].get("body_rooms_per_tier", 2)
         for i, col in enumerate(("Rooms", "Rooms(N)", "Rooms(H)")):
             base = base_rooms[i] if base_rooms else int(tpl[t.col(col)] or 0)
             row[t.col(col)] = str(base + (p["tier"] - 1) * per_tier)
@@ -460,6 +475,7 @@ def gen_lvlprest(plans: list[dict]) -> Table:
     t = Table(EXCEL / "lvlprest.txt")
     c_name, c_level, c_def = t.col("Name"), t.col("LevelId"), t.col("Def")
     t.drop_tagged(c_name, cfg.ROW_TAG)
+    t.exterior_insert_at = None
     for p in plans:
         tpl = t.find(c_level, str(p["theme"]["arena_template"]))
         row = list(tpl)
@@ -468,6 +484,9 @@ def gen_lvlprest(plans: list[dict]) -> Table:
             "LevelId": str(p["boss_id"]),
             "Def": str(p["prest_def"]),
         })
+        if p["segment"] == 1 and t.exterior_insert_at is None:
+            t.exterior_insert_at = t.insert_at
+            t.insert_at = None
         t.append(row)
     return t
 
@@ -513,6 +532,7 @@ def gen_monlvl() -> Table:
 
 MAP_ITEM_TYPE = "mapi"
 MAP_CURRENCY_TYPE = "mcur"
+MAP_RELIC_TYPE = "mrel"
 MAP_UI_CATEGORY = "maps"
 
 
@@ -543,16 +563,16 @@ def gen_itemtypes() -> Table:
     c_code = t.col("Code")
     # Tagged by Code, not by ItemType: ItemType is the display name the item
     # spawner shows as its category heading, so it has to stay clean.
-    owned = {MAP_ITEM_TYPE, MAP_CURRENCY_TYPE}
+    owned = {MAP_ITEM_TYPE, MAP_CURRENCY_TYPE, MAP_RELIC_TYPE}
     t.rows = [r for r in t.rows if r[c_code] not in owned]
 
     tpl = t.find(c_code, "char")           # charm: 1x1 capable, misc-equivalent
-    for code, name in ((MAP_ITEM_TYPE, "Map"), (MAP_CURRENCY_TYPE, "Map Currency")):
+    for code, name in ((MAP_ITEM_TYPE, "Map"), (MAP_CURRENCY_TYPE, "Map Currency"), (MAP_RELIC_TYPE, "Map Relic")):
         row = list(tpl)
         set_cells(row, t, {
             "ItemType": name,
             "Code": code,
-            "Equiv1": "misc",
+            "Equiv1": MAP_CURRENCY_TYPE if code == MAP_RELIC_TYPE else "misc",
             # Match rare-capable misc items (rings/amulets): magic minimum,
             # rare allowed, with no normal-only override.
             "Magic": "1" if code == MAP_ITEM_TYPE else "0",
@@ -562,10 +582,10 @@ def gen_itemtypes() -> Table:
             "StaffMods": "",
             "Class": "",
             "UICategory": MAP_UI_CATEGORY,
-            # Each map code selects a single tier asset in the HD lookup.
-            "VarInvGfx": "0" if code == MAP_ITEM_TYPE else tpl[t.col("VarInvGfx")],
+            # Each map and relic code selects a single asset in the HD lookup.
+            "VarInvGfx": "0" if code in (MAP_ITEM_TYPE, MAP_RELIC_TYPE) else tpl[t.col("VarInvGfx")],
         })
-        if code == MAP_ITEM_TYPE:
+        if code in (MAP_ITEM_TYPE, MAP_RELIC_TYPE):
             for slot in range(1, 7):
                 row[t.col(f"InvGfx{slot}")] = ""
         t.append(row)
@@ -622,11 +642,12 @@ def gen_misc(plans: list[dict]) -> Table:
         existing.add(code)
 
     for p in plans:
-        make(p["item_code"],
-             f"{p['theme']['name']} T{p['tier']}",
-             p["item_code"],
-             cfg.MAP_ITEM_LEVEL[p["tier"]],
-             MAP_ITEM_TYPE)
+        if p["segment"] == 0:
+            make(p["item_code"],
+                 f"{p['theme']['name']} T{p['tier']}",
+                 p["item_code"],
+                 cfg.MAP_ITEM_LEVEL[p["tier"]],
+                 MAP_ITEM_TYPE)
     for cur in cfg.CURRENCY:
         make(cur["code"], cur["name"], cur["code"], cur["level"], MAP_CURRENCY_TYPE)
         # Usage tooltip under the name, the same way the crafting orbs do it,
@@ -640,9 +661,18 @@ def gen_misc(plans: list[dict]) -> Table:
             "AdvancedStashStackable": "1",
         })
     for p in plans:
-        make(cfg.expansion_code(p["item_code"]),
-             f"{p['theme']['name']} T{p['tier']} V2", cfg.expansion_code(p["item_code"]),
+        v2 = cfg.expansion_code(p["item_code"])
+        make(v2,
+             f"{p['theme']['name']} T{p['tier']} V2", v2,
              cfg.MAP_ITEM_LEVEL[p["tier"]], MAP_ITEM_TYPE)
+    for rel in cfg.RELICS:
+        make(rel["code"], rel["name"], rel["code"], rel["level"], MAP_RELIC_TYPE)
+        set_cells(t.last, t, {
+            "spelldesc": "2",
+            "spelldescstr": cfg.RELIC_DESC_KEY,
+            "spelldescstr2": cfg.RELIC_DESC_KEY,
+            "AdvancedStashStackable": "1",
+        })
     return t
 
 
@@ -759,8 +789,8 @@ def gen_cubemain(plans: list[dict]) -> Table:
 
     for p in plans:
         higher = by_theme_tier.get((p["theme"]["key"], p["tier"] + 1))
-        if higher is None or p["tier"] >= 5:
-            continue          # tier 6 is corruption-only, never an upgrade
+        if higher is None or p["tier"] >= cfg.MAX_DROP_TIER:
+            continue          # corrupted tier is corruption-only, never an upgrade
         keep_quality(f"upgrade {p['theme']['key']} T{p['tier']}", p["item_code"], "mor",
                      cfg.expansion_code(higher["item_code"]))
 
@@ -775,15 +805,17 @@ def gen_cubemain(plans: list[dict]) -> Table:
                         f'"{cfg.expansion_code(p["item_code"])},rar"', 2))
 
     for p in plans:
-        if p["tier"] != 5:
+        if p["tier"] != cfg.MAX_DROP_TIER:
             continue
-        corrupted = by_theme_tier[(p["theme"]["key"], 6)]
+        corrupted = by_theme_tier[(p["theme"]["key"], cfg.CORRUPTED_TIER)]
         keep_quality(f"corrupt {p['theme']['key']}", p["item_code"], "mws",
                      cfg.expansion_code(corrupted["item_code"]))
 
     # Alias recipes point at the same levels; item codes carry only roll schema.
+    # Tiers 7-11 are V2-only (item_code == expansion_code), so only T1-T6 alias.
     originals = list(t.rows)
-    aliases = {p["item_code"]: cfg.expansion_code(p["item_code"]) for p in plans}
+    aliases = {p["item_code"]: cfg.expansion_code(p["item_code"]) for p in plans
+               if p["item_code"] != cfg.expansion_code(p["item_code"])}
     for original in originals:
         quoted = original[c_in[0]].startswith('"')
         code, *quality = original[c_in[0]].strip('"').split(",", 1)
@@ -890,9 +922,11 @@ def string_entry(next_id: int, key: str, text: str) -> dict:
 
 
 def item_string_keys(plans: list[dict]) -> set[str]:
-    """The item-names.json keys gen_strings writes: map items, currency and their texts."""
+    """The item-names.json keys gen_strings writes: map items, currency, relics and their texts."""
     known = {code for p in plans for code in (p["item_code"], cfg.expansion_code(p["item_code"]))} | {c["code"] for c in cfg.CURRENCY}
     known.update(cfg.currency_desc_key(c["code"]) for c in cfg.CURRENCY)
+    known.update(r["code"] for r in cfg.RELICS)
+    known.add(cfg.RELIC_DESC_KEY)
     known.update((f"{cfg.AFFIX_TAG}_quality_prefix", f"{cfg.AFFIX_TAG}_quality_suffix"))
     return known
 
@@ -919,17 +953,36 @@ def generated_string_keys(plans: list[dict]) -> dict[str, set[str]]:
 def gen_strings(plans: list[dict]) -> dict[str, list[dict]]:
     out = {}
 
-    levels = load_strings("levels.json")
-    levels = [e for e in levels if not generated_string("levels.json", str(e.get("Key", "")), set())]
-    next_id = max((int(e["id"]) for e in levels), default=0) + 1
+    def _split_owned(entries: list[dict], predicate):
+        """Strip owned entries while remembering where the first one sat."""
+        insert_at = next((i for i, e in enumerate(entries) if predicate(e)), len(entries))
+        kept = [e for e in entries if not predicate(e)]
+        head = kept[:insert_at]
+        tail = kept[insert_at:]
+        taken = {int(e["id"]) for e in kept}
+        next_id = max((int(e["id"]) for e in head), default=0) + 1
+        return head, tail, taken, next_id
+
+    def _alloc(taken: set[int], next_id: int) -> int:
+        while next_id in taken:
+            next_id += 1
+        taken.add(next_id)
+        return next_id
+
+    levels_raw = load_strings("levels.json")
+    lvl_head, lvl_tail, lvl_taken, next_id = _split_owned(
+        levels_raw, lambda e: generated_string("levels.json", str(e.get("Key", "")), set()))
+    lvl_gen = []
     join = chr(10) if cfg.LEVEL_NAME_TWO_LINE else " ("
     tail = "" if cfg.LEVEL_NAME_TWO_LINE else ")"
     for p in plans:
         theme = p["theme"]["name"]
-        levels.append(string_entry(
+        next_id = _alloc(lvl_taken, next_id)
+        lvl_gen.append(string_entry(
             next_id, p["body_key"], f"{theme} Map{join}Tier {p['tier']}{tail}"))
         next_id += 1
-        levels.append(string_entry(
+        next_id = _alloc(lvl_taken, next_id)
+        lvl_gen.append(string_entry(
             next_id, p["boss_key"], f"{theme} Sanctum{join}Tier {p['tier']}{tail}"))
         next_id += 1
 
@@ -942,60 +995,85 @@ def gen_strings(plans: list[dict]) -> dict[str, list[dict]]:
             (f"{stem}WarpBoss", f"To the {theme['name']} Sanctum"),
             (f"{stem}Entry", f"Entering the {theme['name']}"),
         ):
-            levels.append(string_entry(next_id, key, text))
+            next_id = _alloc(lvl_taken, next_id)
+            lvl_gen.append(string_entry(next_id, key, text))
             next_id += 1
-    out["levels.json"] = levels
+    out["levels.json"] = lvl_head + lvl_gen + lvl_tail
 
-    items = load_strings("item-names.json")
+    items_raw = load_strings("item-names.json")
     known = item_string_keys(plans)
     quality_names = {f"{cfg.AFFIX_TAG}_quality_prefix": "Charted",
                      f"{cfg.AFFIX_TAG}_quality_suffix": "of Exploration"}
-    items = [e for e in items if not generated_string("item-names.json", e.get("Key", ""), known)]
-    next_id = max((int(e["id"]) for e in items), default=0) + 1
+    itm_head, itm_tail, itm_taken, next_id = _split_owned(
+        items_raw, lambda e: generated_string("item-names.json", e.get("Key", ""), known))
+    itm_gen = []
     for p in plans:
-        items.append(string_entry(
-            next_id, p["item_code"],
-            f"{p['theme']['name']} Map (Tier {p['tier']})"))
-        next_id += 1
+        if p["segment"] == 0:
+            next_id = _alloc(itm_taken, next_id)
+            itm_gen.append(string_entry(
+                next_id, p["item_code"],
+                f"{p['theme']['name']} Map (Tier {p['tier']})"))
+            next_id += 1
     for cur in cfg.CURRENCY:
-        items.append(string_entry(next_id, cur["code"], cur["name"]))
+        next_id = _alloc(itm_taken, next_id)
+        itm_gen.append(string_entry(next_id, cur["code"], cur["name"]))
         next_id += 1
     for p in plans:
-        items.append(string_entry(next_id, cfg.expansion_code(p["item_code"]),
-                                  f"{p['theme']['name']} Map (Tier {p['tier']})"))
+        next_id = _alloc(itm_taken, next_id)
+        itm_gen.append(string_entry(next_id, cfg.expansion_code(p["item_code"]),
+                                    f"{p['theme']['name']} Map (Tier {p['tier']})"))
         next_id += 1
     for key, text in quality_names.items():
-        items.append(string_entry(next_id, key, text))
+        next_id = _alloc(itm_taken, next_id)
+        itm_gen.append(string_entry(next_id, key, text))
         next_id += 1
     for cur in cfg.CURRENCY:
         # Tooltips stack lines bottom-up, so store them in reverse order.
-        items.append(string_entry(next_id, cfg.currency_desc_key(cur["code"]),
-                                  "ÿc4" + "\n".join(reversed(cur["desc"]))))
+        next_id = _alloc(itm_taken, next_id)
+        itm_gen.append(string_entry(next_id, cfg.currency_desc_key(cur["code"]),
+                                    "ÿc4" + "\n".join(reversed(cur["desc"]))))
         next_id += 1
-    out["item-names.json"] = items
-    monsters = [e for e in load_strings("monsters.json") if not generated_string("monsters.json", str(e.get("Key", "")), set())]
-    next_id = max(int(e["id"]) for e in monsters) + 1
+    for rel in cfg.RELICS:
+        next_id = _alloc(itm_taken, next_id)
+        itm_gen.append(string_entry(next_id, rel["code"], rel["name"]))
+        next_id += 1
+    next_id = _alloc(itm_taken, next_id)
+    itm_gen.append(string_entry(next_id, cfg.RELIC_DESC_KEY,
+                                "ÿc4" + "\n".join(reversed(cfg.RELIC_DESC_FALLBACK))))
+    next_id += 1
+    out["item-names.json"] = itm_head + itm_gen + itm_tail
+
+    import starter_events
+    gossip_keys = {key for _, key, _ in starter_events.MERCHANT_GOSSIP}
+    mon_raw = load_strings("monsters.json")
+    mon_head, mon_tail, mon_taken, next_id = _split_owned(
+        mon_raw,
+        lambda e: (generated_string("monsters.json", str(e.get("Key", "")), set())
+                   or e.get("Key") in gossip_keys))
+    mon_gen = []
     for p in plans:
-        monsters.append(string_entry(next_id, f"RMapBoss{p['item_code']}",
-                                     f"{p['theme']['name']} Warden"))
+        next_id = _alloc(mon_taken, next_id)
+        mon_gen.append(string_entry(next_id, f"RMapBoss{p['item_code']}",
+                                    f"{p['theme']['name']} Warden"))
         next_id += 1
     for spec in cfg.TREASURE_MONSTERS:
-        monsters.append(string_entry(next_id, 'RMapTreasure' + spec['key'], spec['name']))
+        next_id = _alloc(mon_taken, next_id)
+        mon_gen.append(string_entry(next_id, 'RMapTreasure' + spec['key'], spec['name']))
         next_id += 1
-    import starter_events
     for key, text in starter_events.NAMES.items():
-        monsters.append(string_entry(next_id, key, text)); next_id += 1
+        next_id = _alloc(mon_taken, next_id)
+        mon_gen.append(string_entry(next_id, key, text))
+        next_id += 1
     # The Gambler's gossip lines: fixed ids, because his gossip table names them.
-    monsters = [e for e in monsters if not any(e["Key"] == key for _, key, _ in starter_events.MERCHANT_GOSSIP)]
-    taken = {e["id"] for e in monsters}
+    taken = set(mon_taken)
     for name, entries in string_catalogs().items():
         if name != "monsters.json":
             taken.update(e.get("id") for e in entries if isinstance(e, dict))
     for string_id, key, text in starter_events.MERCHANT_GOSSIP:
         if string_id in taken:
             raise SystemExit(f"string id {string_id} for {key} is already used")
-        monsters.append(string_entry(string_id, key, text))
-    out["monsters.json"] = monsters
+        mon_gen.append(string_entry(string_id, key, text))
+    out["monsters.json"] = mon_head + mon_gen + mon_tail
     return out
 
 
@@ -1077,8 +1155,8 @@ def gen_plugin_header(plans: list[dict], path: Path, runtime: dict, write=True) 
     out.append(f"inline constexpr const char* ThemeNames[] = {{ {names} }};")
     out.append(f"inline constexpr uint32_t ThemeCount = {len(cfg.THEMES)};")
     out.append(f"inline constexpr uint32_t TierCount = {len(cfg.TIERS)};")
-    out.append(f"inline constexpr uint16_t FirstMapLevel = {cfg.FIRST_LEVEL_ID};")
-    out.append(f"inline constexpr uint16_t LastMapLevel = {plans[-1]['boss_id']};")
+    out.append(f"inline constexpr uint16_t FirstMapLevel = {min(p['body_id'] for p in plans)};")
+    out.append(f"inline constexpr uint16_t LastMapLevel = {max(p['boss_id'] for p in plans)};")
     out.append(f"inline constexpr uint32_t StrengthDensityPerPoint = "
                f"{cfg.STRENGTH_DENSITY_PER_POINT};")
     out.append(f"inline constexpr uint32_t StrengthRarityPerPoint = "
@@ -1130,6 +1208,19 @@ def gen_plugin_header(plans: list[dict], path: Path, runtime: dict, write=True) 
     out.append('struct WorldRect { int32_t x, y, w, h; };')
     out.append('inline constexpr WorldRect MapWorldRects[][2] = { ' + ', '.join(
         '{' + ', '.join('{%d,%d,%d,%d}' % tuple(r) for r in pair) + '}' for pair in runtime['world_rects']) + ' };')
+    out.append('')
+    out.append('// Map Juicing Relics (Cube-as-Map-Device).')
+    out.append(f'inline constexpr uint32_t RelicCount = {len(cfg.RELICS)};')
+    out.append(f'inline constexpr uint32_t RelicHoarderDrops = {cfg.RELIC_HOARDER_DROPS};')
+    out.append('inline constexpr const char* RelicCodes[] = { ' + ', '.join(f'"{r["code"]}"' for r in cfg.RELICS) + ' };')
+    out.append('inline constexpr const char* RelicNames[] = { ' + ', '.join(f'"{r["name"]}"' for r in cfg.RELICS) + ' };')
+    out.append('inline constexpr uint8_t RelicMinTiers[] = { ' + ', '.join(str(r["min_tier"]) for r in cfg.RELICS) + ' };')
+    out.append('inline constexpr uint32_t RelicDropWeights[] = { ' + ', '.join(str(r["drop_weight"]) for r in cfg.RELICS) + ' };')
+    out.append('inline constexpr uint32_t RelicRerollWeights[] = { ' + ', '.join(str(r["reroll_weight"]) for r in cfg.RELICS) + ' };')
+    out.append('inline constexpr uint32_t RelicWardenDropChance[] = { ' + ', '.join(
+        str(cfg.RELIC_WARDEN_DROP_CHANCE[t["tier"]]) for t in cfg.TIERS) + ' };')
+    out.append('inline constexpr uint32_t RelicMaxSlotsByTier[] = { ' + ', '.join(
+        str(cfg.RELIC_SLOTS_BY_TIER[t["tier"]]) for t in cfg.TIERS) + ' };')
     out.append("")
     out.append("}")
     out.append("")
@@ -1152,6 +1243,10 @@ def main() -> int:
     args = ap.parse_args()
 
     plans = plan()
+    seg0 = [p for p in plans if p["segment"] == 0]
+    seg1 = [p for p in plans if p["segment"] == 1]
+    tiers0 = cfg.TIERS[:cfg.LEGACY_MAX_TIER]
+    tiers1 = cfg.TIERS[cfg.LEGACY_MAX_TIER:]
     tables = [
         gen_levels(plans),
         gen_lvlmaze(plans),
@@ -1164,15 +1259,39 @@ def main() -> int:
         gen_affixes("suffix", cfg.AFFIX_SUFFIXES),
         gen_cubemain(plans),
     ]
-    combat, runtime = endgame.generate(sys.modules[__name__], plans, tables[0])
-    rooms, assets = boss_rooms.generate(sys.modules[__name__], plans, tables[0], tables[2], combat[-1])
-    import exterior
-    assets.update(exterior.generate(sys.modules[__name__], plans, tables[2], runtime, tables[0],
-                                    boss_rooms.ObjectPresets(sys.modules[__name__], rooms[3])))
+    # Segment 0 (T1-T6) fills the original generated blocks in place so
+    # Azmodan, Cydaea and Season 2 rows immediately after them keep their
+    # exact positional indices.
+    combat, runtime = endgame.generate(sys.modules[__name__], seg0, tables[0])
+    rooms, assets = boss_rooms.generate(sys.modules[__name__], seg0, tables[0], tables[2], combat[-1])
+    obj_presets = boss_rooms.ObjectPresets(sys.modules[__name__], rooms[3])
     import treasure
-    treasure.generate(sys.modules[__name__], combat[-1], combat[2], rooms[1], runtime)
+    treasure.generate(sys.modules[__name__], combat[-1], combat[2], rooms[1], runtime, tiers=tiers0)
     import starter_events
-    event_objects = starter_events.generate(sys.modules[__name__], plans, combat[-1], combat[2], rooms[1], rooms[2], runtime)
+    event_objects = starter_events.generate(
+        sys.modules[__name__], seg0, combat[-1], combat[2], rooms[1], rooms[2], runtime,
+        tiers=tiers0, init_objects=True)
+    import normal_shamans
+    normal_shamans.generate(sys.modules[__name__], combat[-1], tables[0], runtime)
+
+    # Segment 1 (T7-T11) appends after Azmodan/Cydaea/Season 2 rows in every
+    # positionally-indexed table.
+    if seg1:
+        for table in (combat[2], combat[-1], rooms[0], rooms[1], rooms[2]):
+            table.insert_at = None
+        endgame.generate_extra_segment(sys.modules[__name__], seg1, tables[0], combat, runtime)
+        boss_rooms.generate_segment(
+            sys.modules[__name__], seg1, tables[0], tables[2], combat[-1],
+            rooms[0], rooms[1], rooms[2], obj_presets, assets)
+        treasure.generate(sys.modules[__name__], combat[-1], combat[2], rooms[1], runtime, tiers=tiers1)
+        starter_events.generate(
+            sys.modules[__name__], seg1, combat[-1], combat[2], rooms[1], rooms[2], runtime,
+            tiers=tiers1, init_objects=False)
+        starter_events.generate_hoarders(
+            sys.modules[__name__], combat[-1], combat[2], rooms[1], runtime)
+
+    import exterior
+    assets.update(exterior.generate(sys.modules[__name__], plans, tables[2], runtime, tables[0], obj_presets))
     tables.append(event_objects)
     tables.extend(runtime.get('extra_tables', []))
     levels=tables[0]
@@ -1183,11 +1302,9 @@ def main() -> int:
     import warden_kits
     kit_missiles, hd_missiles = warden_kits.generate(sys.modules[__name__], plans, combat)
     assets.update([hd_missiles])
-    import normal_shamans
-    normal_shamans.generate(sys.modules[__name__], combat[-1], levels, runtime)
     import presentation
     assets.update(presentation.generate(sys.modules[__name__], plans, combat[-1], runtime))
-    check_world_layout(levels)  # again, after the arena and exterior sizes are final
+    check_world_layout(levels, plans)  # again, after the arena and exterior sizes are final
     check_ascending(levels, "Id")
     check_ascending(tables[2], "Def")
     # A map reset clears the game's once-per-game superunique bit for the

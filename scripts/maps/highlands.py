@@ -54,11 +54,14 @@ RAIN_TAIL = 'rmap_cinder_tail'
 
 # Tier: (Cinder Rain in the kit, aip6 Immolation chance, aip7 Rain chance).
 TIERS = {
-    1: (False, 35, 0), 2: (False, 35, 0),
-    3: (True, 35, 25), 4: (True, 35, 25),
-    5: (True, 35, 30), 6: (True, 35, 30),
+    1: (False, 35, 0),  2: (False, 35, 0),
+    3: (True, 35, 22),  4: (True, 35, 22),
+    5: (True, 35, 25),  6: (True, 35, 25),
+    7: (True, 38, 28),  8: (True, 38, 28),
+    9: (True, 40, 32), 10: (True, 40, 32),
+    11: (True, 42, 35),
 }
-VOLLEY_ARROWS = '(lvl < 5) ? 5 : 7'   # calc1, level = tier
+VOLLEY_ARROWS = '(lvl < 5) ? 5 : ((lvl < 9) ? 7 : 9)'   # calc1, level = tier
 RAIN_FRAMES = 150                     # 6 s of meteors (Param1, auralencalc)
 RAIN_RADIUS = 10                      # Param3, aurarangecalc (stock 8)
 # labcorruptarcher stands its ground (approach 1, skill 99, run away 10,

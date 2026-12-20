@@ -9,10 +9,11 @@ import endgame
 import update_map_boss_quality as quality
 
 
-SOURCES = ('Andarielq (H)', 'Andarielq (H)', 'Duriel (H)',
-           'Mephisto (H)', 'Mephisto (H)', 'Baal (H)')
+SOURCES = ('Andarielq (H)', 'Andarielq (H)', 'Duriel (H)', 'Duriel (H)',
+           'Mephisto (H)', 'Mephisto (H)', 'Mephisto (H)',
+           'Baal (H)', 'Baal (H)', 'Baal (H)', 'Baal (H)')
 FIELDS = ('Unique', 'Set', 'Rare', 'Magic')
-UNIQUE_SET = (850, 850, 850, 900, 941, 993)
+UNIQUE_SET = (850, 850, 870, 890, 910, 930, 950, 970, 983, 993, 1005)
 
 
 class MapBossQuality(unittest.TestCase):
@@ -43,7 +44,7 @@ class MapBossQuality(unittest.TestCase):
                 path.parent.mkdir(parents=True, exist_ok=True)
                 table = gen.Table(gen.EXCEL / bank / 'treasureclassex.txt')
                 table.find(0, 'Duriel (H)')[table.col('Rare')] = rare
-                for tier in range(1, 7):
+                for tier in range(1, len(SOURCES) + 1):
                     boss = table.find(0, f'RMap T{tier} Boss')
                     for field in FIELDS:
                         boss[table.col(field)] = ''
@@ -62,8 +63,8 @@ class MapBossQuality(unittest.TestCase):
                 self.assertEqual(len(before.rows), len(after.rows))
                 for old, new in zip(before.rows, after.rows):
                     expected = list(old)
-                    if old[0] in {f'RMap T{t} Boss' for t in range(1, 7)}:
-                        tier = int(old[0][6])
+                    if old[0] in {f'RMap T{t} Boss' for t in range(1, len(SOURCES) + 1)}:
+                        tier = int(old[0].split()[1][1:])
                         source = SOURCES[tier - 1]
                         act = before.find(0, source)
                         for field in FIELDS:

@@ -32,12 +32,112 @@ def apply_ai_profile(api, monsters, row):
     api.set_cells(row, monsters, cells)
 
 
+def _populate_segment(api, plans, levels, props, monsters, skill_ids, prop_indices, warden_prop_indices):
+    def skill_id(name):
+        return int(skills_ref["table"].find(skills_ref["table"].col("skill"), cfg.monster_aura(name))[skills_ref["table"].col("*Id")])
+
+    def property_row(name, entries):
+        row = props.blank_row()
+        api.set_cells(row, props, {"Id": name, "*eol": "0"})
+        for diff in ("", " (N)", " (H)"):
+            for slot, (skill, level) in enumerate(entries, 1):
+                api.set_cells(row, props, {
+                    f"prop{slot}{diff}": "aura", f"chance{slot}{diff}": "100",
+                    f"par{slot}{diff}": str(skill), f"min{slot}{diff}": str(level),
+                    f"max{slot}{diff}": str(level),
+                })
+        return row
+
+    def warden_property_row(p):
+        row = property_row(f"rmap_{p['item_code']}_boss",
+                           [(skill_ids["fortune"], p["tier"] * cfg.MAP_MF_PER_TIER)])
+        kit = cfg.WARDENS[p["theme"]["key"]]
+        step = p["tier"] - 1
+        entries = []
+        if kit["aura"]:
+            skill, level = kit["aura"]
+            level += cfg.WARDEN_AURA_PER_TIER * step
+            entries.append((cfg.WARDEN_AURA_SLOT, "aura", skill, level, level))
+        if kit["on_attack"]:
+            skill, chance, level = kit["on_attack"]
+            entries.append((cfg.WARDEN_PROC_SLOT, "att-skill", skill, chance,
+                            level + cfg.WARDEN_SKILL_PER_TIER * step))
+        entries.append((cfg.WARDEN_HASTE_SLOT, "aura", cfg.WARDEN_HASTE_SKILL, 1, 1))
+        for slot, prop, skill, lo, hi in entries:
+            for diff in ("", " (N)", " (H)"):
+                api.set_cells(row, props, {
+                    f"prop{slot}{diff}": prop, f"chance{slot}{diff}": "100",
+                    f"par{slot}{diff}": str(skill_id(skill)),
+                    f"min{slot}{diff}": str(lo), f"max{slot}{diff}": str(hi),
+                })
+        return row
+
+    for p in plans:
+        idx = props.next_index
+        prop_indices.append(idx)
+        props.append(property_row(f"rmap_{p['item_code']}",
+                                  [(skill_ids["fortune"], p["tier"] * cfg.MAP_MF_PER_TIER)]))
+        warden_prop_indices.append(props.next_index)
+        props.append(warden_property_row(p))
+        codes = cfg.MAP_MONSTERS[p["theme"]["key"]]
+        if not 0 < len(codes) <= cfg.MAP_MONSTER_LIMIT or len(set(codes)) != len(codes):
+            raise ValueError(f"{p['theme']['key']}: MAP_MONSTERS needs 1-{cfg.MAP_MONSTER_LIMIT} distinct types")
+        alvl = str(cfg.tier_area_level(p["tier"]))
+        for i, code in enumerate(codes):
+            source = monsters.find(monsters.col("Id"), code)
+            row = list(source)
+            name = f"rmap_{p['item_code']}_{i}"
+            api.set_cells(row, monsters, {
+                "Id": name, "*hcIdx": str(api.next_monster_index(monsters)), "NextInClass": "",
+                "MonProp": f"rmap_{p['item_code']}", "noAura": "0",
+                "noRatio": "0", "boss": "0", "primeevil": "0",
+                "MinGrp": "3", "MaxGrp": "5", "enabled": "1",
+                "spawn": source[monsters.col("spawn")] if code in cfg.MAP_KEEP_SPAWN else "",
+                "minion1": "", "minion2": "",
+                "TCQuestId": "", "TCQuestCP": "",
+            })
+            for diff in ("", "(N)", "(H)"):
+                row[monsters.col("Level" + diff)] = alvl
+                for stem in ("MinHP", "MaxHP", "AC", "Exp", "A1MinD", "A1MaxD",
+                             "A1TH", "A2MinD", "A2MaxD", "A2TH", "S1MinD", "S1MaxD",
+                             "S1TH", "El1MinD", "El1MaxD", "El2MinD", "El2MaxD",
+                             "El3MinD", "El3MaxD"):
+                    target = stem + diff
+                    if target not in monsters.header:
+                        target = target[0].lower() + target[1:]
+                    value = int(source[monsters.col(stem + "(H)")] or 0)
+                    factor = 1.0 if stem in ("Exp", "AC", "A1TH", "A2TH", "S1TH") else p["spec"]["scale"]
+                    if stem in ("MinHP", "MaxHP"):
+                        factor *= 1.5
+                    row[monsters.col(target)] = str(round(value * factor))
+                for resistance in ("ResDm", "ResMa", "ResFi", "ResLi", "ResCo", "ResPo"):
+                    row[monsters.col(resistance + diff)] = source[monsters.col(resistance + "(H)")]
+                for kind in ("", "Champ", "Unique", "Quest", "Desecrated",
+                             "DesecratedChamp", "DesecratedUnique", "Herald"):
+                    row[monsters.col("TreasureClass" + kind + diff)] = monster_class(p, bool(kind))
+            apply_ai_profile(api, monsters, row)
+            monsters.append(row)
+        body = levels.find(levels.col("Id"), str(p["body_id"]))
+        for group in ("mon", "nmon", "umon"):
+            for i in range(1, 26):
+                body[levels.col(f"{group}{i}")] = f"rmap_{p['item_code']}_{i-1}" if i <= len(codes) else ""
+        body[levels.col("NumMon")] = str(len(codes))
+        for lid in (p["body_id"], p["boss_id"]):
+            level = levels.find(levels.col("Id"), str(lid))
+            for col in ("MonLvl", "MonLvl(N)", "MonLvl(H)", "MonLvlEx", "MonLvlEx(N)", "MonLvlEx(H)"):
+                level[levels.col(col)] = alvl
+
+
+skills_ref = {}
+
+
 def generate(api, plans, levels):
     Table, set_cells, EXCEL = api.Table, api.set_cells, api.EXCEL
     skills = Table(EXCEL / "skills.txt")
     states = Table(EXCEL / "states.txt")
     props = Table(EXCEL / "monprop.txt")
     monsters = Table(EXCEL / "monstats.txt")
+    skills_ref["table"] = skills
     import normal_shamans
     normal_shamans.remove_generated(monsters)
     for table, key in ((skills, "skill"), (states, "state"),
@@ -133,116 +233,24 @@ def generate(api, plans, levels):
         if affix["kind"] == "aura":
             skill_ids[affix["key"]] = skill_id(affix["aura_skill"])
 
-    def property_row(name, entries):
-        row = props.blank_row()
-        set_cells(row, props, {"Id": name, "*eol": "0"})
-        for diff in ("", " (N)", " (H)"):
-            for slot, (skill, level) in enumerate(entries, 1):
-                set_cells(row, props, {
-                    f"prop{slot}{diff}": "aura", f"chance{slot}{diff}": "100",
-                    f"par{slot}{diff}": str(skill), f"min{slot}{diff}": str(level),
-                    f"max{slot}{diff}": str(level),
-                })
-        return row
-
     # Probe has distinct values in every slot and difficulty. The plugin must
     # verify the complete supported compiled layout before it writes a byte.
     probe_index = props.next_index
-    probe = property_row("rmap_probe", [(skill_ids["fortune"], i) for i in range(1, 7)])
+    probe = props.blank_row()
+    set_cells(probe, props, {"Id": "rmap_probe", "*eol": "0"})
     for d, diff in enumerate(("", " (N)", " (H)")):
         for i in range(1, 7):
-            for field in ("min", "max"):
-                probe[props.col(f"{field}{i}{diff}")] = str(11 + d * 6 + i)
+            set_cells(probe, props, {
+                f"prop{i}{diff}": "aura", f"chance{i}{diff}": "100",
+                f"par{i}{diff}": str(skill_ids["fortune"]),
+                f"min{i}{diff}": str(11 + d * 6 + i),
+                f"max{i}{diff}": str(11 + d * 6 + i),
+            })
     props.append(probe)
-
-    def warden_property_row(p):
-        """Slot 1 is the combat-MF aura the plugin rewrites, slots 2-3 stay
-        free for the rolled affix auras it adds, slot 4 is the Warden's own
-        aura, slot 5 its attack proc and slot 6 the haste aura. The plugin
-        only writes slots left empty here."""
-        row = property_row(f"rmap_{p['item_code']}_boss",
-                           [(skill_ids["fortune"], p["tier"] * cfg.MAP_MF_PER_TIER)])
-        kit = cfg.WARDENS[p["theme"]["key"]]
-        step = p["tier"] - 1
-        entries = []
-        if kit["aura"]:
-            skill, level = kit["aura"]
-            level += cfg.WARDEN_AURA_PER_TIER * step
-            entries.append((cfg.WARDEN_AURA_SLOT, "aura", skill, level, level))
-        if kit["on_attack"]:
-            skill, chance, level = kit["on_attack"]
-            entries.append((cfg.WARDEN_PROC_SLOT, "att-skill", skill, chance,
-                            level + cfg.WARDEN_SKILL_PER_TIER * step))
-        entries.append((cfg.WARDEN_HASTE_SLOT, "aura", cfg.WARDEN_HASTE_SKILL, 1, 1))
-        for slot, prop, skill, lo, hi in entries:
-            for diff in ("", " (N)", " (H)"):
-                set_cells(row, props, {
-                    f"prop{slot}{diff}": prop, f"chance{slot}{diff}": "100",
-                    f"par{slot}{diff}": str(skill_id(skill)),
-                    f"min{slot}{diff}": str(lo), f"max{slot}{diff}": str(hi),
-                })
-        return row
 
     prop_indices = []
     warden_prop_indices = []
-    for p in plans:
-        idx = props.next_index
-        prop_indices.append(idx)
-        props.append(property_row(f"rmap_{p['item_code']}",
-                                  [(skill_ids["fortune"], p["tier"] * cfg.MAP_MF_PER_TIER)]))
-        warden_prop_indices.append(props.next_index)
-        props.append(warden_property_row(p))
-        codes = cfg.MAP_MONSTERS[p["theme"]["key"]]
-        if not 0 < len(codes) <= cfg.MAP_MONSTER_LIMIT or len(set(codes)) != len(codes):
-            raise ValueError(f"{p['theme']['key']}: MAP_MONSTERS needs 1-{cfg.MAP_MONSTER_LIMIT} distinct types")
-        for i, code in enumerate(codes):
-            source = monsters.find(monsters.col("Id"), code)
-            row = list(source)
-            name = f"rmap_{p['item_code']}_{i}"
-            set_cells(row, monsters, {
-                "Id": name, "*hcIdx": str(monsters.next_index), "NextInClass": "",
-                "MonProp": f"rmap_{p['item_code']}", "noAura": "0",
-                "noRatio": "0", "boss": "0", "primeevil": "0",
-                "MinGrp": "3", "MaxGrp": "5", "enabled": "1",
-                "spawn": source[monsters.col("spawn")] if code in cfg.MAP_KEEP_SPAWN else "",
-                "minion1": "", "minion2": "",
-                "TCQuestId": "", "TCQuestCP": "",
-            })
-            # Native Hell ratios retain the archetype; tiers raise both physical
-            # and elemental attacks. Normal/Nightmare copies are defensive only:
-            # activation is Hell-only. Use the configured tier area levels (99-104).
-            for diff in ("", "(N)", "(H)"):
-                row[monsters.col("Level" + diff)] = str(cfg.MAP_AREA_LEVEL + p["tier"] - 1)
-                for stem in ("MinHP", "MaxHP", "AC", "Exp", "A1MinD", "A1MaxD",
-                             "A1TH", "A2MinD", "A2MaxD", "A2TH", "S1MinD", "S1MaxD",
-                             "S1TH", "El1MinD", "El1MaxD", "El2MinD", "El2MaxD",
-                             "El3MinD", "El3MaxD"):
-                    target = stem + diff
-                    if target not in monsters.header:
-                        target = target[0].lower() + target[1:]
-                    value = int(source[monsters.col(stem + "(H)")] or 0)
-                    factor = 1.0 if stem in ("Exp", "AC", "A1TH", "A2TH", "S1TH") else p["spec"]["scale"]
-                    if stem in ("MinHP", "MaxHP"):
-                        factor *= 1.5
-                    row[monsters.col(target)] = str(round(value * factor))
-                # Mapping does not require Labyrinth's immunity puzzle. Native
-                # single immunities remain, but no blanket six-way immunity.
-                for resistance in ("ResDm", "ResMa", "ResFi", "ResLi", "ResCo", "ResPo"):
-                    row[monsters.col(resistance + diff)] = source[monsters.col(resistance + "(H)")]
-                for kind in ("", "Champ", "Unique", "Quest", "Desecrated",
-                             "DesecratedChamp", "DesecratedUnique", "Herald"):
-                    row[monsters.col("TreasureClass" + kind + diff)] = monster_class(p, bool(kind))
-            apply_ai_profile(api, monsters, row)
-            monsters.append(row)
-        body = levels.find(levels.col("Id"), str(p["body_id"]))
-        for group in ("mon", "nmon", "umon"):
-            for i in range(1, 26):
-                body[levels.col(f"{group}{i}")] = f"rmap_{p['item_code']}_{i-1}" if i <= len(codes) else ""
-        body[levels.col("NumMon")] = str(len(codes))
-        for lid in (p["body_id"], p["boss_id"]):
-            level = levels.find(levels.col("Id"), str(lid))
-            for col in ("MonLvl", "MonLvl(N)", "MonLvl(H)", "MonLvlEx", "MonLvlEx(N)", "MonLvlEx(H)"):
-                level[levels.col(col)] = str(cfg.MAP_AREA_LEVEL + p["tier"] - 1)
+    _populate_segment(api, plans, levels, props, monsters, skill_ids, prop_indices, warden_prop_indices)
 
     metadata = {"prop_indices": prop_indices, "warden_prop_indices": warden_prop_indices,
                 "probe_index": probe_index,
@@ -264,7 +272,7 @@ def generate(api, plans, levels):
                     source = monsters.find(monsters.col("Id"), code)
                     row = list(source)
                     api.set_cells(row, monsters, {"Id": f"rmap_e_{code}",
-                        "*hcIdx": str(monsters.next_index), "NextInClass": ""})
+                        "*hcIdx": str(api.next_monster_index(monsters)), "NextInClass": ""})
                     for c, heading in enumerate(monsters.header):
                         if heading.startswith("TreasureClass") and heading.endswith("(H)") and row[c]:
                             name = f"RMap Entry {source[monsters.col('*hcIdx')]} {c}"
@@ -275,8 +283,19 @@ def generate(api, plans, levels):
                 level[col] = f"rmap_e_{code}"
     metadata["entry_classes"] = [entry for values in entries.values() for entry in values]
     import expansion
-    expansion.generate(api, plans, monsters, props, metadata)
+    expansion.generate(api, plans, monsters, props, metadata, emit_probe=True)
     return [skills, states, props, monsters], metadata
+
+
+def generate_extra_segment(api, plans, levels, combat, runtime):
+    """Append Segment 1 (T7-T11) monsters and monprops after Azmodan/Cydaea/Season 2 rows."""
+    skills, _, props, monsters = combat
+    skills_ref["table"] = skills
+    _populate_segment(api, plans, levels, props, monsters, runtime["skills"],
+                      runtime["prop_indices"], runtime["warden_prop_indices"])
+    import expansion
+    expansion.generate(api, plans, monsters, props, runtime, emit_probe=False)
+    runtime["prop_count"] = len(props.rows)
 
 
 def protect_map_drops(table, plans):
@@ -284,6 +303,7 @@ def protect_map_drops(table, plans):
     codes = {code for plan in plans
              for code in (plan["item_code"], cfg.expansion_code(plan["item_code"]))}
     codes.update(currency["code"] for currency in cfg.CURRENCY)
+    codes.update(relic["code"] for relic in cfg.RELICS)
     name = table.col("Treasure Class")
     flag = table.col("noAlwaysSpawn")
     slots = [(table.col(f"Item{i}"), table.col(f"Prob{i}")) for i in range(1, 11)]
@@ -313,9 +333,15 @@ def treasure_classes(api, plans, path, runtime):
             api.set_cells(row, t, quality)
         t.append(row)
 
-    for tier in range(1, 6):
+    for tier in range(1, cfg.MAX_DROP_TIER + 1):
         tc(f"RMap Tier {tier}", 1, [(cfg.expansion_code(p["item_code"]), 1) for p in plans if p["tier"] == tier])
     tc("RMap Currency", 1, [("mor", 5), ("mrl", 4), ("mws", 1)])
+    # Tier-gated Map Relic pools (referenced by data tools/inspectors and
+    # mirrored verbatim in map_tables.gen.h for Warden & Relic Hoarder drops).
+    for spec in cfg.TIERS:
+        tier = spec["tier"]
+        eligible = [(r["code"], r["drop_weight"]) for r in cfg.RELICS if tier >= r["min_tier"]]
+        tc(f"RMap T{tier} Relics", 1, eligible, preserve_nodrop=True)
     # Find Item must respect NoDrop on the row that makes the chance roll.
     tc("RMap Entry", 1, [("RMap Tier 1", 1)], 249, preserve_nodrop=True)
     # Remove only the previous generated entry slot, if this is an upgrade
@@ -332,7 +358,8 @@ def treasure_classes(api, plans, path, runtime):
         t.find(key, original)  # bank-specific reference must exist
         tc(name, -2, [(original, 1), ("RMap Entry", 1)])
     elite_quality = {"Unique": "512", "Set": "654", "Rare": "972", "Magic": "1024"}
-    for tier in range(1, 7):
+    for spec in cfg.TIERS:
+        tier = spec["tier"]
         # One bounded bonus attempt on elites only. These tables do not wrap
         # the sustain table and never multiply its chance or the Warden loot.
         # Gems roll the mod's own "Gem" TC (gmm..gmo); the vanilla gp* gems
@@ -348,8 +375,8 @@ def treasure_classes(api, plans, path, runtime):
         # and leaves the slot empty otherwise.
         # Events retain the original sustain odds. Scale the ordinary roll
         # to 4000 so currency can fall by exactly 25% with integer weights.
-        sustain = ([(f"RMap Tier {min(tier, 5)}", 4), ("RMap Currency", 5)]
-                   + ([(f"RMap Tier {tier+1}", 1)] if tier < 5 else []))
+        sustain = ([(f"RMap Tier {min(tier, cfg.MAX_DROP_TIER)}", 4), ("RMap Currency", 5)]
+                   + ([(f"RMap Tier {tier+1}", 1)] if tier < cfg.MAX_DROP_TIER else []))
         tc(f"RMap Event Sustain {tier}", 1, sustain,
            1000 - sum(weight for _, weight in sustain), preserve_nodrop=True)
         sustain = [(item, weight * (3 if item == "RMap Currency" else 4))
@@ -357,8 +384,8 @@ def treasure_classes(api, plans, path, runtime):
         tc(f"RMap T{tier} Sustain", 1, sustain,
            4000 - sum(weight for _, weight in sustain), preserve_nodrop=True)
         tc(f"RMap T{tier} Loot", 1,
-           [("Act 5 (H) Equip C", 25), ("Act 5 (H) Good", 5),
-            ("Gold 1x", 8), ("Super Potion", 4)], max(0, 42 - tier * 6))
+           [("Act 5 (H) Equip C", 25), ("Act 5 (H) Good", spec["loot_good"]),
+            ("Gold 1x", 8), ("Super Potion", 4)], spec["loot_nodrop"])
         # Independent sustain attempt plus tier-scaled loot. Negative picks
         # ensure a map/currency roll cannot consume the equipment reward.
         tc(f"RMap T{tier} Normal", -2,
@@ -376,7 +403,7 @@ def treasure_classes(api, plans, path, runtime):
                    [(f"RMap T{tier} Loot", 3), (f"RMap T{tier} Sustain", 1),
                     (f"RMap T{tier} Gilded Bonus", 1)], quality=elite_quality)
         tc(f"RMap T{tier} Boss", -6,
-           [(f"RMap T{tier} Loot", 4), (f"RMap Tier {min(tier, 5)}", 1),
+           [(f"RMap T{tier} Loot", 4), (f"RMap Tier {min(tier, cfg.MAX_DROP_TIER)}", 1),
             ("RMap Currency", 1)])
     # Set the tier's Unique/Set modifiers and retain this bank's act boss
     # Rare/Magic modifiers. Blank fields use ordinary monster quality.

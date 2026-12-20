@@ -38,11 +38,14 @@ WRATH_BOLT = 'rmap_wrath_bolt'
 # labcouncilmember uses 30 (2026-10-12). Both skills from tier 1: a one-spell
 # Warden reads as "normal attacks" in game.
 TIERS = {
-    1: (True, 35, 40), 2: (True, 35, 40),
-    3: (True, 40, 35), 4: (True, 40, 35),
-    5: (True, 45, 30), 6: (True, 45, 30),
+    1: (True, 35, 40),  2: (True, 35, 40),
+    3: (True, 38, 37),  4: (True, 38, 37),
+    5: (True, 40, 34),  6: (True, 40, 34),
+    7: (True, 43, 32),  8: (True, 43, 32),
+    9: (True, 46, 30), 10: (True, 46, 30),
+    11: (True, 50, 28),
 }
-JUMPS = '(lvl < 5) ? 3 : 5'   # Judgment chain hits, level = tier
+JUMPS = '(lvl < 5) ? 3 : ((lvl < 9) ? 5 : 7)'   # Judgment chain hits, level = tier
 WRATH_DELAY = 20              # frames before the strike lands (stock 10)
 # Cast chances raised 2026-10-14 (melee 60, Judgment 35, ranged 60, melee
 # skill 30, Wrath 25-35 before): it spent fights walking into its escort.

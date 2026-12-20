@@ -51,17 +51,24 @@ BURST_RING = 'rmap_ember_burst_ring'
 # tier 1 and three from tier 3, like every Warden; the Vampire-AI Wardens'
 # use-skill chances (aip2/aip4 near 100, see infernal.py).
 TIERS = {
-    1: (False, 85), 2: (False, 85),
-    3: (True, 90), 4: (True, 90),
-    5: (True, 95), 6: (True, 95),
+    1: (False, 85),  2: (False, 85),
+    3: (True, 88),   4: (True, 88),
+    5: (True, 90),   6: (True, 90),
+    7: (True, 93),   8: (True, 93),
+    9: (True, 95),  10: (True, 95),
+    11: (True, 98),
 }
+CURSE_MAX_LEVEL = 6
 MELEE_CHANCE = 80      # aip1
 ACTIVE_RANGE = 40      # aip3, labvampire's
 SPELL_CHANCE = 100     # aip4, labvampire's (was 50)
 SPEED = (10, 14)       # Velocity/Run, laboblivionknight's 10/15 (stock 7)
 SPIRIT_SPEED = 14      # stock monbonespirit 30: slow enough to outrun
 # Ember Burst proc chance on his swings, by tier; level = tier.
-BURST_CHANCE = {1: 20, 2: 20, 3: 25, 4: 25, 5: 30, 6: 30}
+BURST_CHANCE = {
+    1: 20, 2: 20, 3: 22, 4: 24, 5: 26, 6: 28,
+    7: 30, 8: 32, 9: 35, 10: 38, 11: 42,
+}
 
 # Fire damage (whole), level = tier. The Lab trap's nova is a flat 5000.
 SKULL_DAMAGE = dict(min=250, max=400, per_level=(40, 60))
@@ -110,7 +117,7 @@ def generate(api, plans, kit, monsters):
         curse, use_skill = TIERS[tier]
         skull = (SKULL, CAST, tier)
         slots = {SKULL_SLOT: skull, SPIRIT_SLOT: (SPIRIT, CAST, tier),
-                 CURSE_SLOT: (CURSE, CAST, tier) if curse else skull, REPEAT_SLOT: skull,
+                 CURSE_SLOT: (CURSE, CAST, min(tier, CURSE_MAX_LEVEL)) if curse else skull, REPEAT_SLOT: skull,
                  DEATH_SLOT: (warden_kits.death_skill(monsters, boss), 'DT', 1)}
         flags = FLAGS[SKULL_SLOT] | FLAGS[SPIRIT_SLOT] | (FLAGS[CURSE_SLOT] if curse else 0)
         warden_kits.layout(api, monsters, boss, AI, slots,

@@ -44,12 +44,15 @@ PULSE_RING = 'rmap_scorch_ring'
 # aip2/aip4 sit near 100. Two spells from
 # tier 1 and three from tier 3: a one-spell Warden reads as "normal attacks".
 TIERS = {
-    1: ((SUNFALL, SPRAY), 85), 2: ((SUNFALL, SPRAY), 85),
-    3: ((SUNFALL, SPRAY, PULSE), 90), 4: ((SUNFALL, SPRAY, PULSE), 90),
-    5: ((SUNFALL, SPRAY, PULSE), 95), 6: ((SUNFALL, SPRAY, PULSE), 95),
+    1: ((SUNFALL, SPRAY), 85),        2: ((SUNFALL, SPRAY), 85),
+    3: ((SUNFALL, SPRAY, PULSE), 88), 4: ((SUNFALL, SPRAY, PULSE), 88),
+    5: ((SUNFALL, SPRAY, PULSE), 90), 6: ((SUNFALL, SPRAY, PULSE), 90),
+    7: ((SUNFALL, SPRAY, PULSE), 93), 8: ((SUNFALL, SPRAY, PULSE), 93),
+    9: ((SUNFALL, SPRAY, PULSE), 95), 10: ((SUNFALL, SPRAY, PULSE), 95),
+    11: ((SUNFALL, SPRAY, PULSE), 98),
 }
 SLOTS = {SUNFALL: SUNFALL_SLOT, SPRAY: SPRAY_SLOT, PULSE: PULSE_SLOT}
-SPRAY_BOLTS = '(lvl < 5) ? 4 : 6'   # calc1, level = tier
+SPRAY_BOLTS = '(lvl < 5) ? 4 : ((lvl < 9) ? 6 : 8)'   # calc1, level = tier
 MELEE_CHANCE = 80      # aip1
 ACTIVE_RANGE = 40      # aip3, the Infernal Warden's (labvampire's)
 SPELL_CHANCE = 100     # aip4, labvampire's (was 50)

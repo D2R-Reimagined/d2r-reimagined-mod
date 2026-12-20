@@ -24,12 +24,12 @@ def encode(image):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--source', type=Path, required=True,
-                    help='Directory containing transparent map-tier-1.png through map-tier-6.png')
+                    help='Directory containing transparent map-tier-1.png through map-tier-11.png')
     ap.add_argument('--neutral-matte', action='store_true',
                     help='Convert the generated neutral checker matte to sprite alpha')
     args = ap.parse_args()
     images = []
-    for tier in range(1, 7):
+    for tier in range(1, 12):
         with Image.open(args.source / f'map-tier-{tier}.png') as source:
             image = source.convert('RGBA')
         if args.neutral_matte:

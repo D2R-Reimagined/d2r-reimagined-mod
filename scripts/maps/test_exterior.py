@@ -196,7 +196,7 @@ class ExteriorContract(unittest.TestCase):
         levels=gen.Table(gen.EXCEL/'levels.txt');maze=gen.Table(gen.EXCEL/'lvlmaze.txt')
         presets=gen.Table(gen.EXCEL/'lvlprest.txt');warps=gen.Table(gen.EXCEL/'lvlwarp.txt')
         infernal=[p for p in gen.plan() if p['theme']['key']=='infernal']
-        self.assertEqual(len(infernal),6)
+        self.assertEqual(len(infernal),len(cfg.TIERS))
         for p in infernal:
             body=levels.find(levels.col('Id'),str(p['body_id']))
             self.assertEqual((body[levels.col('LevelType')],body[levels.col('DrlgType')]),('28','1'))
@@ -205,7 +205,7 @@ class ExteriorContract(unittest.TestCase):
             rooms=int(maze.find(maze.col('Level'),str(p['body_id']))[maze.col('Rooms(H)')])
             # The maze's bounding box may span 8x8 24x24 rooms (200x200); at
             # most 32 grown rooms always leaves space for both stairs rooms.
-            self.assertEqual(rooms,22+2*(p['tier']-1))
+            self.assertEqual(rooms,22+p['theme']['body_rooms_per_tier']*(p['tier']-1))
             self.assertLessEqual(rooms,32)
         self.assertEqual(warps.find(warps.col('Id'),'70')[warps.col('Name')],'Act 4 Lava to Mesa')
         stock=presets.find(presets.col('Def'),'852')
@@ -240,17 +240,19 @@ class ExteriorContract(unittest.TestCase):
 
     def test_native_catalog_and_original_map_ids(self):
         plans=gen.plan()
-        self.assertEqual(len(plans),60)
+        self.assertEqual(len(plans),len(cfg.THEMES)*len(cfg.TIERS))
         self.assertEqual([p['item_code'] for p in plans[:30]],
                          [f'm{key}{tier}' for key in 'dkcfw' for tier in range(1,7)])
-        self.assertEqual([p['body_id'] for p in plans],list(range(166,286,2)))
+        self.assertEqual([p['body_id'] for p in plans],list(range(166,286,2))+list(range(292,392,2)))
         header=(gen.REPO.parent/'d2rl-plugins/plugins/maps/src/map_tables.gen.h').read_text()
         layouts=header.split('ExteriorLayouts[] {')[1].split('};')[0]
-        self.assertEqual(len(re.findall(r'\{\d',layouts)),30)
+        exterior_count=sum(1 for p in plans if p['theme'].get('exterior'))
+        self.assertEqual(len(re.findall(r'\{\d',layouts)),exterior_count)
         levels=gen.Table(gen.EXCEL/'levels.txt')
         self.assertEqual([int(levels.find(levels.col('Name'),f'Act {i} - Town')[levels.col('Id')]) for i in range(1,6)], [1,40,75,103,109])
         maze=gen.Table(gen.EXCEL/'lvlmaze.txt')
-        for p in plans[30:]:
+        for p in plans:
+            if not p['theme'].get('exterior'):continue
             body=levels.find(levels.col('Id'),str(p['body_id']))
             self.assertEqual(body[levels.col('Depend')],'0')
             if p['theme']['initializer']:
@@ -266,7 +268,7 @@ class ExteriorContract(unittest.TestCase):
         layouts=header.split('ExteriorLayouts[] {')[1].split('};')[0]
         rects={r[0]:r[1:] for r in gen.level_rects(gen.Table(gen.EXCEL/'levels.txt'),'4')}
         rows=[[int(v) for v in m.groups()] for m in re.finditer(r'\{(\d+), \d+, \d+, (\d+), (\d+), (\d+), (\d+),',layouts)]
-        self.assertEqual(len(rows),30)
+        self.assertEqual(len(rows),sum(1 for p in gen.plan() if p['theme'].get('exterior')))
         for level,width,height,x,y in rows:
             self.assertEqual((x,y,width,height),rects[str(level)],level)
 

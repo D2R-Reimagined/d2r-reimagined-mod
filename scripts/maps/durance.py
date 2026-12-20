@@ -53,11 +53,14 @@ BLINK = 'Imp Teleport'
 # WARDEN_PACE, so 100-70 is about 3-2 s.
 TIERS = {
     1: 100, 2: 100,
-    3: 85, 4: 85,
-    5: 70, 6: 70,
+    3: 90,  4: 90,
+    5: 80,  6: 80,
+    7: 70,  8: 70,
+    9: 65, 10: 65,
+    11: 60,
 }
-# petmax, level = tier: two totems, three from tier 3, four from tier 5.
-SENTINEL_MAX = '(lvl < 3) ? 2 : ((lvl < 5) ? 3 : 4)'
+# petmax, level = tier: two totems, three from tier 3, four from tier 6, five from tier 10.
+SENTINEL_MAX = '(lvl < 3) ? 2 : ((lvl < 6) ? 3 : ((lvl < 10) ? 4 : 5))'
 SENTINEL_FRAMES = 375                 # 15 s (stock 250; the first kit 200)
 DIVIDE_FRAMES = 150                   # 6 s of wall (stock countess wall ~40 s)
 BOLT_RANGE = 50                       # frames of flight (vampirefireball 30)

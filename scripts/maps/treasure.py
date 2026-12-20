@@ -3,10 +3,12 @@ import json
 import maps_config as cfg
 
 
-def generate(api, monsters, props, stats2, runtime):
-    ids, prop_ids = [], []
+def generate(api, monsters, props, stats2, runtime, tiers=None):
+    ids = runtime.setdefault('treasure_ids', [])
+    prop_ids = runtime.setdefault('treasure_props', [])
     next_id = api.next_monster_index(monsters)
-    for tier in cfg.TIERS:
+    for tier in (cfg.TIERS if tiers is None else tiers):
+        alvl = str(cfg.tier_area_level(tier['tier']))
         for spec in cfg.TREASURE_MONSTERS:
             name = f"rmap_treasure_{tier['tier']}_{spec['key']}"
             source = monsters.find(monsters.col('Id'), spec['source'])
@@ -40,7 +42,7 @@ def generate(api, monsters, props, stats2, runtime):
             for i in range(1, 9):
                 api.set_cells(row, monsters, {f'Skill{i}': '', f'Sk{i}mode': '', f'Sk{i}lvl': ''})
             for diff in ('', '(N)', '(H)'):
-                row[monsters.col('Level' + diff)] = str(cfg.MAP_AREA_LEVEL + tier['tier'] - 1)
+                row[monsters.col('Level' + diff)] = alvl
                 for stem in ('MinHP', 'MaxHP', 'AC', 'Exp', 'A1MinD', 'A1MaxD', 'A1TH',
                              'A2MinD', 'A2MaxD', 'A2TH', 'S1MinD', 'S1MaxD', 'S1TH',
                              'El1MinD', 'El1MaxD', 'El2MinD', 'El2MaxD', 'El3MinD', 'El3MaxD'):
@@ -59,9 +61,7 @@ def generate(api, monsters, props, stats2, runtime):
             monsters.append(row)
             next_id += 1
             runtime['expansion_models'][name] = spec['source']
-    runtime['treasure_ids'] = ids
-    runtime['treasure_props'] = prop_ids
-    runtime['monster_count'] = next_id
+    runtime['monster_count'] = len(api.monster_indices(monsters))
     runtime['prop_count'] = len(props.rows)
 
 

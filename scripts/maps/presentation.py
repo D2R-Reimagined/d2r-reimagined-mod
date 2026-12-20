@@ -71,19 +71,31 @@ def generate(api, plans, monsters, runtime=None):
     items = json.loads(item_path.read_text(encoding='utf-8-sig'))
     codes = {code for p in plans for code in (p['item_code'], cfg.expansion_code(p['item_code']))}
     codes.update(cur['code'] for cur in cfg.CURRENCY)
+    codes.update(rel['code'] for rel in cfg.RELICS)
+    insert_at = next((i for i, entry in enumerate(items) if codes.intersection(entry)), len(items))
     items = [entry for entry in items if not codes.intersection(entry)]
-    for cur in cfg.CURRENCY:
-        items.append({cur['code']: {'asset': cur['asset']}})
+    generated = [{cur['code']: {'asset': cur['asset']}} for cur in cfg.CURRENCY]
+    generated.extend({rel['code']: {'asset': rel['asset']}} for rel in cfg.RELICS)
     for p in plans:
-        code = p['item_code']
-        items.append({code: {'asset': f'map/map_t{code[-1]}'}})
-        items.append({cfg.expansion_code(code): {'asset': f'map/map_t{code[-1]}'}})
+        asset = f"map/map_t{p['tier']}"
+        for code in cfg.plan_item_codes(p):
+            generated.append({code: {'asset': asset}})
+    items[insert_at:insert_at] = generated
     # Keep the existing compact one-item-per-line formatting.
     lines = ['  ' + json.dumps(entry, separators=(', ', ': ')).replace('{', '{ ').replace('}', ' }')
              for entry in items]
     assets[item_path] = ('[\n' + ',\n'.join(lines) + '\n]\n').encode('utf-8')
     # Reuse a shipped charm ground model; inventory art is tier-specific.
     ground = (api.REPO / 'data/hd/items/misc/charm/charm_sunder.json').read_bytes()
-    for tier in range(1, 7):
+    for tier in range(1, len(cfg.TIERS) + 1):
         assets[api.REPO / f'data/hd/items/misc/map/map_t{tier}.json'] = ground
+    # Relic ground models reuse horadric_sextant.json (gem drop mesh + drop light) with distinct unit name.
+    relic_ground_tpl = json.loads((api.REPO / 'data/hd/items/misc/map/horadric_sextant.json').read_text(encoding='utf-8-sig'))
+    for rel in cfg.RELICS:
+        unit_name = rel['asset'].split('/')[-1]
+        model_def = dict(relic_ground_tpl)
+        model_def['name'] = unit_name
+        assets[api.REPO / f"data/hd/items/misc/{rel['asset']}.json"] = (
+            json.dumps(model_def, indent=4, ensure_ascii=False) + '\n'
+        ).encode('utf-8')
     return assets

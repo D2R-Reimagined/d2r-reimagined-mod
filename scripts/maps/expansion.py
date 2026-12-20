@@ -2,9 +2,9 @@
 import maps_config as cfg
 
 
-def generate(api, plans, monsters, props, runtime):
-    population_profiles = []
-    sources = {}
+def generate(api, plans, monsters, props, runtime, *, emit_probe=True):
+    population_profiles = runtime.setdefault('population_profiles', [])
+    sources = runtime.setdefault('expansion_models', {})
     compiled_ids = api.monster_indices(monsters)
     next_id = api.next_monster_index(monsters)
     import endgame
@@ -17,13 +17,14 @@ def generate(api, plans, monsters, props, runtime):
         # population affix replaces only the last slot, so each map gains one
         # row per replacement monster and every other slot keeps its base row.
         replaced = {}
+        alvl = str(cfg.tier_area_level(p['tier']))
         for population, source in enumerate(cfg.EXPANSION_POPULATIONS):
             if not source:
                 continue
             original = monsters.find(monsters.col('Id'), source)
             row = list(original)
             for diff in ('', '(N)', '(H)'):
-                row[monsters.col('Level' + diff)] = str(cfg.MAP_AREA_LEVEL + p['tier'] - 1)
+                row[monsters.col('Level' + diff)] = alvl
                 for stem in ('MinHP', 'MaxHP', 'AC', 'Exp', 'A1MinD', 'A1MaxD',
                              'A1TH', 'A2MinD', 'A2MaxD', 'A2TH', 'S1MinD', 'S1MaxD',
                              'S1TH', 'El1MinD', 'El1MaxD', 'El2MinD', 'El2MaxD', 'El3MinD', 'El3MaxD'):
@@ -60,27 +61,26 @@ def generate(api, plans, monsters, props, runtime):
             base[:last] + [replaced[population]] if population in replaced else list(base)
             for population in range(len(cfg.EXPANSION_POPULATIONS))
             for _ in cfg.EXPANSION_REWARDS])
-    runtime['population_profiles'] = population_profiles
-    runtime['expansion_models'] = sources
 
-    properties = api.Table(api.EXCEL / 'properties.txt')
-    runtime['property_ids'] = {r[properties.col('code')]: int(r[properties.col('*Id')])
-                               for r in properties.rows if r[properties.col('*Id')].isdigit()}
-    # A separate probe validates every newly used compiled property code. Never
-    # infer the layout from unverified effect IDs in a stale mod/plugin pair.
-    codes = ['move2', 'swing2', 'dmg-fire', 'dmg-cold', 'dmg-ltng', 'move2']
-    probe = props.blank_row()
-    api.set_cells(probe, props, {'Id': 'rmap_expansion_probe', '*eol': '0'})
-    runtime['expansion_probe'] = props.next_index
-    runtime['expansion_probe_properties'] = []
-    for slot, code in enumerate(codes, 1):
-        values = (runtime['property_ids'][code], slot, 10 + slot, 20 + slot)
-        runtime['expansion_probe_properties'].append(values)
-        for diff in ('', ' (N)', ' (H)'):
-            api.set_cells(probe, props, {f'prop{slot}{diff}': code, f'chance{slot}{diff}': '100',
-                                        f'par{slot}{diff}': str(slot), f'min{slot}{diff}': str(10 + slot),
-                                        f'max{slot}{diff}': str(20 + slot)})
-    props.append(probe)
+    if emit_probe:
+        properties = api.Table(api.EXCEL / 'properties.txt')
+        runtime['property_ids'] = {r[properties.col('code')]: int(r[properties.col('*Id')])
+                                   for r in properties.rows if r[properties.col('*Id')].isdigit()}
+        # A separate probe validates every newly used compiled property code. Never
+        # infer the layout from unverified effect IDs in a stale mod/plugin pair.
+        codes = ['move2', 'swing2', 'dmg-fire', 'dmg-cold', 'dmg-ltng', 'move2']
+        probe = props.blank_row()
+        api.set_cells(probe, props, {'Id': 'rmap_expansion_probe', '*eol': '0'})
+        runtime['expansion_probe'] = props.next_index
+        runtime['expansion_probe_properties'] = []
+        for slot, code in enumerate(codes, 1):
+            values = (runtime['property_ids'][code], slot, 10 + slot, 20 + slot)
+            runtime['expansion_probe_properties'].append(values)
+            for diff in ('', ' (N)', ' (H)'):
+                api.set_cells(probe, props, {f'prop{slot}{diff}': code, f'chance{slot}{diff}': '100',
+                                            f'par{slot}{diff}': str(slot), f'min{slot}{diff}': str(10 + slot),
+                                            f'max{slot}{diff}': str(20 + slot)})
+        props.append(probe)
     runtime['prop_count'] = len(props.rows)
 
 

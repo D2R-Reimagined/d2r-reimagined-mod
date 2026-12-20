@@ -80,7 +80,7 @@ class MappingContract(unittest.TestCase):
             monsters, stats2, objects, uniques, tcs = [gen.Table(bank / (n + '.txt'))
                 for n in ('monstats', 'monstats2', 'objects', 'superuniques', 'treasureclassex')]
             members = [r for r in monsters.rows if r[0].startswith('rmap_event_')]
-            self.assertEqual(len(members), 5 * len(self.plans) + 13)
+            self.assertEqual(len(members), 5 * len(self.plans) + 3 * len(cfg.TIERS) + 1)
             # The Wandering Gambler: a talking NPC set up as labnpc (soft mod only),
             # standing still, unkillable, and no loot of its own. The native gamble
             # window needs his inventory and prices with his npc.txt row (Gheed's).
@@ -99,7 +99,8 @@ class MappingContract(unittest.TestCase):
                 self.assertEqual(marker[stats2.col('revive')], '0')
                 self.assertEqual(row[monsters.col('deathDmg')], '0')
                 for diff in ('', '(N)', '(H)'):
-                    self.assertIn(int(row[monsters.col('Level'+diff)]), range(cfg.MAP_AREA_LEVEL,cfg.MAP_AREA_LEVEL+6))
+                    self.assertIn(int(row[monsters.col('Level'+diff)]),
+                                  range(cfg.MAP_AREA_LEVEL, max(cfg.tier_area_level(t['tier']) for t in cfg.TIERS) + 1))
                 if row[0].startswith(('rmap_event_wave_', 'rmap_event_guard_')):
                     for col in monsters.header:
                         if col.startswith('TreasureClass'): self.assertEqual(row[monsters.col(col)], '')
@@ -115,8 +116,6 @@ class MappingContract(unittest.TestCase):
             self.assertEqual(len(uniques.rows)-len(starter_events.native_rows(uniques)),1)
             # Header IDs must be compiled ordinals, never TXT line ordinals or hcIdx.
             native_objects=starter_events.native_rows(objects)
-            self.assertEqual([r[objects.col('Name')] for r in native_objects[-2:]],
-                             ['RMapEventSigil','RMapEventCache'])
             header=(gen.REPO.parent / 'd2rl-plugins/plugins/maps/src/map_tables.gen.h').read_text()
             def ids(name): return list(map(int,re.search(name+r'\[\] = \{([^}]+)',header)[1].split(',')))
             self.assertEqual([native_objects[i][objects.col('Name')] for i in ids('EventObjectIds')],
@@ -129,7 +128,7 @@ class MappingContract(unittest.TestCase):
             for p in self.plans:
                 boss=uniques.find(uniques.col('Superunique'),f"rmap_event_challenger_{p['item_code']}")
                 for n in range(1,4): self.assertEqual(boss[uniques.col(f'Mod{n}')],'0')
-            for tier in range(1,7):
+            for tier in range(1, len(cfg.TIERS) + 1):
                 for kind in ('Raiders','Challenger','Crafting','Equipment','Maps'):
                     tc=tcs.find(tcs.col('Treasure Class'),f'RMap Event {kind} {tier}')
                     self.assertEqual(tc[tcs.col('NoDrop')],'0')
@@ -195,7 +194,7 @@ class MappingContract(unittest.TestCase):
                 self.assertEqual(skill[skills.col('charclass')], '', name)
                 self.assertEqual(skill[skills.col('EDmgSymPerCalc')], '', name)
             bolt = skills.find(skills.col('skill'), catacombs.BOLT)
-            self.assertEqual(bolt[skills.col('calc1')], f'(lvl < {catacombs.BOLT_FAN_TIER}) ? 1 : 3')
+            self.assertEqual(bolt[skills.col('calc1')], catacombs.BOLT_FAN_EXPR)
             self.assertEqual((bolt[skills.col('auralencalc')], bolt[skills.col('aurarangecalc')]), ('', ''))
             # Damage comes from the skill through each damaging missile's Skill column.
             for missile, skill in ((catacombs.NOVA, catacombs.NOVA), (catacombs.BOLT, catacombs.BOLT),
@@ -209,16 +208,17 @@ class MappingContract(unittest.TestCase):
                 ids = [row[table.col(id_col)] for row in table.rows if row[table.col(id_col)].isdigit()]
                 self.assertEqual(len(ids), len(set(ids)), f'duplicate {id_col} in {bank}')
             owners = []
+            catacombs_by_id = {f"rmap_{cfg.map_item_code('catacombs', t)}_boss": t for t in range(1, len(cfg.TIERS) + 1)}
             for row in monsters.rows:
                 if not row[0].startswith('rmap_') or not row[0].endswith('_boss'):
                     continue
                 uses = {i: (row[monsters.col(f'Skill{i}')], row[monsters.col(f'Sk{i}mode')], row[monsters.col(f'Sk{i}lvl')])
                         for i in range(1, 9) if row[monsters.col(f'Skill{i}')]}
-                if not row[0].startswith('rmap_mc'):
+                if row[0] not in catacombs_by_id:
                     self.assertFalse(kit & {u[0] for u in uses.values()}, row[0])
                     continue
                 owners.append(row[0])
-                tier = int(row[0][7])
+                tier = catacombs_by_id[row[0]]
                 nova_interval, miasma_interval, curse = catacombs.TIERS[tier]
                 expected = {catacombs.BOLT_SLOT: (catacombs.BOLT, 'SC', str(tier)),
                             catacombs.NOVA_SLOT: (catacombs.NOVA, 'SC', str(tier)),
@@ -240,7 +240,7 @@ class MappingContract(unittest.TestCase):
                 for diff in ('', ' (N)', ' (H)'):
                     for slot in (cfg.WARDEN_AURA_SLOT, cfg.WARDEN_PROC_SLOT):
                         self.assertEqual(prop[props.col(f'prop{slot}{diff}')], '')
-            self.assertEqual(owners, [f'rmap_mc{tier}_boss' for tier in range(1, 7)])
+            self.assertEqual(owners, [f"rmap_{cfg.map_item_code('catacombs', tier)}_boss" for tier in range(1, len(cfg.TIERS) + 1)])
 
     def test_kit_warden_cast_and_melee_modes_have_action_frames(self):
         # A cast animation without an action frame never releases its skill
@@ -258,11 +258,11 @@ class MappingContract(unittest.TestCase):
                 frames[name] = [f for f in data[offset + 16:offset + 16 + length] if f]
                 offset += 160
         self.assertEqual(offset, len(data))
-        themes = {'catacombs': 'mc', 'infernal': 'mi', 'frozen': 'mf', 'kurast': 'mk', 'travincal': 'mt', 'desert': 'md', 'worldstone': 'mw', 'dunes': 'ms', 'highlands': 'mh', 'steppes': 'me'}
+        themes = {'catacombs', 'infernal', 'frozen', 'kurast', 'travincal', 'desert', 'worldstone', 'dunes', 'highlands', 'steppes'}
         self.assertEqual(len(themes), len(warden_kits.KITS))
-        for prefix in themes.values():
-            for tier in range(1, 7):
-                row = monsters.find(monsters.col('Id'), f'rmap_{prefix}{tier}_boss')
+        for theme_key in themes:
+            for tier in range(1, len(cfg.TIERS) + 1):
+                row = monsters.find(monsters.col('Id'), f'rmap_{cfg.map_item_code(theme_key, tier)}_boss')
                 token = row[monsters.col('Code')].upper()
                 weapon = stats2.find(stats2.col('Id'), row[monsters.col('MonStatsEx')])[stats2.col('BaseW')].upper()
                 # Sequences (seq_*) are the body's own stock animation chains.
@@ -336,7 +336,7 @@ class MappingContract(unittest.TestCase):
                 row[col(f'Skill{i}')] for i in range(1, 9)
                 if row[col(f'Skill{i}')] and row[col(f'Sk{i}mode')] != 'DT'}
         for theme in {key for key, _ in kits}:
-            full = len(kits[(theme, 6)])
+            full = len(kits[(theme, len(cfg.TIERS))])
             self.assertGreaterEqual(len(kits[(theme, 1)]), 2, theme)
             self.assertGreaterEqual(len(kits[(theme, 3)]), min(3, full), theme)
 
@@ -396,8 +396,9 @@ class MappingContract(unittest.TestCase):
         import infernal
         for bank in (gen.EXCEL, gen.EXCEL / 'base'):
             monsters, skills, missiles = [gen.Table(bank / (n + '.txt')) for n in ('monstats', 'skills', 'missiles')]
-            for tier in range(1, 7):
-                row = monsters.find(monsters.col('Id'), f'rmap_mi{tier}_boss')
+            for tier in range(1, len(cfg.TIERS) + 1):
+                code = cfg.map_item_code('infernal', tier)
+                row = monsters.find(monsters.col('Id'), f'rmap_{code}_boss')
                 self.assertEqual((row[monsters.col('AI')], row[monsters.col('Code')]), ('Vampire', 'DM'))
                 spells, use_skill = infernal.TIERS[tier]
                 uses = {i: (row[monsters.col(f'Skill{i}')], row[monsters.col(f'Sk{i}mode')], row[monsters.col(f'Sk{i}lvl')])
@@ -413,7 +414,7 @@ class MappingContract(unittest.TestCase):
                 self.assertEqual(row[monsters.col('aip5(H)')], str(flags))
                 self.assertEqual(row[monsters.col('aip2(H)')], str(use_skill))
                 self.assertEqual(row[monsters.col('minion2')],
-                                 f"rmap_mi{tier}_{cfg.MAP_MONSTERS['infernal'].index('imp5')}")
+                                 f"rmap_{code}_{cfg.MAP_MONSTERS['infernal'].index('imp5')}")
             self.assertEqual(infernal.TIERS[1][0], (infernal.BRIMSTONE, infernal.HELLFIRE))
             self.assertEqual(skills.find(skills.col('skill'), infernal.HELLFIRE)[skills.col('srvmissile')], infernal.HELLFIRE_BOLT)
             magma = skills.find(skills.col('skill'), infernal.MAGMA)
@@ -432,8 +433,8 @@ class MappingContract(unittest.TestCase):
         import frozen
         for bank in (gen.EXCEL, gen.EXCEL / 'base'):
             monsters, skills, missiles = [gen.Table(bank / (n + '.txt')) for n in ('monstats', 'skills', 'missiles')]
-            for tier in range(1, 7):
-                row = monsters.find(monsters.col('Id'), f'rmap_mf{tier}_boss')
+            for tier in range(1, len(cfg.TIERS) + 1):
+                row = monsters.find(monsters.col('Id'), f"rmap_{cfg.map_item_code('frozen', tier)}_boss")
                 self.assertEqual((row[monsters.col('AI')], row[monsters.col('Code')]), ('ZakarumPriest', '0C'))
                 blizzard, blink, mend = frozen.TIERS[tier]
                 uses = {i: (row[monsters.col(f'Skill{i}')], row[monsters.col(f'Sk{i}mode')], row[monsters.col(f'Sk{i}lvl')])
@@ -449,8 +450,8 @@ class MappingContract(unittest.TestCase):
                 self.assertEqual(row[monsters.col('aip5(H)')], warden_kits.paced(str(blink)))
                 self.assertEqual(row[monsters.col('aip6(H)')], str(frozen.MEND_RANGE if mend else 0))
                 self.assertEqual(row[monsters.col('El1Dur(H)')], '75')
-            # Mend (and so any chance of self-healing) only arrives at tier 5.
-            self.assertEqual([t for t in range(1, 7) if frozen.TIERS[t][2]], [5, 6])
+            # Mend (and so any chance of self-healing) only arrives at tier 7.
+            self.assertEqual([t for t in range(1, len(cfg.TIERS) + 1) if frozen.TIERS[t][2]], [7, 8, 9, 10, 11])
             orb = skills.find(skills.col('skill'), frozen.ORB)
             self.assertEqual((orb[skills.col('srvdofunc')], orb[skills.col('srvmissilea')], orb[skills.col('EType')]),
                              ('73', frozen.ORB_BALL, 'cold'))
@@ -471,8 +472,8 @@ class MappingContract(unittest.TestCase):
         import durance
         for bank in (gen.EXCEL, gen.EXCEL / 'base'):
             monsters, skills, missiles = [gen.Table(bank / (n + '.txt')) for n in ('monstats', 'skills', 'missiles')]
-            for tier in range(1, 7):
-                row = monsters.find(monsters.col('Id'), f'rmap_mk{tier}_boss')
+            for tier in range(1, len(cfg.TIERS) + 1):
+                row = monsters.find(monsters.col('Id'), f"rmap_{cfg.map_item_code('kurast', tier)}_boss")
                 self.assertEqual((row[monsters.col('AI')], row[monsters.col('Code')]), ('OblivionKnight', 'HP'))
                 uses = {i: (row[monsters.col(f'Skill{i}')], row[monsters.col(f'Sk{i}mode')], row[monsters.col(f'Sk{i}lvl')])
                         for i in range(1, 9) if row[monsters.col(f'Skill{i}')]}
@@ -514,8 +515,8 @@ class MappingContract(unittest.TestCase):
         import travincal
         for bank in (gen.EXCEL, gen.EXCEL / 'base'):
             monsters, skills, missiles = [gen.Table(bank / (n + '.txt')) for n in ('monstats', 'skills', 'missiles')]
-            for tier in range(1, 7):
-                row = monsters.find(monsters.col('Id'), f'rmap_mt{tier}_boss')
+            for tier in range(1, len(cfg.TIERS) + 1):
+                row = monsters.find(monsters.col('Id'), f"rmap_{cfg.map_item_code('travincal', tier)}_boss")
                 self.assertEqual((row[monsters.col('AI')], row[monsters.col('Code')]), ('HighPriest', 'HP'))
                 wrath, wrath_chance, delay = travincal.TIERS[tier]
                 judgment = (travincal.JUDGMENT, 'S1', str(tier))
@@ -548,8 +549,8 @@ class MappingContract(unittest.TestCase):
         import sandswept
         for bank in (gen.EXCEL, gen.EXCEL / 'base'):
             monsters, skills, missiles = [gen.Table(bank / (n + '.txt')) for n in ('monstats', 'skills', 'missiles')]
-            for tier in range(1, 7):
-                row = monsters.find(monsters.col('Id'), f'rmap_md{tier}_boss')
+            for tier in range(1, len(cfg.TIERS) + 1):
+                row = monsters.find(monsters.col('Id'), f"rmap_{cfg.map_item_code('desert', tier)}_boss")
                 self.assertEqual((row[monsters.col('AI')], row[monsters.col('Code')]), ('Vampire', 'SD'))
                 rush, use_skill = sandswept.TIERS[tier]
                 sandstorm = (sandswept.SANDSTORM, 'A2', str(tier))
@@ -562,7 +563,7 @@ class MappingContract(unittest.TestCase):
                 # Skill1-4 all hold a real spell; aip5 bits switch Skill1-3 on.
                 self.assertEqual(row[monsters.col('aip5(H)')], str(1 | (2 if rush else 0)))
                 self.assertEqual(row[monsters.col('aip2(H)')], str(use_skill))
-            self.assertEqual([t for t in range(1, 7) if sandswept.TIERS[t][0]], [1, 2, 3, 4, 5, 6])
+            self.assertEqual([t for t in range(1, len(cfg.TIERS) + 1) if sandswept.TIERS[t][0]], list(range(1, len(cfg.TIERS) + 1)))
             storm = skills.find(skills.col('skill'), sandswept.SANDSTORM)
             self.assertEqual((storm[skills.col('srvdofunc')], storm[skills.col('srvmissilea')], storm[skills.col('calc1')]),
                              ('118', sandswept.SANDSTORM_DEVIL, sandswept.DEVILS))
@@ -573,8 +574,8 @@ class MappingContract(unittest.TestCase):
         import worldstone
         for bank in (gen.EXCEL, gen.EXCEL / 'base'):
             monsters, skills, missiles = [gen.Table(bank / (n + '.txt')) for n in ('monstats', 'skills', 'missiles')]
-            for tier in range(1, 7):
-                row = monsters.find(monsters.col('Id'), f'rmap_mw{tier}_boss')
+            for tier in range(1, len(cfg.TIERS) + 1):
+                row = monsters.find(monsters.col('Id'), f"rmap_{cfg.map_item_code('worldstone', tier)}_boss")
                 self.assertEqual((row[monsters.col('AI')], row[monsters.col('Code')]), ('PinHead', 'EC'))
                 wave, slam_chance, wave_chance = worldstone.TIERS[tier]
                 slam = (worldstone.SLAM, 'A2', str(tier))
@@ -587,7 +588,7 @@ class MappingContract(unittest.TestCase):
                 self.assertEqual((row[monsters.col('aip5(H)')], row[monsters.col('aip6(H)')]), (str(slam_chance), str(wave_chance)))
                 # No stun melee any more.
                 self.assertNotEqual(row[monsters.col('El1Type')], 'stun')
-            self.assertEqual([t for t in range(1, 7) if worldstone.TIERS[t][0]], [1, 2, 3, 4, 5, 6])
+            self.assertEqual([t for t in range(1, len(cfg.TIERS) + 1) if worldstone.TIERS[t][0]], list(range(1, len(cfg.TIERS) + 1)))
             slam = skills.find(skills.col('skill'), worldstone.SLAM)
             self.assertEqual((slam[skills.col('srvdofunc')], slam[skills.col('MinDam')]), ('134', str(worldstone.SLAM_DAMAGE['min'])))
             wave = skills.find(skills.col('skill'), worldstone.WAVE)
@@ -600,8 +601,8 @@ class MappingContract(unittest.TestCase):
         import dunes
         for bank in (gen.EXCEL, gen.EXCEL / 'base'):
             monsters, skills, missiles = [gen.Table(bank / (n + '.txt')) for n in ('monstats', 'skills', 'missiles')]
-            for tier in range(1, 7):
-                row = monsters.find(monsters.col('Id'), f'rmap_ms{tier}_boss')
+            for tier in range(1, len(cfg.TIERS) + 1):
+                row = monsters.find(monsters.col('Id'), f"rmap_{cfg.map_item_code('dunes', tier)}_boss")
                 self.assertEqual((row[monsters.col('AI')], row[monsters.col('Code')]), ('Vampire', 'SC'))
                 spells, use_skill = dunes.TIERS[tier]
                 uses = {i: (row[monsters.col(f'Skill{i}')], row[monsters.col(f'Sk{i}mode')], row[monsters.col(f'Sk{i}lvl')])
@@ -623,8 +624,8 @@ class MappingContract(unittest.TestCase):
         import highlands
         for bank in (gen.EXCEL, gen.EXCEL / 'base'):
             monsters, skills, missiles = [gen.Table(bank / (n + '.txt')) for n in ('monstats', 'skills', 'missiles')]
-            for tier in range(1, 7):
-                row = monsters.find(monsters.col('Id'), f'rmap_mh{tier}_boss')
+            for tier in range(1, len(cfg.TIERS) + 1):
+                row = monsters.find(monsters.col('Id'), f"rmap_{cfg.map_item_code('highlands', tier)}_boss")
                 self.assertEqual((row[monsters.col('AI')], row[monsters.col('Code')]), ('CorruptArcher', 'CR'))
                 rain, immolation_chance, rain_chance = highlands.TIERS[tier]
                 volley = (highlands.VOLLEY, 'A1', str(tier))
@@ -677,8 +678,8 @@ class MappingContract(unittest.TestCase):
         import steppes
         for bank in (gen.EXCEL, gen.EXCEL / 'base'):
             monsters, skills, missiles = [gen.Table(bank / (n + '.txt')) for n in ('monstats', 'skills', 'missiles')]
-            for tier in range(1, 7):
-                row = monsters.find(monsters.col('Id'), f'rmap_me{tier}_boss')
+            for tier in range(1, len(cfg.TIERS) + 1):
+                row = monsters.find(monsters.col('Id'), f"rmap_{cfg.map_item_code('steppes', tier)}_boss")
                 self.assertEqual((row[monsters.col('AI')], row[monsters.col('Code')]), ('Vampire', 'UM'))
                 curse, use_skill = steppes.TIERS[tier]
                 skull = (steppes.SKULL, 'S1', str(tier))
@@ -688,14 +689,14 @@ class MappingContract(unittest.TestCase):
                 # death portal sits outside them.
                 self.assertEqual(uses, {
                     steppes.SKULL_SLOT: skull, steppes.SPIRIT_SLOT: (steppes.SPIRIT, 'S1', str(tier)),
-                    steppes.CURSE_SLOT: (steppes.CURSE, 'S1', str(tier)) if curse else skull,
+                    steppes.CURSE_SLOT: (steppes.CURSE, 'S1', str(min(tier, steppes.CURSE_MAX_LEVEL))) if curse else skull,
                     steppes.REPEAT_SLOT: skull,
                     steppes.DEATH_SLOT: (boss_rooms.BOSS_DEATH_SKILL, 'DT', '1')}, row[0])
                 self.assertEqual((row[monsters.col('aip2(H)')], row[monsters.col('aip5(H)')]),
                                  (str(use_skill), str(3 | (4 if curse else 0))))
                 # No longer a second Balrog (the Infernal Forgemaster is one).
                 self.assertNotEqual(row[monsters.col('Code')], 'DM')
-            self.assertEqual([t for t in range(1, 7) if steppes.TIERS[t][0]], [3, 4, 5, 6])
+            self.assertEqual([t for t in range(1, len(cfg.TIERS) + 1) if steppes.TIERS[t][0]], list(range(3, len(cfg.TIERS) + 1)))
             skull = skills.find(skills.col('skill'), steppes.SKULL)
             self.assertEqual((skull[skills.col('srvdofunc')], skull[skills.col('srvmissilea')]), ('148', steppes.SKULL_MISSILE))
             spirit = missiles.find(missiles.col('Missile'), steppes.SPIRIT_MISSILE)
@@ -747,7 +748,7 @@ class MappingContract(unittest.TestCase):
             self.assertEqual([names[i] for i in wardens], [f"rmap_{p['item_code']}_boss" for p in self.plans])
             ids = list(map(int, re.search(r'TreasureMonsterIds\[\] = \{([^}]+)', header)[1].split(',')))
             self.assertEqual([names[i] for i in ids],
-                             [f"rmap_treasure_{tier}_{kind}" for tier in range(1, 7)
+                             [f"rmap_treasure_{tier}_{kind}" for tier in range(1, len(cfg.TIERS) + 1)
                               for kind in [s['key'] for s in cfg.TREASURE_MONSTERS]])
             body = header.split('PopulationProfiles[][PopulationProfileCount][PopulationSlotCapacity] = {', 1)[1].split('};', 1)[0]
             groups = re.findall(r'\{ ([\d, ]+) \}', body)
@@ -790,7 +791,7 @@ class MappingContract(unittest.TestCase):
                         for i in range(1, 7):
                             self.assertFalse(prop[props.col(f'prop{i}{diff}')])
                     for diff in ('', '(N)', '(H)'):
-                        self.assertEqual(int(row[monsters.col('Level' + diff)]), cfg.MAP_AREA_LEVEL + tier['tier'] - 1)
+                        self.assertEqual(int(row[monsters.col('Level' + diff)]), cfg.tier_area_level(tier['tier']))
                         for res in ('Dm', 'Ma', 'Fi', 'Li', 'Co', 'Po'):
                             self.assertLessEqual(int(row[monsters.col('Res' + res + diff)]), 75)
                     for field in monsters.header:
@@ -864,9 +865,9 @@ class MappingContract(unittest.TestCase):
         entries = json.loads((gen.REPO / 'data/hd/items/items.json').read_text())
         lookup = {code: value for entry in entries for code, value in entry.items()}
         for p in self.plans:
-            code = p['item_code']
-            asset = f'map/map_t{code[-1]}'
-            self.assertEqual(lookup[code]['asset'], asset)
+            asset = f"map/map_t{p['tier']}"
+            for code in cfg.plan_item_codes(p):
+                self.assertEqual(lookup[code]['asset'], asset)
             ground = gen.REPO / f'data/hd/items/misc/{asset}.json'
             self.assertTrue(json.loads(ground.read_text())['dependencies']['models'])
             for size, suffix in ((98, ''), (49, '.lowend')):
@@ -907,6 +908,51 @@ class MappingContract(unittest.TestCase):
                     alpha = data[43::4]
                     self.assertEqual(min(alpha), 0)
                     self.assertGreaterEqual(max(alpha), 250)
+
+    def test_relics_and_hoarder_have_valid_tables_sprites_and_header_exports(self):
+        entries = json.loads((gen.REPO / 'data/hd/items/items.json').read_text())
+        lookup = {code: value for entry in entries for code, value in entry.items()}
+        itemtypes = gen.Table(gen.EXCEL / 'itemtypes.txt')
+        mrel = itemtypes.find(itemtypes.col('Code'), 'mrel')
+        self.assertEqual(mrel[itemtypes.col('Equiv1')], 'mcur')
+        self.assertEqual(mrel[itemtypes.col('VarInvGfx')], '0')
+        misc = gen.Table(gen.EXCEL / 'misc.txt')
+        self.assertEqual(len(cfg.RELICS), 7)
+        for rel in cfg.RELICS:
+            row = misc.find(misc.col('code'), rel['code'])
+            self.assertEqual(row[misc.col('type')], 'mrel')
+            self.assertEqual(row[misc.col('AdvancedStashStackable')], '1')
+            self.assertEqual(row[misc.col('spelldescstr')], cfg.RELIC_DESC_KEY)
+            asset = rel['asset']
+            self.assertEqual(lookup[rel['code']]['asset'], asset)
+            ground = gen.REPO / f'data/hd/items/misc/{asset}.json'
+            self.assertTrue(json.loads(ground.read_text())['dependencies']['models'])
+            for size, suffix in ((98, ''), (49, '.lowend')):
+                sprite = gen.REPO / f'data/hd/global/ui/items/misc/{asset}{suffix}.sprite'
+                data = sprite.read_bytes()
+                self.assertEqual(struct.unpack('<4sHH6I', data[:32]),
+                                 (b'SpA1', 31, size, size, size, 0, 1, 0, 0))
+                self.assertEqual(len(data), 40 + size * size * 4)
+                alpha = data[43::4]
+                self.assertEqual(min(alpha), 0)
+                self.assertGreaterEqual(max(alpha), 250)
+        for bank in (gen.EXCEL, gen.EXCEL / 'base'):
+            tcs = gen.Table(bank / 'treasureclassex.txt')
+            for spec in cfg.TIERS:
+                tier = spec['tier']
+                tc = tcs.find(tcs.col('Treasure Class'), f'RMap T{tier} Relics')
+                expected = [r['code'] for r in cfg.RELICS if tier >= r['min_tier']]
+                actual = [tc[tcs.col(f'Item{i}')] for i in range(1, len(expected) + 1)]
+                self.assertEqual(actual, expected)
+                self.assertEqual(tc[tcs.col('noAlwaysSpawn')], '1')
+        header = (gen.REPO.parent / 'd2rl-plugins/plugins/maps/src/map_tables.gen.h').read_text()
+        hoarder_ids = list(map(int, re.search(r'EventHoarderIds\[\] = \{([^}]+)', header)[1].split(',')))
+        self.assertEqual(len(hoarder_ids), len(cfg.TIERS))
+        native_mons = gen.monster_indices(self.monsters)
+        for tier, mid in enumerate(hoarder_ids, 1):
+            self.assertEqual(native_mons[f'rmap_event_hoarder_{tier}'], mid)
+            mrow = self.monsters.find(self.monsters.col('Id'), f'rmap_event_hoarder_{tier}')
+            self.assertEqual(mrow[self.monsters.col('TreasureClass(H)')], '')
 
     def test_native_rare_quality_pool_does_not_grant_carried_stats(self):
         for kind in ('prefix', 'suffix'):
@@ -984,7 +1030,7 @@ class MappingContract(unittest.TestCase):
         for bank in (gen.EXCEL, gen.EXCEL / 'base'):
             levels, monsters = gen.Table(bank / 'levels.txt'), gen.Table(bank / 'monstats.txt')
             for p in self.plans:
-                expected = str(cfg.MAP_AREA_LEVEL - 1 + p['tier'])
+                expected = str(cfg.tier_area_level(p['tier']))
                 for lid in (p['body_id'], p['boss_id']):
                     row = levels.find(levels.col('Id'), str(lid))
                     for col in ('MonLvl', 'MonLvl(N)', 'MonLvl(H)',
@@ -999,7 +1045,7 @@ class MappingContract(unittest.TestCase):
             for row in monsters.rows:
                 if row[0].startswith('rmap_treasure_'):
                     for diff in ('', '(N)', '(H)'):
-                        self.assertEqual(int(row[monsters.col('Level' + diff)]), cfg.MAP_AREA_LEVEL - 1 + int(row[0].split('_')[2]))
+                        self.assertEqual(int(row[monsters.col('Level' + diff)]), cfg.tier_area_level(int(row[0].split('_')[2])))
 
     def test_every_map_level_owns_its_act_5_rectangle(self):
         # Overlapping levels let a T1 arena's Warden show up in the T5 arena.
@@ -1016,7 +1062,7 @@ class MappingContract(unittest.TestCase):
         for p in self.plans:
             level = self.levels.find(self.levels.col("Id"), str(p["body_id"]))
             self.assertEqual(level[self.levels.col("SaveMonsters")], "1")
-            self.assertEqual(int(level[self.levels.col("MonLvlEx(H)")]), cfg.MAP_AREA_LEVEL - 1 + p["tier"])
+            self.assertEqual(int(level[self.levels.col("MonLvlEx(H)")]), cfg.tier_area_level(p["tier"]))
             for i in range(1, int(level[self.levels.col("NumMon")]) + 1):
                 name = level[self.levels.col(f"nmon{i}")]
                 self.assertTrue(name.startswith("rmap_"))
@@ -1059,7 +1105,7 @@ class MappingContract(unittest.TestCase):
             for name in ('RMap Tier 1', 'RMap Currency', 'RMap T1 Gilded Bonus',
                          'RMap Event Crafting 1'):
                 self.assertEqual(table.find(key, name)[flag], '1', f'{bank}: {name}')
-            for tier in range(1, 7):
+            for tier in range(1, len(cfg.TIERS) + 1):
                 for name in (f'RMap T{tier} Sustain', f'RMap Event Sustain {tier}'):
                     row = table.find(key, name)
                     self.assertEqual(row[flag], '1', f'{bank}: {name}')
@@ -1071,23 +1117,26 @@ class MappingContract(unittest.TestCase):
                                                    {'entry_classes': wrappers})
             self.assertEqual(regenerated.to_bytes(), gen.native_bytes(path))
 
-    def test_recipes_are_hell_only_and_tier_six_cannot_be_upgraded(self):
+    def test_recipes_are_hell_only_and_corrupted_tier_cannot_be_upgraded(self):
         table = gen.Table(gen.EXCEL / 'cubemain.txt')
         recipes = [dict(zip(table.header, row)) for row in table.rows if row[0].startswith('rmap ')]
+        total_codes = sum(len(cfg.plan_item_codes(p)) for p in self.plans)
+        corrupted_codes = {cfg.map_item_code(t['key'], cfg.CORRUPTED_TIER) for t in cfg.THEMES}
         self.assertEqual(sum(r['description'].startswith('rmap reroll') for r in recipes),
-                         2 * len(gen.MAP_QUALITIES) * len(self.plans))
+                         len(gen.MAP_QUALITIES) * total_codes)
         for r in recipes:
             self.assertEqual(r['min diff'], '2')
             self.assertNotIn('test', r['description'])
             if r['description'].startswith('rmap upgrade'):
-                self.assertFalse(r['output'].strip('"').split(',')[0].endswith('6'))
+                self.assertNotIn(r['output'].strip('"').split(',')[0], corrupted_codes)
 
     def test_upgrade_and_corrupt_keep_map_quality(self):
         table = gen.Table(gen.EXCEL / 'cubemain.txt')
         recipes = [dict(zip(table.header, row)) for row in table.rows
                    if row[0].startswith(('rmap upgrade', 'rmap corrupt'))]
-        upgradable = sum(p['tier'] <= 5 for p in self.plans)  # T1-T4 upgrade, T5 corrupts
-        self.assertEqual(len(recipes), 2 * len(gen.MAP_QUALITIES) * upgradable)
+        upgradable_codes = sum(len(cfg.plan_item_codes(p)) for p in self.plans
+                               if p['tier'] < cfg.CORRUPTED_TIER)  # T1-T9 upgrade, T10 corrupts
+        self.assertEqual(len(recipes), len(gen.MAP_QUALITIES) * upgradable_codes)
         for r in recipes:
             code, quality = r['input 1'].strip('"').split(',')
             self.assertIn(quality, gen.MAP_QUALITIES)
@@ -1096,9 +1145,10 @@ class MappingContract(unittest.TestCase):
     def test_infusion_turns_magic_maps_rare(self):
         table = gen.Table(gen.EXCEL / 'cubemain.txt')
         recipes = [dict(zip(table.header, row)) for row in table.rows if row[0].startswith('rmap infuse')]
-        self.assertEqual(len(recipes), 2 * len(self.plans))  # legacy + V2 input
+        total_codes = sum(len(cfg.plan_item_codes(p)) for p in self.plans)
+        self.assertEqual(len(recipes), total_codes)  # legacy + V2 input for T1-T6, V2-only for T7-T11
         for p in self.plans:
-            for code in (p['item_code'], cfg.expansion_code(p['item_code'])):
+            for code in cfg.plan_item_codes(p):
                 matches = [r for r in recipes if r['input 1'] == f'"{code},mag"']
                 self.assertEqual(len(matches), 1)
                 self.assertEqual(matches[0]['input 2'], 'ooi')
@@ -1112,7 +1162,7 @@ class MappingContract(unittest.TestCase):
         entries = json.loads((gen.REPO / 'data/hd/items/items.json').read_text())
         models = {code: value for entry in entries for code, value in entry.items()}
         for p in self.plans:
-            for code in (p['item_code'], cfg.expansion_code(p['item_code'])):
+            for code in cfg.plan_item_codes(p):
                 self.assertIn(code, items)
                 self.assertEqual(models[code]['asset'], f"map/map_t{p['tier']}")
                 matches = [r for r in recipes if r['input 1'] == code and r['numinputs'] == '1']
@@ -1159,10 +1209,10 @@ class MappingContract(unittest.TestCase):
         for bank in (gen.EXCEL, gen.EXCEL / 'base'):
             table = gen.Table(bank / 'treasureclassex.txt')
             classes = {r[0]: dict(zip(table.header, r)) for r in table.rows}
-            for tier in range(1, 7):
+            for tier in range(1, len(cfg.TIERS) + 1):
                 boss = classes[f'RMap T{tier} Boss']
                 self.assertEqual(boss['Picks'], '-6')
-                self.assertEqual(boss['Item2'], f'RMap Tier {min(tier, 5)}')
+                self.assertEqual(boss['Item2'], f'RMap Tier {min(tier, cfg.MAX_DROP_TIER)}')
                 for p in (p for p in self.plans if p['tier'] == tier):
                     # Baseline -4 never reaches the bonus; the plugin sets -5
                     # and repoints Item3 for a Gilded/Artificer roll.
@@ -1179,8 +1229,8 @@ class MappingContract(unittest.TestCase):
                     bonus = classes[f'RMap T{tier} {reward} Bonus']
                     self.assertEqual(bonus['Picks'], '1')
                     self.assertGreater(int(bonus['NoDrop']), 0)
-                    self.assertFalse(any('Sustain' in bonus[f'Item{i}'] or 'Tier 6' in bonus[f'Item{i}'] for i in range(1, 11)))
-                if tier <= 5:
+                    self.assertFalse(any('Sustain' in bonus[f'Item{i}'] or f'Tier {cfg.CORRUPTED_TIER}' in bonus[f'Item{i}'] for i in range(1, 11)))
+                if tier <= cfg.MAX_DROP_TIER:
                     drops = classes[f'RMap Tier {tier}']
                     self.assertEqual([drops[f'Item{i}'] for i in range(1, len(cfg.THEMES) + 1)],
                                      [cfg.expansion_code(p['item_code']) for p in self.plans if p['tier'] == tier])
@@ -1215,7 +1265,7 @@ class MappingContract(unittest.TestCase):
             prop = self.props.find(self.props.col('Id'), 'rmap_' + p['item_code'])
             for diff in ('', ' (N)', ' (H)'):
                 self.assertEqual(prop[self.props.col('chance1' + diff)], '100')
-                self.assertEqual(int(prop[self.props.col('min1' + diff)]), 25 * p['tier'])
+                self.assertEqual(int(prop[self.props.col('min1' + diff)]), cfg.MAP_MF_PER_TIER * p['tier'])
 
     def test_monster_auras_are_clones_on_their_own_states(self):
         # A player's own Conviction/Might/Fanaticism must not share a state
@@ -1504,7 +1554,8 @@ class MappingContract(unittest.TestCase):
             self.assertNotIn(kit['aura'][0] if kit['aura'] else None,
                              [mon[self.monsters.col(f'Skill{i}')] for i in range(1, 9)])
             first, second, lo, hi = kit['escort']
-            bonus = cfg.WARDEN_ESCORT_PER_TIER * (tier - 1) + (cfg.WARDEN_TIER6_ESCORT_BONUS if tier == 6 else 0)
+            bonus = ((tier - 1) // cfg.WARDEN_ESCORT_STEP_TIERS
+                     + (cfg.WARDEN_CORRUPTED_ESCORT_BONUS if tier == cfg.CORRUPTED_TIER else 0))
             self.assertEqual(mon[self.monsters.col('minion1')], f'rmap_{code}_{archetypes.index(first)}')
             self.assertEqual(mon[self.monsters.col('minion2')], f'rmap_{code}_{archetypes.index(second)}')
             self.assertEqual((mon[self.monsters.col('MinGrp')], mon[self.monsters.col('MaxGrp')]), (str(lo + bonus), str(hi + bonus)))
@@ -1529,19 +1580,20 @@ class MappingContract(unittest.TestCase):
             table = gen.Table(path)
             rows = {r[0]: dict(zip(table.header, r)) for r in table.rows}
             last = 1
-            for tier in range(1, 7):
+            for tier in range(1, len(cfg.TIERS) + 1):
                 loot = rows[f'RMap T{tier} Loot']
-                chance = 42 / (42 + int(loot['NoDrop']))
+                drop_wt = sum(int(loot[f'Prob{i}']) for i in range(1, 11) if loot[f'Prob{i}'])
+                chance = drop_wt / (drop_wt + int(loot['NoDrop']))
                 self.assertGreater(chance, last if tier > 1 else 0.45)
                 last = chance
                 boss = rows[f'RMap T{tier} Boss']
                 self.assertEqual(boss['Picks'], '-6')
-                self.assertEqual(boss['Item2'], f'RMap Tier {min(tier, 5)}')
+                self.assertEqual(boss['Item2'], f'RMap Tier {min(tier, cfg.MAX_DROP_TIER)}')
                 self.assertEqual(boss['Item3'], 'RMap Currency')
             for name, row in rows.items():
                 if name.startswith('RMap '):
                     self.assertFalse(row['group'])
-                    self.assertFalse(any(row[f'Item{i}'].startswith('RMap Tier 6') for i in range(1, 11)))
+                    self.assertFalse(any(row[f'Item{i}'].startswith(f'RMap Tier {cfg.CORRUPTED_TIER}') for i in range(1, 11)))
 
 
 if __name__ == '__main__':

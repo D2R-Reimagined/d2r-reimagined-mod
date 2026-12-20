@@ -20,12 +20,20 @@ BOSS_SOURCES = {
     1: 'Andarielq (H)',
     2: 'Andarielq (H)',
     3: 'Duriel (H)',
-    4: 'Mephisto (H)',
+    4: 'Duriel (H)',
     5: 'Mephisto (H)',
-    6: 'Baal (H)',
+    6: 'Mephisto (H)',
+    7: 'Mephisto (H)',
+    8: 'Baal (H)',
+    9: 'Baal (H)',
+    10: 'Baal (H)',
+    11: 'Baal (H)',
 }
 QUALITY_FIELDS = ('Unique', 'Set', 'Rare', 'Magic')
-UNIQUE_SET_BY_TIER = {1: 850, 2: 850, 3: 850, 4: 900, 5: 941, 6: 993}
+UNIQUE_SET_BY_TIER = {
+    1: 850, 2: 850, 3: 870, 4: 890, 5: 910, 6: 930,
+    7: 950, 8: 970, 9: 983, 10: 993, 11: 1005,
+}
 
 
 def apply_boss_quality(header: list[str], rows: list[list[str]]) -> int:

@@ -24,11 +24,18 @@ AFFIX_TAG = "rmapaffix"   # magicprefix/magicsuffix name column
 # --------------------------------------------------------------------------
 # The Forsaken Labyrinth occupies 138-165. Maps start immediately after.
 # Two level ids per (theme, tier): a body and a boss room.
+# Tiers 1-6 stay frozen at 166-285 so Azmodan (286), Cydaea (287) and Season 2
+# Pinnacle arenas (288-291) never shift; Tiers 7-11 append immediately after.
 
 FIRST_LEVEL_ID = 166
+SECOND_LEVEL_ID = 292
 
 # lvlprest.txt Def ids. The labyrinth presets used 1092-1104.
+# Tiers 1-6 boss presets use 1105-1164 and exterior presets use 1165-1310;
+# Azmodan (1311), Cydaea (1312) and Season 2 arenas (1313-1316) stay fixed;
+# Tiers 7-11 boss presets append at 1317-1366.
 FIRST_PREST_DEF = 1105
+SECOND_PREST_DEF = 1317
 
 # The native automap save routine uses a fixed 100-entry DWORD directory.
 # Layer is an array index, not an extensible level ID. Using 100+ reads past
@@ -49,35 +56,53 @@ AUTOMAP_LAYER_COUNT = 100
 # Each map level now gets its own cell past the Labyrinth (which ends at
 # y 4137). Unit positions are 16-bit subtiles (5 per tile), so stay well under
 # 13107 tiles. generate_maps.py refuses any Act 5 overlap.
-MAP_WORLD_ORIGIN = (400, 4300)   # top-left of the first body cell
-MAP_BODY_CELL = 220              # bodies are at most 200x200 tiles
+MAP_WORLD_ORIGIN = (400, 4300)    # top-left of the Tier 1-6 body band (Y=4300..5113)
+SECOND_WORLD_ORIGIN = (400, 5800) # top-left of the Tier 7-11 body band (past Azmodan 5400 & S2Arenas 5600)
+MAP_BODY_CELL = 220               # bodies are at most 200x200 tiles
 MAP_BODY_COLUMNS = 20
-MAP_ARENA_CELL = 130             # arena templates are up to 120x120 (custom ones shrink to 23x23)
+MAP_ARENA_CELL = 130              # arena templates are up to 120x120 (custom ones shrink to 23x23)
 MAP_ARENA_COLUMNS = 30
 
 # --------------------------------------------------------------------------
 # Tiers
 # --------------------------------------------------------------------------
-# Monster health and damage come from monlvl.txt rows 111-116, which the
-# generator writes by scaling the existing level 110 cap row. Tier 6 is only
-# reachable by corrupting a tier 5 map.
+# Tiers 1-6 stay in Segment 0 (frozen legacy/v2 IDs and codes); Tiers 7-11
+# append in Segment 1 after Azmodan/Cydaea/Season 2 rows. Tier 11 is only
+# reachable by corrupting a Tier 10 map with a Horadric Astrolabe.
+#
+# Area levels span 100-106 so Champions (alvl+2 <= 108) and Uniques/Wardens
+# (alvl+3 <= 109) never hit monlvl.txt row 110's Uber/DClone cliff or rows
+# 111+ double-scaling, and T1 normal monsters avoid row 99's L-DM=150 spike.
+
+LEGACY_MAX_TIER = 6
+MAX_DROP_TIER = 10
+CORRUPTED_TIER = 11
 
 MONLVL_BASE_ROW = 110      # the existing flat cap row we scale from
 FIRST_MONLVL_ROW = 111     # tier 1 lands here
 
 TIERS = [
-    # tier, hp/dmg multiplier vs the level 110 row, density, unique min/max
-    # Elite packs are the whole Hell Worldstone Keep (Levels 1-3: 3 x 6-8 =
-    # 18-24), +10% per tier: +10% at tier 1, +60% at tier 6. Every theme of a
-    # tier gets the same count; a T1 body is roughly the size of the Keep.
-    {"tier": 1, "scale": 1.2, "density": 1100, "umin": 20, "umax": 26},
-    {"tier": 2, "scale": 1.4, "density": 1250, "umin": 22, "umax": 29},
-    {"tier": 3, "scale": 1.6, "density": 1400, "umin": 23, "umax": 31},
-    {"tier": 4, "scale": 1.8, "density": 1550, "umin": 25, "umax": 34},
-    {"tier": 5, "scale": 2.0, "density": 1700, "umin": 27, "umax": 36},
+    # tier, area level, hp/dmg scale, density, unique min/max, RMap Loot NoDrop, Act 5 (H) Good weight
+    # Old T6 (scale 3.0, density 2000, NoDrop 6) lands around T7-T8; T11 is the corrupted cliff.
+    {"tier": 1,  "alvl": 100, "scale": 1.20, "density": 1100, "umin": 20, "umax": 26, "loot_nodrop": 36, "loot_good": 5},
+    {"tier": 2,  "alvl": 100, "scale": 1.40, "density": 1250, "umin": 22, "umax": 29, "loot_nodrop": 32, "loot_good": 5},
+    {"tier": 3,  "alvl": 101, "scale": 1.60, "density": 1400, "umin": 23, "umax": 31, "loot_nodrop": 28, "loot_good": 5},
+    {"tier": 4,  "alvl": 101, "scale": 1.80, "density": 1550, "umin": 25, "umax": 34, "loot_nodrop": 24, "loot_good": 5},
+    {"tier": 5,  "alvl": 102, "scale": 2.00, "density": 1700, "umin": 27, "umax": 36, "loot_nodrop": 20, "loot_good": 5},
+    {"tier": 6,  "alvl": 102, "scale": 2.30, "density": 1850, "umin": 28, "umax": 38, "loot_nodrop": 16, "loot_good": 6},
+    {"tier": 7,  "alvl": 103, "scale": 2.65, "density": 1950, "umin": 30, "umax": 40, "loot_nodrop": 12, "loot_good": 7},
+    {"tier": 8,  "alvl": 103, "scale": 3.00, "density": 2050, "umin": 32, "umax": 42, "loot_nodrop":  8, "loot_good": 8},
+    {"tier": 9,  "alvl": 104, "scale": 3.50, "density": 2150, "umin": 34, "umax": 45, "loot_nodrop":  4, "loot_good": 9},
+    {"tier": 10, "alvl": 105, "scale": 4.00, "density": 2250, "umin": 36, "umax": 48, "loot_nodrop":  2, "loot_good": 10},
     # Corrupted. Deliberately a cliff, not a step.
-    {"tier": 6, "scale": 3.0, "density": 2000, "umin": 29, "umax": 38},
+    {"tier": 11, "alvl": 106, "scale": 6.00, "density": 2550, "umin": 40, "umax": 52, "loot_nodrop":  0, "loot_good": 12},
 ]
+
+TIER_BY_NUM = {spec["tier"]: spec for spec in TIERS}
+
+
+def tier_area_level(tier: int) -> int:
+    return TIER_BY_NUM[tier]["alvl"]
 
 # Experience is held flat across the tier block so tiers scale difficulty and
 # loot without turning into an xp ladder. Set to None to let it scale with
@@ -183,10 +208,9 @@ THEMES = [
                          501: 497, 502: 498, 503: 499, 504: 500},
         # Lair rooms are 10x10 against 16x16 for the Act 5 tilesets, so the
         # stock 18 rooms made a T1 body a third of a Frozen Depths. 68 rooms
-        # (+12 per tier) is ~6,800 tiles at T1 and ~12,800 at T6 (~15% smaller
-        # than the previous 80 + 14/tier layout).
+        # (+6 per tier across T1-T11) is ~6,800 tiles at T1 and ~12,800 at T11.
         "body_rooms": (68, 68, 68),
-        "body_rooms_per_tier": 12,
+        "body_rooms_per_tier": 6,
         # The Warden's sanctum is purpose-built (arenas.py): a 26x26 tomb hall
         # in the Tomb tileset. Level 138 only supplies the row: LevelType 17,
         # Dt1Mask 639 and the slot-2 red portal (lvlwarp 83) the room keeps.
@@ -345,7 +369,7 @@ THEMES += [
     # north) twice: the self-linked entry, and the Warden exit as far from it
     # as the maze allows. Both are real DT1 warps, visible and clickable.
     dict(key="infernal", name="Infernal Rift", body_template=125, exterior=True,
-         body_level_type=28, body_size=(200,200), body_rooms=(22,22,22), body_rooms_per_tier=2,
+         body_level_type=28, body_size=(200,200), body_rooms=(22,22,22), body_rooms_per_tier=1,
          body_entry=(6,70), body_exits=[(7,70)], stairs_preset=852, initializer=0,
          # Purpose-built hellforge in the Infernal Pit's fortress style
          # (arenas.py). Level 165 supplies the row: Act 4 Lava tiles and its
@@ -355,7 +379,10 @@ THEMES += [
 
 # Base item level per tier, used for item presentation and the item's own
 # required level.
-MAP_ITEM_LEVEL = {1: 70, 2: 76, 3: 81, 4: 84, 5: 87, 6: 90}
+MAP_ITEM_LEVEL = {
+    1: 70, 2: 73, 3: 76, 4: 79, 5: 81, 6: 83,
+    7: 85, 8: 87, 9: 89, 10: 91, 11: 93,
+}
 
 # Supporting currency. These are plain misc items. `asset` names both the
 # inventory sprite (data/hd/global/ui/items/misc/<asset>[1-3][.lowend].sprite)
@@ -363,11 +390,52 @@ MAP_ITEM_LEVEL = {1: 70, 2: 76, 3: 81, 4: 84, 5: 87, 6: 90}
 # tooltip usage text, top line first, and must match the cube recipes.
 CURRENCY = [
     {"code": "mor", "name": "Horadric Sextant", "asset": "map/horadric_sextant",
-     "desc": ["Cube with a Tier 1-4 Map", "to upgrade it to the next tier"], "level": 70},
+     "desc": ["Cube with a Tier 1-9 Map", "to upgrade it to the next tier"], "level": 70},
     {"code": "mws", "name": "Horadric Astrolabe", "asset": "map/horadric_astrolabe",
-     "desc": ["Cube with a Tier 5 Map", "to corrupt it into Tier 6"], "level": 87},
+     "desc": ["Cube with a Tier 10 Map", "to corrupt it into Tier 11"], "level": 91},
     {"code": "mrl", "name": "Vizjerei Prism", "asset": "map/vizjerei_prism",
      "desc": ["Cube with a Map", "to reroll its modifiers"], "level": 70},
+]
+
+# Map Juicing Relics (1x1 stackable mrel items, Equiv1 = mcur).
+# Cube 1 Map + 1..maxSlots unique Relics to juice the opened portal; cube any
+# 3 Relics -> 1 random Relic weighted by reroll_weight. Detailed per-relic
+# tooltip descriptions render via the maps plugin to preserve ruRU string budget.
+RELIC_DESC_KEY = "mrelDescription"
+RELIC_DESC_FALLBACK = ["Cube with a Map to enhance it"]
+RELIC_HOARDER_DROPS = 8
+RELIC_SLOTS_BY_TIER = {
+    1: 1, 2: 1, 3: 1,
+    4: 2, 5: 2, 6: 2,
+    7: 3, 8: 3, 9: 3, 10: 3,
+    11: 4,
+}
+RELIC_WARDEN_DROP_CHANCE = {
+    1: 10, 2: 11, 3: 12, 4: 14, 5: 16, 6: 18,
+    7: 20, 8: 22, 9: 24, 10: 26, 11: 30,
+}
+RELICS = [
+    {"code": "mra", "key": "swarming", "name": "Relic of Swarming",
+     "asset": "map/relic_swarming", "level": 70, "min_tier": 1,
+     "drop_weight": 30, "reroll_weight": 30},
+    {"code": "mrb", "key": "hoards", "name": "Relic of Hoards",
+     "asset": "map/relic_hoards", "level": 70, "min_tier": 1,
+     "drop_weight": 30, "reroll_weight": 30},
+    {"code": "mrc", "key": "ambush", "name": "Relic of Ambush",
+     "asset": "map/relic_ambush", "level": 79, "min_tier": 4,
+     "drop_weight": 16, "reroll_weight": 15},
+    {"code": "mrd", "key": "fortune", "name": "Relic of Fortune",
+     "asset": "map/relic_fortune", "level": 79, "min_tier": 4,
+     "drop_weight": 16, "reroll_weight": 15},
+    {"code": "mre", "key": "twins", "name": "Relic of the Twins",
+     "asset": "map/relic_twins", "level": 85, "min_tier": 7,
+     "drop_weight": 8, "reroll_weight": 5},
+    {"code": "mrf", "key": "overlord", "name": "Relic of the Overlord",
+     "asset": "map/relic_overlord", "level": 85, "min_tier": 7,
+     "drop_weight": 8, "reroll_weight": 5},
+    {"code": "mrg", "key": "pandemonium", "name": "Relic of Pandemonium",
+     "asset": "map/relic_pandemonium", "level": 85, "min_tier": 7,
+     "drop_weight": 8, "reroll_weight": 5},
 ]
 
 
@@ -396,44 +464,44 @@ def currency_desc_key(code: str) -> str:
 AFFIX_PREFIXES = [
     {
         "key": "teeming", "display": "Teeming",
-        "kind": "world", "strength": 2, "tiers": [1, 2, 3, 4, 5, 6],
+        "kind": "world", "strength": 2, "tiers": list(range(1, 12)),
         "density_bonus": 250, "rarity_bonus": 0,
         "props": [],
     },
     {
         "key": "swarming", "display": "Swarming",
-        "kind": "world", "strength": 4, "tiers": [3, 4, 5, 6],
+        "kind": "world", "strength": 4, "tiers": list(range(5, 12)),
         "density_bonus": 500, "rarity_bonus": 1,
         "props": [],
     },
     {
         "key": "storied", "display": "Storied",
-        "kind": "world", "strength": 3, "tiers": [2, 3, 4, 5, 6],
+        "kind": "world", "strength": 3, "tiers": list(range(3, 12)),
         "density_bonus": 0, "rarity_bonus": 4,
         "props": [],
     },
     {
         "key": "legendary", "display": "Legendary",
-        "kind": "world", "strength": 5, "tiers": [4, 5, 6],
+        "kind": "world", "strength": 5, "tiers": list(range(7, 12)),
         "density_bonus": 100, "rarity_bonus": 8,
         "props": [],
     },
     {
         "key": "sapping", "display": "Sapping",
-        "kind": "player", "strength": 3, "tiers": [1, 2, 3, 4, 5, 6],
+        "kind": "player", "strength": 3, "tiers": list(range(1, 12)),
         "density_bonus": 0, "rarity_bonus": 0,
         # -15 percentage points of physical attack damagepercent, not spell damage
         "props": [("dmg%", 0, -15, -15)],
     },
     {
         "key": "withering", "display": "Withering",
-        "kind": "player", "strength": 5, "tiers": [3, 4, 5, 6],
+        "kind": "player", "strength": 5, "tiers": list(range(5, 12)),
         "props": [("dmg%", 0, -30, -30)],
         "density_bonus": 0, "rarity_bonus": 0,
     },
     {
         "key": "unhallowed", "display": "Unhallowed",
-        "kind": "player", "strength": 4, "tiers": [2, 3, 4, 5, 6],
+        "kind": "player", "strength": 4, "tiers": list(range(3, 12)),
         # -2 to all skills, which is how aura strength is reduced. D2R has no
         # "reduced aura effect" stat; see docs/maps-design.md.
         "props": [("allskills", 0, -2, -2)],
@@ -444,41 +512,41 @@ AFFIX_PREFIXES = [
 AFFIX_SUFFIXES = [
     {
         "key": "conviction", "display": "of Conviction",
-        "kind": "aura", "strength": 6, "tiers": [3, 4, 5, 6],
+        "kind": "aura", "strength": 6, "tiers": list(range(5, 12)),
         "aura_skill": "Conviction", "aura_level": 10,
         "density_bonus": 0, "rarity_bonus": 2,
         "props": [],
     },
     {
         "key": "might", "display": "of Might",
-        "kind": "aura", "strength": 4, "tiers": [2, 3, 4, 5, 6],
+        "kind": "aura", "strength": 4, "tiers": list(range(3, 12)),
         "aura_skill": "Might", "aura_level": 12,
         "density_bonus": 0, "rarity_bonus": 1,
         "props": [],
     },
     {
         "key": "fanaticism", "display": "of Fanaticism",
-        "kind": "aura", "strength": 6, "tiers": [4, 5, 6],
+        "kind": "aura", "strength": 6, "tiers": list(range(7, 12)),
         "aura_skill": "Fanaticism", "aura_level": 10,
         "density_bonus": 0, "rarity_bonus": 2,
         "props": [],
     },
     {
         "key": "frailty", "display": "of Frailty",
-        "kind": "player", "strength": 4, "tiers": [1, 2, 3, 4, 5, 6],
+        "kind": "player", "strength": 4, "tiers": list(range(1, 12)),
         # -30 to all resistances
         "props": [("res-all", 0, -30, -30)],
         "density_bonus": 0, "rarity_bonus": 0,
     },
     {
         "key": "ruin", "display": "of Ruin",
-        "kind": "player", "strength": 6, "tiers": [4, 5, 6],
+        "kind": "player", "strength": 6, "tiers": list(range(7, 12)),
         "props": [("res-all", 0, -60, -60)],
         "density_bonus": 0, "rarity_bonus": 0,
     },
     {
         "key": "agony", "display": "of Agony",
-        "kind": "player", "strength": 5, "tiers": [3, 4, 5, 6],
+        "kind": "player", "strength": 5, "tiers": list(range(5, 12)),
         # D2R has no "increased damage taken" property. Negative physical
         # damage reduction is the equivalent. See docs/maps-design.md for the
         # clamping caveat - itemstatcost lists damageresist with a 0 floor,
@@ -569,7 +637,7 @@ MAP_MONSTERS = {
 MAP_KEEP_SPAWN = {"sandmaggot4", "sandmaggot5"}
 # The monster region the native population routine fills has 13 entries.
 MAP_MONSTER_LIMIT = 10
-MAP_AREA_LEVEL = 99  # Tiers 1-6: 99-104, for bodies and Warden arenas.
+MAP_AREA_LEVEL = 100  # Base area level (Tiers 1-11 span 100-106 via tier_area_level()).
 
 # --------------------------------------------------------------------------
 # Monster AI
@@ -837,11 +905,11 @@ WARDEN_HP_MULTIPLIER = 9
 # Applied on top of the archetype's tier-scaled physical and elemental attacks,
 # including the WARDENS melee override. Proc and aura skills are unaffected.
 WARDEN_DAMAGE_MULTIPLIER = 1.2
-# Attack rating (A1TH/A2TH/S1TH) multiplier: +20% at tier 1 and +10% more per
-# tier (x1.2 ... x1.7), after reports that Wardens rarely hit high-defence
-# characters.
+# Attack rating (A1TH/A2TH/S1TH) multiplier: +20% at tier 1 and +6% more per
+# tier (x1.20 ... x1.80 across T1-T11), after reports that Wardens rarely hit
+# high-defence characters.
 WARDEN_ACCURACY_BASE = 1.2
-WARDEN_ACCURACY_PER_TIER = 0.1
+WARDEN_ACCURACY_PER_TIER = 0.06
 # Wardens swing and cast this much faster: a self aura (radius 1) raising
 # attackrate and other_animrate, the two stats monster Frenzy speeds up and Holy
 # Freeze slows down. The item IAS/FCR stats are player breakpoint stats.
@@ -865,10 +933,10 @@ WARDEN_UTRANS = 3               # superunique palette shift
 WARDEN_MODEL_SCALE = 2.0
 WARDEN_AURA_SLOT = 4            # monprop slot for the Warden's own aura
 WARDEN_PROC_SLOT = 5            # monprop slot for the Warden's attack proc
-WARDEN_AURA_PER_TIER = 2
-WARDEN_SKILL_PER_TIER = 4
-WARDEN_ESCORT_PER_TIER = 1      # applied to both min and max from tier 2 on
-WARDEN_TIER6_ESCORT_BONUS = 2   # the corruption cliff, on top of the per-tier step
+WARDEN_AURA_PER_TIER = 1        # Travincal Fanaticism: lvl 6 (T1) .. lvl 16 (T11)
+WARDEN_SKILL_PER_TIER = 2
+WARDEN_ESCORT_STEP_TIERS = 2    # +1 escort every 2 tiers above T1 (+0..+4 across T1-T10)
+WARDEN_CORRUPTED_ESCORT_BONUS = 2  # the T11 corruption cliff, on top of the per-tier step
 # Source archetypes carry 99% immunities; a Warden is capped so no build is
 # locked out of a theme. Escorts keep their native values.
 WARDEN_RESIST_CAP = 75
@@ -877,47 +945,55 @@ WARDEN_RESIST_CAP = 75
 def warden_body(theme_key):
     """MAP_MONSTERS archetype a theme's Warden is built on."""
     return WARDENS[theme_key].get("body", MAP_MONSTERS[theme_key][0])
-MAP_MF_PER_TIER = 25
+
+
+MAP_MF_PER_TIER = 15
 MAP_MF_PER_STRENGTH = 5
 # Same affix family cannot occur twice; this also prevents two penalties
 # targeting the same aura state from competing.
 AFFIX_FAMILIES = [0, 0, 1, 1, 2, 2, 3, 4, 5, 6, 7, 7, 8]
 
-# Version 2 uses distinct item codes so saved legacy maps keep their exact
-# deterministic rolls. Existing layouts and their level IDs remain shared.
+# Version 2 uses distinct item codes so saved legacy T1-T6 maps keep their exact
+# deterministic rolls. Tiers 7-11 are V2-only with collision-free 3-char "y*"
+# codes (x* collides with vanilla exceptional armor such as xh9 = Grim Helm).
 EXPANSION_ITEM_PREFIX = "x"
+HIGH_TIER_ITEM_PREFIX = "y"
+TIER_CODE_CHARS = {
+    1: "1", 2: "2", 3: "3", 4: "4", 5: "5", 6: "6",
+    7: "7", 8: "8", 9: "9", 10: "a", 11: "b",
+}
 LEGACY_AFFIX_COUNT = 13
 EXPANSION_AFFIXES = [
     dict(key="bovine", display="Bovine Incursion", kind="population", strength=2,
-         tiers=[1, 2, 3, 4, 5, 6], family=9, population=1, weight=10,
+         tiers=list(range(1, 12)), family=9, population=1, weight=10,
          description="Bovine Incursion: some native packs replaced by Hell Bovines"),
     dict(key="coven", display="Witch Coven", kind="population", strength=3,
-         tiers=[2, 3, 4, 5, 6], family=9, population=2, weight=10,
+         tiers=list(range(3, 12)), family=9, population=2, weight=10,
          description="Witch Coven: some native packs replaced by Succubi"),
     dict(key="legion", display="Restless Legion", kind="population", strength=2,
-         tiers=[1, 2, 3, 4, 5, 6], family=9, population=3, weight=10,
+         tiers=list(range(1, 12)), family=9, population=3, weight=10,
          description="Restless Legion: some native packs replaced by skeletal archers"),
     dict(key="frenzy", display="Blood Frenzy", kind="monster", strength=3,
-         tiers=[2, 3, 4, 5, 6], family=10, weight=8,
+         tiers=list(range(3, 12)), family=10, weight=8,
          monster_props=[("move2", 0, 15, 15), ("swing2", 0, 15, 15)],
          description="Blood Frenzy: Monsters gain 15% movement and attack speed"),
     dict(key="fire_pact", display="Flame Pact", kind="monster", strength=3,
-         tiers=[1, 2, 3, 4, 5, 6], family=11, weight=4,
+         tiers=list(range(1, 12)), family=11, weight=4,
          monster_props=[("dmg-fire", 0, 20, 40)], scale_with_tier=True,
          description="Flame Pact: Monsters add 20-40 fire attack damage per tier"),
     dict(key="cold_pact", display="Frost Pact", kind="monster", strength=3,
-         tiers=[1, 2, 3, 4, 5, 6], family=11, weight=4,
+         tiers=list(range(1, 12)), family=11, weight=4,
          monster_props=[("dmg-cold", 25, 15, 30)], scale_with_tier=True,
          description="Frost Pact: Monsters add 15-30 cold attack damage per tier"),
     dict(key="light_pact", display="Storm Pact", kind="monster", strength=3,
-         tiers=[1, 2, 3, 4, 5, 6], family=11, weight=4,
+         tiers=list(range(1, 12)), family=11, weight=4,
          monster_props=[("dmg-ltng", 0, 5, 60)], scale_with_tier=True,
          description="Storm Pact: Monsters add 5-60 lightning attack damage per tier"),
     dict(key="gilded", display="Gilded", kind="reward", strength=0,
-         tiers=[1, 2, 3, 4, 5, 6], family=12, reward=1, weight=8,
+         tiers=list(range(1, 12)), family=12, reward=1, weight=8,
          description="Gilded: elite bonus drop chance for gold, gems and mapping currency"),
     dict(key="artificer", display="Artificer's", kind="reward", strength=0,
-         tiers=[1, 2, 3, 4, 5, 6], family=12, reward=2, weight=8,
+         tiers=list(range(1, 12)), family=12, reward=2, weight=8,
          description="Artificer's: elite bonus drop chance for gems, jewels and equipment"),
 ]
 
@@ -953,8 +1029,24 @@ def all_affixes():
     return AFFIX_PREFIXES + AFFIX_SUFFIXES + EXPANSION_AFFIXES
 
 
+def map_item_code(theme_key, tier):
+    letter = THEME_CODE_LETTERS[theme_key]
+    if tier <= LEGACY_MAX_TIER:
+        return ITEM_CODE_PREFIX + letter + TIER_CODE_CHARS[tier]
+    return HIGH_TIER_ITEM_PREFIX + letter + TIER_CODE_CHARS[tier]
+
+
 def expansion_code(code):
-    return EXPANSION_ITEM_PREFIX + code[1:]
+    if code.startswith(ITEM_CODE_PREFIX):
+        return EXPANSION_ITEM_PREFIX + code[1:]
+    return code
+
+
+def plan_item_codes(plan):
+    """Distinct misc.txt codes for a plan: (legacy, v2) for T1-T6, (v2,) for T7-T11."""
+    primary = plan["item_code"]
+    exp = expansion_code(primary)
+    return (primary, exp) if primary != exp else (primary,)
 
 
 # --------------------------------------------------------------------------

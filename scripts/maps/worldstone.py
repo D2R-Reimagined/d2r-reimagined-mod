@@ -37,11 +37,14 @@ WAVE_MISSILE = 'rmap_rift_wave_m'
 # and stood behind its own escort. Rift
 # Wave from tier 1: a one-spell Warden reads as "normal attacks" in game.
 TIERS = {
-    1: (True, 45, 35), 2: (True, 45, 35),
-    3: (True, 45, 40), 4: (True, 45, 40),
-    5: (True, 50, 45), 6: (True, 50, 45),
+    1: (True, 45, 35),  2: (True, 45, 35),
+    3: (True, 45, 38),  4: (True, 45, 38),
+    5: (True, 48, 40),  6: (True, 48, 40),
+    7: (True, 50, 43),  8: (True, 50, 43),
+    9: (True, 52, 46), 10: (True, 52, 46),
+    11: (True, 55, 50),
 }
-WAVES = '(lvl < 5) ? 5 : 7'   # calc1, level = tier: five waves, seven from tier 5
+WAVES = '(lvl < 5) ? 5 : ((lvl < 9) ? 7 : 9)'   # calc1, level = tier
 WAVE_SPEED = 12               # stock 20: slow enough to step between
 WAVE_FRAMES = 30              # stock 8: rolls out across the arena
 ACT = 90                      # aip1

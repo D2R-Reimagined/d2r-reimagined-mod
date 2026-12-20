@@ -347,7 +347,9 @@ def stage_studio_tables_and_strings(manifest: dict, project: StudioProject) -> D
     """Stage levels.txt, lvlprest.txt, and source/strings/levels.json updates."""
     arenas = manifest["pinnacle_arenas"]["arenas"]
 
-    # 1) levels.txt (clone Azmodan Core of Arreat row 286 for exact Act 5 preset/portal flags)
+    # 1) levels.txt (clone Azmodan Core of Arreat row 286 for exact Act 5 preset/portal flags;
+    #    insert immediately after Cydaea row 287 so higher-tier map levels 292+ stay in Id order,
+    #    and mirror to base/levels.txt so LoD & RotW banks stay identical)
     l_hdr, l_rows = project.read_table("global/excel/levels.txt")
     l_col = {h: i for i, h in enumerate(l_hdr)}
     s2_level_ids = {str(a["level_id"]) for a in arenas}
@@ -357,7 +359,12 @@ def stage_studio_tables_and_strings(manifest: dict, project: StudioProject) -> D
     ]
     _check_act5_world_overlap(l_hdr, l_rows, arenas)
     template_lvl = next(r for r in l_rows if r[l_col["Id"]].strip() == "286")
+    lvl_insert = next(
+        (i + 1 for i, r in enumerate(l_rows) if r[l_col["Id"]].strip() == "287"),
+        len(l_rows),
+    )
 
+    arena_lvl_rows = []
     for a in arenas:
         row = list(template_lvl)
         skey = a["string_key"]
@@ -387,10 +394,13 @@ def stage_studio_tables_and_strings(manifest: dict, project: StudioProject) -> D
         for k, v in updates.items():
             if k in l_col:
                 row[l_col[k]] = v
-        l_rows.append(row)
+        arena_lvl_rows.append(row)
+    l_rows[lvl_insert:lvl_insert] = arena_lvl_rows
     project.write_table("global/excel/levels.txt", l_hdr, l_rows)
+    project.write_table("global/excel/base/levels.txt", l_hdr, l_rows)
 
-    # 2) lvlprest.txt (clone Azmodan Core of Arreat preset row 1311)
+    # 2) lvlprest.txt (clone Azmodan Core of Arreat preset row 1311; insert after Cydaea 1312
+    #    and mirror to base/lvlprest.txt)
     p_hdr, p_rows = project.read_table("global/excel/lvlprest.txt")
     p_col = {h: i for i, h in enumerate(p_hdr)}
     s2_defs = {str(a["lvlprest_def"]) for a in arenas}
@@ -399,7 +409,12 @@ def stage_studio_tables_and_strings(manifest: dict, project: StudioProject) -> D
         if r[p_col["Def"]].strip() not in s2_defs and not r[p_col["Name"]].startswith(ARENA_ROW_PREFIX)
     ]
     template_prest = next(r for r in p_rows if r[p_col["Def"]].strip() == "1311")
+    prest_insert = next(
+        (i + 1 for i, r in enumerate(p_rows) if r[p_col["Def"]].strip() == "1312"),
+        len(p_rows),
+    )
 
+    arena_prest_rows = []
     for a in arenas:
         row = list(template_prest)
         updates = {
@@ -414,8 +429,10 @@ def stage_studio_tables_and_strings(manifest: dict, project: StudioProject) -> D
         for k, v in updates.items():
             if k in p_col:
                 row[p_col[k]] = v
-        p_rows.append(row)
+        arena_prest_rows.append(row)
+    p_rows[prest_insert:prest_insert] = arena_prest_rows
     project.write_table("global/excel/lvlprest.txt", p_hdr, p_rows)
+    project.write_table("global/excel/base/lvlprest.txt", p_hdr, p_rows)
 
     # 3) source/strings/levels.json (12 keys with empty standardTranslations => 0 bytes in soft mod!)
     str_path = MOD_ROOT / "source/strings/levels.json"
