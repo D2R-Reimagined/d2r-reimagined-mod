@@ -88,9 +88,10 @@ def table_outputs(root):
             set_cells(item,misc,{'name':'ExteriorProbe'+key,'namestr':'ExteriorProbe'+key,
                 'code':code,'levelreq':'1','level':'1','spawnable':'0'})
             misc.append(item)
-            activate=list(cube.find(cube.col('description'),'rmap activate desert T1'))
+            activate=cube.blank_row()
             set_cells(activate,cube,{'description':'exterior probe enter '+key,
-                'min diff':'0','input 1':code,'output':f'Red Portal,lvl={number},qty=1'})
+                'enabled':'1','version':'100','numinputs':'1','min diff':'0',
+                'input 1':code,'output':f'Red Portal,lvl={number},qty=1','*eol':'0'})
             cube.append(activate)
             make=cube.blank_row()
             set_cells(make,cube,{'description':'exterior probe create '+key,'enabled':'1','version':'100',

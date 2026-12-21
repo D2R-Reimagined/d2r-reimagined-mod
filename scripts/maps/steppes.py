@@ -30,6 +30,7 @@ random spell in three instead of a low-life reaction. Holy Fire and the
 random Fire Wall proc are gone; the fire melee and Balrog escort stay. The
 DT-mode death portal sits in Skill8.
 """
+import maps_config as cfg
 import warden_kits
 
 AI = 'Vampire'
@@ -108,19 +109,21 @@ def generate(api, plans, kit, monsters):
         'Skill': BURST, 'HitSubMissile1': BURST_RING, 'CltHitSubMissile1': BURST_RING})
     kit.missile('labfirenovamiss', BURST_RING, {'Skill': BURST})
 
-    for plan in plans:
-        if plan['theme']['key'] != 'steppes':
+    for tp in plans:
+        if tp['theme']['key'] != 'steppes':
             continue
-        tier = plan['tier']
-        boss = monsters.find(monsters.col('Id'), f"rmap_{plan['item_code']}_boss")
+        unlock = cfg.WARDEN_KIT_UNLOCK_TIER
+        lvl = cfg.WARDEN_KIT_BASE_LEVEL
+        boss = monsters.find(monsters.col('Id'), 'rmap_steppes_boss')
         assert boss[monsters.col('Code')] == BODY_CODE, boss[0]
-        curse, use_skill = TIERS[tier]
-        skull = (SKULL, CAST, tier)
-        slots = {SKULL_SLOT: skull, SPIRIT_SLOT: (SPIRIT, CAST, tier),
-                 CURSE_SLOT: (CURSE, CAST, min(tier, CURSE_MAX_LEVEL)) if curse else skull, REPEAT_SLOT: skull,
+        curse, use_skill = TIERS[unlock]
+        skull = (SKULL, CAST, lvl)
+        slots = {SKULL_SLOT: skull, SPIRIT_SLOT: (SPIRIT, CAST, lvl),
+                 CURSE_SLOT: (CURSE, CAST, min(lvl, CURSE_MAX_LEVEL)) if curse else skull, REPEAT_SLOT: skull,
                  DEATH_SLOT: (warden_kits.death_skill(monsters, boss), 'DT', 1)}
         flags = FLAGS[SKULL_SLOT] | FLAGS[SPIRIT_SLOT] | (FLAGS[CURSE_SLOT] if curse else 0)
         warden_kits.layout(api, monsters, boss, AI, slots,
                            (MELEE_CHANCE, use_skill, ACTIVE_RANGE, SPELL_CHANCE, flags, '', '', ''),
                            speed=SPEED)
-        kit.proc(boss[monsters.col('Id')], burst, BURST_CHANCE[tier], tier)
+        kit.proc(boss[monsters.col('Id')], burst, BURST_CHANCE[1], 1)
+        kit.procs['steppes'] = (burst, BURST_CHANCE[1], BURST_CHANCE[11], 1, 1)

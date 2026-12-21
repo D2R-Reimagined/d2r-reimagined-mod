@@ -24,6 +24,7 @@ per the D2R data guide lets them hit the caster and its allies; the clone sets
 it to 0. Holy Shock and the random Dust Devils proc are gone; the lightning
 melee stays. The DT-mode death portal sits in Skill8.
 """
+import maps_config as cfg
 import warden_kits
 
 AI = 'Vampire'
@@ -89,16 +90,17 @@ def generate(api, plans, kit, monsters):
         'srvmissilec': PULSE_RING, 'cltmissilea': PULSE_RING, **_lightning(PULSE_DAMAGE)})
     kit.missile('storm_pulse', PULSE_RING, {'Skill': PULSE})
 
-    for plan in plans:
-        if plan['theme']['key'] != 'dunes':
+    for tp in plans:
+        if tp['theme']['key'] != 'dunes':
             continue
-        tier = plan['tier']
-        boss = monsters.find(monsters.col('Id'), f"rmap_{plan['item_code']}_boss")
+        unlock = cfg.WARDEN_KIT_UNLOCK_TIER
+        lvl = cfg.WARDEN_KIT_BASE_LEVEL
+        boss = monsters.find(monsters.col('Id'), 'rmap_dunes_boss')
         assert boss[monsters.col('Code')] == BODY_CODE, boss[monsters.col('Code')]
-        spells, use_skill = TIERS[tier]
-        sunfall = (SUNFALL, CAST, tier)
+        spells, use_skill = TIERS[unlock]
+        sunfall = (SUNFALL, CAST, lvl)
         slots = {slot: sunfall for slot in (*SLOTS.values(), REPEAT_SLOT)}
-        slots.update({SLOTS[s]: (s, CAST, tier) for s in spells})
+        slots.update({SLOTS[s]: (s, CAST, lvl) for s in spells})
         slots[DEATH_SLOT] = (warden_kits.death_skill(monsters, boss), 'DT', 1)
         flags = sum(FLAGS[SLOTS[s]] for s in spells)
         warden_kits.layout(api, monsters, boss, AI, slots,

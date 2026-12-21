@@ -146,15 +146,17 @@ def hd_missiles(api, sources):
     return path, newline.join(lines).encode('utf-8')
 
 
-def generate(api, plans, combat):
-    """Build every kit. Returns the regenerated missiles table and the HD
-    missiles.json asset."""
+def generate(api, themes, combat):
+    """Build every kit. Returns the regenerated missiles table, HD missiles.json
+    asset, and per-theme kit metadata (proc skill IDs etc.) for map_tables.gen.h."""
     skills, props, monsters = combat[0], combat[2], combat[-1]
     missiles = api.Table(api.EXCEL / 'missiles.txt')
     missiles.drop_tagged(missiles.col('Missile'), 'rmap_')
     kit = Kit(api, skills, missiles, props)
+    kit.procs = {}  # theme_key -> (skill_id, base_chance, max_chance, base_level, per_tier)
     for module in KITS:
-        module.generate(api, plans, kit, monsters)
-    for plan in plans:
-        pace(api, monsters, monsters.find(monsters.col('Id'), f"rmap_{plan['item_code']}_boss"))
-    return missiles, hd_missiles(api, kit.sources)
+        module.generate(api, themes, kit, monsters)
+    for tp in themes:
+        key = tp['theme']['key']
+        pace(api, monsters, monsters.find(monsters.col('Id'), f'rmap_{key}_boss'))
+    return missiles, hd_missiles(api, kit.sources), kit.procs

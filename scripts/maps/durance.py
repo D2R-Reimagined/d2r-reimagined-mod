@@ -32,6 +32,7 @@ The monster Hydra is the sorceress skill: the summoned hydra casts
 HydraMissile, whose missile takes its damage from the Hydra skill. The
 Sentinel therefore clones all three so its damage and lifetime are map-owned.
 """
+import maps_config as cfg
 import warden_kits
 
 AI = 'OblivionKnight'
@@ -115,15 +116,16 @@ def generate(api, plans, kit, monsters):
     kit.missile('vampirefirewall', DIVIDE_WALL, {
         'Range': str(DIVIDE_FRAMES), **_missile_damage(WALL_DAMAGE, 2)})
 
-    for plan in plans:
-        if plan['theme']['key'] != 'kurast':
+    for tp in plans:
+        if tp['theme']['key'] != 'kurast':
             continue
-        tier = plan['tier']
-        boss = monsters.find(monsters.col('Id'), f"rmap_{plan['item_code']}_boss")
+        unlock = cfg.WARDEN_KIT_UNLOCK_TIER
+        lvl = cfg.WARDEN_KIT_BASE_LEVEL
+        boss = monsters.find(monsters.col('Id'), 'rmap_kurast_boss')
         assert boss[monsters.col('Code')] == BODY_CODE, boss[monsters.col('Code')]
-        slots = {BOLT_SLOT: (BOLT, CAST, tier), DIVIDE_SLOT: (DIVIDE, CAST, tier),
-                 BLINK_SLOT: (BLINK, CAST, 1), SENTINEL_SLOT: (SENTINEL, CAST, tier),
+        slots = {BOLT_SLOT: (BOLT, CAST, lvl), DIVIDE_SLOT: (DIVIDE, CAST, lvl),
+                 BLINK_SLOT: (BLINK, CAST, 1), SENTINEL_SLOT: (SENTINEL, CAST, lvl),
                  DEATH_SLOT: (warden_kits.death_skill(monsters, boss), 'DT', 1)}
         warden_kits.layout(api, monsters, boss, AI, slots, (
-            RUN_AWAY_RANGE, RANGED_RANGE, TIERS[tier], SKILL6_CHANCE,
+            RUN_AWAY_RANGE, RANGED_RANGE, TIERS[unlock], SKILL6_CHANCE,
             CAST_CHANCE, BLINK_SHARE, 0, ''))

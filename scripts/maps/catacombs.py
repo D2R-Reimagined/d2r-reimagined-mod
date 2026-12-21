@@ -19,6 +19,7 @@ outside the slots the AI reads. `labsummoner` casts SC skills from these slots
 in the Labyrinth and `labfiretrap1` runs this AI on a non-Summoner body.
 Live-tested 2026-09-30. Clones and HD bindings go through warden_kits.py.
 """
+import maps_config as cfg
 import warden_kits
 
 AI = 'Summoner'
@@ -102,17 +103,18 @@ def generate(api, plans, kit, monsters):
         'HitSubMissile1': MIASMA_CLOUD, 'CltHitSubMissile1': MIASMA_CLOUD})
     kit.missile('catapult plague cloud', MIASMA_CLOUD, {'Skill': MIASMA})
 
-    for plan in plans:
-        if plan['theme']['key'] != 'catacombs':
+    for tp in plans:
+        if tp['theme']['key'] != 'catacombs':
             continue
-        tier = plan['tier']
-        boss = monsters.find(monsters.col('Id'), f"rmap_{plan['item_code']}_boss")
+        unlock = cfg.WARDEN_KIT_UNLOCK_TIER
+        lvl = cfg.WARDEN_KIT_BASE_LEVEL
+        boss = monsters.find(monsters.col('Id'), 'rmap_catacombs_boss')
         assert boss[monsters.col('BaseId')] == BODY, boss[monsters.col('BaseId')]
-        nova_interval, miasma_interval, curse_level = TIERS[tier]
-        slots = {BOLT_SLOT: (BOLT, CAST, tier), NOVA_SLOT: (NOVA, CAST, tier),
+        nova_interval, miasma_interval, curse_level = TIERS[unlock]
+        slots = {BOLT_SLOT: (BOLT, CAST, lvl), NOVA_SLOT: (NOVA, CAST, lvl),
                  DEATH_SLOT: (warden_kits.death_skill(monsters, boss), 'DT', 1)}
         if miasma_interval:
-            slots[MIASMA_SLOT] = (MIASMA, CAST, tier)
+            slots[MIASMA_SLOT] = (MIASMA, CAST, lvl)
         if curse_level:
             slots[CURSE_SLOT] = (CURSE, CAST, curse_level)
         warden_kits.layout(api, monsters, boss, AI, slots, (

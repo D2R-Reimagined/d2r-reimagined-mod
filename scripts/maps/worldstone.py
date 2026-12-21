@@ -20,6 +20,7 @@ its start function (srvstfunc 39) is the one Berserk and Stun share.
 Fanaticism, the random stomp proc and the stun melee are gone. The DT-mode
 death portal sits in Skill8.
 """
+import maps_config as cfg
 import warden_kits
 
 AI = 'PinHead'
@@ -76,15 +77,16 @@ def generate(api, plans, kit, monsters):
     kit.missile('dsum_shockwave_m', WAVE_MISSILE, {
         'Skill': WAVE, 'Vel': str(WAVE_SPEED), 'MaxVel': str(WAVE_SPEED), 'Range': str(WAVE_FRAMES)})
 
-    for plan in plans:
-        if plan['theme']['key'] != 'worldstone':
+    for tp in plans:
+        if tp['theme']['key'] != 'worldstone':
             continue
-        tier = plan['tier']
-        boss = monsters.find(monsters.col('Id'), f"rmap_{plan['item_code']}_boss")
+        unlock = cfg.WARDEN_KIT_UNLOCK_TIER
+        lvl = cfg.WARDEN_KIT_BASE_LEVEL
+        boss = monsters.find(monsters.col('Id'), 'rmap_worldstone_boss')
         assert boss[monsters.col('Code')] == BODY_CODE, boss[monsters.col('Code')]
-        wave, slam_chance, wave_chance = TIERS[tier]
-        slam = (SLAM, SLAM_MODE, tier)
-        slots = {SLAM_SLOT: slam, WAVE_SLOT: (WAVE, WAVE_MODE, tier) if wave else slam,
+        wave, slam_chance, wave_chance = TIERS[unlock]
+        slam = (SLAM, SLAM_MODE, lvl)
+        slots = {SLAM_SLOT: slam, WAVE_SLOT: (WAVE, WAVE_MODE, lvl) if wave else slam,
                  DEATH_SLOT: (warden_kits.death_skill(monsters, boss), 'DT', 1)}
         warden_kits.layout(api, monsters, boss, AI, slots, (
             ACT, ATTACK_DELAY, APPROACH, AI_DELAY, slam_chance, wave_chance, '', ''))

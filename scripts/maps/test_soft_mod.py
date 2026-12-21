@@ -40,7 +40,9 @@ class SoftModProfile(unittest.TestCase):
         self.assertTrue(all(r['remove'] is True and r['reason'] and 'changes' not in r for r in self.rules))
         maps = {sid for sid, row in records if row[desc].split()[:1] == [cfg.CUBE_TAG]}
         self.assertEqual(removed, maps)
-        self.assertEqual(len(removed), 1000)
+        # Option B keeps upgrade (300) + infuse (170) + corrupt (20) = 490 recipes;
+        # map activation and mrl rerolls are handled natively by d2rl-maps.
+        self.assertEqual(len(removed), 490)
         # Collect all profile remove rules for cubemain (maps-soft + season2-soft) so the combined tail stays contiguous.
         all_removed = set(removed)
         for rel in self.profile.get('tableOverrides', []):
@@ -51,7 +53,7 @@ class SoftModProfile(unittest.TestCase):
         self.assertEqual({sid for sid, _ in records[-len(all_removed):]}, all_removed)
         high_maps = [sid for sid, row in records
                      if sid in maps and any(int(m) > 255 for c in row for m in re.findall(r'lvl=(\d+)', c))]
-        self.assertEqual(len(high_maps), 80)
+        self.assertEqual(len(high_maps), 0)
         self.assertTrue(set(high_maps) <= removed, 'portal levels above 255 need the loader')
         high_all = [sid for sid, row in records if any(int(m) > 255 for c in row for m in re.findall(r'lvl=(\d+)', c))]
         self.assertTrue(set(high_all) <= all_removed, 'every portal level above 255 must be removed in soft-mod')
@@ -61,7 +63,7 @@ class SoftModProfile(unittest.TestCase):
 
     def test_every_generated_string_ships_empty(self):
         self.assertEqual(sorted(self.string_keys), ['item-names.json', 'levels.json', 'monsters.json'])
-        self.assertGreater(sum(map(len, self.string_keys.values())), 400)
+        self.assertGreater(sum(map(len, self.string_keys.values())), 200)
         for name, keys in self.string_keys.items():
             doc = json.loads(STUDIO.catalog_file(f'local/lng/strings/{name}').read_text(encoding='utf-8'))
             locales = doc['schema']['locales']
@@ -78,7 +80,7 @@ class SoftModProfile(unittest.TestCase):
 
     def test_generated_strings_are_what_gen_strings_writes(self):
         # Every entry gen_strings writes is one the ownership rule names, so the soft-mod build empties all of them.
-        written = gen.gen_strings(self.plans)
+        written = gen.gen_strings(gen.theme_plans(), self.plans)
         current = gen.string_catalogs()
         for name, entries in written.items():
             hand = {e['Key'] for e in current[name] if e['Key'] not in self.string_keys[name]}

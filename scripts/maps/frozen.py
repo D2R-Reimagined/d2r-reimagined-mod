@@ -22,6 +22,7 @@ The Dominus casts in S2 (0CS2HTH, action frame 5) and swings A1 (frame 5).
 Glacial Mend and Blink are the stock skills. The orb and Blizzard are clones
 whose damage-carrying missiles are map-owned; their client visuals stay stock.
 """
+import maps_config as cfg
 import warden_kits
 
 AI = 'ZakarumPriest'
@@ -88,15 +89,16 @@ def generate(api, plans, kit, monsters):
         **{f'MinELev{i}': str(lo) for i in range(1, 6)},
         **{f'MaxELev{i}': str(hi) for i in range(1, 6)}})
 
-    for plan in plans:
-        if plan['theme']['key'] != 'frozen':
+    for tp in plans:
+        if tp['theme']['key'] != 'frozen':
             continue
-        tier = plan['tier']
-        boss = monsters.find(monsters.col('Id'), f"rmap_{plan['item_code']}_boss")
+        unlock = cfg.WARDEN_KIT_UNLOCK_TIER
+        lvl = cfg.WARDEN_KIT_BASE_LEVEL
+        boss = monsters.find(monsters.col('Id'), 'rmap_frozen_boss')
         assert boss[monsters.col('Code')] == BODY_CODE, boss[monsters.col('Code')]
-        blizzard, blink_interval, mend = TIERS[tier]
-        slots = {ORB_SLOT: (ORB, CAST, tier), BLINK_SLOT: (BLINK, CAST, 1),
-                 BLIZZARD_SLOT: ((BLIZZARD, CAST, tier) if blizzard else (ORB, CAST, tier)),
+        blizzard, blink_interval, mend = TIERS[unlock]
+        slots = {ORB_SLOT: (ORB, CAST, lvl), BLINK_SLOT: (BLINK, CAST, 1),
+                 BLIZZARD_SLOT: ((BLIZZARD, CAST, lvl) if blizzard else (ORB, CAST, lvl)),
                  DEATH_SLOT: (warden_kits.death_skill(monsters, boss), 'DT', 1)}
         if mend:
             slots[MEND_SLOT] = (MEND, CAST, MEND_LEVEL)

@@ -33,6 +33,7 @@ casting skill's control missile, so the clone needs no state of its own.
 Might, the random stomp proc and the stun melee are gone. The DT-mode portal
 sits in Skill8.
 """
+import maps_config as cfg
 import warden_kits
 
 AI = 'CorruptArcher'
@@ -136,16 +137,17 @@ def generate(api, plans, kit, monsters):
     kit.missile('armageddonrock', RAIN_ROCK, {})
     kit.missile('armageddontail', RAIN_TAIL, {})
 
-    for plan in plans:
-        if plan['theme']['key'] != 'highlands':
+    for tp in plans:
+        if tp['theme']['key'] != 'highlands':
             continue
-        tier = plan['tier']
-        boss = monsters.find(monsters.col('Id'), f"rmap_{plan['item_code']}_boss")
+        unlock = cfg.WARDEN_KIT_UNLOCK_TIER
+        lvl = cfg.WARDEN_KIT_BASE_LEVEL
+        boss = monsters.find(monsters.col('Id'), 'rmap_highlands_boss')
         assert boss[monsters.col('Code')] == BODY_CODE and boss[monsters.col('AI')] == AI, boss[0]
-        rain, immolation_chance, rain_chance = TIERS[tier]
-        volley = (VOLLEY, CAST, tier)
-        slots = {VOLLEY_SLOT: volley, IMMOLATION_SLOT: (IMMOLATION, CAST, tier),
-                 RAIN_SLOT: (RAIN, CAST, tier) if rain else volley,
+        rain, immolation_chance, rain_chance = TIERS[unlock]
+        volley = (VOLLEY, CAST, lvl)
+        slots = {VOLLEY_SLOT: volley, IMMOLATION_SLOT: (IMMOLATION, CAST, lvl),
+                 RAIN_SLOT: (RAIN, CAST, lvl) if rain else volley,
                  DEATH_SLOT: (warden_kits.death_skill(monsters, boss), 'DT', 1)}
         warden_kits.layout(api, monsters, boss, AI, slots, (
             APPROACH, USE_SKILL, AI_DELAY, RUN_AWAY, RUN_RANGE, immolation_chance, rain_chance,

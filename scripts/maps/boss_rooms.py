@@ -192,17 +192,16 @@ def warden_accuracy(tier):
     return cfg.WARDEN_ACCURACY_BASE + cfg.WARDEN_ACCURACY_PER_TIER * (tier - 1)
 
 
-def apply_kit(api, monsters, boss, p):
-    """Give a Warden its theme kit from cfg.WARDENS. The aura and procs live
-    in the Warden's own monprop row (see endgame.py) and the escort in
-    superuniques.txt; this handles everything on the monstats row itself."""
-    kit = cfg.WARDENS[p["theme"]["key"]]
-    tier, code = p["tier"], p["item_code"]
-    step = tier - 1
-    api.set_cells(boss, monsters, {"MonProp": f"rmap_{code}_boss",
+def apply_kit(api, monsters, boss, tp):
+    """Give a theme Warden its base T1 kit from cfg.WARDENS. The static aura/proc
+    entries live in the Warden's monprop row (endgame.py) and the escort in
+    superuniques.txt; runtime tier scaling is applied by d2rl-maps."""
+    key = tp["theme"]["key"]
+    kit = cfg.WARDENS[key]
+    api.set_cells(boss, monsters, {"MonProp": f"rmap_{key}_boss",
                                    "DamageRegen": str(cfg.WARDEN_DAMAGE_REGEN)})
     lo, hi = cfg.WARDEN_HP_RATIO
-    factor = 1.5 * p["spec"]["scale"] * cfg.WARDEN_HP_MULTIPLIER
+    factor = 1.5 * tp["spec"]["scale"] * cfg.WARDEN_HP_MULTIPLIER
     for diff in ("", "(N)", "(H)"):
         for stem, ratio in (("MinHP", lo), ("MaxHP", hi)):
             target = stem + diff
@@ -226,15 +225,15 @@ def apply_kit(api, monsters, boss, p):
         for stem in ("A1TH", "A2TH", "S1TH"):
             col = monsters.col(stem + diff)
             if boss[col]:
-                boss[col] = str(round(int(boss[col]) * warden_accuracy(tier)))
+                boss[col] = str(round(int(boss[col]) * warden_accuracy(1)))
     if kit["drain"] is not None:
         api.set_cells(boss, monsters, {f"Drain{d}": str(kit["drain"]) for d in ("", "(N)", "(H)")})
-    archetypes = cfg.MAP_MONSTERS[p["theme"]["key"]]
+    archetypes = cfg.MAP_MONSTERS[key]
     first, second, _, _ = kit["escort"]
-    lo, hi = escort_count(p)
+    lo, hi = escort_count(tp)
     api.set_cells(boss, monsters, {
-        "minion1": f"rmap_{code}_{archetypes.index(first)}",
-        "minion2": f"rmap_{code}_{archetypes.index(second)}",
+        "minion1": f"rmap_{key}_{archetypes.index(first)}",
+        "minion2": f"rmap_{key}_{archetypes.index(second)}",
         "MinGrp": str(lo), "MaxGrp": str(hi),
     })
     for col in monsters.header:
@@ -244,63 +243,75 @@ def apply_kit(api, monsters, boss, p):
                 boss[monsters.col(col)] = str(cfg.WARDEN_RESIST_CAP)
 
 
-def escort_count(p):
-    """Superunique MinGrp/MaxGrp for a Warden: the theme's escort plus +1 every
-    WARDEN_ESCORT_STEP_TIERS tiers and the corrupted tier cliff."""
-    _, _, lo, hi = cfg.WARDENS[p["theme"]["key"]]["escort"]
-    bonus = (p["tier"] - 1) // cfg.WARDEN_ESCORT_STEP_TIERS
-    if p["tier"] == cfg.CORRUPTED_TIER:
+def escort_count(tp):
+    """Superunique MinGrp/MaxGrp for a Warden at base tier 1."""
+    _, _, lo, hi = cfg.WARDENS[tp["theme"]["key"]]["escort"]
+    tier = tp.get("tier", 1)
+    bonus = (tier - 1) // cfg.WARDEN_ESCORT_STEP_TIERS
+    if tier == cfg.CORRUPTED_TIER:
         bonus += cfg.WARDEN_CORRUPTED_ESCORT_BONUS
     return lo + bonus, hi + bonus
 
 
-def generate_segment(api, plans, levels, presets, monsters, places, stats2, uniques, object_presets, assets):
+def _drop_monpreset_owned(places):
+    c_place, c_ds1 = places.col("Place"), places.col("* DS1 ID#")
+    def owned(r):
+        return r[c_place].startswith("rmap_") or r[c_ds1].startswith("rmap_reserved_")
+    first = next((i for i, r in enumerate(places.rows) if owned(r)), None)
+    places.rows = [r for r in places.rows if not owned(r)]
+    if first is not None:
+        places.insert_at = first
+
+
+def generate_segment(api, themes, levels, presets, monsters, places, stats2, uniques, object_presets, assets):
     next_slot = sum(r[places.col("Act")] == "5" for r in places.head())
     next_hc = 1 + max(int(r[uniques.col("hcIdx")] or 0) for r in uniques.head())
-    for p in plans:
-        code = p["item_code"]
-        body = cfg.MAP_MONSTERS[p["theme"]["key"]].index(cfg.warden_body(p["theme"]["key"]))
-        boss = list(monsters.find(monsters.col("Id"), f"rmap_{code}_{body}"))
+    for tp in themes:
+        key = tp["theme"]["key"]
+        code = tp["item_code"]  # e.g. "md1" for kept Maps/md1_boss.ds1
+        str_key = f"RMapBoss{key.capitalize()}"
+        body = cfg.MAP_MONSTERS[key].index(cfg.warden_body(key))
+        boss = list(monsters.find(monsters.col("Id"), f"rmap_{key}_{body}"))
         marker = list(stats2.find(stats2.col("Id"), boss[monsters.col("MonStatsEx")]))
-        api.set_cells(marker, stats2, {"Id": f"rmap_{code}_boss", "automapCel": BOSS_AUTOMAP_CEL})
+        api.set_cells(marker, stats2, {"Id": f"rmap_{key}_boss", "automapCel": BOSS_AUTOMAP_CEL})
         stats2.append(marker)
         api.set_cells(boss, monsters, {
-            "Id": f"rmap_{code}_boss", "*hcIdx": str(api.next_monster_index(monsters)),
-            "MonStatsEx": f"rmap_{code}_boss",
+            "Id": f"rmap_{key}_boss", "*hcIdx": str(api.next_monster_index(monsters)),
+            "MonStatsEx": f"rmap_{key}_boss",
             "MinGrp": "1", "MaxGrp": "1", "boss": "1", "primeevil": "0",
-            "NameStr": f"RMapBoss{code}",
+            "NameStr": str_key,
         })
         add_death_skill(api, monsters, boss, BOSS_DEATH_SKILL)
-        apply_kit(api, monsters, boss, p)
+        apply_kit(api, monsters, boss, tp)
         for col in monsters.header:
             if col.startswith("TreasureClass"):
-                boss[monsters.col(col)] = f"RMap T{p['tier']} Boss"
+                boss[monsters.col(col)] = "RMap T1 Boss"
         monsters.append(boss)
         unique = uniques.blank_row()
-        lo, hi = escort_count(p)
+        lo, hi = escort_count(tp)
         api.set_cells(unique, uniques, {
-            "Superunique": f"rmap_{code}_warden", "Name": f"RMapBoss{code}",
-            "Class": f"rmap_{code}_boss", "hcIdx": str(next_hc),
+            "Superunique": f"rmap_{key}_warden", "Name": str_key,
+            "Class": f"rmap_{key}_boss", "hcIdx": str(next_hc),
             "Mod1": "0", "Mod2": "0", "Mod3": "0",
             "MinGrp": str(lo), "MaxGrp": str(hi), "AutoPos": "0", "Stacks": "0",
             "Utrans": str(cfg.WARDEN_UTRANS), "Utrans(N)": str(cfg.WARDEN_UTRANS),
             "Utrans(H)": str(cfg.WARDEN_UTRANS),
-            **{col: f"RMap T{p['tier']} Boss" for col in uniques.header if col.startswith("TC")},
+            **{col: "RMap T1 Boss" for col in uniques.header if col.startswith("TC")},
             "*eol": "0",
         })
         uniques.append(unique)
         next_hc += 1
         row = places.blank_row()
-        api.set_cells(row, places, {"Act": "5", "Place": f"rmap_{code}_warden", "* DS1 ID#": str(next_slot)})
+        api.set_cells(row, places, {"Act": "5", "Place": f"rmap_{key}_warden", "* DS1 ID#": str(next_slot)})
         places.append(row)
 
-        preset = presets.find(presets.col("LevelId"), str(p["boss_id"]))
-        level = levels.find(levels.col("Id"), str(p["boss_id"]))
-        ds1, hd = arena_bytes(api.REPO, p["theme"], p["tier"])
+        preset = presets.find(presets.col("LevelId"), str(tp["boss_id"]))
+        level = levels.find(levels.col("Id"), str(tp["boss_id"]))
+        ds1, hd = arena_bytes(api.REPO, tp["theme"], 1)
         target = f"Maps/{code}_boss.ds1"
         assets[api.REPO / "data/global/tiles" / target] = clone(ds1, next_slot, object_presets)
         assets[api.REPO / "data/hd/env/preset/maps" / f"{code}_boss.json"] = hd
-        if arena_spec(p["theme"], p["tier"]).startswith("custom:"):
+        if arena_spec(tp["theme"], 1).startswith("custom:"):
             width, height = struct.unpack_from("<2I", ds1, 4)
             api.set_cells(level, levels, {f"Size{axis}{diff}": str(size)
                                           for axis, size in (("X", width), ("Y", height))
@@ -309,7 +320,7 @@ def generate_segment(api, plans, levels, presets, monsters, places, stats2, uniq
                 api.set_cells(preset, presets, {"SizeX": str(width), "SizeY": str(height)})
             api.set_cells(preset, presets, {"KillEdge": "0"})
             import arenas
-            name = arena_spec(p["theme"], p["tier"])[len("custom:"):]
+            name = arena_spec(tp["theme"], 1)[len("custom:"):]
             api.set_cells(preset, presets, arenas.PRESET.get(name, {}))
             api.set_cells(level, levels, arenas.LEVEL.get(name, {}))
         next_slot += 1
@@ -319,22 +330,29 @@ def generate_segment(api, plans, levels, presets, monsters, places, stats2, uniq
             for i in range(1, 26):
                 level[levels.col(f"{group}{i}")] = ""
         level[levels.col("NumMon")] = "0"
+
+    # Pad Act 5 slots 68..117 with stock place_nothing placeholders so azmodan
+    # remains frozen at Act 5 slot 118 (hardcoded in Maps/azmodan_core.ds1).
+    for i in range(cfg.RESERVED_MONPRESET_COUNT):
+        row = places.blank_row()
+        api.set_cells(row, places, {
+            "Act": "5", "Place": "place_nothing",
+            "* DS1 ID#": f"rmap_reserved_{next_slot}",
+        })
+        places.append(row)
+        next_slot += 1
     if next_slot > 256:
         raise ValueError("Act 5 preset slots exceed 8-bit range")
 
 
-def generate(api, plans, levels, presets, monsters):
+def generate(api, themes, levels, presets, monsters):
     places = api.Table(api.EXCEL / "monpreset.txt")
-    places.drop_tagged(places.col("Place"), "rmap_")
-    # The Warden is placed as a superunique so its escort spawns with it.
+    _drop_monpreset_owned(places)
     uniques = api.Table(api.EXCEL / "superuniques.txt")
     uniques.drop_tagged(uniques.col("Superunique"), "rmap_")
-    # Map monsters share their source monster's MonStats2 row. A Warden gets
-    # its own copy so the automap marker is not inherited by every monster
-    # of that archetype in the rest of the game.
     stats2 = api.Table(api.EXCEL / "monstats2.txt")
     stats2.drop_tagged(stats2.col("Id"), "rmap_")
     object_presets = ObjectPresets(api)
     assets = {}
-    generate_segment(api, plans, levels, presets, monsters, places, stats2, uniques, object_presets, assets)
+    generate_segment(api, themes, levels, presets, monsters, places, stats2, uniques, object_presets, assets)
     return [places, stats2, uniques, object_presets.table], assets

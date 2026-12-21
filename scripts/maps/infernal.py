@@ -25,6 +25,7 @@ The Balrog body has no SC animation; it casts in S1 (DMS1HTH, action frame 8)
 and swings A1. Every Vampire AI row in the game casts in SC, so S1 is the first
 thing to confirm in game.
 """
+import maps_config as cfg
 import warden_kits
 
 AI = 'Vampire'
@@ -105,15 +106,16 @@ def generate(api, plans, kit, monsters):
         'Skill': BRIMSTONE, 'HitSubMissile1': BRIMSTONE_FIRE})
     kit.missile('vampiremeteorfire', BRIMSTONE_FIRE, _missile_damage(GROUND_DAMAGE))
 
-    for plan in plans:
-        if plan['theme']['key'] != 'infernal':
+    for tp in plans:
+        if tp['theme']['key'] != 'infernal':
             continue
-        tier = plan['tier']
-        boss = monsters.find(monsters.col('Id'), f"rmap_{plan['item_code']}_boss")
+        unlock = cfg.WARDEN_KIT_UNLOCK_TIER
+        lvl = cfg.WARDEN_KIT_BASE_LEVEL
+        boss = monsters.find(monsters.col('Id'), 'rmap_infernal_boss')
         assert boss[monsters.col('Code')] == BODY_CODE, boss[monsters.col('Code')]
-        spells, use_skill = TIERS[tier]
-        slots = {SLOTS[s]: (s, CAST, tier) for s in spells}
-        slots[REPEAT_SLOT] = (HELLFIRE if HELLFIRE in spells else BRIMSTONE, CAST, tier)
+        spells, use_skill = TIERS[unlock]
+        slots = {SLOTS[s]: (s, CAST, lvl) for s in spells}
+        slots[REPEAT_SLOT] = (HELLFIRE if HELLFIRE in spells else BRIMSTONE, CAST, lvl)
         slots[DEATH_SLOT] = (warden_kits.death_skill(monsters, boss), 'DT', 1)
         flags = sum(FLAGS[SLOTS[s]] for s in spells)
         warden_kits.layout(api, monsters, boss, AI, slots,

@@ -1,18 +1,13 @@
 #!/usr/bin/env python3
-"""Generate the Reimagined mapping system rows into the mod's excel tables.
+"""Generate the Reimagined mapping system rows into the mod's excel tables (Option B).
 
-Idempotent: every row this writes is tagged, and each run removes the previous
-tagged rows before appending fresh ones. Run it again after editing
-maps_config.py rather than hand-editing the game files.
+Option B uses 10 reusable theme level pairs (166-185) + 100 disabled reserved
+stubs (186-285) so Azmodan (286), Cydaea (287), and Season 2 arenas (288-291)
+never shift IDs. Runtime tier/affix/drop/aura scaling is driven by d2rl-maps
+using Reimagined Loader ServerGame V16/V17 services.
 
     python scripts/maps/generate_maps.py            # write
     python scripts/maps/generate_maps.py --check    # validate only, no writes
-
-Tables are addressed by their game path (data/global/excel/levels.txt). In a
-Mod Studio project (source/tables present) those paths are read from and
-written to the Studio files through scripts/studio/studio_tables.py, and both
-banks (excel/ and excel/base/) are written by this script. Without one, the
-native TXT and string JSON files are read and written directly.
 """
 
 from __future__ import annotations
@@ -35,9 +30,6 @@ STRINGS = REPO / "data" / "local" / "lng" / "strings"
 sys.path.insert(0, str(REPO / "scripts" / "studio"))
 from studio_tables import StudioProject  # noqa: E402
 
-# The Mod Studio project holding EXCEL/STRINGS, or None for a native TXT tree.
-# One instance per process, so a table saved earlier in a run is what later
-# reads see, exactly as if it had been written to disk.
 _STUDIO: StudioProject | None = None
 
 
@@ -94,16 +86,12 @@ class Table:
         self.header = lines[0].split("\t")
         self.rows = [ln.split("\t") for ln in lines[1:]]
         self.width = len(self.header)
-        # Where append() inserts; None means the end. drop_tagged sets it to
-        # where the generated block sat (see there).
         self.insert_at: int | None = None
         for i, r in enumerate(self.rows, start=2):
             if len(r) != self.width:
                 raise SystemExit(
                     f"{path.name}: line {i} has {len(r)} cells, header has {self.width}")
 
-    # Column index by exact header name. Several files repeat a header name
-    # (cubemain has seven "input" columns); nth picks which one.
     def col(self, name: str, nth: int = 0) -> int:
         found = [i for i, h in enumerate(self.header) if h == name]
         if len(found) <= nth:
@@ -119,11 +107,6 @@ class Table:
                 return r
         raise SystemExit(f"{self.path.name}: no row with {self.header[col]}={value!r}")
 
-    # Rows are referenced by position (level Ids, lvlprest Defs, skill and
-    # missile ids, MonProp and MonPreset slots), so the regenerated block goes
-    # back where it was: hand rows added after it keep their positions, as do
-    # the maps. Appending it at the end instead deleted nothing but shifted
-    # Cydaea's level and Azmodan's arena preset onto the wrong ids.
     def drop_tagged(self, col: int, prefix: str) -> int:
         before = len(self.rows)
         first = next((i for i, r in enumerate(self.rows) if r[col].startswith(prefix)), None)
@@ -188,76 +171,86 @@ def next_monster_index(table: Table) -> int:
 
 
 # ---------------------------------------------------------------------------
-# Layout planning. Level and Def ids are assigned deterministically so a
-# re-run produces identical ids and saved characters keep working.
+# Layout planning (Option B: 10 theme level pairs + 110 map item codes).
 # ---------------------------------------------------------------------------
 
+def theme_plans() -> list[dict]:
+    """The 10 reusable theme level pairs (levels 166..185, lvlprest 1105..1114)."""
+    out = []
+    base_spec = cfg.TIERS[0]
+    for idx, theme in enumerate(cfg.THEMES):
+        stem = f"RMap{theme['key'].capitalize()}"
+        out.append({
+            "theme_index": idx,
+            "theme": theme,
+            "tier": 1,
+            "spec": base_spec,
+            "body_id": cfg.FIRST_LEVEL_ID + idx * 2,
+            "boss_id": cfg.FIRST_LEVEL_ID + idx * 2 + 1,
+            "prest_def": cfg.FIRST_PREST_DEF + idx,
+            "body_key": stem,
+            "boss_key": f"{stem}Boss",
+            # Preserves the 10 kept Maps/m<letter>1_boss.{ds1,json} filenames.
+            "item_code": cfg.map_item_code(theme["key"], 1),
+        })
+    return out
+
+
+def item_plans() -> list[dict]:
+    """All 110 (theme x tier) map item definitions, mapped onto the 10 theme levels."""
+    out = []
+    for idx, theme in enumerate(cfg.THEMES):
+        body_id = cfg.FIRST_LEVEL_ID + idx * 2
+        boss_id = body_id + 1
+        for spec in cfg.TIERS:
+            tier = spec["tier"]
+            code = cfg.map_item_code(theme["key"], tier)
+            out.append({
+                "theme_index": idx,
+                "theme": theme,
+                "tier": tier,
+                "spec": spec,
+                "segment": 0 if tier <= cfg.LEGACY_MAX_TIER else 1,
+                "body_id": body_id,
+                "boss_id": boss_id,
+                "item_code": code,
+                "expansion_code": cfg.expansion_code(code),
+            })
+    return out
+
+
 def plan() -> list[dict]:
-    plans = []
-    # Segment 0 (Tiers 1-6): frozen IDs 166-285 / Defs 1105-1164 so Azmodan,
-    # Cydaea and Season 2 rows immediately after them never move.
-    # Segment 1 (Tiers 7-11): appended at 292-391 / Defs 1317-1366.
-    segments = (
-        (0, cfg.TIERS[:cfg.LEGACY_MAX_TIER], cfg.FIRST_LEVEL_ID, cfg.FIRST_PREST_DEF),
-        (1, cfg.TIERS[cfg.LEGACY_MAX_TIER:], cfg.SECOND_LEVEL_ID, cfg.SECOND_PREST_DEF),
-    )
-    for segment, tiers, level_id, prest_def in segments:
-        seg_index = 0
-        for theme in cfg.THEMES:
-            for spec in tiers:
-                tier = spec["tier"]
-                plans.append({
-                    "theme": theme,
-                    "tier": tier,
-                    "spec": spec,
-                    "segment": segment,
-                    "seg_index": seg_index,
-                    "body_id": level_id,
-                    "boss_id": level_id + 1,
-                    "prest_def": prest_def,
-                    "body_key": f"RMap{theme['key'].capitalize()}T{tier}",
-                    "boss_key": f"RMap{theme['key'].capitalize()}T{tier}Boss",
-                    "item_code": cfg.map_item_code(theme["key"], tier),
-                })
-                level_id += 2
-                prest_def += 1
-                seg_index += 1
-    return plans
+    """Alias for item_plans() (110 item definitions across 10 themes x 11 tiers)."""
+    return item_plans()
 
 
 # ---------------------------------------------------------------------------
 # levels.txt
 # ---------------------------------------------------------------------------
 
-def gen_levels(plans: list[dict]) -> Table:
+def gen_levels(themes: list[dict]) -> Table:
     t = Table(EXCEL / "levels.txt")
     c_name, c_id = t.col("Name"), t.col("Id")
     t.drop_tagged(c_name, cfg.ROW_TAG)
 
     vis = [t.col(f"Vis{i}") for i in range(8)]
     warp = [t.col(f"Warp{i}") for i in range(8)]
+    null_row = list(t.find(c_id, "0"))
 
-    for p in plans:
-        theme = p["theme"]
+    for tp in themes:
+        theme = tp["theme"]
         body_tpl = t.find(c_id, str(theme["body_template"]))
         boss_tpl = t.find(c_id, str(theme["arena_template"]))
-        exterior = theme.get('exterior', False)
-        if body_tpl[t.col("DrlgType")] not in (("1","3") if exterior else ("1",)) or boss_tpl[t.col("DrlgType")] != "2":
+        exterior = theme.get("exterior", False)
+        if body_tpl[t.col("DrlgType")] not in (("1", "3") if exterior else ("1",)) or boss_tpl[t.col("DrlgType")] != "2":
             raise SystemExit(
                 f"theme {theme['key']}: body_template must be a maze (DrlgType 1) "
                 f"and arena_template a preset level (DrlgType 2)")
 
-        # The stairs down are placed by the maze DRLG only where the tileset
-        # ships a warp piece for that exact slot. Demand that some maze of the
-        # same tileset already uses the slot with that lvlwarp, so a typo
-        # cannot produce a body with no way into the arena.
         c_type, c_drlg = t.col("LevelType"), t.col("DrlgType")
         siblings = [r for r in t.rows
                     if r[c_type] == body_tpl[c_type] and r[c_drlg] == "1"
                     and not r[c_name].startswith(cfg.ROW_TAG)]
-        # The arena answers with a single return warp. A second exit into it
-        # has no room on the arena side and the client asserts
-        # hDungeonRoomOther as soon as the cursor touches that tile.
         if len(theme["body_exits"]) != 1:
             raise SystemExit(
                 f"theme {theme['key']}: body_exits must be exactly one warp; the "
@@ -283,11 +276,10 @@ def gen_levels(plans: list[dict]) -> Table:
 
         body = list(body_tpl)
         boss = list(boss_tpl)
-        spec = p["spec"]
-        mlvl = str(cfg.tier_area_level(spec["tier"]))
+        spec = tp["spec"]
+        mlvl = str(cfg.tier_area_level(1))
 
         for row, is_boss in ((body, False), (boss, True)):
-            # Clear every warp, then re-link only this map's two levels.
             for i in range(8):
                 row[vis[i]] = "0"
                 row[warp[i]] = "-1"
@@ -303,19 +295,9 @@ def gen_levels(plans: list[dict]) -> Table:
                 row[t.col(col)] = umin
             for col in ("MonUMax", "MonUMax(N)", "MonUMax(H)"):
                 row[t.col(col)] = umax
-            # Maps are self-contained instances: no waypoint, monsters do not
-            # persist, and quest state must not leak in from the template.
-            # Every map lives in Act 5 whatever tileset it borrows, as the
-            # Labyrinth does: the cube portal opens from Harrogath and a town
-            # portal inside must lead back there, not to the tileset's act.
             set_cells(row, t, {
                 "Act": "4",
-                # Act 5 has no default edge tile cache (native 0x327090).
-                # Borrowed Act 1/2/3 DrawEdges=1 asks the client to draw that
-                # null tile outside the visible rooms, even while standing
-                # inside a map. Keep authored perimeter tiles, as Act 5 does.
                 "DrawEdges": "0",
-                # Do not inherit campaign teleport restrictions or roaming spawns.
                 "Teleport": "1",
                 "MonWndr": "0",
                 "Waypoint": "255",
@@ -324,71 +306,71 @@ def gen_levels(plans: list[dict]) -> Table:
                 "QuestFlagEx": "",
                 "Quest": "0",
             })
-            if not 0 <= int(row[t.col('Layer')]) < cfg.AUTOMAP_LAYER_COUNT:
+            if not 0 <= int(row[t.col("Layer")]) < cfg.AUTOMAP_LAYER_COUNT:
                 raise ValueError(f"Map template has an unsafe automap Layer: {row[t.col('Layer')]}")
 
         set_cells(body, t, {
-            "Name": f"{cfg.ROW_TAG} {theme['key']} T{p['tier']}",
-            "*StringName": p["body_key"],
-            "Id": str(p["body_id"]),
-            # LevelName/LevelWarp/LevelEntry are the columns D2R actually
-            # reads. Without these the clone keeps the template's keys and
-            # every map is announced as the template level.
-            "LevelName": p["body_key"],
+            "Name": f"{cfg.ROW_TAG} {theme['key']}",
+            "*StringName": tp["body_key"],
+            "Id": str(tp["body_id"]),
+            "LevelName": tp["body_key"],
             "LevelWarp": f"RMap{theme['key'].capitalize()}Warp",
             "LevelEntry": f"RMap{theme['key'].capitalize()}Entry",
         })
         for slot, warp_id in theme["body_exits"]:
-            body[vis[slot]] = str(p["boss_id"])
+            body[vis[slot]] = str(tp["boss_id"])
             body[warp[slot]] = str(warp_id)
-        # The entry stairs point at the body itself. The portal lands on the
-        # first room in the level's list that owns a live warp, and this room
-        # is placed before the arena stairs by the tileset's maze routine (see
-        # body_entry in maps_config.py). Pointing the Vis at another level
-        # would either open a second way into the arena or leave a clickable
-        # warp with no destination room; a self-link resolves to its own tile.
-        for slot, warp_id in theme.get('body_entries', [(entry_slot,entry_warp)]):
-            body[vis[slot]] = str(p["body_id"])
+        for slot, warp_id in theme.get("body_entries", [(entry_slot, entry_warp)]):
+            body[vis[slot]] = str(tp["body_id"])
             body[warp[slot]] = str(warp_id)
-        if theme.get('body_level_type'):
-            # A maze generator of the same tiles; see the infernal theme.
-            body[c_type] = str(theme['body_level_type'])
+        if theme.get("body_level_type"):
+            body[c_type] = str(theme["body_level_type"])
         if exterior:
-            width,height=theme['body_size']
-            set_cells(body,t,{'Depend':'0','SubWaypoint':'-1','SubShrine':'-1'})
-            for suffix in ('','(N)','(H)'):
-                set_cells(body,t,{'SizeX'+suffix:str(width),'SizeY'+suffix:str(height)})
+            width, height = theme["body_size"]
+            set_cells(body, t, {"Depend": "0", "SubWaypoint": "-1", "SubShrine": "-1"})
+            for suffix in ("", "(N)", "(H)"):
+                set_cells(body, t, {"SizeX" + suffix: str(width), "SizeY" + suffix: str(height)})
 
         set_cells(boss, t, {
-            "Name": f"{cfg.ROW_TAG} {theme['key']} T{p['tier']} boss",
-            "*StringName": p["boss_key"],
-            "Id": str(p["boss_id"]),
-            "LevelName": p["boss_key"],
+            "Name": f"{cfg.ROW_TAG} {theme['key']} boss",
+            "*StringName": tp["boss_key"],
+            "Id": str(tp["boss_id"]),
+            "LevelName": tp["boss_key"],
             "LevelWarp": f"RMap{theme['key'].capitalize()}WarpBoss",
             "LevelEntry": f"RMap{theme['key'].capitalize()}Entry",
         })
-        boss[vis[ret_slot]] = str(p["body_id"])
+        boss[vis[ret_slot]] = str(tp["body_id"])
         boss[warp[ret_slot]] = str(ret_warp)
-        for row, (x, y) in ((body, world_offset(p, False)), (boss, world_offset(p, True))):
+        for row, (x, y) in ((body, world_offset(tp, False)), (boss, world_offset(tp, True))):
             set_cells(row, t, {"OffsetX": str(x), "OffsetY": str(y)})
 
-        if p["segment"] == 1:
-            t.insert_at = None
         t.append(body)
         t.append(boss)
-    check_world_layout(t, plans)
+
+    # 100 disabled reserved stubs (186..285) so Azmodan (286), Cydaea (287),
+    # and Season 2 Pinnacle arenas (288..291) never shift IDs.
+    for n in range(1, cfg.RESERVED_LEVEL_COUNT + 1):
+        rid = cfg.RESERVED_LEVEL_FIRST + n - 1
+        stub = list(null_row)
+        set_cells(stub, t, {
+            "Name": f"{cfg.ROW_TAG} reserved {n}",
+            "*StringName": "",
+            "Id": str(rid),
+            "LevelName": cfg.RESERVED_LEVEL_STRING_KEY,
+            "LevelWarp": cfg.RESERVED_LEVEL_STRING_KEY,
+            "LevelEntry": cfg.RESERVED_LEVEL_STRING_KEY,
+        })
+        t.append(stub)
+
+    check_world_layout(t, themes)
     return t
 
 
-def world_offset(p: dict, arena: bool) -> tuple[int, int]:
-    """The map level's own cell in Act 5 (see MAP_WORLD_ORIGIN / SECOND_WORLD_ORIGIN)."""
-    if p["segment"] == 0:
-        x0, y0 = cfg.MAP_WORLD_ORIGIN
-        count = len(cfg.THEMES) * cfg.LEGACY_MAX_TIER
-    else:
-        x0, y0 = cfg.SECOND_WORLD_ORIGIN
-        count = len(cfg.THEMES) * (len(cfg.TIERS) - cfg.LEGACY_MAX_TIER)
-    index = p["seg_index"]
+def world_offset(tp: dict, arena: bool) -> tuple[int, int]:
+    """Each theme's body and arena cell in Act 5 (Y = 4300..4700)."""
+    x0, y0 = cfg.MAP_WORLD_ORIGIN
+    count = len(cfg.THEMES)
+    index = tp["theme_index"]
     body_rows = -(-count // cfg.MAP_BODY_COLUMNS)
     if not arena:
         return (x0 + index % cfg.MAP_BODY_COLUMNS * cfg.MAP_BODY_CELL,
@@ -398,8 +380,7 @@ def world_offset(p: dict, arena: bool) -> tuple[int, int]:
 
 
 def level_rects(t: Table, act: str) -> list[tuple[str, int, int, int, int]]:
-    """(id, x, y, w, h) of every level of `act` with a fixed position. The
-    largest difficulty size counts. Offset -1 levels are placed at run time."""
+    """(id, x, y, w, h) of every level of `act` with a fixed position."""
     out = []
     for r in t.rows:
         if r[t.col("Act")] != act or not r[t.col("Id")].isdigit():
@@ -412,9 +393,9 @@ def level_rects(t: Table, act: str) -> list[tuple[str, int, int, int, int]]:
     return out
 
 
-def check_world_layout(t: Table, plans: list[dict] | None = None) -> None:
-    """No map level may share coordinates with any other Act 5 level."""
-    ours = {str(p[k]) for p in (plan() if plans is None else plans) for k in ("body_id", "boss_id")}
+def check_world_layout(t: Table, themes: list[dict] | None = None) -> None:
+    """No active map level may share coordinates with any other Act 5 level."""
+    ours = {str(tp[k]) for tp in (theme_plans() if themes is None else themes) for k in ("body_id", "boss_id")}
     rects = level_rects(t, "4")
     placed = {r[0] for r in rects}
     if missing := ours - placed:
@@ -430,8 +411,7 @@ def check_world_layout(t: Table, plans: list[dict] | None = None) -> None:
 
 
 def check_ascending(t: Table, name: str) -> None:
-    """Level Ids and lvlprest Defs follow row order; a hand row placed in
-    front of the generated block would answer to the wrong id."""
+    """Level Ids and lvlprest Defs follow row order."""
     col, last = t.col(name), -1
     for r in t.rows:
         if not r[col].isdigit():
@@ -446,48 +426,52 @@ def check_ascending(t: Table, name: str) -> None:
 # lvlmaze.txt / lvlprest.txt
 # ---------------------------------------------------------------------------
 
-def gen_lvlmaze(plans: list[dict]) -> Table:
+def gen_lvlmaze(themes: list[dict]) -> Table:
     t = Table(EXCEL / "lvlmaze.txt")
     c_name, c_level = t.col("Name"), t.col("Level")
     t.drop_tagged(c_name, cfg.ROW_TAG)
-    for p in plans:
-        if p['theme'].get('initializer'): continue
-        tpl = t.find(c_level, str(p["theme"]["body_template"]))
+    for tp in themes:
+        if tp["theme"].get("initializer"):
+            continue
+        tpl = t.find(c_level, str(tp["theme"]["body_template"]))
         row = list(tpl)
         set_cells(row, t, {
-            "Name": f"{cfg.ROW_TAG} {p['theme']['key']} T{p['tier']}",
-            "Level": str(p["body_id"]),
+            "Name": f"{cfg.ROW_TAG} {tp['theme']['key']}",
+            "Level": str(tp["body_id"]),
         })
-        # Higher tiers are physically larger, which is most of why they take
-        # longer and drop more. A theme may replace the template's base count
-        # when the stock maze is too small to put any distance between the
-        # entry and the arena stairs.
-        base_rooms = p["theme"].get("body_rooms")
-        per_tier = p["theme"].get("body_rooms_per_tier", 2)
+        base_rooms = tp["theme"].get("body_rooms")
+        per_tier = tp["theme"].get("body_rooms_per_tier", 2)
         for i, col in enumerate(("Rooms", "Rooms(N)", "Rooms(H)")):
             base = base_rooms[i] if base_rooms else int(tpl[t.col(col)] or 0)
-            row[t.col(col)] = str(base + (p["tier"] - 1) * per_tier)
+            row[t.col(col)] = str(base + cfg.BALANCED_ROOM_TIER_OFFSET * per_tier)
         t.append(row)
     return t
 
 
-def gen_lvlprest(plans: list[dict]) -> Table:
+def gen_lvlprest(themes: list[dict]) -> Table:
     t = Table(EXCEL / "lvlprest.txt")
     c_name, c_level, c_def = t.col("Name"), t.col("LevelId"), t.col("Def")
     t.drop_tagged(c_name, cfg.ROW_TAG)
-    t.exterior_insert_at = None
-    for p in plans:
-        tpl = t.find(c_level, str(p["theme"]["arena_template"]))
+    none_row = list(t.find(c_def, "0"))
+    for tp in themes:
+        tpl = t.find(c_level, str(tp["theme"]["arena_template"]))
         row = list(tpl)
         set_cells(row, t, {
-            "Name": f"{cfg.ROW_TAG} {p['theme']['key']} T{p['tier']} boss",
-            "LevelId": str(p["boss_id"]),
-            "Def": str(p["prest_def"]),
+            "Name": f"{cfg.ROW_TAG} {tp['theme']['key']} boss",
+            "LevelId": str(tp["boss_id"]),
+            "Def": str(tp["prest_def"]),
         })
-        if p["segment"] == 1 and t.exterior_insert_at is None:
-            t.exterior_insert_at = t.insert_at
-            t.insert_at = None
         t.append(row)
+    # 50 disabled reserved preset stubs (1115..1164) so Exterior presets stay at
+    # 1165..1310 and Azmodan (1311), Cydaea (1312), S2Arenas (1313..1316) stay frozen.
+    for n in range(1, cfg.RESERVED_PREST_COUNT + 1):
+        stub = list(none_row)
+        set_cells(stub, t, {
+            "Name": f"{cfg.ROW_TAG} reserved preset {n}",
+            "Def": str(cfg.RESERVED_PREST_FIRST + n - 1),
+            "LevelId": "0",
+        })
+        t.append(stub)
     return t
 
 
@@ -537,12 +521,6 @@ MAP_UI_CATEGORY = "maps"
 
 
 def gen_uicategories() -> Table:
-    """Give maps their own filter category rather than hiding under Charms.
-
-    D2RLoader's item spawner groups by itemtypes.txt ItemType, and the game's
-    own inventory filters group by this table. Both need to be right for maps
-    to show up where a player expects them.
-    """
     t = Table(EXCEL / "itemuicategories.txt")
     c_name = t.col("Name")
     t.rows = [r for r in t.rows if r[c_name] != MAP_UI_CATEGORY]
@@ -561,20 +539,16 @@ def gen_uicategories() -> Table:
 def gen_itemtypes() -> Table:
     t = Table(EXCEL / "itemtypes.txt")
     c_code = t.col("Code")
-    # Tagged by Code, not by ItemType: ItemType is the display name the item
-    # spawner shows as its category heading, so it has to stay clean.
     owned = {MAP_ITEM_TYPE, MAP_CURRENCY_TYPE, MAP_RELIC_TYPE}
     t.rows = [r for r in t.rows if r[c_code] not in owned]
 
-    tpl = t.find(c_code, "char")           # charm: 1x1 capable, misc-equivalent
+    tpl = t.find(c_code, "char")
     for code, name in ((MAP_ITEM_TYPE, "Map"), (MAP_CURRENCY_TYPE, "Map Currency"), (MAP_RELIC_TYPE, "Map Relic")):
         row = list(tpl)
         set_cells(row, t, {
             "ItemType": name,
             "Code": code,
             "Equiv1": MAP_CURRENCY_TYPE if code == MAP_RELIC_TYPE else "misc",
-            # Match rare-capable misc items (rings/amulets): magic minimum,
-            # rare allowed, with no normal-only override.
             "Magic": "1" if code == MAP_ITEM_TYPE else "0",
             "Rare": "1" if code == MAP_ITEM_TYPE else "0",
             "Normal": "0" if code == MAP_ITEM_TYPE else "1",
@@ -582,7 +556,6 @@ def gen_itemtypes() -> Table:
             "StaffMods": "",
             "Class": "",
             "UICategory": MAP_UI_CATEGORY,
-            # Each map and relic code selects a single asset in the HD lookup.
             "VarInvGfx": "0" if code in (MAP_ITEM_TYPE, MAP_RELIC_TYPE) else tpl[t.col("VarInvGfx")],
         })
         if code in (MAP_ITEM_TYPE, MAP_RELIC_TYPE):
@@ -592,11 +565,11 @@ def gen_itemtypes() -> Table:
     return t
 
 
-def gen_misc(plans: list[dict]) -> Table:
+def gen_misc(items: list[dict]) -> Table:
     t = Table(EXCEL / "misc.txt")
     c_name, c_code = t.col("name"), t.col("code")
     t.drop_tagged(c_name, cfg.ITEM_TAG)
-    tpl = t.find(c_code, "cm1")            # small charm: 1x1, no side effects
+    tpl = t.find(c_code, "cm1")
 
     existing = {r[c_code] for r in t.rows if r[c_code]}
 
@@ -613,14 +586,9 @@ def gen_misc(plans: list[dict]) -> Table:
             "ultracode": code,
             "level": str(level),
             "ShowLevel": "1",
-            # Maps and their currency are cube reagents, not equipment: the
-            # recipes have no level gate, so neither should the items.
             "levelreq": "0",
-            # rarity must be non-zero or the item is invisible to the
-            # generation path D2RLoader's spawner uses. spawnable=0 below
-            # is what actually keeps maps out of random drops.
             "rarity": "1",
-            "spawnable": "0",       # only placed deliberately, via TC or cube
+            "spawnable": "0",
             "cost": "5000",
             "gamble cost": "0",
             "type": itype,
@@ -630,29 +598,25 @@ def gen_misc(plans: list[dict]) -> Table:
             "useable": "0",
             "stackable": "0",
             "unique": "0",
-            "auto prefix": "",    # do not inherit the small charm's automagic
-            # Match every other misc row rather than blanking these. TMogType
-            # is a code field and "xxx" is its no-op sentinel; an empty string
-            # is not the same thing and is a candidate for the row being
-            # rejected at load.
+            "auto prefix": "",
             "Transmogrify": "0",
             "TMogType": "xxx",
         })
         t.append(row)
         existing.add(code)
 
-    for p in plans:
-        if p["segment"] == 0:
-            make(p["item_code"],
-                 f"{p['theme']['name']} T{p['tier']}",
-                 p["item_code"],
-                 cfg.MAP_ITEM_LEVEL[p["tier"]],
-                 MAP_ITEM_TYPE)
+    # Preserve exact row emission order (legacy m* -> currency -> x* -> y* -> relics)
+    # so existing Studio sourceIds and trailing Season 2 misc rows never move.
+    seg0 = [p for p in items if p["segment"] == 0]
+    seg1 = [p for p in items if p["segment"] == 1]
+    for p in seg0:
+        make(p["item_code"],
+             f"{p['theme']['name']} T{p['tier']}",
+             p["item_code"],
+             cfg.MAP_ITEM_LEVEL[p["tier"]],
+             MAP_ITEM_TYPE)
     for cur in cfg.CURRENCY:
         make(cur["code"], cur["name"], cur["code"], cur["level"], MAP_CURRENCY_TYPE)
-        # Usage tooltip under the name, the same way the crafting orbs do it,
-        # and AdvancedStashStackable so the Maps tab can host 1x1 Materials-style
-        # stacking slots respecting the loader's materials storage limit.
         desc = cfg.currency_desc_key(cur["code"])
         set_cells(t.last, t, {
             "spelldesc": "2",
@@ -660,8 +624,8 @@ def gen_misc(plans: list[dict]) -> Table:
             "spelldescstr2": desc,
             "AdvancedStashStackable": "1",
         })
-    for p in plans:
-        v2 = cfg.expansion_code(p["item_code"])
+    for p in seg0 + seg1:
+        v2 = p["expansion_code"]
         make(v2,
              f"{p['theme']['name']} T{p['tier']} V2", v2,
              cfg.MAP_ITEM_LEVEL[p["tier"]], MAP_ITEM_TYPE)
@@ -678,17 +642,12 @@ def gen_misc(plans: list[dict]) -> Table:
 
 # ---------------------------------------------------------------------------
 # magicprefix.txt / magicsuffix.txt
-#
-# spawnable=0 throughout. D2R never rolls these on its own, so an offline
-# game never produces a map that promises an effect it cannot deliver. The
-# plugin creates affixed maps explicitly and reads them back by affix id.
 # ---------------------------------------------------------------------------
 
 def gen_affixes(kind: str, affixes: list[dict]) -> Table:
     fname = "magicprefix.txt" if kind == "prefix" else "magicsuffix.txt"
     t = Table(EXCEL / fname)
     c_name = t.col("name")
-    # Items save affix ids by row; drop_tagged keeps the block where it sits.
     t.drop_tagged(c_name, cfg.AFFIX_TAG)
 
     for a in affixes:
@@ -716,9 +675,6 @@ def gen_affixes(kind: str, affixes: list[dict]) -> Table:
                 f"mod{slot}max": str(hi),
             })
         t.append(row)
-    # Native rare generation needs an eligible affix pool. These map-only
-    # quality labels deliberately grant no item stats: combat rolls belong to
-    # the plugin's item-seed roll, not to carried-item properties.
     row = t.blank_row()
     set_cells(row, t, {
         "name": f"{cfg.AFFIX_TAG}_quality_{kind}", "version": "100",
@@ -731,20 +687,17 @@ def gen_affixes(kind: str, affixes: list[dict]) -> Table:
 
 
 # ---------------------------------------------------------------------------
-# cubemain.txt
+# cubemain.txt (Option B: upgrade + infuse + corrupt; NO activate or mrl reroll)
 #
-# Five recipe families, all plain TXT so they work with no plugin:
-#   activate  map                     -> Red Portal to that theme+tier
-#   upgrade   map + Horadric Sextant  -> the same theme one tier higher
-#   reroll    map + Vizjerei Prism    -> the same map and quality, modifiers rerolled
-#   infuse    magic map + Orb of Infusion -> the same map as a rare
-#   corrupt   T5 map + Horadric Astrolabe -> T6
+# Map activation (all 170 codes, bare or Relic-juiced) is owned by d2rl-maps
+# via PRE_TRANSMUTE + spawn_red_portal(dest_level = 166 + theme * 2).
+# Map rolling (mrl + crafting currencies) is owned by d2rl-maps map_crafting.
 # ---------------------------------------------------------------------------
 
 MAP_QUALITIES = ("mag", "rar")
 
 
-def gen_cubemain(plans: list[dict]) -> Table:
+def gen_cubemain(items: list[dict]) -> Table:
     t = Table(EXCEL / "cubemain.txt")
     c_desc = t.col("description")
     t.drop_tagged(c_desc, cfg.CUBE_TAG)
@@ -752,10 +705,10 @@ def gen_cubemain(plans: list[dict]) -> Table:
     c_in = [t.col(f"input {n}") for n in range(1, 8)]
     c_out = t.col("output")
 
-    by_theme_tier = {(p["theme"]["key"], p["tier"]): p for p in plans}
+    by_theme_tier = {(p["theme"]["key"], p["tier"]): p for p in items}
+    ordered = [p for p in items if p["segment"] == 0] + [p for p in items if p["segment"] == 1]
 
-    def recipe(desc: str, inputs: list[str], output: str,
-               numinputs: int) -> list[str]:
+    def recipe(desc: str, inputs: list[str], output: str, numinputs: int) -> list[str]:
         row = t.blank_row()
         set_cells(row, t, {
             "description": f"{cfg.CUBE_TAG} {desc}",
@@ -767,55 +720,40 @@ def gen_cubemain(plans: list[dict]) -> Table:
         for i, spec in enumerate(inputs):
             row[c_in[i]] = spec
         row[c_out] = output
-        # Trailing "*eol" style column in this file is a literal 0.
         row[-1] = "0"
         return row
 
-    for p in plans:
-        t.append(recipe(
-            f"activate {p['theme']['key']} T{p['tier']}",
-            [p["item_code"]],
-            f'"Red Portal,lvl={p["body_id"]},qty=1"',
-            1,
-        ))
-
-    # A bare output code makes the cube roll a fresh quality, so a rare map
-    # could upgrade into a magic one. One row per map quality (itemtypes
-    # allow only magic and rare) keeps it.
     def keep_quality(desc: str, code: str, material: str, output: str) -> None:
         for quality in MAP_QUALITIES:
             t.append(recipe(f"{desc} {quality}", [f'"{code},{quality}"', material],
                             f'"{output},{quality}"', 2))
 
-    for p in plans:
+    # Upgrade T1..T9 -> T2..T10 (mor: Horadric Sextant)
+    for p in ordered:
         higher = by_theme_tier.get((p["theme"]["key"], p["tier"] + 1))
         if higher is None or p["tier"] >= cfg.MAX_DROP_TIER:
-            continue          # corrupted tier is corruption-only, never an upgrade
+            continue
         keep_quality(f"upgrade {p['theme']['key']} T{p['tier']}", p["item_code"], "mor",
-                     cfg.expansion_code(higher["item_code"]))
+                     higher["expansion_code"])
 
-    for p in plans:
-        keep_quality(f"reroll {p['theme']['key']} T{p['tier']}", p["item_code"], "mrl",
-                     cfg.expansion_code(p["item_code"]))
-
-    # Magic -> rare only; the rare rolls fresh modifiers like a reroll does.
-    for p in plans:
+    # Infuse magic -> rare (ooi: Orb of Infusion)
+    for p in ordered:
         t.append(recipe(f"infuse {p['theme']['key']} T{p['tier']}",
                         [f'"{p["item_code"]},mag"', "ooi"],
-                        f'"{cfg.expansion_code(p["item_code"])},rar"', 2))
+                        f'"{p["expansion_code"]},rar"', 2))
 
-    for p in plans:
+    # Corrupt T10 -> T11 (mws: Horadric Astrolabe)
+    for p in ordered:
         if p["tier"] != cfg.MAX_DROP_TIER:
             continue
         corrupted = by_theme_tier[(p["theme"]["key"], cfg.CORRUPTED_TIER)]
         keep_quality(f"corrupt {p['theme']['key']}", p["item_code"], "mws",
-                     cfg.expansion_code(corrupted["item_code"]))
+                     corrupted["expansion_code"])
 
-    # Alias recipes point at the same levels; item codes carry only roll schema.
-    # Tiers 7-11 are V2-only (item_code == expansion_code), so only T1-T6 alias.
+    # V2 x* alias recipes for T1-T6 (T7-T11 are V2-only y* codes).
     originals = list(t.rows)
-    aliases = {p["item_code"]: cfg.expansion_code(p["item_code"]) for p in plans
-               if p["item_code"] != cfg.expansion_code(p["item_code"])}
+    aliases = {p["item_code"]: p["expansion_code"] for p in ordered
+               if p["item_code"] != p["expansion_code"]}
     for original in originals:
         quoted = original[c_in[0]].startswith('"')
         code, *quality = original[c_in[0]].strip('"').split(",", 1)
@@ -828,33 +766,6 @@ def gen_cubemain(plans: list[dict]) -> Table:
             row[c_in[0]] = f'"{row[c_in[0]]}"'
         t.append(row)
 
-    if getattr(cfg, "TEST_RECIPES", False):
-        first = cfg.THEMES[0]["key"]
-        for spec in cfg.TIERS:
-            tier = spec["tier"]
-            target = by_theme_tier[(first, tier)]
-            scrolls = "tsc" if tier == 1 else f"tsc,qty={tier}"
-            t.append(recipe(
-                f"test tier{tier}",
-                [scrolls, "isc"],
-                target["item_code"],
-                tier + 1,
-            ))
-
-        # Rotate through themes at a fixed tier, so testing is not stuck on
-        # whichever theme the scroll count happens to hand out.
-        for index, theme in enumerate(cfg.THEMES):
-            nxt = cfg.THEMES[(index + 1) % len(cfg.THEMES)]
-            for spec in cfg.TIERS:
-                tier = spec["tier"]
-                source = by_theme_tier[(theme["key"], tier)]
-                dest = by_theme_tier[(nxt["key"], tier)]
-                t.append(recipe(
-                    f"test cycle {theme['key']} T{tier}",
-                    [source["item_code"], "tsc"],
-                    dest["item_code"],
-                    2,
-                ))
     return t
 
 
@@ -862,9 +773,6 @@ def gen_cubemain(plans: list[dict]) -> Table:
 # Localisation
 # ---------------------------------------------------------------------------
 
-# These files do not all end the same way: levels.json carries a trailing
-# blank line and item-names.json does not. Remember each file's tail so a
-# 30-entry addition stays a 30-entry diff instead of reformatting 100k lines.
 _STRING_TAILS: dict[str, str] = {}
 
 
@@ -886,7 +794,6 @@ def save_strings(name: str, data: list[dict]) -> None:
 
 
 def strings_current(name: str, data: list[dict]) -> bool:
-    """Whether the catalog already holds `data` (for --check)."""
     target = studio_target(STRINGS / name)
     if target is not None:
         return studio().read_strings(target) == data
@@ -895,7 +802,6 @@ def strings_current(name: str, data: list[dict]) -> bool:
 
 
 def string_catalogs() -> dict[str, list[dict]]:
-    """Every catalog by file name, for id collision checks."""
     project = studio()
     if project is not None:
         return {Path(t).name: project.read_strings(t) for t in project.catalog_targets()}
@@ -903,8 +809,6 @@ def string_catalogs() -> dict[str, list[dict]]:
 
 
 def string_bytes(name: str, data: list[dict]) -> bytes:
-    # Match the existing files byte for byte: 4-space indent, raw non-ASCII,
-    # CRLF throughout, and whatever tail the file already had.
     text = json.dumps(data, indent=4, ensure_ascii=False)
     text = text.replace("\r\n", "\n").replace("\n", "\r\n")
     return (text + _STRING_TAILS.get(name, "\r\n")).encode("utf-8")
@@ -921,9 +825,8 @@ def string_entry(next_id: int, key: str, text: str) -> dict:
     return entry
 
 
-def item_string_keys(plans: list[dict]) -> set[str]:
-    """The item-names.json keys gen_strings writes: map items, currency, relics and their texts."""
-    known = {code for p in plans for code in (p["item_code"], cfg.expansion_code(p["item_code"]))} | {c["code"] for c in cfg.CURRENCY}
+def item_string_keys(items: list[dict]) -> set[str]:
+    known = {code for p in items for code in (p["item_code"], p["expansion_code"])} | {c["code"] for c in cfg.CURRENCY}
     known.update(cfg.currency_desc_key(c["code"]) for c in cfg.CURRENCY)
     known.update(r["code"] for r in cfg.RELICS)
     known.add(cfg.RELIC_DESC_KEY)
@@ -932,7 +835,6 @@ def item_string_keys(plans: list[dict]) -> set[str]:
 
 
 def generated_string(name: str, key: str, item_keys: set[str]) -> bool:
-    """Whether gen_strings owns a catalog entry: it drops and rewrites these on every run."""
     if name == "levels.json":
         return key.startswith("RMap")
     if name == "item-names.json":
@@ -942,19 +844,17 @@ def generated_string(name: str, key: str, item_keys: set[str]) -> bool:
     return False
 
 
-def generated_string_keys(plans: list[dict]) -> dict[str, set[str]]:
-    """Per catalog, the keys of the generator's own entries as the catalogs stand now."""
-    item_keys = item_string_keys(plans)
+def generated_string_keys(items: list[dict]) -> dict[str, set[str]]:
+    item_keys = item_string_keys(items)
     return {name: {e["Key"] for e in entries if generated_string(name, e.get("Key", ""), item_keys)}
             for name, entries in string_catalogs().items()
             if name in ("levels.json", "item-names.json", "monsters.json")}
 
 
-def gen_strings(plans: list[dict]) -> dict[str, list[dict]]:
+def gen_strings(themes: list[dict], items: list[dict]) -> dict[str, list[dict]]:
     out = {}
 
     def _split_owned(entries: list[dict], predicate):
-        """Strip owned entries while remembering where the first one sat."""
         insert_at = next((i for i, e in enumerate(entries) if predicate(e)), len(entries))
         kept = [e for e in entries if not predicate(e)]
         head = kept[:insert_at]
@@ -969,25 +869,19 @@ def gen_strings(plans: list[dict]) -> dict[str, list[dict]]:
         taken.add(next_id)
         return next_id
 
+    # Static theme-only level names (no hardcoded "Tier 1").
     levels_raw = load_strings("levels.json")
     lvl_head, lvl_tail, lvl_taken, next_id = _split_owned(
         levels_raw, lambda e: generated_string("levels.json", str(e.get("Key", "")), set()))
     lvl_gen = []
-    join = chr(10) if cfg.LEVEL_NAME_TWO_LINE else " ("
-    tail = "" if cfg.LEVEL_NAME_TWO_LINE else ")"
-    for p in plans:
-        theme = p["theme"]["name"]
+    for tp in themes:
+        theme = tp["theme"]["name"]
         next_id = _alloc(lvl_taken, next_id)
-        lvl_gen.append(string_entry(
-            next_id, p["body_key"], f"{theme} Map{join}Tier {p['tier']}{tail}"))
+        lvl_gen.append(string_entry(next_id, tp["body_key"], f"{theme} Map"))
         next_id += 1
         next_id = _alloc(lvl_taken, next_id)
-        lvl_gen.append(string_entry(
-            next_id, p["boss_key"], f"{theme} Sanctum{join}Tier {p['tier']}{tail}"))
+        lvl_gen.append(string_entry(next_id, tp["boss_key"], f"{theme} Sanctum"))
         next_id += 1
-
-    # Shared per theme: the "To ..." text on a warp and the banner shown on
-    # entering. Neither needs the tier, so they are not duplicated per tier.
     for theme in cfg.THEMES:
         stem = f"RMap{theme['key'].capitalize()}"
         for key, text in (
@@ -998,29 +892,32 @@ def gen_strings(plans: list[dict]) -> dict[str, list[dict]]:
             next_id = _alloc(lvl_taken, next_id)
             lvl_gen.append(string_entry(next_id, key, text))
             next_id += 1
+    next_id = _alloc(lvl_taken, next_id)
+    lvl_gen.append(string_entry(next_id, cfg.RESERVED_LEVEL_STRING_KEY, "Reserved"))
     out["levels.json"] = lvl_head + lvl_gen + lvl_tail
 
     items_raw = load_strings("item-names.json")
-    known = item_string_keys(plans)
+    known = item_string_keys(items)
     quality_names = {f"{cfg.AFFIX_TAG}_quality_prefix": "Charted",
                      f"{cfg.AFFIX_TAG}_quality_suffix": "of Exploration"}
     itm_head, itm_tail, itm_taken, next_id = _split_owned(
         items_raw, lambda e: generated_string("item-names.json", e.get("Key", ""), known))
     itm_gen = []
-    for p in plans:
-        if p["segment"] == 0:
-            next_id = _alloc(itm_taken, next_id)
-            itm_gen.append(string_entry(
-                next_id, p["item_code"],
-                f"{p['theme']['name']} Map (Tier {p['tier']})"))
-            next_id += 1
+    seg0 = [p for p in items if p["segment"] == 0]
+    seg1 = [p for p in items if p["segment"] == 1]
+    for p in seg0:
+        next_id = _alloc(itm_taken, next_id)
+        itm_gen.append(string_entry(
+            next_id, p["item_code"],
+            f"{p['theme']['name']} Map (Tier {p['tier']})"))
+        next_id += 1
     for cur in cfg.CURRENCY:
         next_id = _alloc(itm_taken, next_id)
         itm_gen.append(string_entry(next_id, cur["code"], cur["name"]))
         next_id += 1
-    for p in plans:
+    for p in seg0 + seg1:
         next_id = _alloc(itm_taken, next_id)
-        itm_gen.append(string_entry(next_id, cfg.expansion_code(p["item_code"]),
+        itm_gen.append(string_entry(next_id, p["expansion_code"],
                                     f"{p['theme']['name']} Map (Tier {p['tier']})"))
         next_id += 1
     for key, text in quality_names.items():
@@ -1028,7 +925,6 @@ def gen_strings(plans: list[dict]) -> dict[str, list[dict]]:
         itm_gen.append(string_entry(next_id, key, text))
         next_id += 1
     for cur in cfg.CURRENCY:
-        # Tooltips stack lines bottom-up, so store them in reverse order.
         next_id = _alloc(itm_taken, next_id)
         itm_gen.append(string_entry(next_id, cfg.currency_desc_key(cur["code"]),
                                     "ÿc4" + "\n".join(reversed(cur["desc"]))))
@@ -1040,7 +936,6 @@ def gen_strings(plans: list[dict]) -> dict[str, list[dict]]:
     next_id = _alloc(itm_taken, next_id)
     itm_gen.append(string_entry(next_id, cfg.RELIC_DESC_KEY,
                                 "ÿc4" + "\n".join(reversed(cfg.RELIC_DESC_FALLBACK))))
-    next_id += 1
     out["item-names.json"] = itm_head + itm_gen + itm_tail
 
     import starter_events
@@ -1051,20 +946,20 @@ def gen_strings(plans: list[dict]) -> dict[str, list[dict]]:
         lambda e: (generated_string("monsters.json", str(e.get("Key", "")), set())
                    or e.get("Key") in gossip_keys))
     mon_gen = []
-    for p in plans:
+    for tp in themes:
+        key = tp["theme"]["key"]
         next_id = _alloc(mon_taken, next_id)
-        mon_gen.append(string_entry(next_id, f"RMapBoss{p['item_code']}",
-                                    f"{p['theme']['name']} Warden"))
+        mon_gen.append(string_entry(next_id, f"RMapBoss{key.capitalize()}",
+                                    f"{tp['theme']['name']} Warden"))
         next_id += 1
     for spec in cfg.TREASURE_MONSTERS:
         next_id = _alloc(mon_taken, next_id)
-        mon_gen.append(string_entry(next_id, 'RMapTreasure' + spec['key'], spec['name']))
+        mon_gen.append(string_entry(next_id, "RMapTreasure" + spec["key"], spec["name"]))
         next_id += 1
     for key, text in starter_events.NAMES.items():
         next_id = _alloc(mon_taken, next_id)
         mon_gen.append(string_entry(next_id, key, text))
         next_id += 1
-    # The Gambler's gossip lines: fixed ids, because his gossip table names them.
     taken = set(mon_taken)
     for name, entries in string_catalogs().items():
         if name != "monsters.json":
@@ -1078,51 +973,34 @@ def gen_strings(plans: list[dict]) -> dict[str, list[dict]]:
 
 
 # ---------------------------------------------------------------------------
-
-# ---------------------------------------------------------------------------
-# Generated C++ header for the plugin
-#
-# The plugin needs two things it cannot discover on its own:
-#   - which level ids are maps, and what theme/tier/baseline each one is
-#   - a calibration set of known MonDen/MonUMin/MonUMax values, used to locate
-#     those fields inside D2R's compiled Levels row at runtime
-# Emitting both from the same source that writes the TXT means the two can
-# never drift apart.
+# Generated C++ header for the plugin (Option B schema)
 # ---------------------------------------------------------------------------
 
-DEFAULT_PLUGIN_HEADER = (
-    REPO.parent / "d2rl-plugins" / "plugins" / "maps" / "src" / "map_tables.gen.h")
+DEFAULT_PLUGIN_HEADER = REPO / "outputs" / "map_tables.gen.h"
 
 
-def gen_plugin_header(plans: list[dict], path: Path, runtime: dict, write=True) -> str:
+def gen_plugin_header(themes: list[dict], items: list[dict], path: Path, runtime: dict, write=True) -> str:
     levels = Table(EXCEL / "levels.txt")
     c_id = levels.col("Id")
-    # All three difficulty variants, so the plugin can locate each one
-    # independently instead of assuming they sit contiguously in the row.
     groups = [["MonDen", "MonDen(N)", "MonDen(H)"],
               ["MonUMin", "MonUMin(N)", "MonUMin(H)"],
               ["MonUMax", "MonUMax(N)", "MonUMax(H)"]]
     cols = [[levels.col(n) for n in g] for g in groups]
 
-    # Map levels are excluded on purpose: the plugin rewrites their density
-    # and rarity at runtime, so calibrating against them would break on the
-    # next table reload once a roll had been applied.
-    map_levels = {p["body_id"] for p in plans} | {p["boss_id"] for p in plans}
-
+    # Exclude both active map levels (166..185) and reserved stubs (186..285).
+    excluded_levels = set(range(cfg.FIRST_LEVEL_ID, cfg.RESERVED_LEVEL_FIRST + cfg.RESERVED_LEVEL_COUNT))
     calib = []
     for r in levels.rows:
         raw = r[c_id].strip()
-        if not raw.isdigit() or int(raw) in map_levels:
+        if not raw.isdigit() or int(raw) in excluded_levels:
             continue
         vals = [[r[c].strip() for c in group] for group in cols]
         if not all(v.isdigit() for group in vals for v in group):
             continue
         calib.append((int(raw), [[int(v) for v in g] for g in vals]))
 
-    theme_index = {t["key"]: i for i, t in enumerate(cfg.THEMES)}
-
     out = []
-    out.append("// Generated by d2r-reimagined-mod/scripts/maps/generate_maps.py")
+    out.append("// Generated by d2r-reimagined-mod/scripts/maps/generate_maps.py (Option B)")
     out.append("// Do not edit by hand. Re-run the generator instead.")
     out.append("#pragma once")
     out.append("")
@@ -1130,48 +1008,72 @@ def gen_plugin_header(plans: list[dict], path: Path, runtime: dict, write=True) 
     out.append("")
     out.append("namespace RMap {")
     out.append("")
-    out.append("struct MapDef {")
+    out.append(f"inline constexpr uint32_t ThemeCount = {len(cfg.THEMES)};")
+    out.append(f"inline constexpr uint32_t TierCount = {len(cfg.TIERS)};")
+    out.append(f"inline constexpr uint32_t MapItemCount = {len(items)};")
+    out.append(f"inline constexpr uint16_t FirstMapLevel = {themes[0]['body_id']};")
+    out.append(f"inline constexpr uint16_t LastMapLevel = {themes[-1]['boss_id']};")
+    out.append(f"inline constexpr uint16_t FirstReservedMapLevel = {cfg.RESERVED_LEVEL_FIRST};")
+    out.append(f"inline constexpr uint16_t LastReservedMapLevel = {cfg.RESERVED_LEVEL_FIRST + cfg.RESERVED_LEVEL_COUNT - 1};")
+    out.append(f"inline constexpr uint32_t StrengthDensityPerPoint = {cfg.STRENGTH_DENSITY_PER_POINT};")
+    out.append(f"inline constexpr uint32_t StrengthRarityPerPoint = {cfg.STRENGTH_RARITY_PER_POINT};")
+    out.append(f"inline constexpr uint32_t MagicFindPerTier = {cfg.MAP_MF_PER_TIER};")
+    out.append(f"inline constexpr uint32_t MagicFindPerStrength = {cfg.MAP_MF_PER_STRENGTH};")
+    out.append("")
+    names = ", ".join(f'"{t["name"]}"' for t in cfg.THEMES)
+    keys = ", ".join(f'"{t["key"]}"' for t in cfg.THEMES)
+    out.append(f"inline constexpr const char* ThemeNames[ThemeCount] = {{ {names} }};")
+    out.append(f"inline constexpr const char* ThemeKeys[ThemeCount] = {{ {keys} }};")
+    out.append("")
+    out.append("struct ThemeLevelPair {")
     out.append("\tuint16_t bodyLevel;")
     out.append("\tuint16_t bossLevel;")
-    out.append("\tuint8_t  theme;")
+    out.append("};")
+    out.append("inline constexpr ThemeLevelPair ThemeLevels[ThemeCount] = {")
+    for tp in themes:
+        out.append(f"\t{{ {tp['body_id']}, {tp['boss_id']} }},")
+    out.append("};")
+    out.append("")
+    out.append("struct MapItemDef {")
+    out.append("\tuint8_t theme;")
+    out.append("\tuint8_t tier;")
+    out.append("\tchar    itemCode[5];")
+    out.append("\tchar    expansionCode[5];")
+    out.append("};")
+    out.append("inline constexpr MapItemDef MapItems[MapItemCount] = {")
+    for p in items:
+        out.append(
+            f'\t{{ {p["theme_index"]}, {p["tier"]}, "{p["item_code"]}", "{p["expansion_code"]}" }},')
+    out.append("};")
+    out.append("")
+    out.append("struct TierSpec {")
     out.append("\tuint8_t  tier;")
+    out.append("\tuint8_t  alvl;")
+    out.append("\tuint16_t hpDmgScaleMilli;")
     out.append("\tuint16_t baseDensity;")
     out.append("\tuint16_t baseUniqueMin;")
     out.append("\tuint16_t baseUniqueMax;")
-    out.append("\tchar     itemCode[5];")
+    out.append("\tuint16_t mfBase;")
+    out.append("\tuint16_t lootNoDrop;")
+    out.append("\tuint16_t lootGood;")
+    out.append("};")
+    out.append("inline constexpr TierSpec TierSpecs[TierCount] = {")
+    for s in cfg.TIERS:
+        tier = s["tier"]
+        scale_milli = int(round(s["scale"] * 1000))
+        mf_base = tier * cfg.MAP_MF_PER_TIER
+        out.append(
+            f"\t{{ {tier}, {s['alvl']}, {scale_milli}, {s['density']}, "
+            f"{s['umin']}, {s['umax']}, {mf_base}, {s['loot_nodrop']}, {s['loot_good']} }},")
     out.append("};")
     out.append("")
-    out.append("// One calibration sample per stock level, used to locate the")
-    out.append("// density and rarity fields inside the compiled Levels row.")
+    out.append("// Calibration samples per stock level, used to locate density/rarity fields if needed.")
     out.append("struct LevelSample {")
     out.append("\tuint16_t levelId;")
     out.append("\tuint16_t density[3];    // normal, nightmare, hell")
     out.append("\tuint16_t uniqueMin[3];")
     out.append("\tuint16_t uniqueMax[3];")
     out.append("};")
-    out.append("")
-
-    names = ", ".join(f'"{t["name"]}"' for t in cfg.THEMES)
-    out.append(f"inline constexpr const char* ThemeNames[] = {{ {names} }};")
-    out.append(f"inline constexpr uint32_t ThemeCount = {len(cfg.THEMES)};")
-    out.append(f"inline constexpr uint32_t TierCount = {len(cfg.TIERS)};")
-    out.append(f"inline constexpr uint16_t FirstMapLevel = {min(p['body_id'] for p in plans)};")
-    out.append(f"inline constexpr uint16_t LastMapLevel = {max(p['boss_id'] for p in plans)};")
-    out.append(f"inline constexpr uint32_t StrengthDensityPerPoint = "
-               f"{cfg.STRENGTH_DENSITY_PER_POINT};")
-    out.append(f"inline constexpr uint32_t StrengthRarityPerPoint = "
-               f"{cfg.STRENGTH_RARITY_PER_POINT};")
-    out.append("")
-    out.append("inline constexpr MapDef Maps[] = {")
-    for p in plans:
-        out.append(
-            f'\t{{ {p["body_id"]}, {p["boss_id"]}, '
-            f'{theme_index[p["theme"]["key"]]}, {p["tier"]}, '
-            f'{p["spec"]["density"]}, {p["spec"]["umin"]}, {p["spec"]["umax"]}, '
-            f'"{p["item_code"]}" }},')
-    out.append("};")
-    out.append(f"inline constexpr uint32_t MapCount = {len(plans)};")
-    out.append("")
     out.append("inline constexpr LevelSample LevelSamples[] = {")
     for lid, (den, umin, umax) in calib:
         def trio(values: list[int]) -> str:
@@ -1179,59 +1081,123 @@ def gen_plugin_header(plans: list[dict], path: Path, runtime: dict, write=True) 
         out.append(f"\t{{ {lid}, {trio(den)}, {trio(umin)}, {trio(umax)} }},")
     out.append("};")
     out.append(f"inline constexpr uint32_t LevelSampleCount = {len(calib)};")
-    out.append(f"inline constexpr uint32_t MonPropProbe = {runtime['probe_index']};")
+    out.append("")
+    out.append("// MonProp (Option B: 10 theme Warden static kit rows only; no rmap_fortune MF rows).")
     out.append(f"inline constexpr uint32_t MonPropCount = {runtime['prop_count']};")
     out.append(f"inline constexpr uint32_t FortuneSkill = {runtime['fortune_skill']};")
-    out.append(f"inline constexpr uint32_t MagicFindPerTier = {cfg.MAP_MF_PER_TIER};")
-    out.append(f"inline constexpr uint32_t MagicFindPerStrength = {cfg.MAP_MF_PER_STRENGTH};")
-    out.append("inline constexpr uint32_t MapMonProps[] = { " +
-               ", ".join(map(str, runtime["prop_indices"])) + " };")
-    out.append("// Warden rows: slot 1 is the same MF aura, slots 4-6 hold the Warden's procs.")
-    out.append("inline constexpr uint32_t WardenMonProps[] = { " +
+    out.append(f"inline constexpr uint32_t WardenHasteSkill = {runtime['warden_haste_skill']};")
+    out.append("inline constexpr uint32_t ThemeWardenMonProps[ThemeCount] = { " +
                ", ".join(map(str, runtime["warden_prop_indices"])) + " };")
+    out.append("inline constexpr uint16_t ThemeWardenMonsterIds[ThemeCount] = { " +
+               ", ".join(map(str, runtime["warden_ids"])) + " };")
+    out.append("inline constexpr uint16_t ThemeWardenSuperUniqueIds[ThemeCount] = { " +
+               ", ".join(map(str, runtime["warden_super_ids"])) + " };")
+    out.append("")
+    out.append("// Per-theme Warden kit & scaling metadata for runtime tier scaling.")
+    out.append("struct WardenKitMeta {")
+    out.append("\tuint16_t auraSkillId;           // 0 if none (cloned monster aura skill ID)")
+    out.append("\tuint8_t  auraBaseLevel;         // static T1 aura level in monprop")
+    out.append("\tuint8_t  auraPerTier;           // +level per tier above T1")
+    out.append("\tuint16_t procSkillId;           // 0 if none (att-skill proc ID)")
+    out.append("\tuint8_t  procBaseChance;        // T1 proc chance %")
+    out.append("\tuint8_t  procMaxChance;         // T11 proc chance %")
+    out.append("\tuint8_t  procBaseLevel;         // T1 proc skill level")
+    out.append("\tuint8_t  procPerTier;           // +level per tier above T1")
+    out.append("\tuint8_t  escortBaseMin;")
+    out.append("\tuint8_t  escortBaseMax;")
+    out.append("\tuint8_t  escortStepTiers;")
+    out.append("\tuint8_t  escortCorruptedBonus;")
+    out.append("\tuint16_t accuracyBaseMilli;")
+    out.append("\tuint16_t accuracyPerTierMilli;")
+    out.append("};")
+    w_meta = runtime["warden_kit_meta"]
+    out.append("inline constexpr uint16_t WardenAuraSkills[ThemeCount] = { " +
+               ", ".join(str(m["aura_skill"]) for m in w_meta) + " };")
+    out.append("inline constexpr WardenKitMeta WardenKitMetadata[ThemeCount] = {")
+    for m in w_meta:
+        out.append(
+            f"\t{{ {m['aura_skill']}, {m['aura_base']}, {m['aura_per_tier']}, "
+            f"{m['proc_skill']}, {m['proc_base_chance']}, {m['proc_max_chance']}, "
+            f"{m['proc_base_level']}, {m['proc_per_tier']}, "
+            f"{m['escort_min']}, {m['escort_max']}, {cfg.WARDEN_ESCORT_STEP_TIERS}, "
+            f"{cfg.WARDEN_CORRUPTED_ESCORT_BONUS}, {round(cfg.WARDEN_ACCURACY_BASE * 1000)}, "
+            f"{round(cfg.WARDEN_ACCURACY_PER_TIER * 1000)} }},")
+    out.append("};")
+    out.append("")
+    out.append("struct PlayerPenaltySkill {")
+    out.append("\tuint8_t  affixIndex;")
+    out.append("\tuint16_t skillId;")
+    out.append("\tuint16_t stateId;")
+    out.append("};")
+    penalties = [
+        (idx, runtime["skills"][a["key"]], runtime["states"][a["key"]])
+        for idx, a in enumerate(cfg.all_affixes()) if a["kind"] == "player"
+    ]
+    out.append("inline constexpr PlayerPenaltySkill PlayerPenaltySkills[] = {")
+    for idx, sid, stid in penalties:
+        out.append(f"\t{{ {idx}, {sid}, {stid} }},")
+    out.append("};")
+    out.append(f"inline constexpr uint32_t PlayerPenaltySkillCount = {len(penalties)};")
     out.append("inline constexpr uint32_t AffixSkills[] = { " + ", ".join(
         str(runtime["skills"].get(a["key"], 0)) for a in cfg.all_affixes()) + " };")
     out.append("inline constexpr uint8_t AffixFamilies[] = { " +
                ", ".join(map(str, cfg.AFFIX_FAMILIES + [a["family"] for a in cfg.EXPANSION_AFFIXES])) + " };")
-    expansion.header(out, plans, runtime)
+    out.append("")
+    expansion.header(out, themes, runtime)
+    out.append("")
     import treasure
     treasure.header(out, runtime)
+    out.append("")
     import starter_events
     starter_events.header(out, runtime)
+    out.append("")
     import exterior
     exterior.header(out, runtime)
-    out.append('inline constexpr uint32_t MapBaseAutomapLayers[][2] = { ' + ', '.join(
-        '{' + ','.join(map(str, layers)) + '}' for layers in runtime['automap_layers']) + ' };')
-    out.append('inline constexpr uint16_t WardenMonsterIds[] = { ' + ', '.join(map(str, runtime['warden_ids'])) + ' };')
-    out.append('inline constexpr uint16_t WardenSuperUniqueIds[] = { ' + ', '.join(map(str, runtime['warden_super_ids'])) + ' };')
-    out.append('// Act 5 tile rectangles {x, y, w, h} of each map body and arena (OffsetX/Y, largest Size).')
-    out.append('struct WorldRect { int32_t x, y, w, h; };')
-    out.append('inline constexpr WorldRect MapWorldRects[][2] = { ' + ', '.join(
-        '{' + ', '.join('{%d,%d,%d,%d}' % tuple(r) for r in pair) + '}' for pair in runtime['world_rects']) + ' };')
-    out.append('')
-    out.append('// Map Juicing Relics (Cube-as-Map-Device).')
-    out.append(f'inline constexpr uint32_t RelicCount = {len(cfg.RELICS)};')
-    out.append(f'inline constexpr uint32_t RelicHoarderDrops = {cfg.RELIC_HOARDER_DROPS};')
-    out.append('inline constexpr const char* RelicCodes[] = { ' + ', '.join(f'"{r["code"]}"' for r in cfg.RELICS) + ' };')
-    out.append('inline constexpr const char* RelicNames[] = { ' + ', '.join(f'"{r["name"]}"' for r in cfg.RELICS) + ' };')
-    out.append('inline constexpr uint8_t RelicMinTiers[] = { ' + ', '.join(str(r["min_tier"]) for r in cfg.RELICS) + ' };')
-    out.append('inline constexpr uint32_t RelicDropWeights[] = { ' + ', '.join(str(r["drop_weight"]) for r in cfg.RELICS) + ' };')
-    out.append('inline constexpr uint32_t RelicRerollWeights[] = { ' + ', '.join(str(r["reroll_weight"]) for r in cfg.RELICS) + ' };')
-    out.append('inline constexpr uint32_t RelicWardenDropChance[] = { ' + ', '.join(
-        str(cfg.RELIC_WARDEN_DROP_CHANCE[t["tier"]]) for t in cfg.TIERS) + ' };')
-    out.append('inline constexpr uint32_t RelicMaxSlotsByTier[] = { ' + ', '.join(
-        str(cfg.RELIC_SLOTS_BY_TIER[t["tier"]]) for t in cfg.TIERS) + ' };')
     out.append("")
-    out.append("}")
+    out.append("inline constexpr uint32_t MapBaseAutomapLayers[ThemeCount][2] = { " + ", ".join(
+        "{" + ",".join(map(str, layers)) + "}" for layers in runtime["automap_layers"]) + " };")
+    out.append("struct MapWarpLink {")
+    out.append("\tuint16_t bodyLevel, bossLevel;")
+    out.append("\tuint8_t  bodyEntrySlot, bodyExitSlot, arenaReturnSlot;")
+    out.append("\tint16_t  bodyEntryWarp, bodyExitWarp, arenaReturnWarp;")
+    out.append("};")
+    out.append("inline constexpr MapWarpLink MapWarpLinks[ThemeCount] = {")
+    for tp in themes:
+        th = tp["theme"]
+        e_slot, e_warp = th["body_entry"]
+        (x_slot, x_warp), = th["body_exits"]
+        r_slot, r_warp = th["arena_return"]
+        out.append(
+            f"\t{{ {tp['body_id']}, {tp['boss_id']}, {e_slot}, {x_slot}, {r_slot}, "
+            f"{e_warp}, {x_warp}, {r_warp} }},")
+    out.append("};")
+    out.append("// Act 5 tile rectangles {x, y, w, h} of each theme body and arena (OffsetX/Y, largest Size).")
+    out.append("struct WorldRect { int32_t x, y, w, h; };")
+    out.append("inline constexpr WorldRect MapWorldRects[ThemeCount][2] = { " + ", ".join(
+        "{" + ", ".join("{%d,%d,%d,%d}" % tuple(r) for r in pair) + "}" for pair in runtime["world_rects"]) + " };")
+    out.append("")
+    out.append("// Map Juicing Relics (Cube-as-Map-Device).")
+    out.append(f"inline constexpr uint32_t RelicCount = {len(cfg.RELICS)};")
+    out.append(f"inline constexpr uint32_t RelicHoarderDrops = {cfg.RELIC_HOARDER_DROPS};")
+    out.append("inline constexpr const char* RelicCodes[RelicCount] = { " + ", ".join(f'"{r["code"]}"' for r in cfg.RELICS) + " };")
+    out.append("inline constexpr const char* RelicNames[RelicCount] = { " + ", ".join(f'"{r["name"]}"' for r in cfg.RELICS) + " };")
+    out.append("inline constexpr uint8_t RelicMinTiers[RelicCount] = { " + ", ".join(str(r["min_tier"]) for r in cfg.RELICS) + " };")
+    out.append("inline constexpr uint32_t RelicDropWeights[RelicCount] = { " + ", ".join(str(r["drop_weight"]) for r in cfg.RELICS) + " };")
+    out.append("inline constexpr uint32_t RelicRerollWeights[RelicCount] = { " + ", ".join(str(r["reroll_weight"]) for r in cfg.RELICS) + " };")
+    out.append("inline constexpr uint32_t RelicWardenDropChance[TierCount] = { " + ", ".join(
+        str(cfg.RELIC_WARDEN_DROP_CHANCE[t["tier"]]) for t in cfg.TIERS) + " };")
+    out.append("inline constexpr uint32_t RelicMaxSlotsByTier[TierCount] = { " + ", ".join(
+        str(cfg.RELIC_SLOTS_BY_TIER[t["tier"]]) for t in cfg.TIERS) + " };")
+    out.append("")
+    out.append("} // namespace RMap")
     out.append("")
 
     text = "\n".join(out)
     if not write:
         return text
-    if path.parent.exists():
-        path.write_text(text, encoding="utf-8")
-        return f"wrote {path} ({len(calib)} calibration samples)"
-    return f"SKIPPED {path} (directory does not exist yet)"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(text, encoding="utf-8")
+    return f"wrote {path} ({len(calib)} calibration samples)"
 
 
 def main() -> int:
@@ -1242,96 +1208,100 @@ def main() -> int:
                     help="where to emit the generated C++ table for the plugin")
     args = ap.parse_args()
 
-    plans = plan()
-    seg0 = [p for p in plans if p["segment"] == 0]
-    seg1 = [p for p in plans if p["segment"] == 1]
-    tiers0 = cfg.TIERS[:cfg.LEGACY_MAX_TIER]
-    tiers1 = cfg.TIERS[cfg.LEGACY_MAX_TIER:]
+    themes = theme_plans()
+    items = item_plans()
     tables = [
-        gen_levels(plans),
-        gen_lvlmaze(plans),
-        gen_lvlprest(plans),
+        gen_levels(themes),
+        gen_lvlmaze(themes),
+        gen_lvlprest(themes),
         gen_monlvl(),
         gen_uicategories(),
         gen_itemtypes(),
-        gen_misc(plans),
+        gen_misc(items),
         gen_affixes("prefix", cfg.AFFIX_PREFIXES),
         gen_affixes("suffix", cfg.AFFIX_SUFFIXES),
-        gen_cubemain(plans),
+        gen_cubemain(items),
     ]
-    # Segment 0 (T1-T6) fills the original generated blocks in place so
-    # Azmodan, Cydaea and Season 2 rows immediately after them keep their
-    # exact positional indices.
-    combat, runtime = endgame.generate(sys.modules[__name__], seg0, tables[0])
-    rooms, assets = boss_rooms.generate(sys.modules[__name__], seg0, tables[0], tables[2], combat[-1])
+    combat, runtime = endgame.generate(sys.modules[__name__], themes, tables[0])
+    rooms, assets = boss_rooms.generate(sys.modules[__name__], themes, tables[0], tables[2], combat[-1])
     obj_presets = boss_rooms.ObjectPresets(sys.modules[__name__], rooms[3])
     import treasure
-    treasure.generate(sys.modules[__name__], combat[-1], combat[2], rooms[1], runtime, tiers=tiers0)
+    treasure.generate(sys.modules[__name__], combat[-1], combat[2], rooms[1], runtime)
     import starter_events
     event_objects = starter_events.generate(
-        sys.modules[__name__], seg0, combat[-1], combat[2], rooms[1], rooms[2], runtime,
-        tiers=tiers0, init_objects=True)
+        sys.modules[__name__], themes, combat[-1], combat[2], rooms[1], rooms[2], runtime)
     import normal_shamans
     normal_shamans.generate(sys.modules[__name__], combat[-1], tables[0], runtime)
 
-    # Segment 1 (T7-T11) appends after Azmodan/Cydaea/Season 2 rows in every
-    # positionally-indexed table.
-    if seg1:
-        for table in (combat[2], combat[-1], rooms[0], rooms[1], rooms[2]):
-            table.insert_at = None
-        endgame.generate_extra_segment(sys.modules[__name__], seg1, tables[0], combat, runtime)
-        boss_rooms.generate_segment(
-            sys.modules[__name__], seg1, tables[0], tables[2], combat[-1],
-            rooms[0], rooms[1], rooms[2], obj_presets, assets)
-        treasure.generate(sys.modules[__name__], combat[-1], combat[2], rooms[1], runtime, tiers=tiers1)
-        starter_events.generate(
-            sys.modules[__name__], seg1, combat[-1], combat[2], rooms[1], rooms[2], runtime,
-            tiers=tiers1, init_objects=False)
-        starter_events.generate_hoarders(
-            sys.modules[__name__], combat[-1], combat[2], rooms[1], runtime)
-
     import exterior
-    assets.update(exterior.generate(sys.modules[__name__], plans, tables[2], runtime, tables[0], obj_presets))
+    assets.update(exterior.generate(sys.modules[__name__], themes, tables[2], runtime, tables[0], obj_presets))
     tables.append(event_objects)
-    tables.extend(runtime.get('extra_tables', []))
-    levels=tables[0]
-    runtime['automap_layers']=[[int(levels.find(levels.col('Id'), str(p[key]))[levels.col('Layer')])
-                              for key in ('body_id','boss_id')] for p in plans]
+    tables.extend(runtime.get("extra_tables", []))
+
+    levels = tables[0]
+    runtime["automap_layers"] = [
+        [int(levels.find(levels.col("Id"), str(tp[key]))[levels.col("Layer")]) for key in ("body_id", "boss_id")]
+        for tp in themes
+    ]
     native_monsters = monster_indices(combat[-1])
-    runtime['warden_ids'] = [native_monsters[f"rmap_{p['item_code']}_boss"] for p in plans]
+    runtime["warden_ids"] = [native_monsters[f"rmap_{tp['theme']['key']}_boss"] for tp in themes]
+
     import warden_kits
-    kit_missiles, hd_missiles = warden_kits.generate(sys.modules[__name__], plans, combat)
+    kit_missiles, hd_missiles, kit_procs = warden_kits.generate(sys.modules[__name__], themes, combat)
     assets.update([hd_missiles])
+
+    # Build per-theme Warden kit metadata (aura skill ID + base/step, proc skill ID + base/max/step, escort).
+    skills_tbl = combat[0]
+    def skill_id_of(name: str) -> int:
+        return int(skills_tbl.find(skills_tbl.col("skill"), cfg.monster_aura(name))[skills_tbl.col("*Id")])
+
+    w_meta = []
+    for tp in themes:
+        key = tp["theme"]["key"]
+        kit = cfg.WARDENS[key]
+        aura_skill = skill_id_of(kit["aura"][0]) if kit["aura"] else 0
+        aura_base = kit["aura"][1] if kit["aura"] else 0
+        aura_step = cfg.WARDEN_AURA_PER_TIER if kit["aura"] else 0
+        if key in kit_procs:
+            p_sid, p_bch, p_mch, p_blvl, p_step = kit_procs[key]
+        elif kit["on_attack"]:
+            p_name, p_ch, p_lvl = kit["on_attack"]
+            p_sid, p_bch, p_mch, p_blvl, p_step = skill_id_of(p_name), p_ch, p_ch, p_lvl, cfg.WARDEN_SKILL_PER_TIER
+        else:
+            p_sid = p_bch = p_mch = p_blvl = p_step = 0
+        _, _, emin, emax = kit["escort"]
+        w_meta.append({
+            "aura_skill": aura_skill, "aura_base": aura_base, "aura_per_tier": aura_step,
+            "proc_skill": p_sid, "proc_base_chance": p_bch, "proc_max_chance": p_mch,
+            "proc_base_level": p_blvl, "proc_per_tier": p_step,
+            "escort_min": emin, "escort_max": emax,
+        })
+    runtime["warden_kit_meta"] = w_meta
+
     import presentation
-    assets.update(presentation.generate(sys.modules[__name__], plans, combat[-1], runtime))
-    check_world_layout(levels, plans)  # again, after the arena and exterior sizes are final
+    assets.update(presentation.generate(sys.modules[__name__], themes, items, combat[-1], runtime))
+    check_world_layout(levels, themes)
     check_ascending(levels, "Id")
     check_ascending(tables[2], "Def")
-    # A map reset clears the game's once-per-game superunique bit for the
-    # map's Warden and purges stored units inside the map's rectangles.
-    super_names = [r[rooms[2].col('Superunique')] for r in starter_events.native_rows(rooms[2])]
-    runtime['warden_super_ids'] = [super_names.index(f"rmap_{p['item_code']}_warden") for p in plans]
+    super_names = [r[rooms[2].col("Superunique")] for r in starter_events.native_rows(rooms[2])]
+    runtime["warden_super_ids"] = [super_names.index(f"rmap_{tp['theme']['key']}_warden") for tp in themes]
     rects = {r[0]: r[1:] for r in level_rects(levels, "4")}
-    runtime['world_rects'] = [[rects[str(p[key])] for key in ('body_id', 'boss_id')] for p in plans]
+    runtime["world_rects"] = [[rects[str(tp[key])] for key in ("body_id", "boss_id")] for tp in themes]
+
     tables.extend(combat)
     tables.extend(rooms)
     tables.append(kit_missiles)
-    # The two banks have different existing treasure classes. Generate against
-    # each independently rather than copying RotW loot over the base bank.
     for path in (EXCEL / "treasureclassex.txt", EXCEL / "base" / "treasureclassex.txt"):
-        tables.append(endgame.treasure_classes(sys.modules[__name__], plans, path, runtime))
-    strings = gen_strings(plans)
+        tables.append(endgame.treasure_classes(sys.modules[__name__], items, path, runtime))
+    strings = gen_strings(themes, items)
 
-    last = plans[-1]
-    print(f"themes      {len(cfg.THEMES)}")
+    print(f"themes      {len(themes)} (active levels {themes[0]['body_id']}-{themes[-1]['boss_id']}, "
+          f"reserved {cfg.RESERVED_LEVEL_FIRST}-{cfg.RESERVED_LEVEL_FIRST + cfg.RESERVED_LEVEL_COUNT - 1})")
     print(f"tiers       {len(cfg.TIERS)}")
-    print(f"maps        {len(plans)}")
-    print(f"level ids   {cfg.FIRST_LEVEL_ID}-{last['boss_id']}")
-    print(f"prest defs  {cfg.FIRST_PREST_DEF}-{last['prest_def']}")
-    print(f"monlvl rows {cfg.FIRST_MONLVL_ROW}-"
-          f"{cfg.FIRST_MONLVL_ROW + len(cfg.TIERS) - 1}")
-    if last["boss_id"] > 254:
-        print("WARNING: level ids pass 254; D2R level id headroom is unverified")
+    print(f"map items   {len(items)}")
+    print(f"prest defs  {themes[0]['prest_def']}-{themes[-1]['prest_def']} "
+          f"(reserved {cfg.RESERVED_PREST_FIRST}-{cfg.RESERVED_PREST_FIRST + cfg.RESERVED_PREST_COUNT - 1})")
+    print(f"monlvl rows {cfg.FIRST_MONLVL_ROW}-{cfg.FIRST_MONLVL_ROW + len(cfg.TIERS) - 1}")
 
     if args.check:
         expected = {t.path: t.to_bytes() for t in tables}
@@ -1349,8 +1319,8 @@ def main() -> int:
         if studio() is not None:
             import soft_mod
             from studio_tables import dumps
-            stale += [str(p) for p in soft_mod.write(studio(), REPO, dumps, generated_string_keys(plans), check=True)]
-        header = gen_plugin_header(plans, args.plugin_header, runtime, write=False)
+            stale += [str(p) for p in soft_mod.write(studio(), REPO, dumps, generated_string_keys(items), check=True)]
+        header = gen_plugin_header(themes, items, args.plugin_header, runtime, write=False)
         if not args.plugin_header.exists() or args.plugin_header.read_text(encoding="utf-8") != header:
             stale.append(str(args.plugin_header))
         if stale:
@@ -1371,15 +1341,14 @@ def main() -> int:
         changed = studio().flush()
         print(f"Mod Studio: {len(changed)} source file(s) changed"
               + "".join(f"\n  {p.relative_to(REPO)}" for p in changed))
-        # Rules name rows by sourceId, so they follow the tables just written.
         import soft_mod
         from studio_tables import dumps
-        rules = soft_mod.write(studio(), REPO, dumps, generated_string_keys(plans))
+        rules = soft_mod.write(studio(), REPO, dumps, generated_string_keys(items))
         print(f"soft-mod build (rules and empty maps strings): {len(rules)} file(s) changed")
     for path, data in assets.items():
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_bytes(data)
-    print(gen_plugin_header(plans, args.plugin_header, runtime))
+    print(gen_plugin_header(themes, items, args.plugin_header, runtime))
 
     print("\nGenerated tables mirrored to base; treasure classes generated independently for both banks.")
     return 0

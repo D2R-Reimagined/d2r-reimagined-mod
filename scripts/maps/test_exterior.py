@@ -165,7 +165,7 @@ class ExteriorContract(unittest.TestCase):
             slots={s for f in files for _,_,s in exterior.warp_markers((tiles/f).read_bytes())}
             self.assertTrue(slots,theme['key'])
             for body in levels.rows:
-                if body[0].startswith(f"{cfg.ROW_TAG} {theme['key']} T") and not body[0].endswith('boss'):
+                if body[0] == f"{cfg.ROW_TAG} {theme['key']}":
                     body_id=int(body[levels.col('Id')])
                     self.assertEqual(layouts[body_id],theme['entry_preset'])
                     for s in slots:
@@ -195,8 +195,8 @@ class ExteriorContract(unittest.TestCase):
         # Flame's LevelType 28 grows lvlmaze Rooms from the same lava tiles.
         levels=gen.Table(gen.EXCEL/'levels.txt');maze=gen.Table(gen.EXCEL/'lvlmaze.txt')
         presets=gen.Table(gen.EXCEL/'lvlprest.txt');warps=gen.Table(gen.EXCEL/'lvlwarp.txt')
-        infernal=[p for p in gen.plan() if p['theme']['key']=='infernal']
-        self.assertEqual(len(infernal),len(cfg.TIERS))
+        infernal=[p for p in gen.theme_plans() if p['theme']['key']=='infernal']
+        self.assertEqual(len(infernal),1)
         for p in infernal:
             body=levels.find(levels.col('Id'),str(p['body_id']))
             self.assertEqual((body[levels.col('LevelType')],body[levels.col('DrlgType')]),('28','1'))
@@ -205,7 +205,7 @@ class ExteriorContract(unittest.TestCase):
             rooms=int(maze.find(maze.col('Level'),str(p['body_id']))[maze.col('Rooms(H)')])
             # The maze's bounding box may span 8x8 24x24 rooms (200x200); at
             # most 32 grown rooms always leaves space for both stairs rooms.
-            self.assertEqual(rooms,22+p['theme']['body_rooms_per_tier']*(p['tier']-1))
+            self.assertEqual(rooms,22+p['theme']['body_rooms_per_tier']*cfg.BALANCED_ROOM_TIER_OFFSET)
             self.assertLessEqual(rooms,32)
         self.assertEqual(warps.find(warps.col('Id'),'70')[warps.col('Name')],'Act 4 Lava to Mesa')
         stock=presets.find(presets.col('Def'),'852')
@@ -239,17 +239,27 @@ class ExteriorContract(unittest.TestCase):
                 self.assertEqual(changed,1 if role=='exit' else 1+sum(b!=0 for b in (0x81,0x00,0x10,0x82,0x0a)))
 
     def test_native_catalog_and_original_map_ids(self):
-        plans=gen.plan()
-        self.assertEqual(len(plans),len(cfg.THEMES)*len(cfg.TIERS))
-        self.assertEqual([p['item_code'] for p in plans[:30]],
+        plans=gen.theme_plans()
+        self.assertEqual(len(plans),len(cfg.THEMES))
+        item_plans=gen.item_plans()
+        self.assertEqual(len(item_plans),len(cfg.THEMES)*len(cfg.TIERS))
+        legacy_five = [p['item_code'] for p in item_plans
+                       if p['theme']['key'] in ('desert', 'kurast', 'catacombs', 'frozen', 'worldstone') and p['tier'] <= 6]
+        self.assertEqual(legacy_five,
                          [f'm{key}{tier}' for key in 'dkcfw' for tier in range(1,7)])
-        self.assertEqual([p['body_id'] for p in plans],list(range(166,286,2))+list(range(292,392,2)))
-        header=(gen.REPO.parent/'d2rl-plugins/plugins/maps/src/map_tables.gen.h').read_text()
+        self.assertEqual([p['body_id'] for p in plans],list(range(166,186,2)))
+        header=gen.DEFAULT_PLUGIN_HEADER.read_text(encoding='utf-8')
         layouts=header.split('ExteriorLayouts[] {')[1].split('};')[0]
         exterior_count=sum(1 for p in plans if p['theme'].get('exterior'))
         self.assertEqual(len(re.findall(r'\{\d',layouts)),exterior_count)
         levels=gen.Table(gen.EXCEL/'levels.txt')
         self.assertEqual([int(levels.find(levels.col('Name'),f'Act {i} - Town')[levels.col('Id')]) for i in range(1,6)], [1,40,75,103,109])
+        # Reserved future theme stubs keep Azmodan/Cydaea/Season 2 pinned at 286..291.
+        for stub_id in range(186, 286):
+            row=levels.find(levels.col('Id'),str(stub_id))
+            self.assertEqual(row[levels.col('Name')],f'RMAP reserved {stub_id - 185}')
+        self.assertEqual(levels.find(levels.col('Id'),'286')[0],'Azmodan Core of Arreat')
+        self.assertEqual(levels.find(levels.col('Id'),'287')[0],'Cydaea Silken Sanctum')
         maze=gen.Table(gen.EXCEL/'lvlmaze.txt')
         for p in plans:
             if not p['theme'].get('exterior'):continue
@@ -264,11 +274,11 @@ class ExteriorContract(unittest.TestCase):
         # The plugin writes x,y,width,height into an unsized outdoor level. A
         # rectangle that differs from levels.txt escapes check_world_layout
         # and the reset's MapWorldRects, and overlapped stock Act 5 levels.
-        header=(gen.REPO.parent/'d2rl-plugins/plugins/maps/src/map_tables.gen.h').read_text()
+        header=gen.DEFAULT_PLUGIN_HEADER.read_text(encoding='utf-8')
         layouts=header.split('ExteriorLayouts[] {')[1].split('};')[0]
         rects={r[0]:r[1:] for r in gen.level_rects(gen.Table(gen.EXCEL/'levels.txt'),'4')}
         rows=[[int(v) for v in m.groups()] for m in re.finditer(r'\{(\d+), \d+, \d+, (\d+), (\d+), (\d+), (\d+),',layouts)]
-        self.assertEqual(len(rows),sum(1 for p in gen.plan() if p['theme'].get('exterior')))
+        self.assertEqual(len(rows),sum(1 for p in gen.theme_plans() if p['theme'].get('exterior')))
         for level,width,height,x,y in rows:
             self.assertEqual((x,y,width,height),rects[str(level)],level)
 
