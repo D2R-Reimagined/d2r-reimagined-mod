@@ -5,6 +5,7 @@ import catacombs
 import dunes
 import forge
 import frozen
+import maps_config as cfg
 import steppes
 import worldstone
 
@@ -146,7 +147,7 @@ def generate(api, kit, themes, monsters, runtime):
             if any(row[monsters.col(field)] for field in ('Skill6', 'Sk6mode', 'Sk6lvl')):
                 raise ValueError(f'{row[0]}: occupied Warden cast slot')
             api.set_cells(row, monsters, {'Skill6': 'rwarden_cast_' + key, 'Sk6mode': 'seq_rw_' + key,
-                                         'Sk6lvl': str(tp.get('tier', 1))})
+                                         'Sk6lvl': str(cfg.WARDEN_KIT_BASE_LEVEL)})
         # Only these short, directed skills are eligible from slot 2. Never
         # activate an early tier's filler, a sequence, or an autonomous storm.
         alternate = {'worldstone': worldstone.WAVE, 'travincal': 'rmap_judgment',

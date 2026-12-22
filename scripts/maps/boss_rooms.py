@@ -245,12 +245,9 @@ def apply_kit(api, monsters, boss, tp):
 
 def escort_count(tp):
     """Superunique MinGrp/MaxGrp for a Warden at base tier 1."""
-    _, _, lo, hi = cfg.WARDENS[tp["theme"]["key"]]["escort"]
-    tier = tp.get("tier", 1)
-    bonus = (tier - 1) // cfg.WARDEN_ESCORT_STEP_TIERS
-    if tier == cfg.CORRUPTED_TIER:
-        bonus += cfg.WARDEN_CORRUPTED_ESCORT_BONUS
-    return lo + bonus, hi + bonus
+    theme = tp.get("theme", tp)
+    _, _, lo, hi = cfg.WARDENS[theme["key"]]["escort"]
+    return lo, hi
 
 
 def _drop_monpreset_owned(places):

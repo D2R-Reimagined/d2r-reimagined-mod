@@ -76,7 +76,7 @@ class WardenEncounters(unittest.TestCase):
                     self.assertEqual(stance, modes['S1'])
                     self.assertEqual(body[extra.col('mSQ')], '1')
                     self.assertEqual([boss[monsters.col(k)] for k in ('Skill6', 'Sk6mode', 'Sk6lvl')],
-                                     ['rwarden_cast_' + key, 'seq_rw_' + key, str(tp.get('tier', 1))])
+                                     ['rwarden_cast_' + key, 'seq_rw_' + key, str(cfg.WARDEN_KIT_BASE_LEVEL)])
                     self.assertEqual(skills.rows[cast][0], boss[monsters.col('Skill6')])
                     self.assertEqual([skills.rows[cast][skills.col(k)] for k in ('anim', 'seqtrans', 'monanim')],
                                      ['SQ', 'SQ', 'xx'])
