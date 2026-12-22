@@ -1208,6 +1208,8 @@ def gen_plugin_header(plans: list[dict], path: Path, runtime: dict, write=True) 
     out.append('struct WorldRect { int32_t x, y, w, h; };')
     out.append('inline constexpr WorldRect MapWorldRects[][2] = { ' + ', '.join(
         '{' + ', '.join('{%d,%d,%d,%d}' % tuple(r) for r in pair) + '}' for pair in runtime['world_rects']) + ' };')
+    import warden_encounters
+    warden_encounters.header(out, plans, runtime)
     out.append('')
     out.append('// Map Juicing Relics (Cube-as-Map-Device).')
     out.append(f'inline constexpr uint32_t RelicCount = {len(cfg.RELICS)};')
@@ -1300,7 +1302,7 @@ def main() -> int:
     native_monsters = monster_indices(combat[-1])
     runtime['warden_ids'] = [native_monsters[f"rmap_{p['item_code']}_boss"] for p in plans]
     import warden_kits
-    kit_missiles, hd_missiles = warden_kits.generate(sys.modules[__name__], plans, combat)
+    kit_missiles, hd_missiles = warden_kits.generate(sys.modules[__name__], plans, combat, runtime)
     assets.update([hd_missiles])
     import presentation
     assets.update(presentation.generate(sys.modules[__name__], plans, combat[-1], runtime))
@@ -1316,6 +1318,8 @@ def main() -> int:
     tables.extend(combat)
     tables.extend(rooms)
     tables.append(kit_missiles)
+    import warden_encounters
+    tables.append(warden_encounters.sequences(sys.modules[__name__], rooms[1], plans))
     # The two banks have different existing treasure classes. Generate against
     # each independently rather than copying RotW loot over the base bank.
     for path in (EXCEL / "treasureclassex.txt", EXCEL / "base" / "treasureclassex.txt"):
