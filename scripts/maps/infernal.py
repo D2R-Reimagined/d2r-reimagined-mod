@@ -32,6 +32,9 @@ AI = 'Vampire'
 BODY_CODE = 'DM'
 CAST = 'S1'
 HELLFIRE_SLOT, MAGMA_SLOT, BRIMSTONE_SLOT, REPEAT_SLOT, DEATH_SLOT = 1, 2, 3, 4, 8
+# Slot 7 is outside the stock Vampire AI's four choices. The opt-in Maps
+# provider checks this harmless pose before using the appended forge rows.
+POSE_SLOT, POSE = 7, 'rforge_pose'
 FLAGS = {HELLFIRE_SLOT: 1, MAGMA_SLOT: 2, BRIMSTONE_SLOT: 4}
 
 HELLFIRE = 'rmap_hellfire'
@@ -116,6 +119,7 @@ def generate(api, plans, kit, monsters):
         spells, use_skill = TIERS[unlock]
         slots = {SLOTS[s]: (s, CAST, lvl) for s in spells}
         slots[REPEAT_SLOT] = (HELLFIRE if HELLFIRE in spells else BRIMSTONE, CAST, lvl)
+        slots[POSE_SLOT] = (POSE, CAST, 1)
         slots[DEATH_SLOT] = (warden_kits.death_skill(monsters, boss), 'DT', 1)
         flags = sum(FLAGS[SLOTS[s]] for s in spells)
         warden_kits.layout(api, monsters, boss, AI, slots,

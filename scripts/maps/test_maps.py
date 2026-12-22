@@ -233,7 +233,8 @@ class MappingContract(unittest.TestCase):
                     continue
                 owners.append(row[0])
                 nova_interval, miasma_interval, curse = catacombs.TIERS[unlock]
-                expected = {catacombs.BOLT_SLOT: (catacombs.BOLT, 'SC', lvl),
+                expected = {7: ('rwarden_pose_sq', 'seq_rw_catacombs', '1'),
+                            catacombs.BOLT_SLOT: (catacombs.BOLT, 'SC', lvl),
                             catacombs.NOVA_SLOT: (catacombs.NOVA, 'SC', lvl),
                             catacombs.DEATH_SLOT: (boss_rooms.BOSS_DEATH_SKILL, 'DT', '1')}
                 if miasma_interval:
@@ -413,6 +414,8 @@ class MappingContract(unittest.TestCase):
                     for i in range(1, 9) if row[monsters.col(f'Skill{i}')]}
             expected = {infernal.SLOTS[s]: (s, 'S1', lvl) for s in spells}
             expected[infernal.REPEAT_SLOT] = (infernal.HELLFIRE, 'S1', lvl)
+            expected[6] = ('rwarden_cast_infernal', 'seq_rw_infernal', '1')
+            expected[7] = ('rforge_pose', 'S1', '1')
             expected[infernal.DEATH_SLOT] = (boss_rooms.BOSS_DEATH_SKILL, 'DT', '1')
             self.assertEqual(uses, expected, row[0])
             self.assertEqual(infernal.DEATH_SLOT, 8)
@@ -445,7 +448,8 @@ class MappingContract(unittest.TestCase):
             blizzard, blink, mend = frozen.TIERS[unlock]
             uses = {i: (row[monsters.col(f'Skill{i}')], row[monsters.col(f'Sk{i}mode')], row[monsters.col(f'Sk{i}lvl')])
                     for i in range(1, 9) if row[monsters.col(f'Skill{i}')]}
-            expected = {frozen.ORB_SLOT: (frozen.ORB, 'S2', lvl),
+            expected = {7: ('rwarden_pose_sq', 'seq_rw_frozen', '1'),
+                        frozen.ORB_SLOT: (frozen.ORB, 'S2', lvl),
                         frozen.BLINK_SLOT: (frozen.BLINK, 'S2', '1'),
                         frozen.BLIZZARD_SLOT: (frozen.BLIZZARD if blizzard else frozen.ORB, 'S2', lvl),
                         frozen.DEATH_SLOT: (boss_rooms.BOSS_DEATH_SKILL, 'DT', '1')}
@@ -483,6 +487,8 @@ class MappingContract(unittest.TestCase):
             uses = {i: (row[monsters.col(f'Skill{i}')], row[monsters.col(f'Sk{i}mode')], row[monsters.col(f'Sk{i}lvl')])
                     for i in range(1, 9) if row[monsters.col(f'Skill{i}')]}
             self.assertEqual(uses, {
+                6: ('rwarden_cast_kurast', 'seq_rw_kurast', '1'),
+                7: ('rwarden_pose_s1', 'S1', '1'),
                 durance.BOLT_SLOT: (durance.BOLT, 'S1', lvl),
                 durance.DIVIDE_SLOT: (durance.DIVIDE, 'S1', lvl),
                 durance.BLINK_SLOT: ('Imp Teleport', 'S1', '1'),
@@ -525,6 +531,8 @@ class MappingContract(unittest.TestCase):
             uses = {i: (row[monsters.col(f'Skill{i}')], row[monsters.col(f'Sk{i}mode')], row[monsters.col(f'Sk{i}lvl')])
                     for i in range(1, 9) if row[monsters.col(f'Skill{i}')]}
             self.assertEqual(uses, {
+                6: ('rwarden_cast_travincal', 'seq_rw_travincal', '1'),
+                7: ('rwarden_pose_s1', 'S1', '1'),
                 travincal.WRATH_SLOT: (travincal.WRATH, 'S1', lvl) if wrath else judgment,
                 travincal.JUDGMENT_SLOT: judgment,
                 travincal.DEATH_SLOT: (boss_rooms.BOSS_DEATH_SKILL, 'DT', '1')}, row[0])
@@ -558,6 +566,7 @@ class MappingContract(unittest.TestCase):
             uses = {i: (row[monsters.col(f'Skill{i}')], row[monsters.col(f'Sk{i}mode')], row[monsters.col(f'Sk{i}lvl')])
                     for i in range(1, 9) if row[monsters.col(f'Skill{i}')]}
             self.assertEqual(uses, {
+                7: ('rwarden_pose_sq', 'seq_rw_desert', '1'),
                 sandswept.SANDSTORM_SLOT: sandstorm, sandswept.SPARE_SLOT: sandstorm, sandswept.REPEAT_SLOT: sandstorm,
                 sandswept.RUSH_SLOT: ('SerpentCharge', 'seq_serpentcharge', lvl) if rush else sandstorm,
                 sandswept.DEATH_SLOT: (boss_rooms.BOSS_DEATH_SKILL, 'DT', '1')}, row[0])
@@ -582,6 +591,7 @@ class MappingContract(unittest.TestCase):
             uses = {i: (row[monsters.col(f'Skill{i}')], row[monsters.col(f'Sk{i}mode')], row[monsters.col(f'Sk{i}lvl')])
                     for i in range(1, 9) if row[monsters.col(f'Skill{i}')]}
             self.assertEqual(uses, {
+                7: ('rwarden_pose_sq', 'seq_rw_worldstone', '1'),
                 worldstone.SLAM_SLOT: slam,
                 worldstone.WAVE_SLOT: (worldstone.WAVE, 'A1', lvl) if wave else slam,
                 worldstone.DEATH_SLOT: (boss_rooms.BOSS_DEATH_SKILL, 'DT', '1')}, row[0])
@@ -608,6 +618,7 @@ class MappingContract(unittest.TestCase):
                     for i in range(1, 9) if row[monsters.col(f'Skill{i}')]}
             expected = {slot: (dunes.SUNFALL, 'A2', lvl) for slot in (*dunes.SLOTS.values(), dunes.REPEAT_SLOT)}
             expected.update({dunes.SLOTS[s]: (s, 'A2', lvl) for s in spells})
+            expected[7] = ('rwarden_pose_sq', 'seq_rw_dunes', '1')
             expected[dunes.DEATH_SLOT] = (boss_rooms.BOSS_DEATH_SKILL, 'DT', '1')
             self.assertEqual(uses, expected, row[0])
             self.assertEqual(row[monsters.col('aip5(H)')], str(sum(dunes.FLAGS[dunes.SLOTS[s]] for s in spells)))
@@ -631,6 +642,7 @@ class MappingContract(unittest.TestCase):
             uses = {i: (row[monsters.col(f'Skill{i}')], row[monsters.col(f'Sk{i}mode')], row[monsters.col(f'Sk{i}lvl')])
                     for i in range(1, 9) if row[monsters.col(f'Skill{i}')]}
             self.assertEqual(uses, {
+                7: ('rwarden_pose_sq', 'seq_rw_highlands', '1'),
                 highlands.VOLLEY_SLOT: volley,
                 highlands.IMMOLATION_SLOT: (highlands.IMMOLATION, 'A1', lvl),
                 highlands.RAIN_SLOT: (highlands.RAIN, 'A1', lvl) if rain else volley,
@@ -681,6 +693,8 @@ class MappingContract(unittest.TestCase):
             uses = {i: (row[monsters.col(f'Skill{i}')], row[monsters.col(f'Sk{i}mode')], row[monsters.col(f'Sk{i}lvl')])
                     for i in range(1, 9) if row[monsters.col(f'Skill{i}')]}
             self.assertEqual(uses, {
+                6: ('rwarden_cast_steppes', 'seq_rw_steppes', '1'),
+                7: ('rwarden_pose_s1', 'S1', '1'),
                 steppes.SKULL_SLOT: skull, steppes.SPIRIT_SLOT: (steppes.SPIRIT, 'S1', lvl),
                 steppes.CURSE_SLOT: (steppes.CURSE, 'S1', str(min(cfg.WARDEN_KIT_BASE_LEVEL, steppes.CURSE_MAX_LEVEL))) if curse else skull,
                 steppes.REPEAT_SLOT: skull,

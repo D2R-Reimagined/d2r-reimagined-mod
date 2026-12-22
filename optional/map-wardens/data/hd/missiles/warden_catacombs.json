@@ -1,0 +1,215 @@
+{
+  "dependencies": {
+    "particles": [
+      {
+        "path": "data/hd/vfx/particles/missiles/poison_nova/fx_poison_nova.particles"
+      },
+      {
+        "path": "data/hd/vfx/particles/missiles/poison_nova/fx_poison_nova_SkMage.particles"
+      },
+      {
+        "path": "data/hd/vfx/particles/wardens/catacombs.particles"
+      }
+    ],
+    "models": [],
+    "skeletons": [],
+    "animations": [],
+    "textures": [
+      {
+        "path": "data/hd/vfx/textures/mask/T_FX_CircleMask_01.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/noise/T_FX_gaussian_noise_gray.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/noise/T_FX_Noise_Wispy_Spectral_Magic_Tile_Mono.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/noise/T_FX_Noise_Cells_Conviction_glow_02.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/energy/FX_T_LightningMask_01.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/gradient/T_FX_AlphaRemapLinear.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/gradient/T_FX_LightGreen_Gradient_02.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/mask/FX_T_HOGM_Trail_01_rotated_padded.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/default/White.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/default/Default_AlphaMap.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/particulate/T_FX_Spore_Atlas_2x2_Alpha.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/gradient/T_FX_FadedYellow_Gradient.texture"
+      },
+      {
+        "path": "data/hd/vfx/Library/PopcornFXCore/Materials/DefaultTextures/Distort.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/volumetric/T_FX_Vol_Puffy_Cloud_Tile_Mono.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/noise/T_FX_smokey_01.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/mask/T_FX_Blurry_Smoke_Mask_01.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/wardens/catacombs.texture"
+      }
+    ],
+    "physics": [],
+    "json": [],
+    "variantdata": [],
+    "objecteffects": [],
+    "other": []
+  },
+  "type": "UnitDefinition",
+  "name": "warden_catacombs",
+  "entities": [
+    {
+      "type": "Entity",
+      "name": "entity_root",
+      "id": 2137000900,
+      "components": [
+        {
+          "type": "UnitRootComponent",
+          "name": "component_root",
+          "state_machine_filename": "",
+          "doNotInheritRotation": false,
+          "rotationOverride": {
+            "x": 0.0,
+            "y": 0.3826834,
+            "z": 0.0,
+            "w": 0.9238795
+          },
+          "doNotUseHDHeight": false,
+          "hideAllMeshWhenInOpenedMode": false,
+          "onCreateEventName": "",
+          "animations": []
+        }
+      ]
+    },
+    {
+      "type": "Entity",
+      "name": "entity_vfx1",
+      "id": 2137000901,
+      "components": [
+        {
+          "type": "VfxDefinitionComponent",
+          "name": "component_vfx1",
+          "filename": "data/hd/vfx/particles/missiles/poison_nova/fx_poison_nova_SkMage.particles",
+          "hardKillOnDestroy": false
+        },
+        {
+          "type": "TransformDefinitionComponent",
+          "name": "component_transform1",
+          "position": {
+            "x": 0.0,
+            "y": 5.0,
+            "z": 0.0
+          },
+          "orientation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          },
+          "scale": {
+            "x": 1.0,
+            "y": 1.0,
+            "z": 1.0
+          },
+          "inheritOnlyPosition": false
+        },
+        {
+          "type": "UnitSourceSkillFilterComponent",
+          "name": "entity_vfx1_UnitSourceSkillFilter",
+          "sourceSkill": ""
+        }
+      ]
+    },
+    {
+      "type": "Entity",
+      "name": "entity_vfx_PoisonNova",
+      "id": 2137000902,
+      "components": [
+        {
+          "type": "TransformDefinitionComponent",
+          "name": "entity_vfx_PoisonNova_TransformDefinition",
+          "position": {
+            "x": 0.0,
+            "y": 5.0,
+            "z": 0.0
+          },
+          "orientation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          },
+          "scale": {
+            "x": 1.0,
+            "y": 1.0,
+            "z": 1.0
+          },
+          "inheritOnlyPosition": false
+        },
+        {
+          "type": "UnitSourceSkillFilterComponent",
+          "name": "entity_vfx_PoisonNova_UnitSourceSkillFilter",
+          "sourceSkill": "Poison Nova"
+        },
+        {
+          "type": "VfxDefinitionComponent",
+          "name": "entity_vfx_PoisonNova_VfxDefinition",
+          "filename": "data/hd/vfx/particles/missiles/poison_nova/fx_poison_nova.particles",
+          "hardKillOnDestroy": false
+        }
+      ]
+    },
+    {
+      "type": "Entity",
+      "name": "entity_warden_trail",
+      "id": 2137000910,
+      "components": [
+        {
+          "type": "VfxDefinitionComponent",
+          "name": "warden_component_vfx1",
+          "filename": "data/hd/vfx/particles/wardens/catacombs.particles",
+          "hardKillOnDestroy": true
+        },
+        {
+          "type": "TransformDefinitionComponent",
+          "name": "warden_component_transform1",
+          "position": {
+            "x": 0.0,
+            "y": 5.0,
+            "z": 0.0
+          },
+          "orientation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          },
+          "scale": {
+            "x": 0.57,
+            "y": 0.57,
+            "z": 0.57
+          },
+          "inheritOnlyPosition": false
+        }
+      ]
+    }
+  ]
+}

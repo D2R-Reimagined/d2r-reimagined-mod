@@ -1175,6 +1175,8 @@ def gen_plugin_header(themes: list[dict], items: list[dict], path: Path, runtime
     out.append("struct WorldRect { int32_t x, y, w, h; };")
     out.append("inline constexpr WorldRect MapWorldRects[ThemeCount][2] = { " + ", ".join(
         "{" + ", ".join("{%d,%d,%d,%d}" % tuple(r) for r in pair) + "}" for pair in runtime["world_rects"]) + " };")
+    import warden_encounters
+    warden_encounters.header(out, themes, runtime)
     out.append("")
     out.append("// Map Juicing Relics (Cube-as-Map-Device).")
     out.append(f"inline constexpr uint32_t RelicCount = {len(cfg.RELICS)};")
@@ -1247,7 +1249,7 @@ def main() -> int:
     runtime["warden_ids"] = [native_monsters[f"rmap_{tp['theme']['key']}_boss"] for tp in themes]
 
     import warden_kits
-    kit_missiles, hd_missiles, kit_procs = warden_kits.generate(sys.modules[__name__], themes, combat)
+    kit_missiles, hd_missiles, kit_procs = warden_kits.generate(sys.modules[__name__], themes, combat, runtime)
     assets.update([hd_missiles])
 
     # Build per-theme Warden kit metadata (aura skill ID + base/step, proc skill ID + base/max/step, escort).
@@ -1291,6 +1293,8 @@ def main() -> int:
     tables.extend(combat)
     tables.extend(rooms)
     tables.append(kit_missiles)
+    import warden_encounters
+    tables.append(warden_encounters.sequences(sys.modules[__name__], rooms[1], themes))
     for path in (EXCEL / "treasureclassex.txt", EXCEL / "base" / "treasureclassex.txt"):
         tables.append(endgame.treasure_classes(sys.modules[__name__], items, path, runtime))
     strings = gen_strings(themes, items)

@@ -1,0 +1,182 @@
+{
+  "dependencies": {
+    "particles": [
+      {
+        "path": "data/hd/vfx/particles/missiles/fireball/vfx_fireball_trail.particles"
+      },
+      {
+        "path": "data/hd/vfx/particles/wardens/kurast.particles"
+      }
+    ],
+    "models": [
+      {
+        "path": "data/hd/vfx/meshes/missiles/ground_fire_big/fx_mesh_groundFireCylinder.model"
+      },
+      {
+        "path": "data/hd/vfx/meshes/missiles/bonespirit/bonespirit.model"
+      }
+    ],
+    "skeletons": [],
+    "animations": [],
+    "textures": [
+      {
+        "path": "data/hd/vfx/textures/gradient/T_FX_AlphaRemapLinear.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/pyro/T_FX_fire_plate_med_04.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/pyro/T_FX_fire_plate_med_02.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/default/White.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/gradient/T_FX_FresnelGrad_03_Hori_Mirror.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/gradient/T_FX_AlphaRemapCurve_HardtoSoft.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/gradient/T_FX_bluegreen_white_gradientbox_01.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/mask/T_FX_softFlame_mask_.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/mask/T_FX_soft_glowcard.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/debug/white.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/light/T_FX_light_flare_01.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/noise/T_FX_Noise_Wispy_Spectral_Magic_Tile_Mono.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/mask/T_FX_CloudyGradient_Mask_04.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/gradient/T_FX_AlphaRemapCurve.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/mask/FX_T_HOGM_Trail_01_rotated_padded_faded_256.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/wardens/kurast_veil.texture"
+      }
+    ],
+    "physics": [],
+    "json": [],
+    "variantdata": [],
+    "objecteffects": [],
+    "other": []
+  },
+  "type": "UnitDefinition",
+  "name": "warden_kurast",
+  "entities": [
+    {
+      "type": "Entity",
+      "name": "entity_root",
+      "id": 2137000400,
+      "components": [
+        {
+          "type": "UnitRootComponent",
+          "name": "component_root",
+          "state_machine_filename": "",
+          "doNotInheritRotation": false,
+          "rotationOverride": {
+            "x": 0.0,
+            "y": 0.3826834,
+            "z": 0.0,
+            "w": 0.9238795
+          },
+          "doNotUseHDHeight": false,
+          "hideAllMeshWhenInOpenedMode": false,
+          "onCreateEventName": "",
+          "animations": []
+        }
+      ]
+    },
+    {
+      "type": "Entity",
+      "name": "entity_vfx1",
+      "id": 2137000401,
+      "components": [
+        {
+          "type": "VfxDefinitionComponent",
+          "name": "component_vfx1",
+          "filename": "data/hd/vfx/particles/missiles/fireball/vfx_fireball_trail.particles",
+          "hardKillOnDestroy": false
+        },
+        {
+          "type": "TransformDefinitionComponent",
+          "name": "component_transform1",
+          "position": {
+            "x": 0.0,
+            "y": 4.0,
+            "z": 2.3
+          },
+          "orientation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          },
+          "scale": {
+            "x": 1.0,
+            "y": 1.0,
+            "z": 1.0
+          },
+          "inheritOnlyPosition": false
+        },
+        {
+          "type": "TrackReleasePointDefinitionComponent",
+          "name": "entity_vfx1_TrackReleasePointDefinition",
+          "transitionTime": 0.5
+        }
+      ]
+    },
+    {
+      "type": "Entity",
+      "name": "entity_warden_trail",
+      "id": 2137000410,
+      "components": [
+        {
+          "type": "VfxDefinitionComponent",
+          "name": "warden_component_vfx1",
+          "filename": "data/hd/vfx/particles/wardens/kurast.particles",
+          "hardKillOnDestroy": true
+        },
+        {
+          "type": "TransformDefinitionComponent",
+          "name": "warden_component_transform1",
+          "position": {
+            "x": 0.0,
+            "y": 4.0,
+            "z": 2.3
+          },
+          "orientation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          },
+          "scale": {
+            "x": 0.66,
+            "y": 0.66,
+            "z": 0.66
+          },
+          "inheritOnlyPosition": false
+        },
+        {
+          "type": "TrackReleasePointDefinitionComponent",
+          "name": "warden_release",
+          "transitionTime": 0.5
+        }
+      ]
+    }
+  ]
+}

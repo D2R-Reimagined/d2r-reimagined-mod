@@ -134,7 +134,7 @@ def hd_missiles(api, sources):
     bindings = json.loads(text.lstrip('﻿'))
     # Keep the file's own line endings: it is stored with LF, but older CRLF checkouts still exist.
     newline = '\r\n' if '\r\n' in text else '\n'
-    lines = [l for l in text.split(newline) if not l.strip().startswith('"rmap_')]
+    lines = [l for l in text.split(newline) if not l.strip().startswith(('"rmap_', '"rforge_', '"rwarden_'))]
     added = []
     for name, source in sources.items():
         key = hd_key(source)
@@ -146,7 +146,7 @@ def hd_missiles(api, sources):
     return path, newline.join(lines).encode('utf-8')
 
 
-def generate(api, themes, combat):
+def generate(api, themes, combat, runtime):
     """Build every kit. Returns the regenerated missiles table, HD missiles.json
     asset, and per-theme kit metadata (proc skill IDs etc.) for map_tables.gen.h."""
     skills, props, monsters = combat[0], combat[2], combat[-1]
@@ -156,6 +156,8 @@ def generate(api, themes, combat):
     kit.procs = {}  # theme_key -> (skill_id, base_chance, max_chance, base_level, per_tier)
     for module in KITS:
         module.generate(api, themes, kit, monsters)
+    import warden_encounters
+    warden_encounters.generate(api, kit, themes, monsters, runtime)
     for tp in themes:
         key = tp['theme']['key']
         pace(api, monsters, monsters.find(monsters.col('Id'), f'rmap_{key}_boss'))

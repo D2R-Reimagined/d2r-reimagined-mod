@@ -733,6 +733,40 @@ inline constexpr MapWarpLink MapWarpLinks[ThemeCount] = {
 struct WorldRect { int32_t x, y, w, h; };
 inline constexpr WorldRect MapWorldRects[ThemeCount][2] = { {{400,4300,200,200}, {400,4520,23,23}}, {{620,4300,200,200}, {530,4520,23,23}}, {{840,4300,200,200}, {660,4520,23,23}}, {{1060,4300,200,200}, {790,4520,23,23}}, {{1280,4300,200,200}, {920,4520,23,23}}, {{1500,4300,80,80}, {1050,4520,23,23}}, {{1720,4300,80,80}, {1180,4520,23,23}}, {{1940,4300,64,64}, {1310,4520,23,23}}, {{2160,4300,80,64}, {1440,4520,23,23}}, {{2380,4300,200,200}, {1570,4520,23,23}} };
 
+// One entry per ThemeCount row. World subtiles, inclusive court bounds.
+enum class WardenKind : uint8_t { Infernal, Worldstone, Dunes, Highlands, Kurast, Desert, Steppes, Travincal, Frozen, Catacombs };
+struct WardenArena { uint16_t mapIndex, monstatsId, monaiId; WardenKind kind; int32_t centerX, centerY, minX, minY, maxX, maxY; uint32_t impactSkill, escort1, escort2, minEscorts, maxEscorts, slot1Skill, slot1Mode; uint32_t poseSkill, poseMode, slot2Skill, slot2Mode, castSkill, warningSkill, strikeSkill; };
+inline constexpr uint32_t WardenAiIds[] = { 28, 35, 39, 49, 53, 74, 85 };
+inline constexpr WardenArena WardenArenas[ThemeCount] = {
+    { 0, 1034, 28, WardenKind::Desert, 2062, 22662, 2045, 22645, 2084, 22684, 649, 855, 856, 2, 3, 565, 5, 654, 14, 0, 0, 0, 659, 660 },
+    { 1, 1035, 74, WardenKind::Kurast, 2712, 22662, 2695, 22645, 2734, 22684, 647, 871, 866, 2, 3, 559, 8, 653, 8, 0, 0, 656, 644, 646 },
+    { 2, 1036, 53, WardenKind::Catacombs, 3362, 22664, 3320, 22640, 3409, 22689, 652, 872, 873, 3, 5, 552, 7, 654, 14, 0, 0, 0, 665, 666 },
+    { 3, 1037, 49, WardenKind::Frozen, 4012, 22662, 3995, 22645, 4034, 22684, 651, 881, 883, 2, 4, 0, 0, 654, 14, 557, 9, 0, 663, 664 },
+    { 4, 1038, 39, WardenKind::Worldstone, 4662, 22662, 4645, 22645, 4684, 22684, 649, 890, 891, 4, 6, 566, 5, 654, 14, 567, 4, 0, 659, 660 },
+    { 5, 1039, 28, WardenKind::Dunes, 5312, 22662, 5295, 22645, 5334, 22684, 650, 899, 906, 3, 4, 568, 5, 654, 14, 569, 5, 0, 661, 662 },
+    { 6, 1040, 35, WardenKind::Highlands, 5962, 22662, 5945, 22645, 5984, 22684, 647, 907, 908, 3, 5, 571, 4, 654, 14, 0, 0, 0, 644, 646 },
+    { 7, 1041, 85, WardenKind::Travincal, 6612, 22662, 6595, 22645, 6634, 22684, 650, 917, 919, 3, 5, 564, 8, 653, 8, 563, 8, 657, 661, 662 },
+    { 8, 1042, 28, WardenKind::Steppes, 7262, 22662, 7245, 22645, 7284, 22684, 647, 925, 927, 3, 4, 574, 8, 653, 8, 0, 0, 658, 644, 646 },
+    { 9, 1043, 28, WardenKind::Infernal, 7912, 22662, 7895, 22645, 7934, 22684, 647, 933, 941, 4, 6, 554, 8, 648, 8, 0, 0, 655, 644, 646 },
+};
+inline constexpr uint32_t KnightBurstSkill = 577;
+inline constexpr uint32_t MatronMendSkill = 179;
+inline constexpr uint32_t MatronBlinkSkill = 184;
+inline constexpr uint32_t AbbotBoltSkill = 552;
+inline constexpr uint32_t WardenLastSkill = 666;
+
+// Forgemaster pilot. World subtiles, inclusive court bounds.
+struct ForgeArena { uint16_t mapIndex, monstatsId, monaiId; int32_t centerX, centerY, minX, minY, maxX, maxY; };
+inline constexpr ForgeArena ForgeArenas[] = {
+    { 9, 1043, 28, 7912, 22662, 7895, 22645, 7934, 22684 },
+};
+inline constexpr uint32_t ForgeBoltSkill = 554;
+inline constexpr uint32_t ForgeWarningSkill = 644;
+inline constexpr uint32_t ForgeSteamSkill = 645;
+inline constexpr uint32_t ForgeBandSkill = 646;
+inline constexpr uint32_t ForgeImpactSkill = 647;
+inline constexpr uint32_t ForgePoseSkill = 648;
+
 // Map Juicing Relics (Cube-as-Map-Device).
 inline constexpr uint32_t RelicCount = 7;
 inline constexpr uint32_t RelicHoarderDrops = 8;
