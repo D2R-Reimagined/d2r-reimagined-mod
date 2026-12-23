@@ -1,7 +1,7 @@
 """Stage the approved offline Warden export against a local Studio d2rl build.
 
 Never writes to either checkout's source data or the game. The gallery keeps
-its original clips and state machines. Only the staged copy gets SQ states, combat cues and projectile effects.
+its original clips and state machines. Season 2 ships the resulting states and effects.
 """
 import argparse
 import csv
@@ -52,20 +52,27 @@ def digest(path):
 
 def bindings():
     report = json.loads((JOB / 'report.json').read_bytes())
-    for name in ('hd/character/monsters.json', 'hd/model_lod_desc.bin',
-                 'hd/model_lod_desc.json', 'global/animdata.d2'):
-        if digest(STUDIO / name).hex() != report['source'][name]:
-            raise ValueError(f'{name} changed since HD export. Rebuild the Warden job first.')
+    if digest(STUDIO / 'global/animdata.d2').hex() != report['source']['global/animdata.d2']:
+        raise ValueError('AnimData changed since HD export. Rebuild the Warden job first.')
+    # The normal build already includes the model registrations. Preserve
+    # its complete registries so an older job cannot roll back other actors.
+    overrides = {Path(name): (STUDIO / name).read_bytes() for name in
+                 ('hd/character/monsters.json', 'hd/model_lod_desc.bin', 'hd/model_lod_desc.json')}
+    live = json.loads(overrides[Path('hd/character/monsters.json')])
+    lods = json.loads(overrides[Path('hd/model_lod_desc.json')])
+    exported = json.loads((JOB / 'data/hd/model_lod_desc.json').read_bytes())
     monsters = {r['Id']: r for r in table('monstats')}
     bodies = {r['Id']: r for r in table('monstats2')}
     skills = [r['skill'] for r in table('skills')]
     seq_id = skills.index('rwarden_pose_sq')
     models = json.loads((JOB / 'data/hd/character/monsters.json').read_bytes())
-    overrides = {}
     seen = set()
     for key in ENCOUNTERS:
         model = 'warden_' + key
         w = report['wardens'][key]
+        resource = f'data/hd/character/enemy/{model}/torso.model'
+        if lods.get(resource) != exported[resource]:
+            raise ValueError('Missing or incorrect Season 2 LOD registration for ' + key)
         folder = Path('hd/character/enemy') / model
         path = folder / (model + '_state_machine.json')
         machine = json.loads((JOB / 'data' / path).read_bytes())
@@ -104,7 +111,7 @@ def bindings():
         for uid in w['ids']:
             row = monsters[uid]
             body = bodies[row['MonStatsEx']]
-            if (uid in seen or models[uid] != model or row['Code'].upper() != w['code']
+            if (uid in seen or live[uid] != model or models[uid] != model or row['Code'].upper() != w['code']
                     or body['BaseW'].lower() != w['weapon'] or body['mSQ'] != '1'
                     or (key in CASTS and (body['mS1'] != '1' or row['Skill6'] != skills[skill_id]
                                           or row['Sk6mode'] != sequence))
@@ -114,7 +121,7 @@ def bindings():
     if seen != {k for k, v in models.items() if v.startswith('warden_')}:
         raise ValueError('Unexpected HD model registrations')
     overrides.update(projectiles(STUDIO))
-    warden_fx.validate(overrides, STUDIO, JOB / 'data/hd/model_lod_desc.json')
+    warden_fx.validate(overrides, STUDIO, STUDIO / 'hd/model_lod_desc.json')
     return overrides
 
 

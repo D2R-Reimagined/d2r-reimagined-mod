@@ -1,4 +1,4 @@
-"""Data contract for the opt-in Maps encounter. In-game cue and hit tests are separate."""
+"""Data contract for the Season 2 Maps encounter. In-game cue and hit tests are separate."""
 import json
 import re
 import unittest

@@ -126,9 +126,11 @@ def hd_key(missile):
 
 
 def hd_missiles(api, sources):
-    """missiles.json with one line per cloned missile, bound to its source's
-    particle and placed after the stock Poison Nova entry. Edited as text: a
-    JSON round trip reformats the file."""
+    """Bind authored Warden projectiles and preserve the other clone sources."""
+    from warden_fx.missiles import FLIGHTS
+    custom = {'rmap_' + flight.missile: 'warden_' + key for key, flight in FLIGHTS.items()}
+    if custom.keys() - sources.keys():
+        raise ValueError(f'Missing Warden projectiles: {custom.keys() - sources.keys()}')
     path = api.REPO / 'data/hd/missiles/missiles.json'
     text = path.read_bytes().decode('utf-8')
     bindings = json.loads(text.lstrip('﻿'))
@@ -140,7 +142,8 @@ def hd_missiles(api, sources):
         key = hd_key(source)
         if key not in bindings:
             raise ValueError(f'{name}: source missile {source!r} has no HD binding {key!r}')
-        added.append(f'    {json.dumps(name)}: {json.dumps(bindings[key])},')
+        unit = custom.get(name, bindings[key])
+        added.append(f'    {json.dumps(name)}: {json.dumps(unit)},')
     anchor = next(i for i, l in enumerate(lines) if l.strip().startswith('"poisonnova":'))
     lines[anchor + 1:anchor + 1] = added
     return path, newline.join(lines).encode('utf-8')

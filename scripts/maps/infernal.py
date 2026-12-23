@@ -31,7 +31,7 @@ AI = 'Vampire'
 BODY_CODE = 'DM'
 CAST = 'S1'
 HELLFIRE_SLOT, MAGMA_SLOT, BRIMSTONE_SLOT, REPEAT_SLOT, DEATH_SLOT = 1, 2, 3, 4, 8
-# Slot 7 is outside the stock Vampire AI's four choices. The opt-in Maps
+# Slot 7 is outside the stock Vampire AI's four choices. The Season 2 Maps
 # provider checks this harmless pose before using the appended forge rows.
 POSE_SLOT, POSE = 7, 'rforge_pose'
 FLAGS = {HELLFIRE_SLOT: 1, MAGMA_SLOT: 2, BRIMSTONE_SLOT: 4}

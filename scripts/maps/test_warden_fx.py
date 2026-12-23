@@ -1,4 +1,4 @@
-"""Code-only checks for the HD combat overlay, including exported skinning."""
+"""Code-only checks for the Season 2 HD combat assets, including exported skinning."""
 import json
 from pathlib import Path
 import struct
@@ -24,6 +24,39 @@ class Scores(unittest.TestCase):
         for tick, x in ((-1, 0), (1.2, 0), (1, float('nan'))):
             with self.assertRaises(ValueError):
                 warden_fx.burst(tick, 'spark', 'root', x=x)
+
+    def test_default_package(self):
+        # This test runs on a fresh checkout without Studio, the model job or base files.
+        from generate_maps import EXCEL, REPO, Table
+        hd = REPO / 'data/hd'
+        registry = json.loads((hd / 'missiles/missiles.json').read_bytes())
+        lods = json.loads((hd / 'model_lod_desc.json').read_bytes())
+        skills = [row[0] for row in Table(EXCEL / 'skills.txt').rows]
+        for key, flight in FLIGHTS.items():
+            name = 'warden_' + key
+            actor = REPO / 'data' / folder(key)
+            with self.subTest(warden=key):
+                self.assertIn(f'data/hd/character/enemy/{name}/torso.model', lods)
+                for level in range(4):
+                    self.assertTrue((actor / f'torso_lod{level}.model').is_file())
+                self.assertTrue((actor / 'skeleton' / (name + '.skeleton')).is_file())
+                self.assertTrue((actor / 'animation/combined.animations').is_file())
+                machine = json.loads((actor / (name + '_state_machine.json')).read_bytes())
+                sq, = [state for state in machine['states'] if state['modeId'] == 14]
+                skill = 'rwarden_cast_' + key if key in CASTS else 'rwarden_pose_sq'
+                self.assertEqual(skills.index(skill), sq['skillIndex'])
+                self.assertEqual(sq['animationBindings']['hth'], ['cast' if key in CASTS else 'signature'])
+                tracks = json.loads((actor / 'animation/combined.timelines').read_bytes())['timelines']
+                for clip in ('attack1', 'attack2', 'cast', 'signature'):
+                    events = tracks[clip]['animationEvents']
+                    self.assertTrue(events and all(e['type'] == 'SpawnVFX' for e in events))
+                self.assertEqual(registry['rmap_' + flight.missile], name)
+                unit = json.loads((hd / 'missiles' / (name + '.json')).read_bytes())
+                path = f'data/hd/vfx/particles/wardens/{key}.particles'
+                self.assertIn({'path': path}, unit['dependencies']['particles'])
+                self.assertTrue((REPO / path).is_file())
+                textures = [t['path'] for t in unit['dependencies']['textures'] if '/wardens/' in t['path']]
+                self.assertTrue(textures and all((REPO / p).is_file() for p in textures))
 
     def test_roster(self):
         self.assertEqual(set(FLIGHTS), set(ENCOUNTERS))
@@ -80,7 +113,6 @@ class WardenEffects(unittest.TestCase):
                                 for field, value in skills[name].items() if field.startswith('srvmissile')))
             name = updated[missile]
             self.assertEqual(name, 'warden_' + key)
-            updated[missile] = original[missile]
             unit = json.loads(self.output[Path(f'hd/missiles/{name}.json')])
             old = json.loads((particles.BASE_DATA / 'hd/missiles' / (flight.base + '.json')).read_bytes())
             self.assertEqual([e['components'] for e in unit['entities'][:-1]],

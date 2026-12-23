@@ -990,13 +990,10 @@ class MappingContract(unittest.TestCase):
             for i, source in enumerate(sources):
                 self.assertEqual(models[f"rmap_{p['item_code']}_{i}"], models[source])
             warden = models[f"rmap_{p['item_code']}_boss"]
-            wanted = cfg.WARDENS[p['theme']['key']].get('model_scale', cfg.WARDEN_MODEL_SCALE)
-            suffix = '' if wanted == cfg.WARDEN_MODEL_SCALE else f'_x{round(wanted * 100)}'
-            self.assertEqual(warden, f"rmap_warden_{models[cfg.warden_body(p['theme']['key'])]}{suffix}")
-            model = json.loads((gen.REPO / f'data/hd/character/enemy/{warden}.json').read_text(encoding='utf-8'))
-            root = next(e for e in model['entities'] if e['name'] == 'entity_root')
-            scale = next(c['scale'] for c in root['components'] if c['type'] == 'TransformDefinitionComponent')
-            self.assertGreaterEqual(min(scale.values()), 0.75 * wanted)
+            self.assertEqual(warden, 'warden_' + p['theme']['key'])
+            folder = gen.REPO / 'data/hd/character/enemy' / warden
+            self.assertTrue(folder.with_suffix('.json').is_file())
+            self.assertTrue((folder / (warden + '_state_machine.json')).is_file())
         self.assertEqual(models['rmap_md1_0'], models['clawviper5'])
 
     @classmethod

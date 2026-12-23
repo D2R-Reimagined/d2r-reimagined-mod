@@ -71,7 +71,8 @@ def validate(output, studio, model_lods):
     lods = {name.lower() for name in json.loads(model_lods.read_bytes())}
     checked = set()
     for path, data in output.items():
-        if path.suffix not in ('.timelines', '.json') or path.name == 'missiles.json':
+        if path.suffix not in ('.timelines', '.json') or path.name in (
+                'missiles.json', 'monsters.json', 'model_lod_desc.json'):
             continue
         deps = json.loads(data)['dependencies']
         for kind in ('particles', 'models', 'textures'):
@@ -87,5 +88,8 @@ def validate(output, studio, model_lods):
                     if ref.lower() not in lods:
                         raise ValueError(f'{path}: unregistered effect model {ref}')
                     target = target.with_stem(target.stem + '_lod0')
-                if target not in output and not any((p / target).is_file() for p in (studio, particles.BASE_DATA)):
+                if target in output:
+                    continue
+                # A previously built copy must not mask missing generated effects.
+                if 'wardens' in target.parts or not any((p / target).is_file() for p in (studio, particles.BASE_DATA)):
                     raise ValueError(f'{path}: unresolved effect dependency {ref}')

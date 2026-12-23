@@ -1,34 +1,8 @@
 """HD asset bindings for every generated monster and map item."""
 import json
-from pathlib import Path
 
-import boss_rooms
 import maps_config as cfg
 import normal_shamans
-
-ENEMY_MODELS = Path('hd/character/enemy')
-
-
-def _scaled_model(api, name, factor):
-    """Return a stock monster model scaled by factor at its root entity."""
-    source = api.REPO / 'data' / ENEMY_MODELS / f'{name}.json'
-    if not source.exists():
-        source = boss_rooms._stock(ENEMY_MODELS / f'{name}.json')
-    model = json.loads(source.read_text(encoding='utf-8-sig'))
-    root = next(e for e in model['entities'] if e['name'] == 'entity_root')
-    transform = next((c for c in root['components']
-                      if c['type'] == 'TransformDefinitionComponent'), None)
-    if transform is None:
-        transform = {'type': 'TransformDefinitionComponent',
-                     'name': 'entity_root_TransformDefinition',
-                     'position': {'x': 0.0, 'y': 0.0, 'z': 0.0},
-                     'orientation': {'x': 0.0, 'y': 0.0, 'z': 0.0, 'w': 1.0},
-                     'scale': {'x': 1.0, 'y': 1.0, 'z': 1.0},
-                     'inheritOnlyPosition': False}
-        root['components'].append(transform)
-    transform['scale'] = {axis: round(value * factor, 4)
-                          for axis, value in transform['scale'].items()}
-    return (json.dumps(model, indent=2, ensure_ascii=False) + '\n').encode('utf-8')
 
 
 def generate(api, plans, monsters, runtime=None):
@@ -54,18 +28,10 @@ def generate(api, plans, monsters, runtime=None):
     # Rows with an HD unit of their own rather than another monster's.
     models.update((runtime or {}).get('hd_units', {}))
     assets = {}
-    # Wardens get an enlarged copy of their archetype's model. A kit's own
-    # scale gets its own file, since two themes can share a model.
+    # Preserve monster IDs, hit boxes and AI vessels. Each theme has one
+    # authored HD rig and state machine shared by all eleven map tiers.
     for p in plans:
-        boss = f"rmap_{p['item_code']}_boss"
-        scale = cfg.WARDENS[p['theme']['key']].get('model_scale', cfg.WARDEN_MODEL_SCALE)
-        scaled = f'rmap_warden_{models[boss]}'
-        if scale != cfg.WARDEN_MODEL_SCALE:
-            scaled += f'_x{round(scale * 100)}'
-        target = api.REPO / 'data' / ENEMY_MODELS / f'{scaled}.json'
-        if target not in assets:
-            assets[target] = _scaled_model(api, models[boss], scale)
-        models[boss] = scaled
+        models[f"rmap_{p['item_code']}_boss"] = 'warden_' + p['theme']['key']
     assets[path] = (json.dumps(models, indent=4, ensure_ascii=False) + '\n').encode('utf-8')
     item_path = api.REPO / 'data/hd/items/items.json'
     items = json.loads(item_path.read_text(encoding='utf-8-sig'))

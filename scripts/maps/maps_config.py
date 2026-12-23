@@ -806,7 +806,6 @@ AI_PROFILES = {
 #                keep the archetype's own element
 #   drain        life drain override, or None
 #   body         optional MAP_MONSTERS archetype to build the Warden on
-#   model_scale  optional HD model scale instead of WARDEN_MODEL_SCALE
 
 WARDENS = {
     # The Sun Scarab: dunes.py runs the Scarab on the CorruptLancer AI
@@ -836,7 +835,7 @@ WARDENS = {
     # Brimstone, Hellfire Bolt and Magma Rift by tier). Its fire melee stays;
     # the Might aura and random procs are gone. Imps teleport in beside it.
     "infernal": dict(aura=None, on_attack=None, escort=("minion1","imp5",4,6),
-                     melee=("fire",120,190,0), drain=None, body="megademon4", model_scale=1.4),
+                     melee=("fire",120,190,0), drain=None, body="megademon4"),
     "desert": {
         # The Dune Serpent: sandswept.py runs the Claw Viper on the
         # CorruptLancer AI (Sandstorm, Burrowing Rush by tier). The Holy Shock
@@ -927,10 +926,6 @@ WARDEN_HASTE_SLOT = 6
 # multiplier. Act bosses run 0; Wardens do too.
 WARDEN_DAMAGE_REGEN = 0
 WARDEN_UTRANS = 3               # superunique palette shift
-# HD model scale, relative to the archetype's own model, so a Warden stands out
-# from its escort and the population. presentation.py writes a scaled copy of
-# the archetype's model for the Warden; hit box and pathing are unchanged.
-WARDEN_MODEL_SCALE = 2.0
 WARDEN_AURA_SLOT = 4            # monprop slot for the Warden's own aura
 WARDEN_PROC_SLOT = 5            # monprop slot for the Warden's attack proc
 WARDEN_AURA_PER_TIER = 1        # Travincal Fanaticism: lvl 6 (T1) .. lvl 16 (T11)

@@ -12,3 +12,11 @@ data/hd/character/enemy/rmap_*.json text eol=lf
 data/hd/character/monsters.json text eol=lf
 data/hd/items/items.json text eol=lf
 data/hd/missiles/missiles.json text eol=lf
+
+# Keep the Warden export byte-identical across build machines.
+data/hd/character/enemy/warden_*/** -text whitespace=cr-at-eol
+data/hd/character/enemy/warden_*.json -text whitespace=cr-at-eol
+data/hd/missiles/warden_*.json text eol=lf
+data/hd/vfx/particles/wardens/** binary
+data/hd/vfx/textures/wardens/** binary
+data/hd/model_lod_desc.json -text whitespace=cr-at-eol

@@ -87,11 +87,11 @@ def projectiles(studio):
     bindings = json.loads((studio / registry).read_bytes())
     for i, (key, flight) in enumerate(FLIGHTS.items()):
         missile = 'rmap_' + flight.missile
-        if bindings[missile] != flight.base:
-            raise ValueError(f'{missile}: review changed flight effects before staging')
         name = 'warden_' + key
+        if bindings[missile] != name:
+            raise ValueError(f'{missile}: Studio build is missing the Season 2 flight binding')
         unit = json.loads((particles.BASE_DATA / 'hd/missiles' / (flight.base + '.json')).read_bytes())
-        unit['name'] = bindings[missile] = name
+        unit['name'] = name
         vfs, raw = layer(key, flight, studio, output)
         root = 2137000000 + 100 * i
         accent = particles._make_missile_unit(name, root, [
@@ -116,5 +116,5 @@ def projectiles(studio):
                 if ref not in unit['dependencies'][kind]:
                     unit['dependencies'][kind].append(ref)
         output[Path(f'hd/missiles/{name}.json')] = encode(unit)
-    output[registry] = encode(bindings)
+    output[registry] = (studio / registry).read_bytes()
     return output

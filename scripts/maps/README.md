@@ -308,7 +308,9 @@ rebuilt with it. Two things were confirmed live and drove this shape: a
 monstats `minion1/minion2` pair never spawns for a DS1-preset monster, and a
 skill-slot aura in mode `NU` does not activate on these AIs.
 
-`presentation.py` also generates the HD monster lookup entries for every map-owned monster ID, including Wardens and late-Hell drop variants. Wardens bind to `rmap_warden_<model>.json`, a copy of their archetype's stock HD model scaled by `WARDEN_MODEL_SCALE` at the root. The lookup is included in `--check` and the deployment script.
+`presentation.py` generates HD monster lookup entries for every map-owned monster ID, including Wardens and late-Hell drop variants. All 110 Warden IDs bind to the ten custom `warden_<theme>` models. The standard Season 2 build includes their animations, combat effects and projectile variants directly from `data/hd`. Pair it with the Season 2 Release Maps plugin and enter through a map portal to activate the scripted encounters.
+
+`generate_maps.py --check` verifies the generated lookups. Run `python -B -m unittest discover -s scripts/maps -p "test_warden_fx.py"` to check the packaged assets. The optional authoring tool `stage_warden_models.py` uses the offline model export, extracted base files and a local d2rl Studio build to regenerate and compare assets.
 
 Approved folded-parchment sprites use Roman numerals I–VI at the bottom right. Sources and exact image-generation prompts are in `art/v4/`; `preview.html` displays converted art at inventory sizes. Rebuild using `python scripts/maps/build_sprites.py --source scripts/maps/art/v4 --neutral-matte`. The explicit matte option converts the generated neutral preview background into alpha; transparent inputs need no option. Both 98px and 49px RGBA-v31 sprites are generated. `presentation.py` binds all 30 map codes and supplies a shipped charm ground-model fallback. The deploy script includes these 19 HD artifacts. Legacy inventory artwork remains inherited from the small charm.
 
