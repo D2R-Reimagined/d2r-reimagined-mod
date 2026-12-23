@@ -1,0 +1,224 @@
+{
+    "dependencies": {
+        "particles": [
+            {
+                "path": "data/hd/vfx/particles/missiles/charge_quake/vfx_charge_quake_t1_r5.particles"
+            },
+            {
+                "path": "data/hd/vfx/particles/character/hit_react/vfx_attacksuccess_point_dust.particles"
+            },
+            {
+                "path": "data/hd/vfx/particles/character/enemy/siegebeast1/vfx_siegebeast_dust.particles"
+            }
+        ],
+        "models": [
+            {
+                "path": "data/hd/vfx/meshes/vfx_lava_rock_small.model"
+            }
+        ],
+        "skeletons": [],
+        "animations": [],
+        "textures": [
+            {
+                "path": "data/hd/vfx/textures/charge_quake/t_fx_charge_quake_t1_alb.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/charge_quake/t_fx_charge_quake_t1_nrm.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/decal/T_FX_charcoal01_decal_ORM.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/volumetric/T_FX_Vol_Puffy_Cloud_Tile_Mono.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/volumetric/T_FX_Vol_Misty_Coud_Tile.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/default/White.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/energy/T_FX_warcrywave_mono_02.texture"
+            },
+            {
+                "path": "data/hd/vfx/Library/PopcornFXCore/Materials/DefaultTextures/Distort.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/default/Black.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/distortion/T_FX_gaussian_distortion.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/noise/T_FX_Noise_01.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/volumetric/T_FX_Vol_ChunkyCloud_Atlas_2x2.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/noise/T_FX_cloudnoise_generic.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/noise/T_FX_billowy_cloud_noise.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/mask/T_FX_whitegrey_Ring.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/distortion/T_FX_cloudy_distortion.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/gradient/T_FX_Brown_Dust_Gradient.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/volumetric/T_FX_puffy_smoke_plate.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/geo/T_FX_Ice_Chunk_ALB.texture"
+            },
+            {
+                "path": "data/hd/vfx/meshes/lit_mesh/frozen_orb/FrozenOrb_NRM.texture"
+            },
+            {
+                "path": "data/hd/vfx/meshes/lit_mesh/frozen_orb/FrozenOrb_ORM.texture"
+            },
+            {
+                "path": "data/hd/vfx/Library/PopcornFXCore/Materials/DefaultTextures/White.texture"
+            }
+        ],
+        "physics": [],
+        "json": [],
+        "variantdata": [],
+        "objecteffects": [],
+        "other": []
+    },
+    "type": "UnitDefinition",
+    "name": "charge_quake_t1_r5",
+    "entities": [
+        {
+            "type": "Entity",
+            "name": "entity_root",
+            "id": 4044656856,
+            "components": [
+                {
+                    "type": "UnitRootComponent",
+                    "name": "component_root",
+                    "state_machine_filename": "",
+                    "doNotInheritRotation": false,
+                    "rotationOverride": {
+                        "x": 0.0,
+                        "y": 0.3826834,
+                        "z": 0.0,
+                        "w": 0.9238795
+                    },
+                    "doNotUseHDHeight": false,
+                    "hideAllMeshWhenInOpenedMode": false,
+                    "onCreateEventName": "",
+                    "animations": []
+                }
+            ]
+        },
+        {
+            "type": "Entity",
+            "name": "entity_decal",
+            "id": 2689405374,
+            "components": [
+                {
+                    "type": "TransformDefinitionComponent",
+                    "name": "component_transform_decal",
+                    "position": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.0
+                    },
+                    "orientation": {
+                        "x": 0.0,
+                        "y": 0.6946584,
+                        "z": 0.0,
+                        "w": -0.7193398
+                    },
+                    "scale": {
+                        "x": 1.0,
+                        "y": 1.0,
+                        "z": 1.0
+                    },
+                    "inheritOnlyPosition": false
+                },
+                {
+                    "type": "VfxDefinitionComponent",
+                    "name": "component_vfx_decal",
+                    "filename": "data/hd/vfx/particles/missiles/charge_quake/vfx_charge_quake_t1_r5.particles",
+                    "hardKillOnDestroy": false
+                }
+            ]
+        },
+        {
+            "type": "Entity",
+            "name": "entity_burst0",
+            "id": 453486489,
+            "components": [
+                {
+                    "type": "TransformDefinitionComponent",
+                    "name": "component_transform_burst0",
+                    "position": {
+                        "x": 0.0,
+                        "y": 0.3,
+                        "z": 0.0
+                    },
+                    "orientation": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.0,
+                        "w": 1.0
+                    },
+                    "scale": {
+                        "x": 1.3,
+                        "y": 1.3,
+                        "z": 1.3
+                    },
+                    "inheritOnlyPosition": false
+                },
+                {
+                    "type": "VfxDefinitionComponent",
+                    "name": "component_vfx_burst0",
+                    "filename": "data/hd/vfx/particles/character/hit_react/vfx_attacksuccess_point_dust.particles",
+                    "hardKillOnDestroy": false
+                }
+            ]
+        },
+        {
+            "type": "Entity",
+            "name": "entity_burst1",
+            "id": 1811977999,
+            "components": [
+                {
+                    "type": "TransformDefinitionComponent",
+                    "name": "component_transform_burst1",
+                    "position": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.0
+                    },
+                    "orientation": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.0,
+                        "w": 1.0
+                    },
+                    "scale": {
+                        "x": 0.55,
+                        "y": 0.55,
+                        "z": 0.55
+                    },
+                    "inheritOnlyPosition": false
+                },
+                {
+                    "type": "VfxDefinitionComponent",
+                    "name": "component_vfx_burst1",
+                    "filename": "data/hd/vfx/particles/character/enemy/siegebeast1/vfx_siegebeast_dust.particles",
+                    "hardKillOnDestroy": false
+                }
+            ]
+        }
+    ]
+}
