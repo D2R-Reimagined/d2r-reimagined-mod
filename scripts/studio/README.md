@@ -18,7 +18,8 @@ game has always read. Each row has a `sourceId` that profile rules refer to.
 
 | Profile | For | Deploys to | Differences |
 |---|---|---|---|
-| `d2rl` | D2RLoader (ladder, plugins) | `mods/Reimagined` | none: the shared source as is |
+| `d2rl` | D2RLoader (offline/non-ladder, plugins) | `mods/Reimagined` | none: the shared source as is |
+| `ladder` | D2RLoader (ladder, plugins; based on `d2rl`) | `mods/Reimagined` | ladder-only table overrides under `compatibility/ladder/` (e.g. %EXP adjustments) |
 | `standard` | plain D2R, no loader | `mods/ReimaginedSoft` | own name and savepath (`ReimaginedSoft/`); no maps: the maps cube recipes are removed (`compatibility/standard/maps-soft/cubemain.json`) and the maps strings ship empty (their compact translations in `source/strings`), both written by the maps generator |
 
 Neither build ships anything under `d2rloader/`. The D2RLoader build's plugins, memory
@@ -55,6 +56,7 @@ It needs the plain game's `local/lng/strings` (`--game-strings`, `D2R_GAME_STRIN
 - **Deploy** (replaces `scripts/copy-files.bat`):
   ```powershell
   powershell -ExecutionPolicy Bypass -File scripts\studio\deploy.ps1                    # d2rl -> mods\Reimagined
+  powershell -ExecutionPolicy Bypass -File scripts\studio\deploy.ps1 -Profile ladder    # ladder -> mods\Reimagined
   powershell -ExecutionPolicy Bypass -File scripts\studio\deploy.ps1 -Profile standard  # -> mods\ReimaginedSoft
   ```
   It runs the Mod Studio CLI build (`MOD_STUDIO_CLI`, or `..\d2r-mod-studio\src\ModStudio.Cli\bin\Release\net10.0\ModStudio.Cli.exe`).

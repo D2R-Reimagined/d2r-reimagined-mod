@@ -497,7 +497,6 @@
     "records": [
         {
             "sourceId": "row-00000",
-            "order": 0,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "attack",
@@ -517,7 +516,6 @@
         },
         {
             "sourceId": "row-00001",
-            "order": 1,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "kick",
@@ -536,7 +534,6 @@
         },
         {
             "sourceId": "row-00002",
-            "order": 2,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "throw",
@@ -556,7 +553,6 @@
         },
         {
             "sourceId": "row-00003",
-            "order": 3,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "unsummon",
@@ -574,7 +570,6 @@
         },
         {
             "sourceId": "row-00004",
-            "order": 4,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "left hand throw",
@@ -594,7 +589,6 @@
         },
         {
             "sourceId": "row-00005",
-            "order": 5,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "left hand swing",
@@ -612,7 +606,6 @@
         },
         {
             "sourceId": "row-00006",
-            "order": 6,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "magic arrow",
@@ -662,7 +655,6 @@
         },
         {
             "sourceId": "row-00007",
-            "order": 7,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "fire arrow",
@@ -714,7 +706,6 @@
         },
         {
             "sourceId": "row-00008",
-            "order": 8,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "inner sight",
@@ -753,12 +744,11 @@
         },
         {
             "sourceId": "row-00009",
-            "order": 9,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "critical strike",
                 "SkillPage": "2",
-                "SkillRow": "1",
+                "SkillRow": "5",
                 "SkillColumn": "3",
                 "ListRow": "2",
                 "IconCel": "6",
@@ -768,13 +758,12 @@
                 "str alt": "skillan9",
                 "descline1": "74",
                 "desctexta1": "StrSkill24",
-                "desccalca1": "pst1",
+                "desccalca1": "((lvl<25)?(par1+lvl):(par4+lvl/par3))*((blvl+((lvl>skill('Critical Strike'.lvl))?1:0))*par2+100)/100",
                 "*eol": "0"
             }
         },
         {
             "sourceId": "row-00010",
-            "order": 10,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "jab",
@@ -791,22 +780,28 @@
                 "descdam": "7",
                 "ddam calc1": "clc1",
                 "descatt": "1",
-                "descline1": "36",
-                "desctexta1": "StrSkill3",
-                "desccalca1": "usmc",
-                "desccalcb1": "256",
-                "descline2": "74",
-                "desctexta2": "StrSkillDamagePercent",
-                "desccalca2": "clc1",
+                "descline1": "74",
+                "desctexta1": "StrSkillDamagePercent",
+                "desccalca1": "clc1",
+                "descline2": "75",
+                "desctexta2": "StrSkillAddedFlatPhys",
+                "desccalca2": "pnma",
+                "desccalcb2": "pxma",
                 "descline3": "74",
                 "desctexta3": "StrSkill22",
                 "desccalca3": "toht",
-                "descline4": "75",
-                "desctexta4": "StrSkillAddedFlatPhys",
-                "desccalca4": "pnma",
-                "desccalcb4": "pxma",
-                "dsc2line1": "18",
-                "dsc2texta1": "StrSkill61",
+                "descline4": "74",
+                "desctexta4": "ModStr2uPercent",
+                "desccalca4": "((blvl + ((lvl > skill('Jab'.lvl)) ? 1 : 0)) > 0) ? min(par1 + (blvl + ((lvl > skill('Jab'.lvl)) ? 1 : 0)), par2) : 0",
+                "dsc2line1": "36",
+                "dsc2texta1": "StrSkill3",
+                "dsc2calca1": "usmc",
+                "dsc2calcb1": "256",
+                "dsc2line2": "36",
+                "dsc2texta2": "StrSkillDurationSingular",
+                "dsc2textb2": "StrSkill20",
+                "dsc2calca2": "len",
+                "dsc2calcb2": "25",
                 "dsc3line1": "40",
                 "dsc3texta1": "Sksyn",
                 "dsc3textb1": "skillname10",
@@ -819,12 +814,15 @@
                 "dsc3texta3": "Damplev",
                 "dsc3textb3": "skillname30",
                 "dsc3calca3": "par6",
+                "dsc3line4": "76",
+                "dsc3texta4": "SkillDRPercent",
+                "dsc3textb4": "skillname10",
+                "dsc3calca4": "1",
                 "*eol": "0"
             }
         },
         {
             "sourceId": "row-00011",
-            "order": 11,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "cold arrow",
@@ -881,7 +879,6 @@
         },
         {
             "sourceId": "row-00012",
-            "order": 12,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "multiple shot",
@@ -920,7 +917,6 @@
         },
         {
             "sourceId": "row-00013",
-            "order": 13,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "dodge",
@@ -935,13 +931,12 @@
                 "str alt": "skillan13",
                 "descline1": "74",
                 "desctexta1": "StrSkill24",
-                "desccalca1": "pst1",
+                "desccalca1": "((lvl<25)?(par1+lvl):(par4+lvl/par3))*((blvl+((lvl>skill('Dodge'.lvl))?1:0))*par2+100)/100",
                 "*eol": "0"
             }
         },
         {
             "sourceId": "row-00014",
-            "order": 14,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "toxic whirl",
@@ -989,7 +984,6 @@
         },
         {
             "sourceId": "row-00015",
-            "order": 15,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "poison javelin",
@@ -1034,7 +1028,6 @@
         },
         {
             "sourceId": "row-00016",
-            "order": 16,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "exploding arrow",
@@ -1086,7 +1079,6 @@
         },
         {
             "sourceId": "row-00017",
-            "order": 17,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "slow missiles",
@@ -1121,7 +1113,6 @@
         },
         {
             "sourceId": "row-00018",
-            "order": 18,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "elemental covenant",
@@ -1136,7 +1127,7 @@
                 "str alt": "skillan18",
                 "descline1": "74",
                 "desctexta1": "PenetrateElePen",
-                "desccalca1": "pst1",
+                "desccalca1": "((lvl<25)?(par1+lvl):(par4+lvl/par3))*((blvl+((lvl>skill('Elemental Covenant'.lvl))?1:0))*par2+100)/100",
                 "dsc2line1": "74",
                 "dsc2texta1": "ModStrAllMaxRes",
                 "dsc2calca1": "ast1",
@@ -1147,7 +1138,6 @@
         },
         {
             "sourceId": "row-00019",
-            "order": 19,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "impale",
@@ -1163,24 +1153,32 @@
                 "str alt": "skillan19",
                 "descdam": "7",
                 "ddam calc1": "clc1",
-                "descatt": "1",
                 "descline1": "74",
                 "desctexta1": "Cgslow",
                 "desccalca1": "dm78",
                 "descline2": "74",
-                "desctexta2": "StrSkillDamagePercent",
-                "desccalca2": "clc1",
-                "descline3": "75",
-                "desctexta3": "StrSkillAddedFlatPhys",
-                "desccalca3": "pnma",
-                "desccalcb3": "pxma",
+                "desctexta2": "PhysDamageResist",
+                "desccalca2": "ast4",
+                "descline3": "36",
+                "desctexta3": "StrSkillDurationSingular",
+                "desctextb3": "StrSkill20",
+                "desccalca3": "len",
+                "desccalcb3": "25",
                 "descline4": "74",
-                "desctexta4": "StrSkill22",
-                "desccalca4": "toht",
+                "desctexta4": "StrSkillDamagePercent",
+                "desccalca4": "clc1",
+                "descline5": "75",
+                "desctexta5": "StrSkillAddedFlatPhys",
+                "desccalca5": "pnma",
+                "desccalcb5": "pxma",
                 "dsc2line1": "36",
                 "dsc2texta1": "StrSkill3",
                 "dsc2calca1": "usmc",
                 "dsc2calcb1": "256",
+                "dsc2line2": "18",
+                "dsc2texta2": "StrSkillUninterruptable",
+                "dsc2line3": "18",
+                "dsc2texta3": "StrSkillAlwaysHits",
                 "dsc3line1": "40",
                 "dsc3texta1": "Sksyn",
                 "dsc3textb1": "skillname19",
@@ -1198,7 +1196,6 @@
         },
         {
             "sourceId": "row-00020",
-            "order": 20,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "lightning bolt",
@@ -1264,7 +1261,6 @@
         },
         {
             "sourceId": "row-00021",
-            "order": 21,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "freezing arrow",
@@ -1326,7 +1322,6 @@
         },
         {
             "sourceId": "row-00022",
-            "order": 22,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "guided arrow",
@@ -1363,12 +1358,11 @@
         },
         {
             "sourceId": "row-00023",
-            "order": 23,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "penetrate",
                 "SkillPage": "2",
-                "SkillRow": "3",
+                "SkillRow": "2",
                 "SkillColumn": "3",
                 "ListRow": "2",
                 "IconCel": "34",
@@ -1384,7 +1378,6 @@
         },
         {
             "sourceId": "row-00024",
-            "order": 24,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "charged strike",
@@ -1431,7 +1424,6 @@
         },
         {
             "sourceId": "row-00025",
-            "order": 25,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "plague javelin",
@@ -1484,7 +1476,6 @@
         },
         {
             "sourceId": "row-00026",
-            "order": 26,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "strafe",
@@ -1524,7 +1515,7 @@
                 "dsc3line2": "76",
                 "dsc3texta2": "Magdplev",
                 "dsc3textb2": "skillname6",
-                "dsc3calca2": "par8",
+                "dsc3calca2": "par9",
                 "dsc3line3": "76",
                 "dsc3texta3": "Damplev",
                 "dsc3textb3": "skillname12",
@@ -1538,7 +1529,6 @@
         },
         {
             "sourceId": "row-00027",
-            "order": 27,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "meteoric arrow",
@@ -1599,7 +1589,6 @@
         },
         {
             "sourceId": "row-00028",
-            "order": 28,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "titans covenant",
@@ -1614,10 +1603,10 @@
                 "str alt": "skillan28",
                 "descline1": "74",
                 "desctexta1": "ModStr5c",
-                "desccalca1": "pst3",
+                "desccalca1": "((blvl+((lvl>skill('Titans Covenant'.lvl))?1:0))/par5)+((lvl-(blvl+((lvl>skill('Titans Covenant'.lvl))?1:0)))/par5)",
                 "descline2": "74",
                 "desctexta2": "ModStrPlayerDmgPercent",
-                "desccalca2": "pst2",
+                "desccalca2": "par3+(blvl+((lvl>skill('Titans Covenant'.lvl))?1:0))+((lvl-(blvl+((lvl>skill('Titans Covenant'.lvl))?1:0)))/par4)",
                 "dsc2line1": "74",
                 "dsc2texta1": "ModStr4m",
                 "dsc2calca1": "ast2",
@@ -1634,7 +1623,6 @@
         },
         {
             "sourceId": "row-00029",
-            "order": 29,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "evade",
@@ -1649,13 +1637,12 @@
                 "str alt": "skillan29",
                 "descline1": "74",
                 "desctexta1": "StrSkill24",
-                "desccalca1": "pst1",
+                "desccalca1": "((lvl<25)?(par1+lvl):(par4+lvl/par3))*((blvl+((lvl>skill('Evade'.lvl))?1:0))*par2+100)/100",
                 "*eol": "0"
             }
         },
         {
             "sourceId": "row-00030",
-            "order": 30,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "fend",
@@ -1702,7 +1689,6 @@
         },
         {
             "sourceId": "row-00031",
-            "order": 31,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "glacial orb arrow",
@@ -1755,7 +1741,6 @@
         },
         {
             "sourceId": "row-00032",
-            "order": 32,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "valkyrie",
@@ -1783,7 +1768,7 @@
                 "desccalca4": "toht",
                 "descline5": "13",
                 "desctexta5": "StrSkill42",
-                "desccalca5": "par1 * (lvl - 1) + blvl * par8",
+                "desccalca5": "par1 * (lvl - 1) + (blvl + ((lvl > skill('Valkyrie'.lvl)) ? 1 : 0)) * par8",
                 "dsc2line1": "36",
                 "dsc2texta1": "StrSkillCastingDelaySingular",
                 "dsc2textb1": "StrSkillCastingDelayPlural",
@@ -1812,12 +1797,11 @@
         },
         {
             "sourceId": "row-00033",
-            "order": 33,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "pierce",
                 "SkillPage": "2",
-                "SkillRow": "5",
+                "SkillRow": "3",
                 "SkillColumn": "3",
                 "ListRow": "2",
                 "IconCel": "54",
@@ -1827,13 +1811,12 @@
                 "str alt": "skillan33",
                 "descline1": "74",
                 "desctexta1": "StrSkill24",
-                "desccalca1": "pst1",
+                "desccalca1": "((lvl<25)?(par1+lvl):(par4+lvl/par3))*((blvl+((lvl>skill('Pierce'.lvl))?1:0))*par2+100)/100",
                 "*eol": "0"
             }
         },
         {
             "sourceId": "row-00034",
-            "order": 34,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "lightning strike",
@@ -1880,7 +1863,6 @@
         },
         {
             "sourceId": "row-00035",
-            "order": 35,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "lightning fury",
@@ -1927,7 +1909,6 @@
         },
         {
             "sourceId": "row-00036",
-            "order": 36,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "fire bolt",
@@ -1948,7 +1929,7 @@
                 "desccalcb1": "exma",
                 "descline2": "74",
                 "desctexta2": "StrSkill120",
-                "desccalca2": "min(1+(skill('Fire Bolt'.blvl)/par4), par3)",
+                "desccalca2": "min(1+((skill('Fire Bolt'.blvl) + ((lvl > skill('Fire Bolt'.lvl)) ? 1 : 0))/par4), par3)",
                 "dsc2line1": "36",
                 "dsc2texta1": "StrSkill3",
                 "dsc2calca1": "usmc",
@@ -1975,7 +1956,6 @@
         },
         {
             "sourceId": "row-00037",
-            "order": 37,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "warmth",
@@ -1993,7 +1973,7 @@
                 "desccalca1": "ln12",
                 "descline2": "74",
                 "desctexta2": "ModitemHPaK",
-                "desccalca2": "blvl",
+                "desccalca2": "blvl + ((lvl > skill('Warmth'.lvl)) ? 1 : 0)",
                 "dsc3line1": "40",
                 "dsc3texta1": "Sksyn",
                 "dsc3textb1": "skillname37",
@@ -2007,7 +1987,6 @@
         },
         {
             "sourceId": "row-00038",
-            "order": 38,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "charged bolt",
@@ -2050,7 +2029,6 @@
         },
         {
             "sourceId": "row-00039",
-            "order": 39,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "ice bolt",
@@ -2075,7 +2053,7 @@
                 "desccalcb2": "exma",
                 "descline3": "74",
                 "desctexta3": "StrSkill120",
-                "desccalca3": "min(1+(skill('Ice Bolt'.blvl)/par4), par3)",
+                "desccalca3": "min(1+((skill('Ice Bolt'.blvl) + ((lvl > skill('Ice Bolt'.lvl)) ? 1 : 0))/par4), par3)",
                 "dsc2line1": "36",
                 "dsc2texta1": "StrSkill3",
                 "dsc2calca1": "usmc",
@@ -2102,7 +2080,6 @@
         },
         {
             "sourceId": "row-00040",
-            "order": 40,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "frozen armor",
@@ -2131,7 +2108,7 @@
                 "desccalca3": "ln12",
                 "descline4": "74",
                 "desctexta4": "ModStr2uPercent",
-                "desccalca4": "ast2",
+                "desccalca4": "min(par9+(blvl+((lvl>skill('Frozen Armor'.lvl))?1:0))/pa10,25)",
                 "dsc2line1": "36",
                 "dsc2texta1": "StrSkill3",
                 "dsc2calca1": "usmc",
@@ -2165,7 +2142,6 @@
         },
         {
             "sourceId": "row-00041",
-            "order": 41,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "inferno",
@@ -2215,7 +2191,6 @@
         },
         {
             "sourceId": "row-00042",
-            "order": 42,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "static field",
@@ -2246,7 +2221,6 @@
         },
         {
             "sourceId": "row-00043",
-            "order": 43,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "telekinesis",
@@ -2273,7 +2247,6 @@
         },
         {
             "sourceId": "row-00044",
-            "order": 44,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "frost nova",
@@ -2317,7 +2290,6 @@
         },
         {
             "sourceId": "row-00045",
-            "order": 45,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "ice blast",
@@ -2347,7 +2319,7 @@
                 "desccalcb3": "exma",
                 "descline4": "74",
                 "desctexta4": "StrSkill120",
-                "desccalca4": "min(1+(skill('Ice Blast'.blvl)/par4), par3)",
+                "desccalca4": "min(1+((skill('Ice Blast'.blvl) + ((lvl > skill('Ice Blast'.lvl)) ? 1 : 0))/par4), par3)",
                 "dsc3line1": "40",
                 "dsc3texta1": "Sksyn",
                 "dsc3textb1": "skillname45",
@@ -2370,7 +2342,6 @@
         },
         {
             "sourceId": "row-00046",
-            "order": 46,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "blaze",
@@ -2419,7 +2390,6 @@
         },
         {
             "sourceId": "row-00047",
-            "order": 47,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "fire ball",
@@ -2445,7 +2415,7 @@
                 "desccalcb2": "exma",
                 "descline3": "74",
                 "desctexta3": "StrSkill120",
-                "desccalca3": "min(1+(skill('Fire Ball'.blvl)/par4), par3)",
+                "desccalca3": "min(1+((skill('Fire Ball'.blvl) + ((lvl > skill('Fire Ball'.lvl)) ? 1 : 0))/par4), par3)",
                 "dsc2line1": "36",
                 "dsc2texta1": "StrSkillRadiusSingular",
                 "dsc2textb1": "StrSkill18",
@@ -2473,7 +2443,6 @@
         },
         {
             "sourceId": "row-00048",
-            "order": 48,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "nova",
@@ -2512,7 +2481,6 @@
         },
         {
             "sourceId": "row-00049",
-            "order": 49,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "lightning",
@@ -2552,7 +2520,6 @@
         },
         {
             "sourceId": "row-00050",
-            "order": 50,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "shiver armor",
@@ -2585,7 +2552,7 @@
                 "desccalca4": "ln12",
                 "descline5": "74",
                 "desctexta5": "ModStr2uPercent",
-                "desccalca5": "ast2",
+                "desccalca5": "min(par9+(blvl+((lvl>skill('Shiver Armor'.lvl))?1:0))/pa10,25)",
                 "dsc2line1": "36",
                 "dsc2texta1": "StrSkill3",
                 "dsc2calca1": "usmc",
@@ -2619,7 +2586,6 @@
         },
         {
             "sourceId": "row-00051",
-            "order": 51,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "fire wall",
@@ -2674,7 +2640,6 @@
         },
         {
             "sourceId": "row-00052",
-            "order": 52,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "enchant",
@@ -2717,7 +2682,6 @@
         },
         {
             "sourceId": "row-00053",
-            "order": 53,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "chain lightning",
@@ -2760,7 +2724,6 @@
         },
         {
             "sourceId": "row-00054",
-            "order": 54,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "teleport",
@@ -2787,7 +2750,6 @@
         },
         {
             "sourceId": "row-00055",
-            "order": 55,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "glacial spike",
@@ -2817,7 +2779,7 @@
                 "desccalcb3": "exma",
                 "descline4": "74",
                 "desctexta4": "StrSkill120",
-                "desccalca4": "min(1+(skill('Glacial Spike'.blvl)/par4), par3)",
+                "desccalca4": "min(1+((skill('Glacial Spike'.blvl) + ((lvl > skill('Glacial Spike'.lvl)) ? 1 : 0))/par4), par3)",
                 "dsc2line1": "36",
                 "dsc2texta1": "StrSkillRadiusSingular",
                 "dsc2textb1": "StrSkill18",
@@ -2849,7 +2811,6 @@
         },
         {
             "sourceId": "row-00056",
-            "order": 56,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "meteor",
@@ -2907,7 +2868,6 @@
         },
         {
             "sourceId": "row-00057",
-            "order": 57,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "thunder storm",
@@ -2956,7 +2916,6 @@
         },
         {
             "sourceId": "row-00058",
-            "order": 58,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "energy shield",
@@ -2997,7 +2956,6 @@
         },
         {
             "sourceId": "row-00059",
-            "order": 59,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "blizzard",
@@ -3047,7 +3005,6 @@
         },
         {
             "sourceId": "row-00060",
-            "order": 60,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "chilling armor",
@@ -3076,7 +3033,7 @@
                 "desccalca3": "ln12",
                 "descline4": "74",
                 "desctexta4": "ModStr2uPercent",
-                "desccalca4": "ast2",
+                "desccalca4": "min(par9+(blvl+((lvl>skill('Chilling Armor'.lvl))?1:0))/pa10,25)",
                 "dsc2line1": "36",
                 "dsc2texta1": "StrSkill3",
                 "dsc2calca1": "usmc",
@@ -3110,7 +3067,6 @@
         },
         {
             "sourceId": "row-00061",
-            "order": 61,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "fire mastery",
@@ -3125,16 +3081,15 @@
                 "str alt": "skillan61",
                 "descline1": "74",
                 "desctexta1": "Moditemenresfiresk",
-                "desccalca1": "pst2",
+                "desccalca1": "(blvl+((lvl>skill('Fire Mastery'.lvl))?1:0))*par4+min((lvl-(blvl+((lvl>skill('Fire Mastery'.lvl))?1:0)))/par5,par6)",
                 "descline2": "74",
                 "desctexta2": "StrSkillFireDamagePercent",
-                "desccalca2": "pst1",
+                "desccalca2": "(blvl+((lvl>skill('Fire Mastery'.lvl))?1:0))*par1+min((lvl-(blvl+((lvl>skill('Fire Mastery'.lvl))?1:0)))*par2,par3)",
                 "*eol": "0"
             }
         },
         {
             "sourceId": "row-00062",
-            "order": 62,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "hydra",
@@ -3178,7 +3133,6 @@
         },
         {
             "sourceId": "row-00063",
-            "order": 63,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "lightning mastery",
@@ -3193,16 +3147,15 @@
                 "str alt": "skillan63",
                 "descline1": "74",
                 "desctexta1": "Moditemenresltngsk",
-                "desccalca1": "pst2",
+                "desccalca1": "(blvl+((lvl>skill('Lightning Mastery'.lvl))?1:0))*par4+min((lvl-(blvl+((lvl>skill('Lightning Mastery'.lvl))?1:0)))/par5,par6)",
                 "descline2": "74",
                 "desctexta2": "StrSkillLightningDamagePercent",
-                "desccalca2": "pst1",
+                "desccalca2": "(blvl+((lvl>skill('Lightning Mastery'.lvl))?1:0))*par1+min((lvl-(blvl+((lvl>skill('Lightning Mastery'.lvl))?1:0)))*par2,par3)",
                 "*eol": "0"
             }
         },
         {
             "sourceId": "row-00064",
-            "order": 64,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "frozen orb",
@@ -3251,7 +3204,6 @@
         },
         {
             "sourceId": "row-00065",
-            "order": 65,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "cold mastery",
@@ -3266,16 +3218,15 @@
                 "str alt": "skillan65",
                 "descline1": "74",
                 "desctexta1": "Moditemenrescoldsk",
-                "desccalca1": "pst2",
+                "desccalca1": "(blvl+((lvl>skill('Cold Mastery'.lvl))?1:0))*par4+min((lvl-(blvl+((lvl>skill('Cold Mastery'.lvl))?1:0)))/par5,par6)",
                 "descline2": "74",
                 "desctexta2": "StrSkillColdDamagePercent",
-                "desccalca2": "pst1",
+                "desccalca2": "(blvl+((lvl>skill('Cold Mastery'.lvl))?1:0))*par1+min((lvl-(blvl+((lvl>skill('Cold Mastery'.lvl))?1:0)))*par2,par3)",
                 "*eol": "0"
             }
         },
         {
             "sourceId": "row-00066",
-            "order": 66,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "amplify damage",
@@ -3310,7 +3261,6 @@
         },
         {
             "sourceId": "row-00067",
-            "order": 67,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "teeth",
@@ -3364,7 +3314,6 @@
         },
         {
             "sourceId": "row-00068",
-            "order": 68,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "bone armor",
@@ -3408,7 +3357,6 @@
         },
         {
             "sourceId": "row-00069",
-            "order": 69,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "skeleton mastery",
@@ -3436,7 +3384,7 @@
                 "desccalca4": "lvl*par1",
                 "descline5": "75",
                 "desctexta5": "StrSkillSleketonMasterySkeletonDamage",
-                "desccalca5": "clc3",
+                "desccalca5": "(blvl+((lvl>skill('Skeleton Mastery'.lvl))?1:0))/5",
                 "desccalcb5": "lvl*skill('Raise Skeleton'.par7)",
                 "descline6": "74",
                 "desctexta6": "StrSkill95",
@@ -3446,7 +3394,6 @@
         },
         {
             "sourceId": "row-00070",
-            "order": 70,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "raise skeleton",
@@ -3508,7 +3455,6 @@
         },
         {
             "sourceId": "row-00071",
-            "order": 71,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "dim vision",
@@ -3540,7 +3486,6 @@
         },
         {
             "sourceId": "row-00072",
-            "order": 72,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "weaken",
@@ -3578,7 +3523,6 @@
         },
         {
             "sourceId": "row-00073",
-            "order": 73,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "poison dagger",
@@ -3626,7 +3570,6 @@
         },
         {
             "sourceId": "row-00074",
-            "order": 74,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "corpse explosion",
@@ -3657,7 +3600,6 @@
         },
         {
             "sourceId": "row-00075",
-            "order": 75,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "clay golem",
@@ -3689,7 +3631,7 @@
                 "desccalca5": "ast2",
                 "descline6": "74",
                 "desctexta6": "ClayGolemAura",
-                "desccalca6": "skill('Defiance'.par3) + ((blvl-1)/2 * skill('Defiance'.par4))",
+                "desccalca6": "skill('Defiance'.par3) + (min((blvl + ((lvl > skill('Clay Golem'.lvl)) ? 1 : 0))/2+1,13)-1) * skill('Defiance'.par4)",
                 "dsc2line1": "36",
                 "dsc2texta1": "StrSkill3",
                 "dsc2calca1": "usmc",
@@ -3713,7 +3655,6 @@
         },
         {
             "sourceId": "row-00076",
-            "order": 76,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "iron maiden",
@@ -3748,7 +3689,6 @@
         },
         {
             "sourceId": "row-00077",
-            "order": 77,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "terror",
@@ -3780,7 +3720,6 @@
         },
         {
             "sourceId": "row-00078",
-            "order": 78,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "bone wall",
@@ -3822,7 +3761,6 @@
         },
         {
             "sourceId": "row-00079",
-            "order": 79,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "golem mastery",
@@ -3843,16 +3781,23 @@
                 "desccalca2": "ln56",
                 "descline3": "74",
                 "desctexta3": "StrSkillDamagePercent",
-                "desccalca3": "lvl*par7",
+                "desccalca3": "(blvl + ((lvl > skill('Golem Mastery'.lvl)) ? 1 : 0))*par7",
                 "descline4": "74",
                 "desctexta4": "StrSkillLifePercent",
                 "desccalca4": "lvl*par1",
+                "dsc3line1": "40",
+                "dsc3texta1": "Sksyn",
+                "dsc3textb1": "skillname79",
+                "dsc3calca1": "2",
+                "dsc3line2": "76",
+                "dsc3texta2": "GolemDamageBaseSynergy",
+                "dsc3textb2": "skillname79",
+                "dsc3calca2": "par7",
                 "*eol": "0"
             }
         },
         {
             "sourceId": "row-00080",
-            "order": 80,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "raise skeletal mage",
@@ -3917,7 +3862,6 @@
         },
         {
             "sourceId": "row-00081",
-            "order": 81,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "corpse field",
@@ -3947,7 +3891,6 @@
         },
         {
             "sourceId": "row-00082",
-            "order": 82,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "life tap",
@@ -3982,7 +3925,6 @@
         },
         {
             "sourceId": "row-00083",
-            "order": 83,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "poison explosion",
@@ -4011,7 +3953,7 @@
                 "desccalca3": "toht",
                 "descline4": "74",
                 "desctexta4": "StrSkillPiercingChance",
-                "desccalca4": "pst1",
+                "desccalca4": "min(blvl+((lvl>skill('Poison Explosion'.lvl))?1:0),15)",
                 "descline5": "74",
                 "desctexta5": "StrSkill120",
                 "desccalca5": "clc1",
@@ -4044,7 +3986,6 @@
         },
         {
             "sourceId": "row-00084",
-            "order": 84,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "bone spear",
@@ -4095,7 +4036,6 @@
         },
         {
             "sourceId": "row-00085",
-            "order": 85,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "bloodgolem",
@@ -4152,7 +4092,6 @@
         },
         {
             "sourceId": "row-00086",
-            "order": 86,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "attract",
@@ -4184,7 +4123,6 @@
         },
         {
             "sourceId": "row-00087",
-            "order": 87,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "decrepify",
@@ -4228,7 +4166,6 @@
         },
         {
             "sourceId": "row-00088",
-            "order": 88,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "bone prison",
@@ -4270,7 +4207,6 @@
         },
         {
             "sourceId": "row-00089",
-            "order": 89,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "summon resist",
@@ -4291,7 +4227,6 @@
         },
         {
             "sourceId": "row-00090",
-            "order": 90,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "irongolem",
@@ -4344,7 +4279,6 @@
         },
         {
             "sourceId": "row-00091",
-            "order": 91,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "lower resist",
@@ -4379,7 +4313,6 @@
         },
         {
             "sourceId": "row-00092",
-            "order": 92,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "poison nova",
@@ -4423,7 +4356,6 @@
         },
         {
             "sourceId": "row-00093",
-            "order": 93,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "bone spirit",
@@ -4474,7 +4406,6 @@
         },
         {
             "sourceId": "row-00094",
-            "order": 94,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "firegolem",
@@ -4535,7 +4466,6 @@
         },
         {
             "sourceId": "row-00095",
-            "order": 95,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "revive",
@@ -4575,7 +4505,6 @@
         },
         {
             "sourceId": "row-00096",
-            "order": 96,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "sacrifice",
@@ -4631,7 +4560,6 @@
         },
         {
             "sourceId": "row-00097",
-            "order": 97,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "smite",
@@ -4664,7 +4592,6 @@
         },
         {
             "sourceId": "row-00098",
-            "order": 98,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "might",
@@ -4691,7 +4618,6 @@
         },
         {
             "sourceId": "row-00099",
-            "order": 99,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "prayer",
@@ -4722,7 +4648,6 @@
         },
         {
             "sourceId": "row-00100",
-            "order": 100,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "resist fire",
@@ -4743,11 +4668,11 @@
                 "descline2": "36",
                 "desctexta2": "StrSkillMaxResistFirePassive",
                 "desctextb2": "StrSkillMaxResistFirePassive",
-                "desccalca2": "(skill('Resist Fire'.blvl) < 1) ? 1 : skill('Resist Fire'.blvl)",
+                "desccalca2": "((skill('Resist Fire'.blvl) + ((lvl > skill('Resist Fire'.lvl)) ? 1 : 0)) < 1) ? 1 : (skill('Resist Fire'.blvl) + ((lvl > skill('Resist Fire'.lvl)) ? 1 : 0))",
                 "desccalcb2": "2",
                 "descline3": "74",
                 "desctexta3": "StrSkillMaxResistFireActive",
-                "desccalca3": "(skill('Resist Fire'.blvl) < 1) ? 1 : skill('Resist Fire'.blvl)",
+                "desccalca3": "((skill('Resist Fire'.blvl) + ((lvl > skill('Resist Fire'.lvl)) ? 1 : 0)) < 1) ? 1 : (skill('Resist Fire'.blvl) + ((lvl > skill('Resist Fire'.lvl)) ? 1 : 0))",
                 "descline4": "74",
                 "desctexta4": "StrSkill51",
                 "desccalca4": "dm34",
@@ -4756,7 +4681,6 @@
         },
         {
             "sourceId": "row-00101",
-            "order": 101,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "holy bolt",
@@ -4795,7 +4719,6 @@
         },
         {
             "sourceId": "row-00102",
-            "order": 102,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "holy fire",
@@ -4843,7 +4766,6 @@
         },
         {
             "sourceId": "row-00103",
-            "order": 103,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "thorns",
@@ -4873,7 +4795,6 @@
         },
         {
             "sourceId": "row-00104",
-            "order": 104,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "defiance",
@@ -4900,7 +4821,6 @@
         },
         {
             "sourceId": "row-00105",
-            "order": 105,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "resist cold",
@@ -4921,11 +4841,11 @@
                 "descline2": "36",
                 "desctexta2": "StrSkillMaxResistColdPassive",
                 "desctextb2": "StrSkillMaxResistColdPassive",
-                "desccalca2": "(skill('Resist Cold'.blvl) < 1) ? 1 : skill('Resist Cold'.blvl)",
+                "desccalca2": "((skill('Resist Cold'.blvl) + ((lvl > skill('Resist Cold'.lvl)) ? 1 : 0)) < 1) ? 1 : (skill('Resist Cold'.blvl) + ((lvl > skill('Resist Cold'.lvl)) ? 1 : 0))",
                 "desccalcb2": "2",
                 "descline3": "74",
                 "desctexta3": "StrSkillMaxResistColdActive",
-                "desccalca3": "(skill('Resist Cold'.blvl) < 1) ? 1 : skill('Resist Cold'.blvl)",
+                "desccalca3": "((skill('Resist Cold'.blvl) + ((lvl > skill('Resist Cold'.lvl)) ? 1 : 0)) < 1) ? 1 : (skill('Resist Cold'.blvl) + ((lvl > skill('Resist Cold'.lvl)) ? 1 : 0))",
                 "descline4": "74",
                 "desctexta4": "StrSkill52",
                 "desccalca4": "dm34",
@@ -4934,7 +4854,6 @@
         },
         {
             "sourceId": "row-00106",
-            "order": 106,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "zeal",
@@ -4980,7 +4899,6 @@
         },
         {
             "sourceId": "row-00107",
-            "order": 107,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "charge",
@@ -5002,6 +4920,9 @@
                 "descline2": "74",
                 "desctexta2": "StrSkill22",
                 "desccalca2": "toht",
+                "descline3": "74",
+                "desctexta3": "StrChargeSpeed",
+                "desccalca3": "par1+skill('Vigor'.blvl)*par2",
                 "descline4": "75",
                 "desctexta4": "StrSkillAddedFlatPhys",
                 "desccalca4": "pnma",
@@ -5022,12 +4943,17 @@
                 "dsc3texta3": "Damplev",
                 "dsc3textb3": "skillname98",
                 "dsc3calca3": "par8",
+                "dsc3line4": "76",
+                "dsc3texta4": "ChargeSpeedSyn",
+                "dsc3textb4": "skillname115",
+                "dsc3calca4": "par2",
+                "dsc3line5": "18",
+                "dsc3texta5": "ChargeShockwaveSyn",
                 "*eol": "0"
             }
         },
         {
             "sourceId": "row-00108",
-            "order": 108,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "blessed aim",
@@ -5048,7 +4974,7 @@
                 "desccalcb1": "3",
                 "descline2": "74",
                 "desctexta2": "StrSkillAttackRatingPassive",
-                "desccalca2": "(skill('Blessed Aim'.blvl) < 1) ? 1 : skill('Blessed Aim'.blvl) * par8",
+                "desccalca2": "((skill('Blessed Aim'.blvl) + ((lvl > skill('Blessed Aim'.lvl)) ? 1 : 0)) < 1) ? 1 : (skill('Blessed Aim'.blvl) + ((lvl > skill('Blessed Aim'.lvl)) ? 1 : 0)) * par8",
                 "descline3": "74",
                 "desctexta3": "StrSkillAttackRatingActive",
                 "desccalca3": "ln34",
@@ -5057,7 +4983,6 @@
         },
         {
             "sourceId": "row-00109",
-            "order": 109,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "cleansing",
@@ -5093,7 +5018,6 @@
         },
         {
             "sourceId": "row-00110",
-            "order": 110,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "resist lightning",
@@ -5114,11 +5038,11 @@
                 "descline2": "36",
                 "desctexta2": "StrSkillMaxResistLightningPassive",
                 "desctextb2": "StrSkillMaxResistLightningPassive",
-                "desccalca2": "(skill('Resist Lightning'.blvl) < 1) ? 1 : skill('Resist Lightning'.blvl)",
+                "desccalca2": "((skill('Resist Lightning'.blvl) + ((lvl > skill('Resist Lightning'.lvl)) ? 1 : 0)) < 1) ? 1 : (skill('Resist Lightning'.blvl) + ((lvl > skill('Resist Lightning'.lvl)) ? 1 : 0))",
                 "desccalcb2": "2",
                 "descline3": "74",
                 "desctexta3": "StrSkillMaxResistLightningActive",
-                "desccalca3": "(skill('Resist Lightning'.blvl) < 1) ? 1 : skill('Resist Lightning'.blvl)",
+                "desccalca3": "((skill('Resist Lightning'.blvl) + ((lvl > skill('Resist Lightning'.lvl)) ? 1 : 0)) < 1) ? 1 : (skill('Resist Lightning'.blvl) + ((lvl > skill('Resist Lightning'.lvl)) ? 1 : 0))",
                 "descline4": "74",
                 "desctexta4": "StrSkill53",
                 "desccalca4": "dm34",
@@ -5127,7 +5051,6 @@
         },
         {
             "sourceId": "row-00111",
-            "order": 111,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "vengeance",
@@ -5189,7 +5112,6 @@
         },
         {
             "sourceId": "row-00112",
-            "order": 112,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "blessed hammer",
@@ -5231,7 +5153,6 @@
         },
         {
             "sourceId": "row-00113",
-            "order": 113,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "concentration",
@@ -5260,7 +5181,6 @@
         },
         {
             "sourceId": "row-00114",
-            "order": 114,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "holy freeze",
@@ -5312,7 +5232,6 @@
         },
         {
             "sourceId": "row-00115",
-            "order": 115,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "vigor",
@@ -5344,7 +5263,6 @@
         },
         {
             "sourceId": "row-00116",
-            "order": 116,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "shield throw",
@@ -5386,7 +5304,6 @@
         },
         {
             "sourceId": "row-00117",
-            "order": 117,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "holy shield",
@@ -5409,7 +5326,7 @@
                 "desccalca2": "dm56",
                 "descline3": "74",
                 "desctexta3": "StrSkill21",
-                "desccalca3": "clc1",
+                "desccalca3": "par3+(blvl+((lvl>skill('Holy Shield'.lvl))?1:0))*par4+min((lvl-(blvl+((lvl>skill('Holy Shield'.lvl))?1:0)))*par9,225)+skill('Defiance'.blvl)*par8",
                 "descline4": "75",
                 "desctexta4": "StrSkillSmiteDamage",
                 "desccalca4": "pnma",
@@ -5451,7 +5368,6 @@
         },
         {
             "sourceId": "row-00118",
-            "order": 118,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "holy shock",
@@ -5499,7 +5415,6 @@
         },
         {
             "sourceId": "row-00119",
-            "order": 119,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "sanctuary",
@@ -5545,7 +5460,6 @@
         },
         {
             "sourceId": "row-00120",
-            "order": 120,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "meditation",
@@ -5581,7 +5495,6 @@
         },
         {
             "sourceId": "row-00121",
-            "order": 121,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "fist of the heavens",
@@ -5630,7 +5543,6 @@
         },
         {
             "sourceId": "row-00122",
-            "order": 122,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "fanaticism",
@@ -5665,7 +5577,6 @@
         },
         {
             "sourceId": "row-00123",
-            "order": 123,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "conviction",
@@ -5685,7 +5596,7 @@
                 "desccalcb1": "3",
                 "descline2": "74",
                 "desctexta2": "StrSkill54",
-                "desccalca2": "ast2",
+                "desccalca2": "0-((((lvl<25)?lvl:(17+lvl/par4))*(100+((blvl+((lvl>skill('Conviction'.lvl))?1:0))*par7))/100)+par3)",
                 "descline3": "74",
                 "desctexta3": "StrSkill21",
                 "desccalca3": "ast1",
@@ -5694,7 +5605,6 @@
         },
         {
             "sourceId": "row-00124",
-            "order": 124,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "redemption",
@@ -5723,7 +5633,6 @@
         },
         {
             "sourceId": "row-00125",
-            "order": 125,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "salvation",
@@ -5749,7 +5658,6 @@
         },
         {
             "sourceId": "row-00126",
-            "order": 126,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "bash",
@@ -5801,7 +5709,6 @@
         },
         {
             "sourceId": "row-00127",
-            "order": 127,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "melee mastery",
@@ -5816,7 +5723,7 @@
                 "str alt": "skillan127",
                 "descline1": "74",
                 "desctexta1": "eskillincasemasteryX",
-                "desccalca1": "pst3",
+                "desccalca1": "par5 + (blvl + ((lvl > skill('Melee Mastery'.lvl)) ? 1 : 0)) * par6",
                 "descline2": "74",
                 "desctexta2": "StrSkillDamagePercent",
                 "desccalca2": "madm",
@@ -5836,7 +5743,6 @@
         },
         {
             "sourceId": "row-00128",
-            "order": 128,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "shield mastery",
@@ -5860,7 +5766,6 @@
         },
         {
             "sourceId": "row-00129",
-            "order": 129,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "deadly treasures",
@@ -5884,7 +5789,6 @@
         },
         {
             "sourceId": "row-00130",
-            "order": 130,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "howl",
@@ -5919,7 +5823,6 @@
         },
         {
             "sourceId": "row-00131",
-            "order": 131,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "find potion",
@@ -5944,7 +5847,6 @@
         },
         {
             "sourceId": "row-00132",
-            "order": 132,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "leap",
@@ -5969,7 +5871,7 @@
                 "desccalcb2": "3",
                 "descline3": "74",
                 "desctexta3": "StrLeapSpeedTotal",
-                "desccalca3": "clc2",
+                "desccalca3": "par7+(skill('Leap'.blvl)+((lvl>skill('Leap'.lvl))?1:0))*par8",
                 "dsc2line1": "36",
                 "dsc2texta1": "StrSkill3",
                 "dsc2calca1": "usmc",
@@ -5987,7 +5889,6 @@
         },
         {
             "sourceId": "row-00133",
-            "order": 133,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "double swing",
@@ -6035,7 +5936,6 @@
         },
         {
             "sourceId": "row-00134",
-            "order": 134,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "unstoppable force",
@@ -6079,7 +5979,6 @@
         },
         {
             "sourceId": "row-00135",
-            "order": 135,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "throwing mastery",
@@ -6114,7 +6013,6 @@
         },
         {
             "sourceId": "row-00136",
-            "order": 136,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "winters gambit",
@@ -6172,7 +6070,6 @@
         },
         {
             "sourceId": "row-00137",
-            "order": 137,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "taunt",
@@ -6201,7 +6098,6 @@
         },
         {
             "sourceId": "row-00138",
-            "order": 138,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "shout",
@@ -6244,7 +6140,6 @@
         },
         {
             "sourceId": "row-00139",
-            "order": 139,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "stun",
@@ -6288,7 +6183,6 @@
         },
         {
             "sourceId": "row-00140",
-            "order": 140,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "double throw",
@@ -6330,7 +6224,6 @@
         },
         {
             "sourceId": "row-00141",
-            "order": 141,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "chasm break",
@@ -6384,7 +6277,6 @@
         },
         {
             "sourceId": "row-00142",
-            "order": 142,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "find item",
@@ -6417,7 +6309,6 @@
         },
         {
             "sourceId": "row-00143",
-            "order": 143,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "leap attack",
@@ -6476,7 +6367,6 @@
         },
         {
             "sourceId": "row-00144",
-            "order": 144,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "concentrate",
@@ -6526,7 +6416,6 @@
         },
         {
             "sourceId": "row-00145",
-            "order": 145,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "iron skin",
@@ -6542,7 +6431,7 @@
                 "str alt": "skillan145",
                 "descline1": "74",
                 "desctexta1": "StrSkill21",
-                "desccalca1": "pst1",
+                "desccalca1": "par1 + (blvl + ((lvl > skill('Iron Skin'.lvl)) ? 1 : 0))*par2 + min((lvl-(blvl + ((lvl > skill('Iron Skin'.lvl)) ? 1 : 0)))*par3,225)",
                 "dsc3line1": "40",
                 "dsc3texta1": "Sksyn",
                 "dsc3textb1": "skillname145",
@@ -6557,7 +6446,6 @@
         },
         {
             "sourceId": "row-00146",
-            "order": 146,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "battle cry",
@@ -6596,7 +6484,6 @@
         },
         {
             "sourceId": "row-00147",
-            "order": 147,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "frenzy",
@@ -6632,18 +6519,18 @@
                 "desctexta5": "StrSkillAddedFlatPhys",
                 "desccalca5": "pnma",
                 "desccalcb5": "pxma",
+                "descline6": "36",
+                "desctexta6": "StrSkillDurationSingular",
+                "desctextb6": "StrSkill20",
+                "desccalca6": "par7 + (blvl + ((lvl > skill('Frenzy'.lvl)) ? 1 : 0))*par9",
+                "desccalcb6": "25",
                 "dsc2line1": "36",
                 "dsc2texta1": "StrSkill3",
                 "dsc2calca1": "usmc*2",
                 "dsc2calcb1": "256",
-                "dsc2line2": "36",
-                "dsc2texta2": "StrSkillDurationSingular",
-                "dsc2textb2": "StrSkill20",
-                "dsc2calca2": "len",
-                "dsc2calcb2": "25",
-                "dsc2line3": "74",
-                "dsc2texta3": "StrSkillMagicDamagePercent",
-                "dsc2calca3": "clc4",
+                "dsc2line2": "74",
+                "dsc2texta2": "StrSkillMagicDamagePercent",
+                "dsc2calca2": "clc4",
                 "dsc3line1": "40",
                 "dsc3texta1": "Sksyn",
                 "dsc3textb1": "skillname147",
@@ -6665,7 +6552,6 @@
         },
         {
             "sourceId": "row-00148",
-            "order": 148,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "increased speed",
@@ -6686,7 +6572,6 @@
         },
         {
             "sourceId": "row-00149",
-            "order": 149,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "battle orders",
@@ -6706,13 +6591,13 @@
                 "desccalcb1": "25",
                 "descline2": "74",
                 "desctexta2": "StrSkill102",
-                "desccalca2": "ast3",
+                "desccalca2": "par3 + (blvl + ((lvl > skill('Battle Orders'.lvl)) ? 1 : 0))*par4 + (lvl-(blvl + ((lvl > skill('Battle Orders'.lvl)) ? 1 : 0)))*par5",
                 "descline3": "74",
                 "desctexta3": "StrSkill101",
-                "desccalca3": "ast1",
+                "desccalca3": "par3 + (blvl + ((lvl > skill('Battle Orders'.lvl)) ? 1 : 0))*par4 + (lvl-(blvl + ((lvl > skill('Battle Orders'.lvl)) ? 1 : 0)))*par5",
                 "descline4": "74",
                 "desctexta4": "StrSkill100",
-                "desccalca4": "ast3",
+                "desccalca4": "par3 + (blvl + ((lvl > skill('Battle Orders'.lvl)) ? 1 : 0))*par4 + (lvl-(blvl + ((lvl > skill('Battle Orders'.lvl)) ? 1 : 0)))*par5",
                 "descline5": "36",
                 "desctexta5": "StrSkillRadiusSingular",
                 "desctextb5": "StrSkill18",
@@ -6740,7 +6625,6 @@
         },
         {
             "sourceId": "row-00150",
-            "order": 150,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "korlics fury",
@@ -6793,7 +6677,6 @@
         },
         {
             "sourceId": "row-00151",
-            "order": 151,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "whirlwind",
@@ -6840,7 +6723,6 @@
         },
         {
             "sourceId": "row-00152",
-            "order": 152,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "berserk",
@@ -6886,13 +6768,12 @@
                 "dsc3line3": "76",
                 "dsc3texta3": "Magdplev",
                 "dsc3textb3": "skillname144",
-                "dsc3calca3": "1",
+                "dsc3calca3": "par8",
                 "*eol": "0"
             }
         },
         {
             "sourceId": "row-00153",
-            "order": 153,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "natural resistance",
@@ -6913,7 +6794,6 @@
         },
         {
             "sourceId": "row-00154",
-            "order": 154,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "war cry",
@@ -6952,7 +6832,6 @@
         },
         {
             "sourceId": "row-00155",
-            "order": 155,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "battle command",
@@ -6992,7 +6871,6 @@
         },
         {
             "sourceId": "row-00156",
-            "order": 156,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "scroll of identify",
@@ -7012,7 +6890,6 @@
         },
         {
             "sourceId": "row-00157",
-            "order": 157,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "book of identify",
@@ -7032,7 +6909,6 @@
         },
         {
             "sourceId": "row-00158",
-            "order": 158,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "scroll of townportal",
@@ -7052,7 +6928,6 @@
         },
         {
             "sourceId": "row-00159",
-            "order": 159,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "book of townportal",
@@ -7072,7 +6947,6 @@
         },
         {
             "sourceId": "row-00160",
-            "order": 160,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "raven",
@@ -7118,7 +6992,6 @@
         },
         {
             "sourceId": "row-00161",
-            "order": 161,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "plague poppy",
@@ -7164,7 +7037,6 @@
         },
         {
             "sourceId": "row-00162",
-            "order": 162,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "wearwolf",
@@ -7215,7 +7087,6 @@
         },
         {
             "sourceId": "row-00163",
-            "order": 163,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "shape shifting",
@@ -7240,7 +7111,6 @@
         },
         {
             "sourceId": "row-00164",
-            "order": 164,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "firestorm",
@@ -7280,7 +7150,6 @@
         },
         {
             "sourceId": "row-00165",
-            "order": 165,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "oak sage",
@@ -7313,7 +7182,6 @@
         },
         {
             "sourceId": "row-00166",
-            "order": 166,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "summon spirit wolf",
@@ -7374,7 +7242,6 @@
         },
         {
             "sourceId": "row-00167",
-            "order": 167,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "wearbear",
@@ -7389,10 +7256,10 @@
                 "str alt": "Skillan229",
                 "descline1": "74",
                 "desctexta1": "StrSkill21",
-                "desccalca1": "ast2",
+                "desccalca1": "par4+(blvl+((lvl>skill('Wearbear'.lvl))?1:0))*par5+min((lvl-(blvl+((lvl>skill('Wearbear'.lvl))?1:0)))*par6,150)",
                 "descline2": "74",
                 "desctexta2": "StrSkillDamagePercent",
-                "desccalca2": "ast1",
+                "desccalca2": "par1+(blvl+((lvl>skill('Wearbear'.lvl))?1:0))*par2+min((lvl-(blvl+((lvl>skill('Wearbear'.lvl))?1:0)))*par3,375)",
                 "dsc2line1": "36",
                 "dsc2texta1": "StrSkill3",
                 "dsc2calca1": "usmc",
@@ -7422,7 +7289,6 @@
         },
         {
             "sourceId": "row-00168",
-            "order": 168,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "molten boulder",
@@ -7478,7 +7344,6 @@
         },
         {
             "sourceId": "row-00169",
-            "order": 169,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "arctic blast",
@@ -7523,7 +7388,6 @@
         },
         {
             "sourceId": "row-00170",
-            "order": 170,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "col",
@@ -7551,7 +7415,6 @@
         },
         {
             "sourceId": "row-00171",
-            "order": 171,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "feral rage",
@@ -7610,7 +7473,6 @@
         },
         {
             "sourceId": "row-00172",
-            "order": 172,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "maul",
@@ -7671,7 +7533,6 @@
         },
         {
             "sourceId": "row-00173",
-            "order": 173,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "eruption",
@@ -7716,7 +7577,6 @@
         },
         {
             "sourceId": "row-00174",
-            "order": 174,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "cyclone armor",
@@ -7749,7 +7609,6 @@
         },
         {
             "sourceId": "row-00175",
-            "order": 175,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "how",
@@ -7803,7 +7662,6 @@
         },
         {
             "sourceId": "row-00176",
-            "order": 176,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "summon fenris",
@@ -7864,7 +7722,6 @@
         },
         {
             "sourceId": "row-00177",
-            "order": 177,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "rabies",
@@ -7915,7 +7772,6 @@
         },
         {
             "sourceId": "row-00178",
-            "order": 178,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "fire claws",
@@ -7958,7 +7814,6 @@
         },
         {
             "sourceId": "row-00179",
-            "order": 179,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "twister",
@@ -8007,7 +7862,6 @@
         },
         {
             "sourceId": "row-00180",
-            "order": 180,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "vines",
@@ -8050,7 +7904,6 @@
         },
         {
             "sourceId": "row-00181",
-            "order": 181,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "hunger",
@@ -8105,7 +7958,6 @@
         },
         {
             "sourceId": "row-00182",
-            "order": 182,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "shock wave",
@@ -8148,7 +8000,6 @@
         },
         {
             "sourceId": "row-00183",
-            "order": 183,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "volcano",
@@ -8199,7 +8050,6 @@
         },
         {
             "sourceId": "row-00184",
-            "order": 184,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "tornado",
@@ -8243,7 +8093,6 @@
         },
         {
             "sourceId": "row-00185",
-            "order": 185,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "spirit of barbs",
@@ -8270,10 +8119,10 @@
                 "desccalcb3": "3",
                 "descline4": "74",
                 "desctexta4": "PhysDamageResist",
-                "desccalca4": "0-(ln34/2)-blvl*par5",
+                "desccalca4": "0-(ln34/2)-(blvl + ((lvl > skill('Spirit of Barbs'.lvl)) ? 1 : 0))*par5",
                 "descline5": "74",
                 "desctexta5": "StrSkill54",
-                "desccalca5": "0-(ln34/2)-blvl*par5",
+                "desccalca5": "0-(ln34/2)-(blvl + ((lvl > skill('Spirit of Barbs'.lvl)) ? 1 : 0))*par5",
                 "dsc3line1": "40",
                 "dsc3texta1": "Sksyn",
                 "dsc3textb1": "Skillname247",
@@ -8287,7 +8136,6 @@
         },
         {
             "sourceId": "row-00186",
-            "order": 186,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "summon grizzly",
@@ -8348,7 +8196,6 @@
         },
         {
             "sourceId": "row-00187",
-            "order": 187,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "fury",
@@ -8386,7 +8233,6 @@
         },
         {
             "sourceId": "row-00188",
-            "order": 188,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "armageddon",
@@ -8456,7 +8302,6 @@
         },
         {
             "sourceId": "row-00189",
-            "order": 189,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "hurricane",
@@ -8514,7 +8359,6 @@
         },
         {
             "sourceId": "row-00190",
-            "order": 190,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "fire trauma",
@@ -8558,7 +8402,6 @@
         },
         {
             "sourceId": "row-00191",
-            "order": 191,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "claw mastery",
@@ -8585,7 +8428,6 @@
         },
         {
             "sourceId": "row-00192",
-            "order": 192,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "ice barrage",
@@ -8614,7 +8456,7 @@
                 "desccalcb3": "25",
                 "descline4": "74",
                 "desctexta4": "StrSkill120",
-                "desccalca4": "(par1+blvl/par2)",
+                "desccalca4": "(par1+(blvl + ((lvl > skill('Ice Barrage'.lvl)) ? 1 : 0))/par2)",
                 "dsc3line1": "40",
                 "dsc3texta1": "Sksyn",
                 "dsc3textb1": "Skillname254",
@@ -8637,7 +8479,6 @@
         },
         {
             "sourceId": "row-00193",
-            "order": 193,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "tiger strike",
@@ -8676,7 +8517,6 @@
         },
         {
             "sourceId": "row-00194",
-            "order": 194,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "dragon talon",
@@ -8710,7 +8550,6 @@
         },
         {
             "sourceId": "row-00195",
-            "order": 195,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "shock field",
@@ -8736,7 +8575,7 @@
                 "desccalcb2": "exma",
                 "descline3": "74",
                 "desctexta3": "ESkillSpikes",
-                "desccalca3": "(par1+blvl/par2)",
+                "desccalca3": "(par1+(blvl + ((lvl > skill('Shock Field'.lvl)) ? 1 : 0))/par2)",
                 "descline4": "36",
                 "desctexta4": "StrSkill3",
                 "desccalca4": "usmc",
@@ -8763,7 +8602,6 @@
         },
         {
             "sourceId": "row-00196",
-            "order": 196,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "blade sentinel",
@@ -8816,7 +8654,6 @@
         },
         {
             "sourceId": "row-00197",
-            "order": 197,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "quickness",
@@ -8849,7 +8686,6 @@
         },
         {
             "sourceId": "row-00198",
-            "order": 198,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "fists of fire",
@@ -8908,7 +8744,6 @@
         },
         {
             "sourceId": "row-00199",
-            "order": 199,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "dragon claw",
@@ -8947,7 +8782,6 @@
         },
         {
             "sourceId": "row-00200",
-            "order": 200,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "charged bolt sentry",
@@ -8997,7 +8831,6 @@
         },
         {
             "sourceId": "row-00201",
-            "order": 201,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "wake of fire sentry",
@@ -9044,7 +8877,6 @@
         },
         {
             "sourceId": "row-00202",
-            "order": 202,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "weapon block",
@@ -9068,7 +8900,6 @@
         },
         {
             "sourceId": "row-00203",
-            "order": 203,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "snowlash sentry",
@@ -9123,7 +8954,6 @@
         },
         {
             "sourceId": "row-00204",
-            "order": 204,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "cobra strike",
@@ -9162,7 +8992,6 @@
         },
         {
             "sourceId": "row-00205",
-            "order": 205,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "blade fury",
@@ -9214,7 +9043,6 @@
         },
         {
             "sourceId": "row-00206",
-            "order": 206,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "fade",
@@ -9250,7 +9078,6 @@
         },
         {
             "sourceId": "row-00207",
-            "order": 207,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "shadow warrior",
@@ -9286,7 +9113,6 @@
         },
         {
             "sourceId": "row-00208",
-            "order": 208,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "claws of thunder",
@@ -9347,7 +9173,6 @@
         },
         {
             "sourceId": "row-00209",
-            "order": 209,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "dragon tail",
@@ -9382,7 +9207,6 @@
         },
         {
             "sourceId": "row-00210",
-            "order": 210,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "lightning sentry",
@@ -9432,7 +9256,6 @@
         },
         {
             "sourceId": "row-00211",
-            "order": 211,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "flameburst sentry",
@@ -9482,7 +9305,6 @@
         },
         {
             "sourceId": "row-00212",
-            "order": 212,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "glacial burst sentry",
@@ -9534,7 +9356,6 @@
         },
         {
             "sourceId": "row-00213",
-            "order": 213,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "blades of ice",
@@ -9593,7 +9414,6 @@
         },
         {
             "sourceId": "row-00214",
-            "order": 214,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "dragon flight",
@@ -9623,7 +9443,6 @@
         },
         {
             "sourceId": "row-00215",
-            "order": 215,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "death sentry",
@@ -9666,7 +9485,6 @@
         },
         {
             "sourceId": "row-00216",
-            "order": 216,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "blade shield",
@@ -9727,7 +9545,6 @@
         },
         {
             "sourceId": "row-00217",
-            "order": 217,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "venom",
@@ -9763,7 +9580,6 @@
         },
         {
             "sourceId": "row-00218",
-            "order": 218,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "shadow master",
@@ -9799,7 +9615,6 @@
         },
         {
             "sourceId": "row-00219",
-            "order": 219,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "royal strike",
@@ -9877,7 +9692,6 @@
         },
         {
             "sourceId": "row-00220",
-            "order": 220,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "delerium change",
@@ -9895,7 +9709,6 @@
         },
         {
             "sourceId": "row-00221",
-            "order": 221,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "interact",
@@ -9913,7 +9726,6 @@
         },
         {
             "sourceId": "row-00222",
-            "order": 222,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "loot",
@@ -9931,7 +9743,6 @@
         },
         {
             "sourceId": "row-00223",
-            "order": 223,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "townportal",
@@ -9949,7 +9760,6 @@
         },
         {
             "sourceId": "row-00224",
-            "order": 224,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "emotewheel",
@@ -9967,7 +9777,6 @@
         },
         {
             "sourceId": "row-00225",
-            "order": 225,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "swapweapons",
@@ -9985,7 +9794,6 @@
         },
         {
             "sourceId": "row-00226",
-            "order": 226,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "map",
@@ -10003,7 +9811,6 @@
         },
         {
             "sourceId": "row-00227",
-            "order": 227,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "showitems",
@@ -10021,7 +9828,6 @@
         },
         {
             "sourceId": "row-00228",
-            "order": 228,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "runtoggle",
@@ -10039,7 +9845,6 @@
         },
         {
             "sourceId": "row-00229",
-            "order": 229,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "warp",
@@ -10066,7 +9871,6 @@
         },
         {
             "sourceId": "row-00230",
-            "order": 230,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "cubeloot",
@@ -10084,7 +9888,6 @@
         },
         {
             "sourceId": "row-00231",
-            "order": 231,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "mark of the bear",
@@ -10113,7 +9916,6 @@
         },
         {
             "sourceId": "row-00232",
-            "order": 232,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "mark of the wolf",
@@ -10142,7 +9944,6 @@
         },
         {
             "sourceId": "row-00233",
-            "order": 233,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "summon goatman",
@@ -10210,7 +10011,6 @@
         },
         {
             "sourceId": "row-00234",
-            "order": 234,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "demonic mastery",
@@ -10243,7 +10043,6 @@
         },
         {
             "sourceId": "row-00235",
-            "order": 235,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "death mark",
@@ -10284,7 +10083,6 @@
         },
         {
             "sourceId": "row-00236",
-            "order": 236,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "summon tainted",
@@ -10338,7 +10136,6 @@
         },
         {
             "sourceId": "row-00237",
-            "order": 237,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "summon defiler",
@@ -10372,7 +10169,6 @@
         },
         {
             "sourceId": "row-00238",
-            "order": 238,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "blood oath",
@@ -10402,7 +10198,6 @@
         },
         {
             "sourceId": "row-00239",
-            "order": 239,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "engorge",
@@ -10459,7 +10254,6 @@
         },
         {
             "sourceId": "row-00240",
-            "order": 240,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "blood boil",
@@ -10506,7 +10300,6 @@
         },
         {
             "sourceId": "row-00241",
-            "order": 241,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "consume",
@@ -10542,7 +10335,6 @@
         },
         {
             "sourceId": "row-00242",
-            "order": 242,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "bind demon",
@@ -10596,7 +10388,6 @@
         },
         {
             "sourceId": "row-00243",
-            "order": 243,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "levitate",
@@ -10626,7 +10417,6 @@
         },
         {
             "sourceId": "row-00244",
-            "order": 244,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "eldritchblast",
@@ -10680,7 +10470,6 @@
         },
         {
             "sourceId": "row-00245",
-            "order": 245,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "hex bane",
@@ -10751,7 +10540,6 @@
         },
         {
             "sourceId": "row-00246",
-            "order": 246,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "hex siphon",
@@ -10808,7 +10596,6 @@
         },
         {
             "sourceId": "row-00247",
-            "order": 247,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "psychic ward",
@@ -10850,7 +10637,6 @@
         },
         {
             "sourceId": "row-00248",
-            "order": 248,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "echoing strike",
@@ -10909,7 +10695,6 @@
         },
         {
             "sourceId": "row-00249",
-            "order": 249,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "hex purge",
@@ -10983,7 +10768,6 @@
         },
         {
             "sourceId": "row-00250",
-            "order": 250,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "blade warp",
@@ -11031,7 +10815,6 @@
         },
         {
             "sourceId": "row-00251",
-            "order": 251,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "cleave",
@@ -11084,7 +10867,6 @@
         },
         {
             "sourceId": "row-00252",
-            "order": 252,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "mirrored blades",
@@ -11121,7 +10903,6 @@
         },
         {
             "sourceId": "row-00253",
-            "order": 253,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "sigil lethargy",
@@ -11164,7 +10945,6 @@
         },
         {
             "sourceId": "row-00254",
-            "order": 254,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "ring of fire",
@@ -11207,7 +10987,6 @@
         },
         {
             "sourceId": "row-00255",
-            "order": 255,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "miasma bolt",
@@ -11272,7 +11051,6 @@
         },
         {
             "sourceId": "row-00256",
-            "order": 256,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "sigil rancor",
@@ -11312,7 +11090,6 @@
         },
         {
             "sourceId": "row-00257",
-            "order": 257,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "enhanced entropy",
@@ -11352,7 +11129,6 @@
         },
         {
             "sourceId": "row-00258",
-            "order": 258,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "flame wave",
@@ -11412,7 +11188,6 @@
         },
         {
             "sourceId": "row-00259",
-            "order": 259,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "miasma chains",
@@ -11477,7 +11252,6 @@
         },
         {
             "sourceId": "row-00260",
-            "order": 260,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "sigil death",
@@ -11515,7 +11289,6 @@
         },
         {
             "sourceId": "row-00261",
-            "order": 261,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "apocalypse",
@@ -11565,7 +11338,6 @@
         },
         {
             "sourceId": "row-00262",
-            "order": 262,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "abyss",
@@ -11633,7 +11405,6 @@
         },
         {
             "sourceId": "row-00263",
-            "order": 263,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "otownportal",
@@ -11651,7 +11422,6 @@
         },
         {
             "sourceId": "row-00264",
-            "order": 264,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "weight system",
@@ -11669,7 +11439,6 @@
         },
         {
             "sourceId": "row-00265",
-            "order": 265,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "polar claws",
@@ -11712,7 +11481,6 @@
         },
         {
             "sourceId": "row-00266",
-            "order": 266,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "polarbear",
@@ -11753,7 +11521,6 @@
         },
         {
             "sourceId": "row-00267",
-            "order": 267,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "splash damage",
@@ -11771,7 +11538,6 @@
         },
         {
             "sourceId": "row-00268",
-            "order": 268,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "kings trinity",
@@ -11809,7 +11575,6 @@
         },
         {
             "sourceId": "row-00269",
-            "order": 269,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "kings charisma",
@@ -11848,7 +11613,6 @@
         },
         {
             "sourceId": "row-00270",
-            "order": 270,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "empowering flame",
@@ -11866,7 +11630,6 @@
         },
         {
             "sourceId": "row-00271",
-            "order": 271,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "storm shard",
@@ -11884,7 +11647,6 @@
         },
         {
             "sourceId": "row-00272",
-            "order": 272,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "storm pulse",
@@ -11902,7 +11664,6 @@
         },
         {
             "sourceId": "row-00273",
-            "order": 273,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "blightburst",
@@ -11930,7 +11691,6 @@
         },
         {
             "sourceId": "row-00274",
-            "order": 274,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "spine piercer",
@@ -11948,7 +11708,6 @@
         },
         {
             "sourceId": "row-00275",
-            "order": 275,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "hailstorm",
@@ -11966,7 +11725,6 @@
         },
         {
             "sourceId": "row-00276",
-            "order": 276,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "infernal orb",
@@ -11984,7 +11742,6 @@
         },
         {
             "sourceId": "row-00277",
-            "order": 277,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "cinderstorm",
@@ -12002,7 +11759,6 @@
         },
         {
             "sourceId": "row-00278",
-            "order": 278,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "starfall",
@@ -12020,7 +11776,6 @@
         },
         {
             "sourceId": "row-00279",
-            "order": 279,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "comet",
@@ -12038,7 +11793,6 @@
         },
         {
             "sourceId": "row-00280",
-            "order": 280,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "scorchveil",
@@ -12056,7 +11810,6 @@
         },
         {
             "sourceId": "row-00281",
-            "order": 281,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "arc",
@@ -12074,7 +11827,6 @@
         },
         {
             "sourceId": "row-00282",
-            "order": 282,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "dust devils",
@@ -12092,7 +11844,6 @@
         },
         {
             "sourceId": "row-00283",
-            "order": 283,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "winters pulse",
@@ -12110,7 +11861,6 @@
         },
         {
             "sourceId": "row-00284",
-            "order": 284,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "star of bethlehem",
@@ -12128,7 +11878,6 @@
         },
         {
             "sourceId": "row-00285",
-            "order": 285,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "trang-ouls hellflare",
@@ -12180,7 +11929,6 @@
         },
         {
             "sourceId": "row-00286",
-            "order": 286,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "trang-ouls burning shroud",
@@ -12239,7 +11987,6 @@
         },
         {
             "sourceId": "row-00287",
-            "order": 287,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "trang-ouls doomfall",
@@ -12301,7 +12048,6 @@
         },
         {
             "sourceId": "row-00288",
-            "order": 288,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "merc fire enchant",
@@ -12347,7 +12093,6 @@
         },
         {
             "sourceId": "row-00289",
-            "order": 289,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "merc cold enchant",
@@ -12393,7 +12138,6 @@
         },
         {
             "sourceId": "row-00290",
-            "order": 290,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "merc light enchant",
@@ -12439,7 +12183,6 @@
         },
         {
             "sourceId": "row-00291",
-            "order": 291,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "merc fire twister",
@@ -12463,7 +12206,6 @@
         },
         {
             "sourceId": "row-00292",
-            "order": 292,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "merc ice wave",
@@ -12487,7 +12229,6 @@
         },
         {
             "sourceId": "row-00293",
-            "order": 293,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "merc light nova",
@@ -12511,7 +12252,6 @@
         },
         {
             "sourceId": "row-00294",
-            "order": 294,
             "columnCount": 120,
             "fields": {
                 "skilldesc": "splash3",

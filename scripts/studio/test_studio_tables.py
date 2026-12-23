@@ -24,7 +24,7 @@ def _table(name, targets, header, rows):
             'bom': False, 'newline': '\r\n', 'finalNewline': True,
         },
         'records': [
-            {'sourceId': f'row-{i:05d}', 'order': i, 'columnCount': len(r),
+            {'sourceId': f'row-{i:05d}', 'columnCount': len(r),
              'fields': {h: v for h, v in zip(header, r) if v}}
             for i, r in enumerate(rows)
         ],
@@ -37,9 +37,9 @@ def _catalog(target, entries, locales=('enUS', 'deDE')):
                    'locales': list(locales), 'bom': False, 'newline': '\r\n',
                    'finalNewline': True, 'indent': 4},
         'records': [
-            {'order': i, 'id': e['id'], 'Key': e['Key'],
+            {'id': e['id'], 'Key': e['Key'],
              'translations': {l: e[l] for l in locales if l in e}}
-            for i, e in enumerate(entries)
+            for e in entries
         ],
     }
 
@@ -97,7 +97,7 @@ class TableTests(Fixture):
         self.assertEqual(ids[0], 'row-00000')
         self.assertTrue(ids[1].startswith('gen-'))
         self.assertEqual(ids[2:], ['row-00001', 'row-00002'])
-        self.assertEqual([r['order'] for r in self.load('source/tables/levels.json')['records']], [0, 1, 2, 3])
+        self.assertFalse(any('order' in r for r in self.load('source/tables/levels.json')['records']))
 
     def test_new_ids_are_deterministic(self):
         rows = self.rows + [['dup', '7', ''], ['dup', '7', '']]
@@ -195,6 +195,43 @@ class ProjectRoundTrip(unittest.TestCase):
         for f in sorted((root / 'source').glob('*/*.json')):
             raw = f.read_bytes().decode('utf-8-sig').replace('\r\n', '\n')
             self.assertEqual(dumps(json.loads(raw)), raw, f.name)
+
+
+class EditedRowsKeepTheirIds(unittest.TestCase):
+    def setUp(self):
+        self.root = Path(tempfile.mkdtemp(prefix='studio-ids-'))
+        rows = [['alpha', '0', '1'], ['beta', '1', '2'], ['gamma', '2', '3']]
+        (self.root / 'source' / 'tables').mkdir(parents=True)
+        (self.root / 'source' / 'tables' / 'levels.json').write_text(
+            dumps(_table('levels', ['global/excel/levels.txt'], ['Name', 'Id', 'Value'], rows)), encoding='utf-8')
+
+    def tearDown(self):
+        shutil.rmtree(self.root, ignore_errors=True)
+
+    def ids(self):
+        return [r['sourceId'] for r in json.loads((self.root / 'source/tables/levels.json').read_text(encoding='utf-8'))['records']]
+
+    def write(self, rows):
+        p = StudioProject(self.root)
+        p.write_table('global/excel/levels.txt', ['Name', 'Id', 'Value'], rows)
+        p.flush()
+
+    def test_an_edited_row_keeps_its_id(self):
+        before = self.ids()
+        self.write([['alpha', '0', '1'], ['beta', '1', '20'], ['gamma', '2', '30']])
+        self.assertEqual(self.ids(), before)
+
+    def test_an_inserted_row_gets_a_new_id_and_edits_around_it_keep_theirs(self):
+        before = self.ids()
+        self.write([['alpha', '0', '10'], ['new', '9', '9'], ['beta', '1', '2'], ['gamma', '2', '30']])
+        after = self.ids()
+        self.assertEqual([after[0], after[2], after[3]], before)
+        self.assertNotIn(after[1], before)
+
+    def test_a_removed_row_takes_its_id_with_it(self):
+        before = self.ids()
+        self.write([['alpha', '0', '1'], ['gamma', '2', '3']])
+        self.assertEqual(self.ids(), [before[0], before[2]])
 
 
 if __name__ == '__main__':

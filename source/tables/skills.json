@@ -1305,7 +1305,6 @@
     "records": [
         {
             "sourceId": "row-00000",
-            "order": 0,
             "columnCount": 322,
             "fields": {
                 "skill": "Attack",
@@ -1349,7 +1348,6 @@
         },
         {
             "sourceId": "row-00001",
-            "order": 1,
             "columnCount": 322,
             "fields": {
                 "skill": "Kick",
@@ -1386,7 +1384,6 @@
         },
         {
             "sourceId": "row-00002",
-            "order": 2,
             "columnCount": 322,
             "fields": {
                 "skill": "Throw",
@@ -1422,7 +1419,6 @@
         },
         {
             "sourceId": "row-00003",
-            "order": 3,
             "columnCount": 322,
             "fields": {
                 "skill": "Unsummon",
@@ -1459,7 +1455,6 @@
         },
         {
             "sourceId": "row-00004",
-            "order": 4,
             "columnCount": 322,
             "fields": {
                 "skill": "Left Hand Throw",
@@ -1495,7 +1490,6 @@
         },
         {
             "sourceId": "row-00005",
-            "order": 5,
             "columnCount": 322,
             "fields": {
                 "skill": "Left Hand Swing",
@@ -1537,7 +1531,6 @@
         },
         {
             "sourceId": "row-00006",
-            "order": 6,
             "columnCount": 322,
             "fields": {
                 "skill": "Magic Arrow",
@@ -1624,7 +1617,6 @@
         },
         {
             "sourceId": "row-00007",
-            "order": 7,
             "columnCount": 322,
             "fields": {
                 "skill": "Fire Arrow",
@@ -1656,7 +1648,7 @@
                 "startmana": "1",
                 "minmana": "1",
                 "manashift": "5",
-                "mana": "8",
+                "mana": "12",
                 "lvlmana": "2",
                 "interrupt": "1",
                 "InTown": "1",
@@ -1700,7 +1692,6 @@
         },
         {
             "sourceId": "row-00008",
-            "order": 8,
             "columnCount": 322,
             "fields": {
                 "skill": "Inner Sight",
@@ -1768,7 +1759,6 @@
         },
         {
             "sourceId": "row-00009",
-            "order": 9,
             "columnCount": 322,
             "fields": {
                 "skill": "Critical Strike",
@@ -1786,8 +1776,9 @@
                 "itypea3": "jave",
                 "monanim": "xx",
                 "UseAttackRate": "1",
-                "reqlevel": "1",
+                "reqlevel": "24",
                 "maxlvl": "25",
+                "reqskill1": "Pierce",
                 "leftskill": "0",
                 "rightskill": "0",
                 "minmana": "0",
@@ -1814,35 +1805,35 @@
         },
         {
             "sourceId": "row-00010",
-            "order": 10,
             "columnCount": 322,
             "fields": {
                 "skill": "Jab",
                 "*Id": "10",
                 "charclass": "ama",
                 "skilldesc": "jab",
-                "srvstfunc": "5",
-                "srvdofunc": "7",
+                "srvstfunc": "39",
+                "srvdofunc": "2",
+                "aurastate": "concentrate",
+                "auralencalc": "clc2",
+                "aurastat1": "damageresist",
+                "aurastatcalc1": "(blvl>0)?min(par1+blvl,par2):0",
                 "stsoundclass": "amazon_jab_1",
-                "dosound a": "weapon_1ht_1",
-                "dosound b": "weapon_2ht_1",
-                "cltstfunc": "12",
-                "cltdofunc": "16",
+                "weaponsnd": "1",
                 "enhanceable": "1",
                 "attackrank": "3",
                 "range": "h2h",
                 "itypea1": "spea",
                 "itypea2": "jave",
-                "anim": "SQ",
+                "anim": "A1",
                 "seqtrans": "A1",
                 "monanim": "xx",
-                "seqnum": "1",
                 "durability": "1",
                 "UseAttackRate": "1",
                 "TargetableOnly": "1",
                 "SearchEnemyXY": "1",
                 "AttackNoMana": "1",
                 "KeepCursorStateOnKill": "1",
+                "ItemEffect": "1",
                 "reqlevel": "1",
                 "maxlvl": "25",
                 "leftskill": "1",
@@ -1855,14 +1846,22 @@
                 "InTown": "1",
                 "calc1": "ln34+(skill('Impale'.blvl)+skill('Fend'.blvl))*par6",
                 "*calc1 desc": "Damage %",
+                "calc2": "par7",
+                "*calc2 desc": "PDR Buff Duration (Frames)",
                 "calc4": "0",
                 "*calc4 desc": "% Damage Dealt as Elemental (Used only if there is an Etype)",
-                "Param3": "10",
+                "Param1": "5",
+                "*Param1 Description": "PDR % Base (+1% per base lvl)",
+                "Param2": "30",
+                "*Param2 Description": "PDR % Max",
+                "Param3": "25",
                 "*Param3 Description": "Damage % baseline",
-                "Param4": "8",
+                "Param4": "10",
                 "*Param4 Description": "Damage % per level",
-                "Param6": "10",
+                "Param6": "16",
                 "*Param6 Description": "Damage Synergy",
+                "Param7": "100",
+                "*Param7 Description": "PDR Buff Duration (Frames)",
                 "InGame": "1",
                 "ToHit": "20",
                 "LevToHit": "15",
@@ -1871,15 +1870,15 @@
                 "MinDam": "1",
                 "MinLevDam1": "1",
                 "MinLevDam2": "2",
-                "MinLevDam3": "3",
+                "MinLevDam3": "4",
                 "MinLevDam4": "6",
-                "MinLevDam5": "8",
+                "MinLevDam5": "12",
                 "MaxDam": "2",
                 "MaxLevDam1": "1",
                 "MaxLevDam2": "2",
-                "MaxLevDam3": "3",
+                "MaxLevDam3": "5",
                 "MaxLevDam4": "6",
-                "MaxLevDam5": "8",
+                "MaxLevDam5": "12",
                 "DmgSymPerCalc": "(skill('Impale'.blvl)+skill('Fend'.blvl))*par6",
                 "cost mult": "1",
                 "cost add": "1",
@@ -1888,7 +1887,6 @@
         },
         {
             "sourceId": "row-00011",
-            "order": 11,
             "columnCount": 322,
             "fields": {
                 "skill": "Cold Arrow",
@@ -1920,7 +1918,7 @@
                 "startmana": "1",
                 "minmana": "1",
                 "manashift": "5",
-                "mana": "8",
+                "mana": "16",
                 "lvlmana": "2",
                 "interrupt": "1",
                 "InTown": "1",
@@ -1967,7 +1965,6 @@
         },
         {
             "sourceId": "row-00012",
-            "order": 12,
             "columnCount": 322,
             "fields": {
                 "skill": "Multiple Shot",
@@ -2000,8 +1997,8 @@
                 "startmana": "1",
                 "minmana": "1",
                 "manashift": "5",
-                "mana": "8",
-                "lvlmana": "2",
+                "mana": "20",
+                "lvlmana": "3",
                 "interrupt": "1",
                 "InTown": "1",
                 "calc1": "min(ln12,24)",
@@ -2031,7 +2028,6 @@
         },
         {
             "sourceId": "row-00013",
-            "order": 13,
             "columnCount": 322,
             "fields": {
                 "skill": "Dodge",
@@ -2080,7 +2076,6 @@
         },
         {
             "sourceId": "row-00014",
-            "order": 14,
             "columnCount": 322,
             "fields": {
                 "skill": "Toxic Whirl",
@@ -2152,7 +2147,6 @@
         },
         {
             "sourceId": "row-00015",
-            "order": 15,
             "columnCount": 322,
             "fields": {
                 "skill": "Poison Javelin",
@@ -2216,7 +2210,6 @@
         },
         {
             "sourceId": "row-00016",
-            "order": 16,
             "columnCount": 322,
             "fields": {
                 "skill": "Exploding Arrow",
@@ -2293,7 +2286,6 @@
         },
         {
             "sourceId": "row-00017",
-            "order": 17,
             "columnCount": 322,
             "fields": {
                 "skill": "Slow Missiles",
@@ -2358,7 +2350,6 @@
         },
         {
             "sourceId": "row-00018",
-            "order": 18,
             "columnCount": 322,
             "fields": {
                 "skill": "Elemental Covenant",
@@ -2422,7 +2413,6 @@
         },
         {
             "sourceId": "row-00019",
-            "order": 19,
             "columnCount": 322,
             "fields": {
                 "skill": "Impale",
@@ -2437,9 +2427,11 @@
                 "aurastat1": "velocitypercent",
                 "aurastatcalc1": "-dm78",
                 "aurastat2": "attackrate",
-                "aurastatcalc2": "0",
+                "aurastatcalc2": "-dm78",
                 "aurastat3": "other_animrate",
-                "aurastatcalc3": "0",
+                "aurastatcalc3": "-dm78",
+                "aurastat4": "damageresist",
+                "aurastatcalc4": "-dm34",
                 "stsoundclass": "amazon_impale_1",
                 "stsounddelay": "1",
                 "weaponsnd": "1",
@@ -2449,6 +2441,7 @@
                 "attackrank": "6",
                 "range": "h2h",
                 "itypea1": "spea",
+                "itypea2": "jave",
                 "anim": "A2",
                 "seqtrans": "A2",
                 "monanim": "xx",
@@ -2464,12 +2457,12 @@
                 "reqskill1": "Jab",
                 "leftskill": "1",
                 "rightskill": "1",
+                "alwayshit": "1",
                 "startmana": "1",
                 "minmana": "1",
                 "manashift": "4",
                 "mana": "32",
                 "lvlmana": "4",
-                "interrupt": "1",
                 "InTown": "1",
                 "calc1": "ln12+(skill('Jab'.blvl)+skill('Fend'.blvl))*par6",
                 "*calc1 desc": "Damage %",
@@ -2479,15 +2472,19 @@
                 "*calc3 desc": "Durability loss amount",
                 "calc4": "0",
                 "*calc4 desc": "% Damage Dealt as Elemental (Used only if there is an Etype)",
-                "Param1": "70",
+                "Param1": "150",
                 "*Param1 Description": "Damage % baseline",
-                "Param2": "10",
+                "Param2": "18",
                 "*Param2 Description": "Damage % per level",
-                "Param6": "6",
+                "Param3": "10",
+                "*Param3 Description": "Enemy Phys Res % Min",
+                "Param4": "30",
+                "*Param4 Description": "Enemy Phys Res % Max",
+                "Param6": "10",
                 "*Param6 Description": "Damage Synergy",
-                "Param7": "0",
+                "Param7": "15",
                 "*Param7 Description": "Slow % Min",
-                "Param8": "30",
+                "Param8": "45",
                 "*Param8 Description": "Slow % Max",
                 "Param9": "30",
                 "*Param9 Description": "Attack Speed %",
@@ -2498,16 +2495,16 @@
                 "SrcDam": "128",
                 "MinDam": "1",
                 "MinLevDam1": "1",
-                "MinLevDam2": "2",
-                "MinLevDam3": "4",
-                "MinLevDam4": "6",
-                "MinLevDam5": "12",
+                "MinLevDam2": "4",
+                "MinLevDam3": "6",
+                "MinLevDam4": "10",
+                "MinLevDam5": "16",
                 "MaxDam": "2",
                 "MaxLevDam1": "1",
-                "MaxLevDam2": "2",
-                "MaxLevDam3": "5",
-                "MaxLevDam4": "6",
-                "MaxLevDam5": "12",
+                "MaxLevDam2": "4",
+                "MaxLevDam3": "6",
+                "MaxLevDam4": "10",
+                "MaxLevDam5": "16",
                 "DmgSymPerCalc": "(skill('Jab'.blvl)+skill('Fend'.blvl))*par6",
                 "cost mult": "128",
                 "cost add": "2304",
@@ -2516,7 +2513,6 @@
         },
         {
             "sourceId": "row-00020",
-            "order": 20,
             "columnCount": 322,
             "fields": {
                 "skill": "Lightning Bolt",
@@ -2547,8 +2543,8 @@
                 "startmana": "1",
                 "minmana": "1",
                 "manashift": "5",
-                "mana": "16",
-                "lvlmana": "2",
+                "mana": "24",
+                "lvlmana": "3",
                 "interrupt": "1",
                 "InTown": "1",
                 "calc1": "par1+(skill('Lightning Fury'.blvl)==par2)+(skill('Charged Strike'.blvl)==par2)",
@@ -2591,7 +2587,6 @@
         },
         {
             "sourceId": "row-00021",
-            "order": 21,
             "columnCount": 322,
             "fields": {
                 "skill": "Freezing Arrow",
@@ -2625,7 +2620,7 @@
                 "startmana": "1",
                 "minmana": "1",
                 "manashift": "4",
-                "mana": "64",
+                "mana": "96",
                 "lvlmana": "5",
                 "interrupt": "1",
                 "InTown": "1",
@@ -2672,7 +2667,6 @@
         },
         {
             "sourceId": "row-00022",
-            "order": 22,
             "columnCount": 322,
             "fields": {
                 "skill": "Guided Arrow",
@@ -2728,7 +2722,6 @@
         },
         {
             "sourceId": "row-00023",
-            "order": 23,
             "columnCount": 322,
             "fields": {
                 "skill": "Penetrate",
@@ -2745,9 +2738,8 @@
                 "itypea2": "miss",
                 "itypea3": "jave",
                 "monanim": "xx",
-                "reqlevel": "12",
+                "reqlevel": "6",
                 "maxlvl": "25",
-                "reqskill1": "Critical Strike",
                 "leftskill": "0",
                 "rightskill": "0",
                 "minmana": "0",
@@ -2770,7 +2762,6 @@
         },
         {
             "sourceId": "row-00024",
-            "order": 24,
             "columnCount": 322,
             "fields": {
                 "skill": "Charged Strike",
@@ -2848,7 +2839,6 @@
         },
         {
             "sourceId": "row-00025",
-            "order": 25,
             "columnCount": 322,
             "fields": {
                 "skill": "Plague Javelin",
@@ -2914,7 +2904,6 @@
         },
         {
             "sourceId": "row-00026",
-            "order": 26,
             "columnCount": 322,
             "fields": {
                 "skill": "Strafe",
@@ -3001,7 +2990,6 @@
         },
         {
             "sourceId": "row-00027",
-            "order": 27,
             "columnCount": 322,
             "fields": {
                 "skill": "Meteoric Arrow",
@@ -3031,8 +3019,8 @@
                 "rightskill": "1",
                 "startmana": "1",
                 "minmana": "1",
-                "manashift": "6",
-                "mana": "36",
+                "manashift": "7",
+                "mana": "9",
                 "lvlmana": "1",
                 "interrupt": "1",
                 "InTown": "1",
@@ -3074,7 +3062,6 @@
         },
         {
             "sourceId": "row-00028",
-            "order": 28,
             "columnCount": 322,
             "fields": {
                 "skill": "Titans Covenant",
@@ -3136,7 +3123,6 @@
         },
         {
             "sourceId": "row-00029",
-            "order": 29,
             "columnCount": 322,
             "fields": {
                 "skill": "Evade",
@@ -3183,7 +3169,6 @@
         },
         {
             "sourceId": "row-00030",
-            "order": 30,
             "columnCount": 322,
             "fields": {
                 "skill": "Fend",
@@ -3267,15 +3252,15 @@
                 "MinDam": "1",
                 "MinLevDam1": "1",
                 "MinLevDam2": "2",
-                "MinLevDam3": "4",
+                "MinLevDam3": "3",
                 "MinLevDam4": "6",
-                "MinLevDam5": "12",
+                "MinLevDam5": "8",
                 "MaxDam": "2",
                 "MaxLevDam1": "1",
                 "MaxLevDam2": "2",
-                "MaxLevDam3": "5",
+                "MaxLevDam3": "3",
                 "MaxLevDam4": "6",
-                "MaxLevDam5": "12",
+                "MaxLevDam5": "8",
                 "DmgSymPerCalc": "(skill('Jab'.blvl)+skill('Impale'.blvl))*par8",
                 "cost mult": "512",
                 "cost add": "15360",
@@ -3284,7 +3269,6 @@
         },
         {
             "sourceId": "row-00031",
-            "order": 31,
             "columnCount": 322,
             "fields": {
                 "skill": "Glacial Orb Arrow",
@@ -3349,7 +3333,6 @@
         },
         {
             "sourceId": "row-00032",
-            "order": 32,
             "columnCount": 322,
             "fields": {
                 "skill": "Valkyrie",
@@ -3448,7 +3431,6 @@
         },
         {
             "sourceId": "row-00033",
-            "order": 33,
             "columnCount": 322,
             "fields": {
                 "skill": "Pierce",
@@ -3463,7 +3445,7 @@
                 "range": "rng",
                 "itypea1": "miss",
                 "monanim": "xx",
-                "reqlevel": "24",
+                "reqlevel": "12",
                 "maxlvl": "25",
                 "reqskill1": "Penetrate",
                 "leftskill": "0",
@@ -3492,7 +3474,6 @@
         },
         {
             "sourceId": "row-00034",
-            "order": 34,
             "columnCount": 322,
             "fields": {
                 "skill": "Lightning Strike",
@@ -3572,7 +3553,6 @@
         },
         {
             "sourceId": "row-00035",
-            "order": 35,
             "columnCount": 322,
             "fields": {
                 "skill": "Lightning Fury",
@@ -3642,7 +3622,6 @@
         },
         {
             "sourceId": "row-00036",
-            "order": 36,
             "columnCount": 322,
             "fields": {
                 "skill": "Fire Bolt",
@@ -3715,7 +3694,6 @@
         },
         {
             "sourceId": "row-00037",
-            "order": 37,
             "columnCount": 322,
             "fields": {
                 "skill": "Warmth",
@@ -3758,7 +3736,6 @@
         },
         {
             "sourceId": "row-00038",
-            "order": 38,
             "columnCount": 322,
             "fields": {
                 "skill": "Charged Bolt",
@@ -3789,7 +3766,7 @@
                 "minmana": "1",
                 "manashift": "5",
                 "mana": "16",
-                "lvlmana": "2",
+                "lvlmana": "4",
                 "interrupt": "1",
                 "InTown": "1",
                 "calc1": "min(24,ln12)",
@@ -3823,7 +3800,6 @@
         },
         {
             "sourceId": "row-00039",
-            "order": 39,
             "columnCount": 322,
             "fields": {
                 "skill": "Ice Bolt",
@@ -3898,7 +3874,6 @@
         },
         {
             "sourceId": "row-00040",
-            "order": 40,
             "columnCount": 322,
             "fields": {
                 "skill": "Frozen Armor",
@@ -3972,7 +3947,6 @@
         },
         {
             "sourceId": "row-00041",
-            "order": 41,
             "columnCount": 322,
             "fields": {
                 "skill": "Inferno",
@@ -4051,7 +4025,6 @@
         },
         {
             "sourceId": "row-00042",
-            "order": 42,
             "columnCount": 322,
             "fields": {
                 "skill": "Static Field",
@@ -4109,7 +4082,6 @@
         },
         {
             "sourceId": "row-00043",
-            "order": 43,
             "columnCount": 322,
             "fields": {
                 "skill": "Telekinesis",
@@ -4172,7 +4144,6 @@
         },
         {
             "sourceId": "row-00044",
-            "order": 44,
             "columnCount": 322,
             "fields": {
                 "skill": "Frost Nova",
@@ -4206,9 +4177,9 @@
                 "rightskill": "1",
                 "startmana": "1",
                 "minmana": "1",
-                "manashift": "4",
-                "mana": "64",
-                "lvlmana": "5",
+                "manashift": "5",
+                "mana": "24",
+                "lvlmana": "6",
                 "interrupt": "1",
                 "InTown": "1",
                 "calc1": "0",
@@ -4241,7 +4212,6 @@
         },
         {
             "sourceId": "row-00045",
-            "order": 45,
             "columnCount": 322,
             "fields": {
                 "skill": "Ice Blast",
@@ -4319,7 +4289,6 @@
         },
         {
             "sourceId": "row-00046",
-            "order": 46,
             "columnCount": 322,
             "fields": {
                 "skill": "Blaze",
@@ -4393,7 +4362,6 @@
         },
         {
             "sourceId": "row-00047",
-            "order": 47,
             "columnCount": 322,
             "fields": {
                 "skill": "Fire Ball",
@@ -4467,7 +4435,6 @@
         },
         {
             "sourceId": "row-00048",
-            "order": 48,
             "columnCount": 322,
             "fields": {
                 "skill": "Nova",
@@ -4501,9 +4468,9 @@
                 "rightskill": "1",
                 "startmana": "1",
                 "minmana": "1",
-                "manashift": "4",
-                "mana": "64",
-                "lvlmana": "5",
+                "manashift": "5",
+                "mana": "24",
+                "lvlmana": "6",
                 "interrupt": "1",
                 "InTown": "1",
                 "calc1": "0",
@@ -4533,7 +4500,6 @@
         },
         {
             "sourceId": "row-00049",
-            "order": 49,
             "columnCount": 322,
             "fields": {
                 "skill": "Lightning",
@@ -4591,7 +4557,6 @@
         },
         {
             "sourceId": "row-00050",
-            "order": 50,
             "columnCount": 322,
             "fields": {
                 "skill": "Shiver Armor",
@@ -4682,7 +4647,6 @@
         },
         {
             "sourceId": "row-00051",
-            "order": 51,
             "columnCount": 322,
             "fields": {
                 "skill": "Fire Wall",
@@ -4750,7 +4714,6 @@
         },
         {
             "sourceId": "row-00052",
-            "order": 52,
             "columnCount": 322,
             "fields": {
                 "skill": "Enchant",
@@ -4826,7 +4789,6 @@
         },
         {
             "sourceId": "row-00053",
-            "order": 53,
             "columnCount": 322,
             "fields": {
                 "skill": "Chain Lightning",
@@ -4863,8 +4825,8 @@
                 "startmana": "1",
                 "minmana": "1",
                 "manashift": "5",
-                "mana": "96",
-                "lvlmana": "4",
+                "mana": "48",
+                "lvlmana": "8",
                 "interrupt": "1",
                 "InTown": "1",
                 "calc1": "ln34/par5",
@@ -4902,7 +4864,6 @@
         },
         {
             "sourceId": "row-00054",
-            "order": 54,
             "columnCount": 322,
             "fields": {
                 "skill": "Teleport",
@@ -4954,7 +4915,6 @@
         },
         {
             "sourceId": "row-00055",
-            "order": 55,
             "columnCount": 322,
             "fields": {
                 "skill": "Glacial Spike",
@@ -5039,7 +4999,6 @@
         },
         {
             "sourceId": "row-00056",
-            "order": 56,
             "columnCount": 322,
             "fields": {
                 "skill": "Meteor",
@@ -5116,7 +5075,6 @@
         },
         {
             "sourceId": "row-00057",
-            "order": 57,
             "columnCount": 322,
             "fields": {
                 "skill": "Thunder Storm",
@@ -5193,7 +5151,6 @@
         },
         {
             "sourceId": "row-00058",
-            "order": 58,
             "columnCount": 322,
             "fields": {
                 "skill": "Energy Shield",
@@ -5258,7 +5215,6 @@
         },
         {
             "sourceId": "row-00059",
-            "order": 59,
             "columnCount": 322,
             "fields": {
                 "skill": "Blizzard",
@@ -5332,7 +5288,6 @@
         },
         {
             "sourceId": "row-00060",
-            "order": 60,
             "columnCount": 322,
             "fields": {
                 "skill": "Chilling Armor",
@@ -5418,7 +5373,6 @@
         },
         {
             "sourceId": "row-00061",
-            "order": 61,
             "columnCount": 322,
             "fields": {
                 "skill": "Fire Mastery",
@@ -5469,7 +5423,6 @@
         },
         {
             "sourceId": "row-00062",
-            "order": 62,
             "columnCount": 322,
             "fields": {
                 "skill": "Hydra",
@@ -5554,7 +5507,6 @@
         },
         {
             "sourceId": "row-00063",
-            "order": 63,
             "columnCount": 322,
             "fields": {
                 "skill": "Lightning Mastery",
@@ -5605,7 +5557,6 @@
         },
         {
             "sourceId": "row-00064",
-            "order": 64,
             "columnCount": 322,
             "fields": {
                 "skill": "Frozen Orb",
@@ -5672,7 +5623,6 @@
         },
         {
             "sourceId": "row-00065",
-            "order": 65,
             "columnCount": 322,
             "fields": {
                 "skill": "Cold Mastery",
@@ -5723,7 +5673,6 @@
         },
         {
             "sourceId": "row-00066",
-            "order": 66,
             "columnCount": 322,
             "fields": {
                 "skill": "Amplify Damage",
@@ -5783,7 +5732,6 @@
         },
         {
             "sourceId": "row-00067",
-            "order": 67,
             "columnCount": 322,
             "fields": {
                 "skill": "Teeth",
@@ -5814,7 +5762,7 @@
                 "minmana": "1",
                 "manashift": "5",
                 "mana": "16",
-                "lvlmana": "2",
+                "lvlmana": "4",
                 "interrupt": "1",
                 "InTown": "1",
                 "calc1": "min(ln12,24)",
@@ -5856,7 +5804,6 @@
         },
         {
             "sourceId": "row-00068",
-            "order": 68,
             "columnCount": 322,
             "fields": {
                 "skill": "Bone Armor",
@@ -5913,7 +5860,6 @@
         },
         {
             "sourceId": "row-00069",
-            "order": 69,
             "columnCount": 322,
             "fields": {
                 "skill": "Skeleton Mastery",
@@ -5964,7 +5910,6 @@
         },
         {
             "sourceId": "row-00070",
-            "order": 70,
             "columnCount": 322,
             "fields": {
                 "skill": "Raise Skeleton",
@@ -6067,7 +6012,6 @@
         },
         {
             "sourceId": "row-00071",
-            "order": 71,
             "columnCount": 322,
             "fields": {
                 "skill": "Dim Vision",
@@ -6121,7 +6065,6 @@
         },
         {
             "sourceId": "row-00072",
-            "order": 72,
             "columnCount": 322,
             "fields": {
                 "skill": "Weaken",
@@ -6187,7 +6130,6 @@
         },
         {
             "sourceId": "row-00073",
-            "order": 73,
             "columnCount": 322,
             "fields": {
                 "skill": "Poison Dagger",
@@ -6253,7 +6195,6 @@
         },
         {
             "sourceId": "row-00074",
-            "order": 74,
             "columnCount": 322,
             "fields": {
                 "skill": "Corpse Explosion",
@@ -6322,7 +6263,6 @@
         },
         {
             "sourceId": "row-00075",
-            "order": 75,
             "columnCount": 322,
             "fields": {
                 "skill": "Clay Golem",
@@ -6410,7 +6350,6 @@
         },
         {
             "sourceId": "row-00076",
-            "order": 76,
             "columnCount": 322,
             "fields": {
                 "skill": "Iron Maiden",
@@ -6479,7 +6418,6 @@
         },
         {
             "sourceId": "row-00077",
-            "order": 77,
             "columnCount": 322,
             "fields": {
                 "skill": "Terror",
@@ -6537,7 +6475,6 @@
         },
         {
             "sourceId": "row-00078",
-            "order": 78,
             "columnCount": 322,
             "fields": {
                 "skill": "Bone Wall",
@@ -6594,7 +6531,6 @@
         },
         {
             "sourceId": "row-00079",
-            "order": 79,
             "columnCount": 322,
             "fields": {
                 "skill": "Golem Mastery",
@@ -6649,7 +6585,6 @@
         },
         {
             "sourceId": "row-00080",
-            "order": 80,
             "columnCount": 322,
             "fields": {
                 "skill": "Raise Skeletal Mage",
@@ -6741,7 +6676,6 @@
         },
         {
             "sourceId": "row-00081",
-            "order": 81,
             "columnCount": 322,
             "fields": {
                 "skill": "Corpse Field",
@@ -6798,7 +6732,6 @@
         },
         {
             "sourceId": "row-00082",
-            "order": 82,
             "columnCount": 322,
             "fields": {
                 "skill": "Life Tap",
@@ -6863,7 +6796,6 @@
         },
         {
             "sourceId": "row-00083",
-            "order": 83,
             "columnCount": 322,
             "fields": {
                 "skill": "Poison Explosion",
@@ -6948,7 +6880,6 @@
         },
         {
             "sourceId": "row-00084",
-            "order": 84,
             "columnCount": 322,
             "fields": {
                 "skill": "Bone Spear",
@@ -7012,7 +6943,6 @@
         },
         {
             "sourceId": "row-00085",
-            "order": 85,
             "columnCount": 322,
             "fields": {
                 "skill": "BloodGolem",
@@ -7119,7 +7049,6 @@
         },
         {
             "sourceId": "row-00086",
-            "order": 86,
             "columnCount": 322,
             "fields": {
                 "skill": "Attract",
@@ -7174,7 +7103,6 @@
         },
         {
             "sourceId": "row-00087",
-            "order": 87,
             "columnCount": 322,
             "fields": {
                 "skill": "Decrepify",
@@ -7238,7 +7166,6 @@
         },
         {
             "sourceId": "row-00088",
-            "order": 88,
             "columnCount": 322,
             "fields": {
                 "skill": "Bone Prison",
@@ -7291,7 +7218,6 @@
         },
         {
             "sourceId": "row-00089",
-            "order": 89,
             "columnCount": 322,
             "fields": {
                 "skill": "Summon Resist",
@@ -7341,7 +7267,6 @@
         },
         {
             "sourceId": "row-00090",
-            "order": 90,
             "columnCount": 322,
             "fields": {
                 "skill": "IronGolem",
@@ -7445,7 +7370,6 @@
         },
         {
             "sourceId": "row-00091",
-            "order": 91,
             "columnCount": 322,
             "fields": {
                 "skill": "Lower Resist",
@@ -7511,7 +7435,6 @@
         },
         {
             "sourceId": "row-00092",
-            "order": 92,
             "columnCount": 322,
             "fields": {
                 "skill": "Poison Nova",
@@ -7540,9 +7463,9 @@
                 "rightskill": "1",
                 "startmana": "1",
                 "minmana": "1",
-                "manashift": "4",
+                "manashift": "5",
                 "mana": "64",
-                "lvlmana": "5",
+                "lvlmana": "3",
                 "interrupt": "1",
                 "InTown": "1",
                 "calc1": "0",
@@ -7573,7 +7496,6 @@
         },
         {
             "sourceId": "row-00093",
-            "order": 93,
             "columnCount": 322,
             "fields": {
                 "skill": "Bone Spirit",
@@ -7636,7 +7558,6 @@
         },
         {
             "sourceId": "row-00094",
-            "order": 94,
             "columnCount": 322,
             "fields": {
                 "skill": "FireGolem",
@@ -7743,7 +7664,6 @@
         },
         {
             "sourceId": "row-00095",
-            "order": 95,
             "columnCount": 322,
             "fields": {
                 "skill": "Revive",
@@ -7839,7 +7759,6 @@
         },
         {
             "sourceId": "row-00096",
-            "order": 96,
             "columnCount": 322,
             "fields": {
                 "skill": "Sacrifice",
@@ -7927,7 +7846,6 @@
         },
         {
             "sourceId": "row-00097",
-            "order": 97,
             "columnCount": 322,
             "fields": {
                 "skill": "Smite",
@@ -7984,7 +7902,6 @@
         },
         {
             "sourceId": "row-00098",
-            "order": 98,
             "columnCount": 322,
             "fields": {
                 "skill": "Might",
@@ -8034,7 +7951,6 @@
         },
         {
             "sourceId": "row-00099",
-            "order": 99,
             "columnCount": 322,
             "fields": {
                 "skill": "Prayer",
@@ -8085,7 +8001,6 @@
         },
         {
             "sourceId": "row-00100",
-            "order": 100,
             "columnCount": 322,
             "fields": {
                 "skill": "Resist Fire",
@@ -8139,7 +8054,6 @@
         },
         {
             "sourceId": "row-00101",
-            "order": 101,
             "columnCount": 322,
             "fields": {
                 "skill": "Holy Bolt",
@@ -8211,7 +8125,6 @@
         },
         {
             "sourceId": "row-00102",
-            "order": 102,
             "columnCount": 322,
             "fields": {
                 "skill": "Holy Fire",
@@ -8278,7 +8191,6 @@
         },
         {
             "sourceId": "row-00103",
-            "order": 103,
             "columnCount": 322,
             "fields": {
                 "skill": "Thorns",
@@ -8334,7 +8246,6 @@
         },
         {
             "sourceId": "row-00104",
-            "order": 104,
             "columnCount": 322,
             "fields": {
                 "skill": "Defiance",
@@ -8383,7 +8294,6 @@
         },
         {
             "sourceId": "row-00105",
-            "order": 105,
             "columnCount": 322,
             "fields": {
                 "skill": "Resist Cold",
@@ -8436,7 +8346,6 @@
         },
         {
             "sourceId": "row-00106",
-            "order": 106,
             "columnCount": 322,
             "fields": {
                 "skill": "Zeal",
@@ -8514,7 +8423,6 @@
         },
         {
             "sourceId": "row-00107",
-            "order": 107,
             "columnCount": 322,
             "fields": {
                 "skill": "Charge",
@@ -8549,26 +8457,28 @@
                 "startmana": "1",
                 "minmana": "1",
                 "manashift": "8",
-                "mana": "9",
+                "mana": "8",
                 "lvlmana": "0",
                 "InTown": "1",
                 "calc1": "ln34+(skill('Vigor'.blvl)+skill('Might'.blvl))*par8",
                 "*calc1 desc": "Damage %",
-                "calc2": "par1",
+                "calc2": "par1+skill('Vigor'.blvl)*par2",
                 "*calc2 desc": "Velocity %",
                 "calc4": "0",
                 "*calc4 desc": "% Damage Dealt as Elemental (Used only if there is an Etype)",
                 "Param1": "150",
                 "*Param1 Description": "Velocity %",
-                "Param3": "100",
+                "Param2": "2",
+                "*Param2 Description": "Velocity % per Vigor synergy",
+                "Param3": "80",
                 "*Param3 Description": "Damage % baseline",
-                "Param4": "25",
+                "Param4": "20",
                 "*Param4 Description": "Damage % per level",
-                "Param8": "20",
+                "Param8": "15",
                 "*Param8 Description": "Damage synergy",
                 "InGame": "1",
-                "ToHit": "50",
-                "LevToHit": "15",
+                "ToHit": "75",
+                "LevToHit": "18",
                 "HitShift": "8",
                 "SrcDam": "128",
                 "MinDam": "1",
@@ -8591,7 +8501,6 @@
         },
         {
             "sourceId": "row-00108",
-            "order": 108,
             "columnCount": 322,
             "fields": {
                 "skill": "Blessed Aim",
@@ -8646,7 +8555,6 @@
         },
         {
             "sourceId": "row-00109",
-            "order": 109,
             "columnCount": 322,
             "fields": {
                 "skill": "Cleansing",
@@ -8696,7 +8604,6 @@
         },
         {
             "sourceId": "row-00110",
-            "order": 110,
             "columnCount": 322,
             "fields": {
                 "skill": "Resist Lightning",
@@ -8749,7 +8656,6 @@
         },
         {
             "sourceId": "row-00111",
-            "order": 111,
             "columnCount": 322,
             "fields": {
                 "skill": "Vengeance",
@@ -8831,7 +8737,6 @@
         },
         {
             "sourceId": "row-00112",
-            "order": 112,
             "columnCount": 322,
             "fields": {
                 "skill": "Blessed Hammer",
@@ -8892,7 +8797,6 @@
         },
         {
             "sourceId": "row-00113",
-            "order": 113,
             "columnCount": 322,
             "fields": {
                 "skill": "Concentration",
@@ -8945,7 +8849,6 @@
         },
         {
             "sourceId": "row-00114",
-            "order": 114,
             "columnCount": 322,
             "fields": {
                 "skill": "Holy Freeze",
@@ -9025,7 +8928,6 @@
         },
         {
             "sourceId": "row-00115",
-            "order": 115,
             "columnCount": 322,
             "fields": {
                 "skill": "Vigor",
@@ -9083,7 +8985,6 @@
         },
         {
             "sourceId": "row-00116",
-            "order": 116,
             "columnCount": 322,
             "fields": {
                 "skill": "Shield Throw",
@@ -9158,7 +9059,6 @@
         },
         {
             "sourceId": "row-00117",
-            "order": 117,
             "columnCount": 322,
             "fields": {
                 "skill": "Holy Shield",
@@ -9245,7 +9145,6 @@
         },
         {
             "sourceId": "row-00118",
-            "order": 118,
             "columnCount": 322,
             "fields": {
                 "skill": "Holy Shock",
@@ -9308,7 +9207,6 @@
         },
         {
             "sourceId": "row-00119",
-            "order": 119,
             "columnCount": 322,
             "fields": {
                 "skill": "Sanctuary",
@@ -9392,7 +9290,6 @@
         },
         {
             "sourceId": "row-00120",
-            "order": 120,
             "columnCount": 322,
             "fields": {
                 "skill": "Meditation",
@@ -9442,7 +9339,6 @@
         },
         {
             "sourceId": "row-00121",
-            "order": 121,
             "columnCount": 322,
             "fields": {
                 "skill": "Fist of the Heavens",
@@ -9477,8 +9373,8 @@
                 "startmana": "1",
                 "minmana": "1",
                 "manashift": "5",
-                "mana": "160",
-                "lvlmana": "2",
+                "mana": "120",
+                "lvlmana": "4",
                 "interrupt": "1",
                 "InTown": "1",
                 "calc1": "ln34",
@@ -9524,7 +9420,6 @@
         },
         {
             "sourceId": "row-00122",
-            "order": 122,
             "columnCount": 322,
             "fields": {
                 "skill": "Fanaticism",
@@ -9585,7 +9480,6 @@
         },
         {
             "sourceId": "row-00123",
-            "order": 123,
             "columnCount": 322,
             "fields": {
                 "skill": "Conviction",
@@ -9650,7 +9544,6 @@
         },
         {
             "sourceId": "row-00124",
-            "order": 124,
             "columnCount": 322,
             "fields": {
                 "skill": "Redemption",
@@ -9706,7 +9599,6 @@
         },
         {
             "sourceId": "row-00125",
-            "order": 125,
             "columnCount": 322,
             "fields": {
                 "skill": "Salvation",
@@ -9758,7 +9650,6 @@
         },
         {
             "sourceId": "row-00126",
-            "order": 126,
             "columnCount": 322,
             "fields": {
                 "skill": "Bash",
@@ -9841,7 +9732,6 @@
         },
         {
             "sourceId": "row-00127",
-            "order": 127,
             "columnCount": 322,
             "fields": {
                 "skill": "Melee Mastery",
@@ -9895,7 +9785,6 @@
         },
         {
             "sourceId": "row-00128",
-            "order": 128,
             "columnCount": 322,
             "fields": {
                 "skill": "Shield Mastery",
@@ -9943,7 +9832,6 @@
         },
         {
             "sourceId": "row-00129",
-            "order": 129,
             "columnCount": 322,
             "fields": {
                 "skill": "Deadly Treasures",
@@ -9987,7 +9875,6 @@
         },
         {
             "sourceId": "row-00130",
-            "order": 130,
             "columnCount": 322,
             "fields": {
                 "skill": "Howl",
@@ -10054,7 +9941,6 @@
         },
         {
             "sourceId": "row-00131",
-            "order": 131,
             "columnCount": 322,
             "fields": {
                 "skill": "Find Potion",
@@ -10111,7 +9997,6 @@
         },
         {
             "sourceId": "row-00132",
-            "order": 132,
             "columnCount": 322,
             "fields": {
                 "skill": "Leap",
@@ -10175,7 +10060,6 @@
         },
         {
             "sourceId": "row-00133",
-            "order": 133,
             "columnCount": 322,
             "fields": {
                 "skill": "Double Swing",
@@ -10253,7 +10137,6 @@
         },
         {
             "sourceId": "row-00134",
-            "order": 134,
             "columnCount": 322,
             "fields": {
                 "skill": "Unstoppable Force",
@@ -10316,7 +10199,6 @@
         },
         {
             "sourceId": "row-00135",
-            "order": 135,
             "columnCount": 322,
             "fields": {
                 "skill": "Throwing Mastery",
@@ -10386,7 +10268,6 @@
         },
         {
             "sourceId": "row-00136",
-            "order": 136,
             "columnCount": 322,
             "fields": {
                 "skill": "Winters Gambit",
@@ -10478,7 +10359,6 @@
         },
         {
             "sourceId": "row-00137",
-            "order": 137,
             "columnCount": 322,
             "fields": {
                 "skill": "Taunt",
@@ -10532,7 +10412,6 @@
         },
         {
             "sourceId": "row-00138",
-            "order": 138,
             "columnCount": 322,
             "fields": {
                 "skill": "Shout",
@@ -10591,7 +10470,6 @@
         },
         {
             "sourceId": "row-00139",
-            "order": 139,
             "columnCount": 322,
             "fields": {
                 "skill": "Stun",
@@ -10687,7 +10565,6 @@
         },
         {
             "sourceId": "row-00140",
-            "order": 140,
             "columnCount": 322,
             "fields": {
                 "skill": "Double Throw",
@@ -10756,7 +10633,6 @@
         },
         {
             "sourceId": "row-00141",
-            "order": 141,
             "columnCount": 322,
             "fields": {
                 "skill": "Chasm Break",
@@ -10827,7 +10703,6 @@
         },
         {
             "sourceId": "row-00142",
-            "order": 142,
             "columnCount": 322,
             "fields": {
                 "skill": "Find Item",
@@ -10887,7 +10762,6 @@
         },
         {
             "sourceId": "row-00143",
-            "order": 143,
             "columnCount": 322,
             "fields": {
                 "skill": "Leap Attack",
@@ -10970,7 +10844,6 @@
         },
         {
             "sourceId": "row-00144",
-            "order": 144,
             "columnCount": 322,
             "fields": {
                 "skill": "Concentrate",
@@ -11068,7 +10941,6 @@
         },
         {
             "sourceId": "row-00145",
-            "order": 145,
             "columnCount": 322,
             "fields": {
                 "skill": "Iron Skin",
@@ -11111,7 +10983,6 @@
         },
         {
             "sourceId": "row-00146",
-            "order": 146,
             "columnCount": 322,
             "fields": {
                 "skill": "Battle Cry",
@@ -11173,7 +11044,6 @@
         },
         {
             "sourceId": "row-00147",
-            "order": 147,
             "columnCount": 322,
             "fields": {
                 "skill": "Frenzy",
@@ -11265,7 +11135,6 @@
         },
         {
             "sourceId": "row-00148",
-            "order": 148,
             "columnCount": 322,
             "fields": {
                 "skill": "Increased Speed",
@@ -11306,7 +11175,6 @@
         },
         {
             "sourceId": "row-00149",
-            "order": 149,
             "columnCount": 322,
             "fields": {
                 "skill": "Battle Orders",
@@ -11374,7 +11242,6 @@
         },
         {
             "sourceId": "row-00150",
-            "order": 150,
             "columnCount": 322,
             "fields": {
                 "skill": "Korlics Fury",
@@ -11453,7 +11320,6 @@
         },
         {
             "sourceId": "row-00151",
-            "order": 151,
             "columnCount": 322,
             "fields": {
                 "skill": "Whirlwind",
@@ -11526,7 +11392,6 @@
         },
         {
             "sourceId": "row-00152",
-            "order": 152,
             "columnCount": 322,
             "fields": {
                 "skill": "Berserk",
@@ -11613,7 +11478,6 @@
         },
         {
             "sourceId": "row-00153",
-            "order": 153,
             "columnCount": 322,
             "fields": {
                 "skill": "Natural Resistance",
@@ -11661,7 +11525,6 @@
         },
         {
             "sourceId": "row-00154",
-            "order": 154,
             "columnCount": 322,
             "fields": {
                 "skill": "War Cry",
@@ -11724,7 +11587,6 @@
         },
         {
             "sourceId": "row-00155",
-            "order": 155,
             "columnCount": 322,
             "fields": {
                 "skill": "Battle Command",
@@ -11781,7 +11643,6 @@
         },
         {
             "sourceId": "row-00156",
-            "order": 156,
             "columnCount": 322,
             "fields": {
                 "skill": "Fire Hit",
@@ -11810,7 +11671,6 @@
         },
         {
             "sourceId": "row-00157",
-            "order": 157,
             "columnCount": 322,
             "fields": {
                 "skill": "UnHolyBolt",
@@ -11837,7 +11697,6 @@
         },
         {
             "sourceId": "row-00158",
-            "order": 158,
             "columnCount": 322,
             "fields": {
                 "skill": "SkeletonRaise",
@@ -11864,7 +11723,6 @@
         },
         {
             "sourceId": "row-00159",
-            "order": 159,
             "columnCount": 322,
             "fields": {
                 "skill": "MaggotEgg",
@@ -11895,7 +11753,6 @@
         },
         {
             "sourceId": "row-00160",
-            "order": 160,
             "columnCount": 322,
             "fields": {
                 "skill": "ShamanFire",
@@ -11929,7 +11786,6 @@
         },
         {
             "sourceId": "row-00161",
-            "order": 161,
             "columnCount": 322,
             "fields": {
                 "skill": "MagottUp",
@@ -11958,7 +11814,6 @@
         },
         {
             "sourceId": "row-00162",
-            "order": 162,
             "columnCount": 322,
             "fields": {
                 "skill": "MagottDown",
@@ -11989,7 +11844,6 @@
         },
         {
             "sourceId": "row-00163",
-            "order": 163,
             "columnCount": 322,
             "fields": {
                 "skill": "MagottLay",
@@ -12014,7 +11868,6 @@
         },
         {
             "sourceId": "row-00164",
-            "order": 164,
             "columnCount": 322,
             "fields": {
                 "skill": "AndarielSpray",
@@ -12044,7 +11897,6 @@
         },
         {
             "sourceId": "row-00165",
-            "order": 165,
             "columnCount": 322,
             "fields": {
                 "skill": "Jump",
@@ -12074,7 +11926,6 @@
         },
         {
             "sourceId": "row-00166",
-            "order": 166,
             "columnCount": 322,
             "fields": {
                 "skill": "Swarm Move",
@@ -12106,7 +11957,6 @@
         },
         {
             "sourceId": "row-00167",
-            "order": 167,
             "columnCount": 322,
             "fields": {
                 "skill": "Nest",
@@ -12134,7 +11984,6 @@
         },
         {
             "sourceId": "row-00168",
-            "order": 168,
             "columnCount": 322,
             "fields": {
                 "skill": "Quick Strike",
@@ -12162,7 +12011,6 @@
         },
         {
             "sourceId": "row-00169",
-            "order": 169,
             "columnCount": 322,
             "fields": {
                 "skill": "VampireFireball",
@@ -12188,7 +12036,6 @@
         },
         {
             "sourceId": "row-00170",
-            "order": 170,
             "columnCount": 322,
             "fields": {
                 "skill": "VampireFirewall",
@@ -12220,7 +12067,6 @@
         },
         {
             "sourceId": "row-00171",
-            "order": 171,
             "columnCount": 322,
             "fields": {
                 "skill": "VampireMeteor",
@@ -12276,7 +12122,6 @@
         },
         {
             "sourceId": "row-00172",
-            "order": 172,
             "columnCount": 322,
             "fields": {
                 "skill": "GargoyleTrap",
@@ -12305,7 +12150,6 @@
         },
         {
             "sourceId": "row-00173",
-            "order": 173,
             "columnCount": 322,
             "fields": {
                 "skill": "SpiderLay",
@@ -12343,7 +12187,6 @@
         },
         {
             "sourceId": "row-00174",
-            "order": 174,
             "columnCount": 322,
             "fields": {
                 "skill": "VampireHeal",
@@ -12367,7 +12210,6 @@
         },
         {
             "sourceId": "row-00175",
-            "order": 175,
             "columnCount": 322,
             "fields": {
                 "skill": "VampireRaise",
@@ -12395,7 +12237,6 @@
         },
         {
             "sourceId": "row-00176",
-            "order": 176,
             "columnCount": 322,
             "fields": {
                 "skill": "Submerge",
@@ -12423,7 +12264,6 @@
         },
         {
             "sourceId": "row-00177",
-            "order": 177,
             "columnCount": 322,
             "fields": {
                 "skill": "FetishAura",
@@ -12462,7 +12302,6 @@
         },
         {
             "sourceId": "row-00178",
-            "order": 178,
             "columnCount": 322,
             "fields": {
                 "skill": "FetishInferno",
@@ -12500,7 +12339,6 @@
         },
         {
             "sourceId": "row-00179",
-            "order": 179,
             "columnCount": 322,
             "fields": {
                 "skill": "ZakarumHeal",
@@ -12532,7 +12370,6 @@
         },
         {
             "sourceId": "row-00180",
-            "order": 180,
             "columnCount": 322,
             "fields": {
                 "skill": "Emerge",
@@ -12558,7 +12395,6 @@
         },
         {
             "sourceId": "row-00181",
-            "order": 181,
             "columnCount": 322,
             "fields": {
                 "skill": "Resurrect",
@@ -12591,7 +12427,6 @@
         },
         {
             "sourceId": "row-00182",
-            "order": 182,
             "columnCount": 322,
             "fields": {
                 "skill": "Bestow",
@@ -12624,7 +12459,6 @@
         },
         {
             "sourceId": "row-00183",
-            "order": 183,
             "columnCount": 322,
             "fields": {
                 "skill": "MissileSkill1",
@@ -12650,7 +12484,6 @@
         },
         {
             "sourceId": "row-00184",
-            "order": 184,
             "columnCount": 322,
             "fields": {
                 "skill": "MonTeleport",
@@ -12680,7 +12513,6 @@
         },
         {
             "sourceId": "row-00185",
-            "order": 185,
             "columnCount": 322,
             "fields": {
                 "skill": "PrimeLightning",
@@ -12707,7 +12539,6 @@
         },
         {
             "sourceId": "row-00186",
-            "order": 186,
             "columnCount": 322,
             "fields": {
                 "skill": "PrimeBolt",
@@ -12738,7 +12569,6 @@
         },
         {
             "sourceId": "row-00187",
-            "order": 187,
             "columnCount": 322,
             "fields": {
                 "skill": "PrimeBlaze",
@@ -12772,7 +12602,6 @@
         },
         {
             "sourceId": "row-00188",
-            "order": 188,
             "columnCount": 322,
             "fields": {
                 "skill": "PrimeFirewall",
@@ -12806,7 +12635,6 @@
         },
         {
             "sourceId": "row-00189",
-            "order": 189,
             "columnCount": 322,
             "fields": {
                 "skill": "PrimeSpike",
@@ -12843,7 +12671,6 @@
         },
         {
             "sourceId": "row-00190",
-            "order": 190,
             "columnCount": 322,
             "fields": {
                 "skill": "PrimeIceNova",
@@ -12876,7 +12703,6 @@
         },
         {
             "sourceId": "row-00191",
-            "order": 191,
             "columnCount": 322,
             "fields": {
                 "skill": "PrimePoisonball",
@@ -12917,7 +12743,6 @@
         },
         {
             "sourceId": "row-00192",
-            "order": 192,
             "columnCount": 322,
             "fields": {
                 "skill": "PrimePoisonNova",
@@ -12949,7 +12774,6 @@
         },
         {
             "sourceId": "row-00193",
-            "order": 193,
             "columnCount": 322,
             "fields": {
                 "skill": "DiabLight",
@@ -12990,7 +12814,6 @@
         },
         {
             "sourceId": "row-00194",
-            "order": 194,
             "columnCount": 322,
             "fields": {
                 "skill": "DiabCold",
@@ -13035,7 +12858,6 @@
         },
         {
             "sourceId": "row-00195",
-            "order": 195,
             "columnCount": 322,
             "fields": {
                 "skill": "DiabFire",
@@ -13070,7 +12892,6 @@
         },
         {
             "sourceId": "row-00196",
-            "order": 196,
             "columnCount": 322,
             "fields": {
                 "skill": "FingerMageSpider",
@@ -13111,7 +12932,6 @@
         },
         {
             "sourceId": "row-00197",
-            "order": 197,
             "columnCount": 322,
             "fields": {
                 "skill": "DiabWall",
@@ -13144,7 +12964,6 @@
         },
         {
             "sourceId": "row-00198",
-            "order": 198,
             "columnCount": 322,
             "fields": {
                 "skill": "DiabRun",
@@ -13201,7 +13020,6 @@
         },
         {
             "sourceId": "row-00199",
-            "order": 199,
             "columnCount": 322,
             "fields": {
                 "skill": "DiabPrison",
@@ -13229,7 +13047,6 @@
         },
         {
             "sourceId": "row-00200",
-            "order": 200,
             "columnCount": 322,
             "fields": {
                 "skill": "PoisonBallTrap",
@@ -13267,7 +13084,6 @@
         },
         {
             "sourceId": "row-00201",
-            "order": 201,
             "columnCount": 322,
             "fields": {
                 "skill": "AndyPoisonBolt",
@@ -13293,7 +13109,6 @@
         },
         {
             "sourceId": "row-00202",
-            "order": 202,
             "columnCount": 322,
             "fields": {
                 "skill": "HireableMissile",
@@ -13319,7 +13134,6 @@
         },
         {
             "sourceId": "row-00203",
-            "order": 203,
             "columnCount": 322,
             "fields": {
                 "skill": "DesertTurret",
@@ -13350,7 +13164,6 @@
         },
         {
             "sourceId": "row-00204",
-            "order": 204,
             "columnCount": 322,
             "fields": {
                 "skill": "ArcaneTower",
@@ -13380,7 +13193,6 @@
         },
         {
             "sourceId": "row-00205",
-            "order": 205,
             "columnCount": 322,
             "fields": {
                 "skill": "MonBlizzard",
@@ -13410,7 +13222,6 @@
         },
         {
             "sourceId": "row-00206",
-            "order": 206,
             "columnCount": 322,
             "fields": {
                 "skill": "Mosquito",
@@ -13472,7 +13283,6 @@
         },
         {
             "sourceId": "row-00207",
-            "order": 207,
             "columnCount": 322,
             "fields": {
                 "skill": "CursedBallTrapRight",
@@ -13510,7 +13320,6 @@
         },
         {
             "sourceId": "row-00208",
-            "order": 208,
             "columnCount": 322,
             "fields": {
                 "skill": "CursedBallTrapLeft",
@@ -13548,7 +13357,6 @@
         },
         {
             "sourceId": "row-00209",
-            "order": 209,
             "columnCount": 322,
             "fields": {
                 "skill": "MonFrozenArmor",
@@ -13593,7 +13401,6 @@
         },
         {
             "sourceId": "row-00210",
-            "order": 210,
             "columnCount": 322,
             "fields": {
                 "skill": "MonBoneArmor",
@@ -13628,7 +13435,6 @@
         },
         {
             "sourceId": "row-00211",
-            "order": 211,
             "columnCount": 322,
             "fields": {
                 "skill": "MonBoneSpirit",
@@ -13663,7 +13469,6 @@
         },
         {
             "sourceId": "row-00212",
-            "order": 212,
             "columnCount": 322,
             "fields": {
                 "skill": "MonCurseCast",
@@ -13708,7 +13513,6 @@
         },
         {
             "sourceId": "row-00213",
-            "order": 213,
             "columnCount": 322,
             "fields": {
                 "skill": "HellMeteor",
@@ -13735,7 +13539,6 @@
         },
         {
             "sourceId": "row-00214",
-            "order": 214,
             "columnCount": 322,
             "fields": {
                 "skill": "RegurgitatorEat",
@@ -13768,7 +13571,6 @@
         },
         {
             "sourceId": "row-00215",
-            "order": 215,
             "columnCount": 322,
             "fields": {
                 "skill": "MonFrenzy",
@@ -13820,7 +13622,6 @@
         },
         {
             "sourceId": "row-00216",
-            "order": 216,
             "columnCount": 322,
             "fields": {
                 "skill": "QueenDeath",
@@ -13845,7 +13646,6 @@
         },
         {
             "sourceId": "row-00217",
-            "order": 217,
             "columnCount": 322,
             "fields": {
                 "skill": "Scroll of Identify",
@@ -13871,7 +13671,6 @@
         },
         {
             "sourceId": "row-00218",
-            "order": 218,
             "columnCount": 322,
             "fields": {
                 "skill": "Book of Identify",
@@ -13897,7 +13696,6 @@
         },
         {
             "sourceId": "row-00219",
-            "order": 219,
             "columnCount": 322,
             "fields": {
                 "skill": "Scroll of Townportal",
@@ -13923,7 +13721,6 @@
         },
         {
             "sourceId": "row-00220",
-            "order": 220,
             "columnCount": 322,
             "fields": {
                 "skill": "Book of Townportal",
@@ -13949,7 +13746,6 @@
         },
         {
             "sourceId": "row-00221",
-            "order": 221,
             "columnCount": 322,
             "fields": {
                 "skill": "Raven",
@@ -14033,7 +13829,6 @@
         },
         {
             "sourceId": "row-00222",
-            "order": 222,
             "columnCount": 322,
             "fields": {
                 "skill": "Plague Poppy",
@@ -14106,7 +13901,6 @@
         },
         {
             "sourceId": "row-00223",
-            "order": 223,
             "columnCount": 322,
             "fields": {
                 "skill": "Wearwolf",
@@ -14174,7 +13968,6 @@
         },
         {
             "sourceId": "row-00224",
-            "order": 224,
             "columnCount": 322,
             "fields": {
                 "skill": "Shape Shifting",
@@ -14229,7 +14022,6 @@
         },
         {
             "sourceId": "row-00225",
-            "order": 225,
             "columnCount": 322,
             "fields": {
                 "skill": "Firestorm",
@@ -14299,7 +14091,6 @@
         },
         {
             "sourceId": "row-00226",
-            "order": 226,
             "columnCount": 322,
             "fields": {
                 "skill": "Oak Sage",
@@ -14362,7 +14153,6 @@
         },
         {
             "sourceId": "row-00227",
-            "order": 227,
             "columnCount": 322,
             "fields": {
                 "skill": "Summon Spirit Wolf",
@@ -14472,7 +14262,6 @@
         },
         {
             "sourceId": "row-00228",
-            "order": 228,
             "columnCount": 322,
             "fields": {
                 "skill": "Wearbear",
@@ -14542,7 +14331,6 @@
         },
         {
             "sourceId": "row-00229",
-            "order": 229,
             "columnCount": 322,
             "fields": {
                 "skill": "Molten Boulder",
@@ -14620,7 +14408,6 @@
         },
         {
             "sourceId": "row-00230",
-            "order": 230,
             "columnCount": 322,
             "fields": {
                 "skill": "Arctic Blast",
@@ -14687,7 +14474,6 @@
         },
         {
             "sourceId": "row-00231",
-            "order": 231,
             "columnCount": 322,
             "fields": {
                 "skill": "CoL",
@@ -14749,7 +14535,6 @@
         },
         {
             "sourceId": "row-00232",
-            "order": 232,
             "columnCount": 322,
             "fields": {
                 "skill": "Feral Rage",
@@ -14856,7 +14641,6 @@
         },
         {
             "sourceId": "row-00233",
-            "order": 233,
             "columnCount": 322,
             "fields": {
                 "skill": "Maul",
@@ -14960,7 +14744,6 @@
         },
         {
             "sourceId": "row-00234",
-            "order": 234,
             "columnCount": 322,
             "fields": {
                 "skill": "Eruption",
@@ -15032,7 +14815,6 @@
         },
         {
             "sourceId": "row-00235",
-            "order": 235,
             "columnCount": 322,
             "fields": {
                 "skill": "Cyclone Armor",
@@ -15085,7 +14867,6 @@
         },
         {
             "sourceId": "row-00236",
-            "order": 236,
             "columnCount": 322,
             "fields": {
                 "skill": "HoW",
@@ -15158,7 +14939,6 @@
         },
         {
             "sourceId": "row-00237",
-            "order": 237,
             "columnCount": 322,
             "fields": {
                 "skill": "Summon Fenris",
@@ -15263,7 +15043,6 @@
         },
         {
             "sourceId": "row-00238",
-            "order": 238,
             "columnCount": 322,
             "fields": {
                 "skill": "Rabies",
@@ -15341,7 +15120,6 @@
         },
         {
             "sourceId": "row-00239",
-            "order": 239,
             "columnCount": 322,
             "fields": {
                 "skill": "Fire Claws",
@@ -15416,7 +15194,6 @@
         },
         {
             "sourceId": "row-00240",
-            "order": 240,
             "columnCount": 322,
             "fields": {
                 "skill": "Twister",
@@ -15487,7 +15264,6 @@
         },
         {
             "sourceId": "row-00241",
-            "order": 241,
             "columnCount": 322,
             "fields": {
                 "skill": "Vines",
@@ -15559,7 +15335,6 @@
         },
         {
             "sourceId": "row-00242",
-            "order": 242,
             "columnCount": 322,
             "fields": {
                 "skill": "Hunger",
@@ -15650,7 +15425,6 @@
         },
         {
             "sourceId": "row-00243",
-            "order": 243,
             "columnCount": 322,
             "fields": {
                 "skill": "Shock Wave",
@@ -15737,7 +15511,6 @@
         },
         {
             "sourceId": "row-00244",
-            "order": 244,
             "columnCount": 322,
             "fields": {
                 "skill": "Volcano",
@@ -15824,7 +15597,6 @@
         },
         {
             "sourceId": "row-00245",
-            "order": 245,
             "columnCount": 322,
             "fields": {
                 "skill": "Tornado",
@@ -15896,7 +15668,6 @@
         },
         {
             "sourceId": "row-00246",
-            "order": 246,
             "columnCount": 322,
             "fields": {
                 "skill": "Spirit of Barbs",
@@ -15967,7 +15738,6 @@
         },
         {
             "sourceId": "row-00247",
-            "order": 247,
             "columnCount": 322,
             "fields": {
                 "skill": "Summon Grizzly",
@@ -16064,7 +15834,6 @@
         },
         {
             "sourceId": "row-00248",
-            "order": 248,
             "columnCount": 322,
             "fields": {
                 "skill": "Fury",
@@ -16139,7 +15908,6 @@
         },
         {
             "sourceId": "row-00249",
-            "order": 249,
             "columnCount": 322,
             "fields": {
                 "skill": "Armageddon",
@@ -16236,7 +16004,6 @@
         },
         {
             "sourceId": "row-00250",
-            "order": 250,
             "columnCount": 322,
             "fields": {
                 "skill": "Hurricane",
@@ -16318,7 +16085,6 @@
         },
         {
             "sourceId": "row-00251",
-            "order": 251,
             "columnCount": 322,
             "fields": {
                 "skill": "Fire Trauma",
@@ -16377,7 +16143,6 @@
         },
         {
             "sourceId": "row-00252",
-            "order": 252,
             "columnCount": 322,
             "fields": {
                 "skill": "Claw Mastery",
@@ -16433,7 +16198,6 @@
         },
         {
             "sourceId": "row-00253",
-            "order": 253,
             "columnCount": 322,
             "fields": {
                 "skill": "Ice Barrage",
@@ -16500,7 +16264,6 @@
         },
         {
             "sourceId": "row-00254",
-            "order": 254,
             "columnCount": 322,
             "fields": {
                 "skill": "Tiger Strike",
@@ -16569,7 +16332,6 @@
         },
         {
             "sourceId": "row-00255",
-            "order": 255,
             "columnCount": 322,
             "fields": {
                 "skill": "Dragon Talon",
@@ -16642,7 +16404,6 @@
         },
         {
             "sourceId": "row-00256",
-            "order": 256,
             "columnCount": 322,
             "fields": {
                 "skill": "Shock Field",
@@ -16706,7 +16467,6 @@
         },
         {
             "sourceId": "row-00257",
-            "order": 257,
             "columnCount": 322,
             "fields": {
                 "skill": "Blade Sentinel",
@@ -16805,7 +16565,6 @@
         },
         {
             "sourceId": "row-00258",
-            "order": 258,
             "columnCount": 322,
             "fields": {
                 "skill": "Quickness",
@@ -16863,7 +16622,6 @@
         },
         {
             "sourceId": "row-00259",
-            "order": 259,
             "columnCount": 322,
             "fields": {
                 "skill": "Fists of Fire",
@@ -16957,7 +16715,6 @@
         },
         {
             "sourceId": "row-00260",
-            "order": 260,
             "columnCount": 322,
             "fields": {
                 "skill": "Dragon Claw",
@@ -17024,7 +16781,6 @@
         },
         {
             "sourceId": "row-00261",
-            "order": 261,
             "columnCount": 322,
             "fields": {
                 "skill": "Charged Bolt Sentry",
@@ -17113,7 +16869,6 @@
         },
         {
             "sourceId": "row-00262",
-            "order": 262,
             "columnCount": 322,
             "fields": {
                 "skill": "Wake of Fire Sentry",
@@ -17194,7 +16949,6 @@
         },
         {
             "sourceId": "row-00263",
-            "order": 263,
             "columnCount": 322,
             "fields": {
                 "skill": "Weapon Block",
@@ -17246,7 +17000,6 @@
         },
         {
             "sourceId": "row-00264",
-            "order": 264,
             "columnCount": 322,
             "fields": {
                 "skill": "Snowlash Sentry",
@@ -17330,7 +17083,6 @@
         },
         {
             "sourceId": "row-00265",
-            "order": 265,
             "columnCount": 322,
             "fields": {
                 "skill": "Cobra Strike",
@@ -17399,7 +17151,6 @@
         },
         {
             "sourceId": "row-00266",
-            "order": 266,
             "columnCount": 322,
             "fields": {
                 "skill": "Blade Fury",
@@ -17478,7 +17229,6 @@
         },
         {
             "sourceId": "row-00267",
-            "order": 267,
             "columnCount": 322,
             "fields": {
                 "skill": "Fade",
@@ -17550,7 +17300,6 @@
         },
         {
             "sourceId": "row-00268",
-            "order": 268,
             "columnCount": 322,
             "fields": {
                 "skill": "Shadow Warrior",
@@ -17627,7 +17376,6 @@
         },
         {
             "sourceId": "row-00269",
-            "order": 269,
             "columnCount": 322,
             "fields": {
                 "skill": "Claws of Thunder",
@@ -17718,7 +17466,6 @@
         },
         {
             "sourceId": "row-00270",
-            "order": 270,
             "columnCount": 322,
             "fields": {
                 "skill": "Dragon Tail",
@@ -17785,7 +17532,6 @@
         },
         {
             "sourceId": "row-00271",
-            "order": 271,
             "columnCount": 322,
             "fields": {
                 "skill": "Lightning Sentry",
@@ -17866,7 +17612,6 @@
         },
         {
             "sourceId": "row-00272",
-            "order": 272,
             "columnCount": 322,
             "fields": {
                 "skill": "Flameburst Sentry",
@@ -17951,7 +17696,6 @@
         },
         {
             "sourceId": "row-00273",
-            "order": 273,
             "columnCount": 322,
             "fields": {
                 "skill": "Glacial Burst Sentry",
@@ -18039,7 +17783,6 @@
         },
         {
             "sourceId": "row-00274",
-            "order": 274,
             "columnCount": 322,
             "fields": {
                 "skill": "Blades of Ice",
@@ -18139,7 +17882,6 @@
         },
         {
             "sourceId": "row-00275",
-            "order": 275,
             "columnCount": 322,
             "fields": {
                 "skill": "Dragon Flight",
@@ -18203,7 +17945,6 @@
         },
         {
             "sourceId": "row-00276",
-            "order": 276,
             "columnCount": 322,
             "fields": {
                 "skill": "Death Sentry",
@@ -18285,7 +18026,6 @@
         },
         {
             "sourceId": "row-00277",
-            "order": 277,
             "columnCount": 322,
             "fields": {
                 "skill": "Blade Shield",
@@ -18374,7 +18114,6 @@
         },
         {
             "sourceId": "row-00278",
-            "order": 278,
             "columnCount": 322,
             "fields": {
                 "skill": "Venom",
@@ -18440,7 +18179,6 @@
         },
         {
             "sourceId": "row-00279",
-            "order": 279,
             "columnCount": 322,
             "fields": {
                 "skill": "Shadow Master",
@@ -18524,7 +18262,6 @@
         },
         {
             "sourceId": "row-00280",
-            "order": 280,
             "columnCount": 322,
             "fields": {
                 "skill": "Royal Strike",
@@ -18612,7 +18349,6 @@
         },
         {
             "sourceId": "row-00281",
-            "order": 281,
             "columnCount": 322,
             "fields": {
                 "skill": "Wake Of Destruction Sentry",
@@ -18648,7 +18384,6 @@
         },
         {
             "sourceId": "row-00282",
-            "order": 282,
             "columnCount": 322,
             "fields": {
                 "skill": "Imp Inferno",
@@ -18706,7 +18441,6 @@
         },
         {
             "sourceId": "row-00283",
-            "order": 283,
             "columnCount": 322,
             "fields": {
                 "skill": "Imp Fireball",
@@ -18739,7 +18473,6 @@
         },
         {
             "sourceId": "row-00284",
-            "order": 284,
             "columnCount": 322,
             "fields": {
                 "skill": "Baal Taunt",
@@ -18777,7 +18510,6 @@
         },
         {
             "sourceId": "row-00285",
-            "order": 285,
             "columnCount": 322,
             "fields": {
                 "skill": "Baal Corpse Explode",
@@ -18818,7 +18550,6 @@
         },
         {
             "sourceId": "row-00286",
-            "order": 286,
             "columnCount": 322,
             "fields": {
                 "skill": "Baal Monster Spawn",
@@ -18847,7 +18578,6 @@
         },
         {
             "sourceId": "row-00287",
-            "order": 287,
             "columnCount": 322,
             "fields": {
                 "skill": "Catapult Charged Ball",
@@ -18880,7 +18610,6 @@
         },
         {
             "sourceId": "row-00288",
-            "order": 288,
             "columnCount": 322,
             "fields": {
                 "skill": "Catapult Spike Ball",
@@ -18917,7 +18646,6 @@
         },
         {
             "sourceId": "row-00289",
-            "order": 289,
             "columnCount": 322,
             "fields": {
                 "skill": "Suck Blood",
@@ -18954,7 +18682,6 @@
         },
         {
             "sourceId": "row-00290",
-            "order": 290,
             "columnCount": 322,
             "fields": {
                 "skill": "Cry Help",
@@ -18986,7 +18713,6 @@
         },
         {
             "sourceId": "row-00291",
-            "order": 291,
             "columnCount": 322,
             "fields": {
                 "skill": "Healing Vortex",
@@ -19025,7 +18751,6 @@
         },
         {
             "sourceId": "row-00292",
-            "order": 292,
             "columnCount": 322,
             "fields": {
                 "skill": "Teleport 2",
@@ -19053,7 +18778,6 @@
         },
         {
             "sourceId": "row-00293",
-            "order": 293,
             "columnCount": 322,
             "fields": {
                 "skill": "Self-resurrect",
@@ -19080,7 +18804,6 @@
         },
         {
             "sourceId": "row-00294",
-            "order": 294,
             "columnCount": 322,
             "fields": {
                 "skill": "Vine Attack",
@@ -19132,7 +18855,6 @@
         },
         {
             "sourceId": "row-00295",
-            "order": 295,
             "columnCount": 322,
             "fields": {
                 "skill": "Overseer Whip",
@@ -19185,7 +18907,6 @@
         },
         {
             "sourceId": "row-00296",
-            "order": 296,
             "columnCount": 322,
             "fields": {
                 "skill": "Barbs Aura",
@@ -19236,7 +18957,6 @@
         },
         {
             "sourceId": "row-00297",
-            "order": 297,
             "columnCount": 322,
             "fields": {
                 "skill": "Wolverine Aura",
@@ -19291,7 +19011,6 @@
         },
         {
             "sourceId": "row-00298",
-            "order": 298,
             "columnCount": 322,
             "fields": {
                 "skill": "Oak Sage Aura",
@@ -19332,7 +19051,6 @@
         },
         {
             "sourceId": "row-00299",
-            "order": 299,
             "columnCount": 322,
             "fields": {
                 "skill": "Imp Fire Missile",
@@ -19361,7 +19079,6 @@
         },
         {
             "sourceId": "row-00300",
-            "order": 300,
             "columnCount": 322,
             "fields": {
                 "skill": "Impregnate",
@@ -19389,7 +19106,6 @@
         },
         {
             "sourceId": "row-00301",
-            "order": 301,
             "columnCount": 322,
             "fields": {
                 "skill": "Siege Beast Stomp",
@@ -19440,7 +19156,6 @@
         },
         {
             "sourceId": "row-00302",
-            "order": 302,
             "columnCount": 322,
             "fields": {
                 "skill": "MinionSpawner",
@@ -19467,7 +19182,6 @@
         },
         {
             "sourceId": "row-00303",
-            "order": 303,
             "columnCount": 322,
             "fields": {
                 "skill": "CatapultBlizzard",
@@ -19497,7 +19211,6 @@
         },
         {
             "sourceId": "row-00304",
-            "order": 304,
             "columnCount": 322,
             "fields": {
                 "skill": "CatapultPlague",
@@ -19527,7 +19240,6 @@
         },
         {
             "sourceId": "row-00305",
-            "order": 305,
             "columnCount": 322,
             "fields": {
                 "skill": "CatapultMeteor",
@@ -19564,7 +19276,6 @@
         },
         {
             "sourceId": "row-00306",
-            "order": 306,
             "columnCount": 322,
             "fields": {
                 "skill": "BoltSentry",
@@ -19606,7 +19317,6 @@
         },
         {
             "sourceId": "row-00307",
-            "order": 307,
             "columnCount": 322,
             "fields": {
                 "skill": "CorpseCycler",
@@ -19651,7 +19361,6 @@
         },
         {
             "sourceId": "row-00308",
-            "order": 308,
             "columnCount": 322,
             "fields": {
                 "skill": "DeathMaul",
@@ -19694,7 +19403,6 @@
         },
         {
             "sourceId": "row-00309",
-            "order": 309,
             "columnCount": 322,
             "fields": {
                 "skill": "Defense Curse",
@@ -19740,7 +19448,6 @@
         },
         {
             "sourceId": "row-00310",
-            "order": 310,
             "columnCount": 322,
             "fields": {
                 "skill": "Blood Mana",
@@ -19795,7 +19502,6 @@
         },
         {
             "sourceId": "row-00311",
-            "order": 311,
             "columnCount": 322,
             "fields": {
                 "skill": "FlameburstSentry",
@@ -19833,7 +19539,6 @@
         },
         {
             "sourceId": "row-00312",
-            "order": 312,
             "columnCount": 322,
             "fields": {
                 "skill": "mon death sentry",
@@ -19867,7 +19572,6 @@
         },
         {
             "sourceId": "row-00313",
-            "order": 313,
             "columnCount": 322,
             "fields": {
                 "skill": "sentry lightning",
@@ -19914,7 +19618,6 @@
         },
         {
             "sourceId": "row-00314",
-            "order": 314,
             "columnCount": 322,
             "fields": {
                 "skill": "fenris rage",
@@ -19953,7 +19656,6 @@
         },
         {
             "sourceId": "row-00315",
-            "order": 315,
             "columnCount": 322,
             "fields": {
                 "skill": "Baal Tentacle",
@@ -19978,7 +19680,6 @@
         },
         {
             "sourceId": "row-00316",
-            "order": 316,
             "columnCount": 322,
             "fields": {
                 "skill": "Baal Nova",
@@ -20025,7 +19726,6 @@
         },
         {
             "sourceId": "row-00317",
-            "order": 317,
             "columnCount": 322,
             "fields": {
                 "skill": "Baal Inferno",
@@ -20076,7 +19776,6 @@
         },
         {
             "sourceId": "row-00318",
-            "order": 318,
             "columnCount": 322,
             "fields": {
                 "skill": "Baal Cold Missiles",
@@ -20123,7 +19822,6 @@
         },
         {
             "sourceId": "row-00319",
-            "order": 319,
             "columnCount": 322,
             "fields": {
                 "skill": "MegademonInferno",
@@ -20161,7 +19859,6 @@
         },
         {
             "sourceId": "row-00320",
-            "order": 320,
             "columnCount": 322,
             "fields": {
                 "skill": "EvilHutSpawner",
@@ -20190,7 +19887,6 @@
         },
         {
             "sourceId": "row-00321",
-            "order": 321,
             "columnCount": 322,
             "fields": {
                 "skill": "CountessFirewall",
@@ -20223,7 +19919,6 @@
         },
         {
             "sourceId": "row-00322",
-            "order": 322,
             "columnCount": 322,
             "fields": {
                 "skill": "ImpBolt",
@@ -20253,7 +19948,6 @@
         },
         {
             "sourceId": "row-00323",
-            "order": 323,
             "columnCount": 322,
             "fields": {
                 "skill": "Horror Arctic Blast",
@@ -20292,7 +19986,6 @@
         },
         {
             "sourceId": "row-00324",
-            "order": 324,
             "columnCount": 322,
             "fields": {
                 "skill": "death sentry ltng",
@@ -20321,7 +20014,6 @@
         },
         {
             "sourceId": "row-00325",
-            "order": 325,
             "columnCount": 322,
             "fields": {
                 "skill": "VineCycler",
@@ -20362,7 +20054,6 @@
         },
         {
             "sourceId": "row-00326",
-            "order": 326,
             "columnCount": 322,
             "fields": {
                 "skill": "BearSmite",
@@ -20409,7 +20100,6 @@
         },
         {
             "sourceId": "row-00327",
-            "order": 327,
             "columnCount": 322,
             "fields": {
                 "skill": "Resurrect2",
@@ -20440,7 +20130,6 @@
         },
         {
             "sourceId": "row-00328",
-            "order": 328,
             "columnCount": 322,
             "fields": {
                 "skill": "BloodLordFrenzy",
@@ -20495,7 +20184,6 @@
         },
         {
             "sourceId": "row-00329",
-            "order": 329,
             "columnCount": 322,
             "fields": {
                 "skill": "Baal Teleport",
@@ -20527,7 +20215,6 @@
         },
         {
             "sourceId": "row-00330",
-            "order": 330,
             "columnCount": 322,
             "fields": {
                 "skill": "Imp Teleport",
@@ -20562,7 +20249,6 @@
         },
         {
             "sourceId": "row-00331",
-            "order": 331,
             "columnCount": 322,
             "fields": {
                 "skill": "Baal Clone Teleport",
@@ -20595,7 +20281,6 @@
         },
         {
             "sourceId": "row-00332",
-            "order": 332,
             "columnCount": 322,
             "fields": {
                 "skill": "ZakarumLightning",
@@ -20623,7 +20308,6 @@
         },
         {
             "sourceId": "row-00333",
-            "order": 333,
             "columnCount": 322,
             "fields": {
                 "skill": "VampireMissile",
@@ -20649,7 +20333,6 @@
         },
         {
             "sourceId": "row-00334",
-            "order": 334,
             "columnCount": 322,
             "fields": {
                 "skill": "MephistoMissile",
@@ -20675,7 +20358,6 @@
         },
         {
             "sourceId": "row-00335",
-            "order": 335,
             "columnCount": 322,
             "fields": {
                 "skill": "DoomKnightMissile",
@@ -20703,7 +20385,6 @@
         },
         {
             "sourceId": "row-00336",
-            "order": 336,
             "columnCount": 322,
             "fields": {
                 "skill": "RogueMissile",
@@ -20731,7 +20412,6 @@
         },
         {
             "sourceId": "row-00337",
-            "order": 337,
             "columnCount": 322,
             "fields": {
                 "skill": "HydraMissile",
@@ -20757,7 +20437,6 @@
         },
         {
             "sourceId": "row-00338",
-            "order": 338,
             "columnCount": 322,
             "fields": {
                 "skill": "NecromageMissile",
@@ -20785,7 +20464,6 @@
         },
         {
             "sourceId": "row-00339",
-            "order": 339,
             "columnCount": 322,
             "fields": {
                 "skill": "MonBow",
@@ -20815,7 +20493,6 @@
         },
         {
             "sourceId": "row-00340",
-            "order": 340,
             "columnCount": 322,
             "fields": {
                 "skill": "MonFireArrow",
@@ -20860,7 +20537,6 @@
         },
         {
             "sourceId": "row-00341",
-            "order": 341,
             "columnCount": 322,
             "fields": {
                 "skill": "MonColdArrow",
@@ -20909,7 +20585,6 @@
         },
         {
             "sourceId": "row-00342",
-            "order": 342,
             "columnCount": 322,
             "fields": {
                 "skill": "MonExplodingArrow",
@@ -20954,7 +20629,6 @@
         },
         {
             "sourceId": "row-00343",
-            "order": 343,
             "columnCount": 322,
             "fields": {
                 "skill": "MonFreezingArrow",
@@ -21007,7 +20681,6 @@
         },
         {
             "sourceId": "row-00344",
-            "order": 344,
             "columnCount": 322,
             "fields": {
                 "skill": "MonPowerStrike",
@@ -21055,7 +20728,6 @@
         },
         {
             "sourceId": "row-00345",
-            "order": 345,
             "columnCount": 322,
             "fields": {
                 "skill": "SuccubusBolt",
@@ -21097,7 +20769,6 @@
         },
         {
             "sourceId": "row-00346",
-            "order": 346,
             "columnCount": 322,
             "fields": {
                 "skill": "MephFrostNova",
@@ -21150,7 +20821,6 @@
         },
         {
             "sourceId": "row-00347",
-            "order": 347,
             "columnCount": 322,
             "fields": {
                 "skill": "MonIceSpear",
@@ -21200,7 +20870,6 @@
         },
         {
             "sourceId": "row-00348",
-            "order": 348,
             "columnCount": 322,
             "fields": {
                 "skill": "ShamanIce",
@@ -21262,7 +20931,6 @@
         },
         {
             "sourceId": "row-00349",
-            "order": 349,
             "columnCount": 322,
             "fields": {
                 "skill": "Diablogeddon",
@@ -21337,7 +21005,6 @@
         },
         {
             "sourceId": "row-00350",
-            "order": 350,
             "columnCount": 322,
             "fields": {
                 "skill": "Delerium Change",
@@ -21375,7 +21042,6 @@
         },
         {
             "sourceId": "row-00351",
-            "order": 351,
             "columnCount": 322,
             "fields": {
                 "skill": "NihlathakCorpseExplosion",
@@ -21427,7 +21093,6 @@
         },
         {
             "sourceId": "row-00352",
-            "order": 352,
             "columnCount": 322,
             "fields": {
                 "skill": "SerpentCharge",
@@ -21473,7 +21138,6 @@
         },
         {
             "sourceId": "row-00353",
-            "order": 353,
             "columnCount": 322,
             "fields": {
                 "skill": "Trap Nova",
@@ -21509,7 +21173,6 @@
         },
         {
             "sourceId": "row-00354",
-            "order": 354,
             "columnCount": 322,
             "fields": {
                 "skill": "UnHolyBoltEx",
@@ -21535,7 +21198,6 @@
         },
         {
             "sourceId": "row-00355",
-            "order": 355,
             "columnCount": 322,
             "fields": {
                 "skill": "ShamanFireEx",
@@ -21561,7 +21223,6 @@
         },
         {
             "sourceId": "row-00356",
-            "order": 356,
             "columnCount": 322,
             "fields": {
                 "skill": "Imp Fire Missile Ex",
@@ -21591,7 +21252,6 @@
         },
         {
             "sourceId": "row-00357",
-            "order": 357,
             "columnCount": 322,
             "fields": {
                 "skill": "Interact",
@@ -21611,7 +21271,6 @@
         },
         {
             "sourceId": "row-00358",
-            "order": 358,
             "columnCount": 322,
             "fields": {
                 "skill": "Loot",
@@ -21631,7 +21290,6 @@
         },
         {
             "sourceId": "row-00359",
-            "order": 359,
             "columnCount": 322,
             "fields": {
                 "skill": "TownPortal",
@@ -21651,7 +21309,6 @@
         },
         {
             "sourceId": "row-00360",
-            "order": 360,
             "columnCount": 322,
             "fields": {
                 "skill": "EmoteWheel",
@@ -21671,7 +21328,6 @@
         },
         {
             "sourceId": "row-00361",
-            "order": 361,
             "columnCount": 322,
             "fields": {
                 "skill": "SwapWeapons",
@@ -21686,7 +21342,6 @@
         },
         {
             "sourceId": "row-00362",
-            "order": 362,
             "columnCount": 322,
             "fields": {
                 "skill": "Map",
@@ -21701,7 +21356,6 @@
         },
         {
             "sourceId": "row-00363",
-            "order": 363,
             "columnCount": 322,
             "fields": {
                 "skill": "ShowItems",
@@ -21716,7 +21370,6 @@
         },
         {
             "sourceId": "row-00364",
-            "order": 364,
             "columnCount": 322,
             "fields": {
                 "skill": "RunToggle",
@@ -21731,7 +21384,6 @@
         },
         {
             "sourceId": "row-00365",
-            "order": 365,
             "columnCount": 322,
             "fields": {
                 "skill": "MonHolyFreeze",
@@ -21801,7 +21453,6 @@
         },
         {
             "sourceId": "row-00366",
-            "order": 366,
             "columnCount": 322,
             "fields": {
                 "skill": "MonLeap",
@@ -21851,7 +21502,6 @@
         },
         {
             "sourceId": "row-00367",
-            "order": 367,
             "columnCount": 322,
             "fields": {
                 "skill": "MonLeapAttack",
@@ -21905,7 +21555,6 @@
         },
         {
             "sourceId": "row-00368",
-            "order": 368,
             "columnCount": 322,
             "fields": {
                 "skill": "MonHolyFire",
@@ -21964,7 +21613,6 @@
         },
         {
             "sourceId": "row-00369",
-            "order": 369,
             "columnCount": 322,
             "fields": {
                 "skill": "MonHolyShock",
@@ -22018,7 +21666,6 @@
         },
         {
             "sourceId": "row-00370",
-            "order": 370,
             "columnCount": 322,
             "fields": {
                 "skill": "CubeLoot",
@@ -22038,7 +21685,6 @@
         },
         {
             "sourceId": "row-00371",
-            "order": 371,
             "columnCount": 322,
             "fields": {
                 "skill": "Mark of the Bear",
@@ -22075,7 +21721,6 @@
         },
         {
             "sourceId": "row-00372",
-            "order": 372,
             "columnCount": 322,
             "fields": {
                 "skill": "Mark of the Wolf",
@@ -22113,7 +21758,6 @@
         },
         {
             "sourceId": "row-00373",
-            "order": 373,
             "columnCount": 322,
             "fields": {
                 "skill": "Summon Goatman",
@@ -22223,7 +21867,6 @@
         },
         {
             "sourceId": "row-00374",
-            "order": 374,
             "columnCount": 322,
             "fields": {
                 "skill": "Demonic Mastery",
@@ -22286,7 +21929,6 @@
         },
         {
             "sourceId": "row-00375",
-            "order": 375,
             "columnCount": 322,
             "fields": {
                 "skill": "Death Mark",
@@ -22356,7 +21998,6 @@
         },
         {
             "sourceId": "row-00376",
-            "order": 376,
             "columnCount": 322,
             "fields": {
                 "skill": "Summon Tainted",
@@ -22439,7 +22080,6 @@
         },
         {
             "sourceId": "row-00377",
-            "order": 377,
             "columnCount": 322,
             "fields": {
                 "skill": "Summon Defiler",
@@ -22511,7 +22151,6 @@
         },
         {
             "sourceId": "row-00378",
-            "order": 378,
             "columnCount": 322,
             "fields": {
                 "skill": "Blood Oath",
@@ -22585,7 +22224,6 @@
         },
         {
             "sourceId": "row-00379",
-            "order": 379,
             "columnCount": 322,
             "fields": {
                 "skill": "Engorge",
@@ -22669,7 +22307,6 @@
         },
         {
             "sourceId": "row-00380",
-            "order": 380,
             "columnCount": 322,
             "fields": {
                 "skill": "Blood Boil",
@@ -22758,7 +22395,6 @@
         },
         {
             "sourceId": "row-00381",
-            "order": 381,
             "columnCount": 322,
             "fields": {
                 "skill": "Consume",
@@ -22827,7 +22463,6 @@
         },
         {
             "sourceId": "row-00382",
-            "order": 382,
             "columnCount": 322,
             "fields": {
                 "skill": "Bind Demon",
@@ -22929,7 +22564,6 @@
         },
         {
             "sourceId": "row-00383",
-            "order": 383,
             "columnCount": 322,
             "fields": {
                 "skill": "Levitate",
@@ -22990,7 +22624,6 @@
         },
         {
             "sourceId": "row-00384",
-            "order": 384,
             "columnCount": 322,
             "fields": {
                 "skill": "Eldritch Blast",
@@ -23073,7 +22706,6 @@
         },
         {
             "sourceId": "row-00385",
-            "order": 385,
             "columnCount": 322,
             "fields": {
                 "skill": "Hex Bane",
@@ -23166,7 +22798,6 @@
         },
         {
             "sourceId": "row-00386",
-            "order": 386,
             "columnCount": 322,
             "fields": {
                 "skill": "Hex Siphon",
@@ -23251,7 +22882,6 @@
         },
         {
             "sourceId": "row-00387",
-            "order": 387,
             "columnCount": 322,
             "fields": {
                 "skill": "Psychic Ward",
@@ -23313,7 +22943,6 @@
         },
         {
             "sourceId": "row-00388",
-            "order": 388,
             "columnCount": 322,
             "fields": {
                 "skill": "Echoing Strike",
@@ -23408,7 +23037,6 @@
         },
         {
             "sourceId": "row-00389",
-            "order": 389,
             "columnCount": 322,
             "fields": {
                 "skill": "Hex Purge",
@@ -23512,7 +23140,6 @@
         },
         {
             "sourceId": "row-00390",
-            "order": 390,
             "columnCount": 322,
             "fields": {
                 "skill": "Blade Warp",
@@ -23599,7 +23226,6 @@
         },
         {
             "sourceId": "row-00391",
-            "order": 391,
             "columnCount": 322,
             "fields": {
                 "skill": "Cleave",
@@ -23677,7 +23303,6 @@
         },
         {
             "sourceId": "row-00392",
-            "order": 392,
             "columnCount": 322,
             "fields": {
                 "skill": "Mirrored Blades",
@@ -23766,7 +23391,6 @@
         },
         {
             "sourceId": "row-00393",
-            "order": 393,
             "columnCount": 322,
             "fields": {
                 "skill": "Sigil Lethargy",
@@ -23847,7 +23471,6 @@
         },
         {
             "sourceId": "row-00394",
-            "order": 394,
             "columnCount": 322,
             "fields": {
                 "skill": "Ring of Fire",
@@ -23915,7 +23538,6 @@
         },
         {
             "sourceId": "row-00395",
-            "order": 395,
             "columnCount": 322,
             "fields": {
                 "skill": "Miasma Bolt",
@@ -23990,7 +23612,6 @@
         },
         {
             "sourceId": "row-00396",
-            "order": 396,
             "columnCount": 322,
             "fields": {
                 "skill": "Sigil Rancor",
@@ -24066,7 +23687,6 @@
         },
         {
             "sourceId": "row-00397",
-            "order": 397,
             "columnCount": 322,
             "fields": {
                 "skill": "Enhanced Entropy",
@@ -24123,7 +23743,6 @@
         },
         {
             "sourceId": "row-00398",
-            "order": 398,
             "columnCount": 322,
             "fields": {
                 "skill": "Flame Wave",
@@ -24197,7 +23816,6 @@
         },
         {
             "sourceId": "row-00399",
-            "order": 399,
             "columnCount": 322,
             "fields": {
                 "skill": "Miasma Chains",
@@ -24265,7 +23883,6 @@
         },
         {
             "sourceId": "row-00400",
-            "order": 400,
             "columnCount": 322,
             "fields": {
                 "skill": "Sigil Death",
@@ -24353,7 +23970,6 @@
         },
         {
             "sourceId": "row-00401",
-            "order": 401,
             "columnCount": 322,
             "fields": {
                 "skill": "Apocalypse",
@@ -24424,7 +24040,6 @@
         },
         {
             "sourceId": "row-00402",
-            "order": 402,
             "columnCount": 322,
             "fields": {
                 "skill": "Abyss",
@@ -24502,7 +24117,6 @@
         },
         {
             "sourceId": "row-00403",
-            "order": 403,
             "columnCount": 322,
             "fields": {
                 "skill": "Sigil Death Explosion",
@@ -24554,7 +24168,6 @@
         },
         {
             "sourceId": "row-00404",
-            "order": 404,
             "columnCount": 322,
             "fields": {
                 "skill": "Hex Purge Explosion",
@@ -24567,7 +24180,6 @@
         },
         {
             "sourceId": "row-00405",
-            "order": 405,
             "columnCount": 322,
             "fields": {
                 "skill": "Health Link",
@@ -24617,7 +24229,6 @@
         },
         {
             "sourceId": "row-00406",
-            "order": 406,
             "columnCount": 322,
             "fields": {
                 "skill": "Cold Fissure",
@@ -24681,7 +24292,6 @@
         },
         {
             "sourceId": "row-00407",
-            "order": 407,
             "columnCount": 322,
             "fields": {
                 "skill": "Korlic's Leap Attack",
@@ -24763,7 +24373,6 @@
         },
         {
             "sourceId": "row-00408",
-            "order": 408,
             "columnCount": 322,
             "fields": {
                 "skill": "Cold Enchant",
@@ -24828,7 +24437,6 @@
         },
         {
             "sourceId": "row-00409",
-            "order": 409,
             "columnCount": 322,
             "fields": {
                 "skill": "Lightning Enchant",
@@ -24893,7 +24501,6 @@
         },
         {
             "sourceId": "row-00410",
-            "order": 410,
             "columnCount": 322,
             "fields": {
                 "skill": "Talic's Whirlwind",
@@ -24954,7 +24561,6 @@
         },
         {
             "sourceId": "row-00411",
-            "order": 411,
             "columnCount": 322,
             "fields": {
                 "skill": "Townportal O Skill",
@@ -24979,7 +24585,6 @@
         },
         {
             "sourceId": "row-00412",
-            "order": 412,
             "columnCount": 322,
             "fields": {
                 "skill": "Fire Twisters",
@@ -25043,7 +24648,6 @@
         },
         {
             "sourceId": "row-00413",
-            "order": 413,
             "columnCount": 322,
             "fields": {
                 "skill": "Colossal Volcano",
@@ -25128,7 +24732,6 @@
         },
         {
             "sourceId": "row-00414",
-            "order": 414,
             "columnCount": 322,
             "fields": {
                 "skill": "Colossal Thunder Storm",
@@ -25202,7 +24805,6 @@
         },
         {
             "sourceId": "row-00415",
-            "order": 415,
             "columnCount": 322,
             "fields": {
                 "skill": "UberAncientsHeal",
@@ -25232,7 +24834,6 @@
         },
         {
             "sourceId": "row-00416",
-            "order": 416,
             "columnCount": 322,
             "fields": {
                 "skill": "Goatman Stun",
@@ -25301,7 +24902,6 @@
         },
         {
             "sourceId": "row-00417",
-            "order": 417,
             "columnCount": 322,
             "fields": {
                 "skill": "Goatman Frenzy",
@@ -25358,7 +24958,6 @@
         },
         {
             "sourceId": "row-00418",
-            "order": 418,
             "columnCount": 322,
             "fields": {
                 "skill": "Goatman Berserk",
@@ -25424,7 +25023,6 @@
         },
         {
             "sourceId": "row-00419",
-            "order": 419,
             "columnCount": 322,
             "fields": {
                 "skill": "Goatman Cleave",
@@ -25494,7 +25092,6 @@
         },
         {
             "sourceId": "row-00420",
-            "order": 420,
             "columnCount": 322,
             "fields": {
                 "skill": "Tainted Resist Fire",
@@ -25542,7 +25139,6 @@
         },
         {
             "sourceId": "row-00421",
-            "order": 421,
             "columnCount": 322,
             "fields": {
                 "skill": "Tainted Fire Bolt",
@@ -25594,7 +25190,6 @@
         },
         {
             "sourceId": "row-00422",
-            "order": 422,
             "columnCount": 322,
             "fields": {
                 "skill": "Tainted Fire Ball",
@@ -25651,7 +25246,6 @@
         },
         {
             "sourceId": "row-00423",
-            "order": 423,
             "columnCount": 322,
             "fields": {
                 "skill": "Talic's Fire Pierce",
@@ -25703,7 +25297,6 @@
         },
         {
             "sourceId": "row-00424",
-            "order": 424,
             "columnCount": 322,
             "fields": {
                 "skill": "Madawc's Lightning Pierce",
@@ -25755,7 +25348,6 @@
         },
         {
             "sourceId": "row-00425",
-            "order": 425,
             "columnCount": 322,
             "fields": {
                 "skill": "Korlic's Cold Pierce",
@@ -25807,7 +25399,6 @@
         },
         {
             "sourceId": "row-00426",
-            "order": 426,
             "columnCount": 322,
             "fields": {
                 "skill": "Charged Bolt Disk",
@@ -25869,7 +25460,6 @@
         },
         {
             "sourceId": "row-00427",
-            "order": 427,
             "columnCount": 322,
             "fields": {
                 "skill": "Korlic's Bash",
@@ -25934,7 +25524,6 @@
         },
         {
             "sourceId": "row-00428",
-            "order": 428,
             "columnCount": 322,
             "fields": {
                 "skill": "HeraldThorns",
@@ -25980,7 +25569,6 @@
         },
         {
             "sourceId": "row-00429",
-            "order": 429,
             "columnCount": 322,
             "fields": {
                 "skill": "Warp",
@@ -26021,7 +25609,6 @@
         },
         {
             "sourceId": "row-00430",
-            "order": 430,
             "columnCount": 322,
             "fields": {
                 "skill": "proc_SplashDamage",
@@ -26058,7 +25645,6 @@
         },
         {
             "sourceId": "row-00431",
-            "order": 431,
             "columnCount": 322,
             "fields": {
                 "skill": "proc_SplashDamage_Two",
@@ -26095,7 +25681,6 @@
         },
         {
             "sourceId": "row-00432",
-            "order": 432,
             "columnCount": 322,
             "fields": {
                 "skill": "proc_SplashDamage_Three",
@@ -26132,7 +25717,6 @@
         },
         {
             "sourceId": "row-00433",
-            "order": 433,
             "columnCount": 322,
             "fields": {
                 "skill": "proc_SplashDamage_Four",
@@ -26169,7 +25753,6 @@
         },
         {
             "sourceId": "row-00434",
-            "order": 434,
             "columnCount": 322,
             "fields": {
                 "skill": "proc_SplashDamage_Five",
@@ -26206,7 +25789,6 @@
         },
         {
             "sourceId": "row-00435",
-            "order": 435,
             "columnCount": 322,
             "fields": {
                 "skill": "Dsum_Twister",
@@ -26250,7 +25832,6 @@
         },
         {
             "sourceId": "row-00436",
-            "order": 436,
             "columnCount": 322,
             "fields": {
                 "skill": "Dsum_Firestorm",
@@ -26296,7 +25877,6 @@
         },
         {
             "sourceId": "row-00437",
-            "order": 437,
             "columnCount": 322,
             "fields": {
                 "skill": "Dsum_Shockwave",
@@ -26348,7 +25928,6 @@
         },
         {
             "sourceId": "row-00438",
-            "order": 438,
             "columnCount": 322,
             "fields": {
                 "skill": "Dsum_RavenAttack",
@@ -26392,7 +25971,6 @@
         },
         {
             "sourceId": "row-00439",
-            "order": 439,
             "columnCount": 322,
             "fields": {
                 "skill": "Solar_Vine_Attack",
@@ -26442,7 +26020,6 @@
         },
         {
             "sourceId": "row-00440",
-            "order": 440,
             "columnCount": 322,
             "fields": {
                 "skill": "Carrion_Vine_Aura",
@@ -26491,7 +26068,6 @@
         },
         {
             "sourceId": "row-00441",
-            "order": 441,
             "columnCount": 322,
             "fields": {
                 "skill": "StygianExplosion",
@@ -26545,7 +26121,6 @@
         },
         {
             "sourceId": "row-00442",
-            "order": 442,
             "columnCount": 322,
             "fields": {
                 "skill": "ZombiePoisonExplosion",
@@ -26601,7 +26176,6 @@
         },
         {
             "sourceId": "row-00443",
-            "order": 443,
             "columnCount": 322,
             "fields": {
                 "skill": "Summoner Glacial Spike",
@@ -26664,7 +26238,6 @@
         },
         {
             "sourceId": "row-00444",
-            "order": 444,
             "columnCount": 322,
             "fields": {
                 "skill": "Summoner Frost Nova",
@@ -26726,7 +26299,6 @@
         },
         {
             "sourceId": "row-00445",
-            "order": 445,
             "columnCount": 322,
             "fields": {
                 "skill": "MadawcFrozenOrb",
@@ -26783,7 +26355,6 @@
         },
         {
             "sourceId": "row-00446",
-            "order": 446,
             "columnCount": 322,
             "fields": {
                 "skill": "TalicNova",
@@ -26841,7 +26412,6 @@
         },
         {
             "sourceId": "row-00447",
-            "order": 447,
             "columnCount": 322,
             "fields": {
                 "skill": "TalicStaticField",
@@ -26891,7 +26461,6 @@
         },
         {
             "sourceId": "row-00448",
-            "order": 448,
             "columnCount": 322,
             "fields": {
                 "skill": "KorlicEruption",
@@ -26958,7 +26527,6 @@
         },
         {
             "sourceId": "row-00449",
-            "order": 449,
             "columnCount": 322,
             "fields": {
                 "skill": "Hidden Charm Passive",
@@ -26988,7 +26556,6 @@
         },
         {
             "sourceId": "row-00450",
-            "order": 450,
             "columnCount": 322,
             "fields": {
                 "skill": "BloodAura",
@@ -27039,7 +26606,6 @@
         },
         {
             "sourceId": "row-00451",
-            "order": 451,
             "columnCount": 322,
             "fields": {
                 "skill": "FireGolemAura",
@@ -27099,7 +26665,6 @@
         },
         {
             "sourceId": "row-00452",
-            "order": 452,
             "columnCount": 322,
             "fields": {
                 "skill": "MercFireTwister",
@@ -27165,7 +26730,6 @@
         },
         {
             "sourceId": "row-00453",
-            "order": 453,
             "columnCount": 322,
             "fields": {
                 "skill": "MercFireBall",
@@ -27221,7 +26785,6 @@
         },
         {
             "sourceId": "row-00454",
-            "order": 454,
             "columnCount": 322,
             "fields": {
                 "skill": "MercFireEnchant",
@@ -27291,7 +26854,6 @@
         },
         {
             "sourceId": "row-00455",
-            "order": 455,
             "columnCount": 322,
             "fields": {
                 "skill": "MercLightNova",
@@ -27347,7 +26909,6 @@
         },
         {
             "sourceId": "row-00456",
-            "order": 456,
             "columnCount": 322,
             "fields": {
                 "skill": "MercLightEnchant",
@@ -27417,7 +26978,6 @@
         },
         {
             "sourceId": "row-00457",
-            "order": 457,
             "columnCount": 322,
             "fields": {
                 "skill": "MercLightning",
@@ -27488,7 +27048,6 @@
         },
         {
             "sourceId": "row-00458",
-            "order": 458,
             "columnCount": 322,
             "fields": {
                 "skill": "MercIceWave",
@@ -27554,7 +27113,6 @@
         },
         {
             "sourceId": "row-00459",
-            "order": 459,
             "columnCount": 322,
             "fields": {
                 "skill": "MercGlacialSpike",
@@ -27616,7 +27174,6 @@
         },
         {
             "sourceId": "row-00460",
-            "order": 460,
             "columnCount": 322,
             "fields": {
                 "skill": "MercColdEnchant",
@@ -27686,7 +27243,6 @@
         },
         {
             "sourceId": "row-00461",
-            "order": 461,
             "columnCount": 322,
             "fields": {
                 "skill": "Polar Claws",
@@ -27751,7 +27307,6 @@
         },
         {
             "sourceId": "row-00462",
-            "order": 462,
             "columnCount": 322,
             "fields": {
                 "skill": "Polar Bear",
@@ -27814,7 +27369,6 @@
         },
         {
             "sourceId": "row-00463",
-            "order": 463,
             "columnCount": 322,
             "fields": {
                 "skill": "Winters Pulse",
@@ -27869,7 +27423,6 @@
         },
         {
             "sourceId": "row-00464",
-            "order": 464,
             "columnCount": 322,
             "fields": {
                 "skill": "Kings Trinity",
@@ -27939,7 +27492,6 @@
         },
         {
             "sourceId": "row-00465",
-            "order": 465,
             "columnCount": 322,
             "fields": {
                 "skill": "King's Charisma",
@@ -28002,7 +27554,6 @@
         },
         {
             "sourceId": "row-00466",
-            "order": 466,
             "columnCount": 322,
             "fields": {
                 "skill": "Empowering Flame",
@@ -28069,7 +27620,6 @@
         },
         {
             "sourceId": "row-00467",
-            "order": 467,
             "columnCount": 322,
             "fields": {
                 "skill": "Storm Shard",
@@ -28129,7 +27679,6 @@
         },
         {
             "sourceId": "row-00468",
-            "order": 468,
             "columnCount": 322,
             "fields": {
                 "skill": "Storm Pulse",
@@ -28183,7 +27732,6 @@
         },
         {
             "sourceId": "row-00469",
-            "order": 469,
             "columnCount": 322,
             "fields": {
                 "skill": "Blightburst",
@@ -28233,7 +27781,6 @@
         },
         {
             "sourceId": "row-00470",
-            "order": 470,
             "columnCount": 322,
             "fields": {
                 "skill": "Spine Piercer",
@@ -28287,7 +27834,6 @@
         },
         {
             "sourceId": "row-00471",
-            "order": 471,
             "columnCount": 322,
             "fields": {
                 "skill": "Star of Bethlehem",
@@ -28351,7 +27897,6 @@
         },
         {
             "sourceId": "row-00472",
-            "order": 472,
             "columnCount": 322,
             "fields": {
                 "skill": "Hailstorm",
@@ -28420,7 +27965,6 @@
         },
         {
             "sourceId": "row-00473",
-            "order": 473,
             "columnCount": 322,
             "fields": {
                 "skill": "Infernal Orb",
@@ -28484,7 +28028,6 @@
         },
         {
             "sourceId": "row-00474",
-            "order": 474,
             "columnCount": 322,
             "fields": {
                 "skill": "Cinderstorm",
@@ -28545,7 +28088,6 @@
         },
         {
             "sourceId": "row-00475",
-            "order": 475,
             "columnCount": 322,
             "fields": {
                 "skill": "Starfall",
@@ -28616,7 +28158,6 @@
         },
         {
             "sourceId": "row-00476",
-            "order": 476,
             "columnCount": 322,
             "fields": {
                 "skill": "Comet",
@@ -28687,7 +28228,6 @@
         },
         {
             "sourceId": "row-00477",
-            "order": 477,
             "columnCount": 322,
             "fields": {
                 "skill": "Scorchveil",
@@ -28748,7 +28288,6 @@
         },
         {
             "sourceId": "row-00478",
-            "order": 478,
             "columnCount": 322,
             "fields": {
                 "skill": "Arc",
@@ -28817,7 +28356,6 @@
         },
         {
             "sourceId": "row-00479",
-            "order": 479,
             "columnCount": 322,
             "fields": {
                 "skill": "Dust Devils",
@@ -28876,7 +28414,6 @@
         },
         {
             "sourceId": "row-00480",
-            "order": 480,
             "columnCount": 322,
             "fields": {
                 "skill": "Voltshade_lightning",
@@ -28945,7 +28482,6 @@
         },
         {
             "sourceId": "row-00481",
-            "order": 481,
             "columnCount": 322,
             "fields": {
                 "skill": "Trang-Ouls Hellflare",
@@ -29015,7 +28551,6 @@
         },
         {
             "sourceId": "row-00482",
-            "order": 482,
             "columnCount": 322,
             "fields": {
                 "skill": "Trang-Ouls Burning Shroud",
@@ -29078,7 +28613,6 @@
         },
         {
             "sourceId": "row-00483",
-            "order": 483,
             "columnCount": 322,
             "fields": {
                 "skill": "Trang-Ouls Doomfall",
@@ -29153,7 +28687,6 @@
         },
         {
             "sourceId": "row-00484",
-            "order": 484,
             "columnCount": 322,
             "fields": {
                 "skill": "mon_firesplash_50",
@@ -29190,7 +28723,6 @@
         },
         {
             "sourceId": "row-00485",
-            "order": 485,
             "columnCount": 322,
             "fields": {
                 "skill": "GlacialBurstSentry",
@@ -29224,7 +28756,6 @@
         },
         {
             "sourceId": "row-00486",
-            "order": 486,
             "columnCount": 322,
             "fields": {
                 "skill": "SnowlashSentry",
@@ -29272,7 +28803,6 @@
         },
         {
             "sourceId": "row-00487",
-            "order": 487,
             "columnCount": 322,
             "fields": {
                 "skill": "NovaExplosion",
@@ -29333,7 +28863,6 @@
         },
         {
             "sourceId": "row-00488",
-            "order": 488,
             "columnCount": 322,
             "fields": {
                 "skill": "diablo_apoc",
@@ -29379,7 +28908,6 @@
         },
         {
             "sourceId": "row-00489",
-            "order": 489,
             "columnCount": 322,
             "fields": {
                 "skill": "dclone_conv",
@@ -29436,7 +28964,6 @@
         },
         {
             "sourceId": "row-00490",
-            "order": 490,
             "columnCount": 322,
             "fields": {
                 "skill": "catnips_crimes",
@@ -29501,7 +29028,6 @@
         },
         {
             "sourceId": "row-00491",
-            "order": 491,
             "columnCount": 322,
             "fields": {
                 "skill": "labUnHolyBolt",
@@ -29528,7 +29054,6 @@
         },
         {
             "sourceId": "row-00492",
-            "order": 492,
             "columnCount": 322,
             "fields": {
                 "skill": "labtotemaura1",
@@ -29576,7 +29101,6 @@
         },
         {
             "sourceId": "row-00493",
-            "order": 493,
             "columnCount": 322,
             "fields": {
                 "skill": "labtotemaura2",
@@ -29617,7 +29141,6 @@
         },
         {
             "sourceId": "row-00494",
-            "order": 494,
             "columnCount": 322,
             "fields": {
                 "skill": "skeletonking_summons",
@@ -29667,7 +29190,6 @@
         },
         {
             "sourceId": "row-00495",
-            "order": 495,
             "columnCount": 322,
             "fields": {
                 "skill": "BigBoom",
@@ -29711,7 +29233,6 @@
         },
         {
             "sourceId": "row-00496",
-            "order": 496,
             "columnCount": 322,
             "fields": {
                 "skill": "BigBoomExplosion",
@@ -29773,7 +29294,6 @@
         },
         {
             "sourceId": "row-00497",
-            "order": 497,
             "columnCount": 322,
             "fields": {
                 "skill": "Boss_Armageddon",
@@ -29838,7 +29358,6 @@
         },
         {
             "sourceId": "row-00498",
-            "order": 498,
             "columnCount": 322,
             "fields": {
                 "skill": "Boss_GlacialCascade",
@@ -29900,7 +29419,6 @@
         },
         {
             "sourceId": "row-00499",
-            "order": 499,
             "columnCount": 322,
             "fields": {
                 "skill": "labmaul",
@@ -29943,7 +29461,6 @@
         },
         {
             "sourceId": "row-00500",
-            "order": 500,
             "columnCount": 322,
             "fields": {
                 "skill": "labknightmiss",
@@ -29971,7 +29488,6 @@
         },
         {
             "sourceId": "row-00501",
-            "order": 501,
             "columnCount": 322,
             "fields": {
                 "skill": "labbonespirit",
@@ -30006,7 +29522,6 @@
         },
         {
             "sourceId": "row-00502",
-            "order": 502,
             "columnCount": 322,
             "fields": {
                 "skill": "labmanadrain",
@@ -30047,7 +29562,6 @@
         },
         {
             "sourceId": "row-00503",
-            "order": 503,
             "columnCount": 322,
             "fields": {
                 "skill": "labfireball",
@@ -30073,7 +29587,6 @@
         },
         {
             "sourceId": "row-00504",
-            "order": 504,
             "columnCount": 322,
             "fields": {
                 "skill": "labfirewall",
@@ -30109,7 +29622,6 @@
         },
         {
             "sourceId": "row-00505",
-            "order": 505,
             "columnCount": 322,
             "fields": {
                 "skill": "labmeteor",
@@ -30155,7 +29667,6 @@
         },
         {
             "sourceId": "row-00506",
-            "order": 506,
             "columnCount": 322,
             "fields": {
                 "skill": "labfireballtrap",
@@ -30199,7 +29710,6 @@
         },
         {
             "sourceId": "row-00507",
-            "order": 507,
             "columnCount": 322,
             "fields": {
                 "skill": "maghdaAura",
@@ -30247,7 +29757,6 @@
         },
         {
             "sourceId": "row-00508",
-            "order": 508,
             "columnCount": 322,
             "fields": {
                 "skill": "maghdaorb",
@@ -30286,7 +29795,6 @@
         },
         {
             "sourceId": "row-00509",
-            "order": 509,
             "columnCount": 322,
             "fields": {
                 "skill": "labfingermage",
@@ -30327,7 +29835,6 @@
         },
         {
             "sourceId": "row-00510",
-            "order": 510,
             "columnCount": 322,
             "fields": {
                 "skill": "labMonColdArrow",
@@ -30373,7 +29880,6 @@
         },
         {
             "sourceId": "row-00511",
-            "order": 511,
             "columnCount": 322,
             "fields": {
                 "skill": "labInferno",
@@ -30411,7 +29917,6 @@
         },
         {
             "sourceId": "row-00512",
-            "order": 512,
             "columnCount": 322,
             "fields": {
                 "skill": "labImpBolt",
@@ -30441,7 +29946,6 @@
         },
         {
             "sourceId": "row-00513",
-            "order": 513,
             "columnCount": 322,
             "fields": {
                 "skill": "labColdInferno",
@@ -30480,7 +29984,6 @@
         },
         {
             "sourceId": "row-00514",
-            "order": 514,
             "columnCount": 322,
             "fields": {
                 "skill": "labSuccubusBolt",
@@ -30522,7 +30025,6 @@
         },
         {
             "sourceId": "row-00515",
-            "order": 515,
             "columnCount": 322,
             "fields": {
                 "skill": "labChainLightning",
@@ -30578,7 +30080,6 @@
         },
         {
             "sourceId": "row-00516",
-            "order": 516,
             "columnCount": 322,
             "fields": {
                 "skill": "labFireNova",
@@ -30611,7 +30112,6 @@
         },
         {
             "sourceId": "row-00517",
-            "order": 517,
             "columnCount": 322,
             "fields": {
                 "skill": "belialClones",
@@ -30660,7 +30160,6 @@
         },
         {
             "sourceId": "row-00518",
-            "order": 518,
             "columnCount": 322,
             "fields": {
                 "skill": "belialnova",
@@ -30698,7 +30197,6 @@
         },
         {
             "sourceId": "row-00519",
-            "order": 519,
             "columnCount": 322,
             "fields": {
                 "skill": "belialarma",
@@ -30752,7 +30250,6 @@
         },
         {
             "sourceId": "row-00520",
-            "order": 520,
             "columnCount": 322,
             "fields": {
                 "skill": "labbosskill",
@@ -30782,7 +30279,6 @@
         },
         {
             "sourceId": "row-00521",
-            "order": 521,
             "columnCount": 322,
             "fields": {
                 "skill": "nakrulfirst",
@@ -30831,7 +30327,6 @@
         },
         {
             "sourceId": "row-00522",
-            "order": 522,
             "columnCount": 322,
             "fields": {
                 "skill": "nakrulsecond",
@@ -30880,7 +30375,6 @@
         },
         {
             "sourceId": "row-00523",
-            "order": 523,
             "columnCount": 322,
             "fields": {
                 "skill": "demonAura",
@@ -30928,7 +30422,6 @@
         },
         {
             "sourceId": "row-00524",
-            "order": 524,
             "columnCount": 322,
             "fields": {
                 "skill": "labDiabloFreeze",
@@ -30979,7 +30472,6 @@
         },
         {
             "sourceId": "row-00525",
-            "order": 525,
             "columnCount": 322,
             "fields": {
                 "skill": "labdiablodeath",
@@ -31034,7 +30526,6 @@
         },
         {
             "sourceId": "row-00526",
-            "order": 526,
             "columnCount": 322,
             "fields": {
                 "skill": "labhailstorm",
@@ -31087,7 +30578,6 @@
         },
         {
             "sourceId": "row-00527",
-            "order": 527,
             "columnCount": 322,
             "fields": {
                 "skill": "superregen",
@@ -31121,7 +30611,6 @@
         },
         {
             "sourceId": "row-00528",
-            "order": 528,
             "columnCount": 322,
             "fields": {
                 "skill": "labdiabloloot",
@@ -31170,7 +30659,6 @@
         },
         {
             "sourceId": "row-00529",
-            "order": 529,
             "columnCount": 322,
             "fields": {
                 "skill": "diabloAura",
@@ -31218,7 +30706,6 @@
         },
         {
             "sourceId": "row-00530",
-            "order": 530,
             "columnCount": 322,
             "fields": {
                 "skill": "diabloice",
@@ -31268,7 +30755,6 @@
         },
         {
             "sourceId": "row-00531",
-            "order": 531,
             "columnCount": 322,
             "fields": {
                 "skill": "nakrulwave",
@@ -31317,7 +30803,6 @@
         },
         {
             "sourceId": "row-00532",
-            "order": 532,
             "columnCount": 322,
             "fields": {
                 "skill": "mercprop",
@@ -31363,7 +30848,6 @@
         },
         {
             "sourceId": "row-00533",
-            "order": 533,
             "columnCount": 322,
             "fields": {
                 "skill": "labswarm",
@@ -31389,7 +30873,6 @@
         },
         {
             "sourceId": "row-00534",
-            "order": 534,
             "columnCount": 322,
             "fields": {
                 "skill": "councilAura",
@@ -31437,7 +30920,6 @@
         },
         {
             "sourceId": "row-00535",
-            "order": 535,
             "columnCount": 322,
             "fields": {
                 "skill": "slord_vortex",
@@ -31472,7 +30954,6 @@
         },
         {
             "sourceId": "row-00536",
-            "order": 536,
             "columnCount": 322,
             "fields": {
                 "skill": "slord_fangs",
@@ -31502,7 +30983,6 @@
         },
         {
             "sourceId": "row-00537",
-            "order": 537,
             "columnCount": 322,
             "fields": {
                 "skill": "slord_globe",
@@ -31551,7 +31031,6 @@
         },
         {
             "sourceId": "row-00538",
-            "order": 538,
             "columnCount": 322,
             "fields": {
                 "skill": "slord_reap",
@@ -31633,7 +31112,6 @@
         },
         {
             "sourceId": "row-00539",
-            "order": 539,
             "columnCount": 322,
             "fields": {
                 "skill": "slord_brood",
@@ -31681,7 +31159,6 @@
         },
         {
             "sourceId": "row-00540",
-            "order": 540,
             "columnCount": 322,
             "fields": {
                 "skill": "rmap_sapping",
@@ -31706,7 +31183,6 @@
         },
         {
             "sourceId": "row-00541",
-            "order": 541,
             "columnCount": 322,
             "fields": {
                 "skill": "rmap_withering",
@@ -31731,7 +31207,6 @@
         },
         {
             "sourceId": "row-00542",
-            "order": 542,
             "columnCount": 322,
             "fields": {
                 "skill": "rmap_unhallowed",
@@ -31756,7 +31231,6 @@
         },
         {
             "sourceId": "row-00543",
-            "order": 543,
             "columnCount": 322,
             "fields": {
                 "skill": "rmap_frailty",
@@ -31787,7 +31261,6 @@
         },
         {
             "sourceId": "row-00544",
-            "order": 544,
             "columnCount": 322,
             "fields": {
                 "skill": "rmap_ruin",
@@ -31818,7 +31291,6 @@
         },
         {
             "sourceId": "row-00545",
-            "order": 545,
             "columnCount": 322,
             "fields": {
                 "skill": "rmap_agony",
@@ -31843,7 +31315,6 @@
         },
         {
             "sourceId": "row-00546",
-            "order": 546,
             "columnCount": 322,
             "fields": {
                 "skill": "rmap_fortune",
@@ -31868,7 +31339,6 @@
         },
         {
             "sourceId": "row-00547",
-            "order": 547,
             "columnCount": 322,
             "fields": {
                 "skill": "rmap_conviction",
@@ -31930,7 +31400,6 @@
         },
         {
             "sourceId": "row-00548",
-            "order": 548,
             "columnCount": 322,
             "fields": {
                 "skill": "rmap_might",
@@ -31979,7 +31448,6 @@
         },
         {
             "sourceId": "row-00549",
-            "order": 549,
             "columnCount": 322,
             "fields": {
                 "skill": "rmap_fanaticism",
@@ -32038,7 +31506,6 @@
         },
         {
             "sourceId": "row-00550",
-            "order": 550,
             "columnCount": 322,
             "fields": {
                 "skill": "rmap_warden_haste",
@@ -32065,7 +31532,6 @@
         },
         {
             "sourceId": "row-00551",
-            "order": 551,
             "columnCount": 322,
             "fields": {
                 "skill": "rmap_plague_nova",
@@ -32089,7 +31555,7 @@
                 "rightskill": "1",
                 "startmana": "0",
                 "minmana": "0",
-                "manashift": "4",
+                "manashift": "5",
                 "mana": "0",
                 "lvlmana": "0",
                 "interrupt": "1",
@@ -32121,7 +31587,6 @@
         },
         {
             "sourceId": "row-00552",
-            "order": 552,
             "columnCount": 322,
             "fields": {
                 "skill": "rmap_blight_bolt",
@@ -32172,7 +31637,6 @@
         },
         {
             "sourceId": "row-00553",
-            "order": 553,
             "columnCount": 322,
             "fields": {
                 "skill": "rmap_miasma",
@@ -32221,7 +31685,6 @@
         },
         {
             "sourceId": "row-00554",
-            "order": 554,
             "columnCount": 322,
             "fields": {
                 "skill": "rmap_hellfire",
@@ -32251,7 +31714,6 @@
         },
         {
             "sourceId": "row-00555",
-            "order": 555,
             "columnCount": 322,
             "fields": {
                 "skill": "rmap_magma_rift",
@@ -32287,7 +31749,6 @@
         },
         {
             "sourceId": "row-00556",
-            "order": 556,
             "columnCount": 322,
             "fields": {
                 "skill": "rmap_brimstone",
@@ -32346,7 +31807,6 @@
         },
         {
             "sourceId": "row-00557",
-            "order": 557,
             "columnCount": 322,
             "fields": {
                 "skill": "rmap_glacial_orb",
@@ -32399,7 +31859,6 @@
         },
         {
             "sourceId": "row-00558",
-            "order": 558,
             "columnCount": 322,
             "fields": {
                 "skill": "rmap_blizzard",
@@ -32433,7 +31892,6 @@
         },
         {
             "sourceId": "row-00559",
-            "order": 559,
             "columnCount": 322,
             "fields": {
                 "skill": "rmap_pyre_bolt",
@@ -32463,7 +31921,6 @@
         },
         {
             "sourceId": "row-00560",
-            "order": 560,
             "columnCount": 322,
             "fields": {
                 "skill": "rmap_flame_sentinel",
@@ -32530,7 +31987,6 @@
         },
         {
             "sourceId": "row-00561",
-            "order": 561,
             "columnCount": 322,
             "fields": {
                 "skill": "rmap_sentinel_shot",
@@ -32560,7 +32016,6 @@
         },
         {
             "sourceId": "row-00562",
-            "order": 562,
             "columnCount": 322,
             "fields": {
                 "skill": "rmap_burning_divide",
@@ -32596,7 +32051,6 @@
         },
         {
             "sourceId": "row-00563",
-            "order": 563,
             "columnCount": 322,
             "fields": {
                 "skill": "rmap_judgment",
@@ -32666,7 +32120,6 @@
         },
         {
             "sourceId": "row-00564",
-            "order": 564,
             "columnCount": 322,
             "fields": {
                 "skill": "rmap_heavens_wrath",
@@ -32739,7 +32192,6 @@
         },
         {
             "sourceId": "row-00565",
-            "order": 565,
             "columnCount": 322,
             "fields": {
                 "skill": "rmap_sandstorm",
@@ -32794,7 +32246,6 @@
         },
         {
             "sourceId": "row-00566",
-            "order": 566,
             "columnCount": 322,
             "fields": {
                 "skill": "rmap_seismic_slam",
@@ -32849,7 +32300,6 @@
         },
         {
             "sourceId": "row-00567",
-            "order": 567,
             "columnCount": 322,
             "fields": {
                 "skill": "rmap_rift_wave",
@@ -32913,7 +32363,6 @@
         },
         {
             "sourceId": "row-00568",
-            "order": 568,
             "columnCount": 322,
             "fields": {
                 "skill": "rmap_sunfall",
@@ -32963,7 +32412,6 @@
         },
         {
             "sourceId": "row-00569",
-            "order": 569,
             "columnCount": 322,
             "fields": {
                 "skill": "rmap_static_spray",
@@ -33010,7 +32458,6 @@
         },
         {
             "sourceId": "row-00570",
-            "order": 570,
             "columnCount": 322,
             "fields": {
                 "skill": "rmap_scorch_pulse",
@@ -33065,7 +32512,6 @@
         },
         {
             "sourceId": "row-00571",
-            "order": 571,
             "columnCount": 322,
             "fields": {
                 "skill": "rmap_ember_volley",
@@ -33124,7 +32570,6 @@
         },
         {
             "sourceId": "row-00572",
-            "order": 572,
             "columnCount": 322,
             "fields": {
                 "skill": "rmap_immolation_arrow",
@@ -33146,7 +32591,7 @@
                 "maxlvl": "25",
                 "startmana": "0",
                 "minmana": "0",
-                "manashift": "6",
+                "manashift": "7",
                 "mana": "0",
                 "lvlmana": "0",
                 "interrupt": "1",
@@ -33187,7 +32632,6 @@
         },
         {
             "sourceId": "row-00573",
-            "order": 573,
             "columnCount": 322,
             "fields": {
                 "skill": "rmap_cinder_rain",
@@ -33261,7 +32705,6 @@
         },
         {
             "sourceId": "row-00574",
-            "order": 574,
             "columnCount": 322,
             "fields": {
                 "skill": "rmap_ash_skull",
@@ -33293,7 +32736,6 @@
         },
         {
             "sourceId": "row-00575",
-            "order": 575,
             "columnCount": 322,
             "fields": {
                 "skill": "rmap_ash_spirit",
@@ -33332,7 +32774,6 @@
         },
         {
             "sourceId": "row-00576",
-            "order": 576,
             "columnCount": 322,
             "fields": {
                 "skill": "rmap_ashen_curse",
@@ -33389,7 +32830,6 @@
         },
         {
             "sourceId": "row-00577",
-            "order": 577,
             "columnCount": 322,
             "fields": {
                 "skill": "rmap_ember_burst",
@@ -33437,7 +32877,6 @@
         },
         {
             "sourceId": "row-00578",
-            "order": 578,
             "columnCount": 322,
             "fields": {
                 "skill": "azm_globe",
@@ -33474,7 +32913,6 @@
         },
         {
             "sourceId": "row-00579",
-            "order": 579,
             "columnCount": 322,
             "fields": {
                 "skill": "azm_bombard",
@@ -33548,7 +32986,6 @@
         },
         {
             "sourceId": "row-00580",
-            "order": 580,
             "columnCount": 322,
             "fields": {
                 "skill": "azm_mark",
@@ -33593,7 +33030,6 @@
         },
         {
             "sourceId": "row-00581",
-            "order": 581,
             "columnCount": 322,
             "fields": {
                 "skill": "azm_invasion",
@@ -33641,7 +33077,6 @@
         },
         {
             "sourceId": "row-00582",
-            "order": 582,
             "columnCount": 322,
             "fields": {
                 "skill": "azm_bile",
@@ -33670,7 +33105,6 @@
         },
         {
             "sourceId": "row-00583",
-            "order": 583,
             "columnCount": 322,
             "fields": {
                 "skill": "azm_bilepool",
@@ -33718,7 +33152,6 @@
         },
         {
             "sourceId": "row-00584",
-            "order": 584,
             "columnCount": 322,
             "fields": {
                 "skill": "azm_beam",
@@ -33768,7 +33201,6 @@
         },
         {
             "sourceId": "row-00585",
-            "order": 585,
             "columnCount": 322,
             "fields": {
                 "skill": "azm_ring",
@@ -33802,7 +33234,6 @@
         },
         {
             "sourceId": "row-00586",
-            "order": 586,
             "columnCount": 322,
             "fields": {
                 "skill": "azm_molt1",
@@ -33850,7 +33281,6 @@
         },
         {
             "sourceId": "row-00587",
-            "order": 587,
             "columnCount": 322,
             "fields": {
                 "skill": "azm_molt2",
@@ -33898,7 +33328,6 @@
         },
         {
             "sourceId": "row-00588",
-            "order": 588,
             "columnCount": 322,
             "fields": {
                 "skill": "cyd_silkvolley",
@@ -33928,7 +33357,6 @@
         },
         {
             "sourceId": "row-00589",
-            "order": 589,
             "columnCount": 322,
             "fields": {
                 "skill": "cyd_venomkiss",
@@ -33955,6 +33383,741 @@
                 "*calc1 desc": "Damage %",
                 "Param1": "15",
                 "*Param1 Description": "Search range",
+                "InGame": "1",
+                "HitShift": "8",
+                "cost add": "0",
+                "*eol": "0"
+            }
+        },
+        {
+            "sourceId": "row-00590",
+            "columnCount": 322,
+            "fields": {
+                "skill": "charge_momentum_buff",
+                "*Id": "590",
+                "srvdofunc": "18",
+                "aurastate": "charge_momentum",
+                "auralencalc": "100",
+                "aurastat1": "velocitypercent",
+                "aurastatcalc1": "lvl*5",
+                "aurastat2": "damageresist",
+                "aurastatcalc2": "lvl*3",
+                "aurastat3": "item_fastergethitrate",
+                "aurastatcalc3": "lvl*10",
+                "aurastat4": "skill_frenzy",
+                "aurastatcalc4": "lvl",
+                "enhanceable": "1",
+                "attackrank": "0",
+                "range": "none",
+                "anim": "SC",
+                "seqtrans": "SC",
+                "monanim": "xx",
+                "ItemEffect": "1",
+                "reqlevel": "1",
+                "maxlvl": "5",
+                "leftskill": "0",
+                "rightskill": "0",
+                "InTown": "1",
+                "InGame": "1",
+                "HitShift": "8",
+                "cost add": "0",
+                "*eol": "0"
+            }
+        },
+        {
+            "sourceId": "gen-2cbab893",
+            "columnCount": 322,
+            "fields": {
+                "skill": "charge_quake_t0_r2",
+                "*Id": "591",
+                "srvdofunc": "28",
+                "srvmissilea": "charge_quake_t0_r2",
+                "enhanceable": "0",
+                "attackrank": "0",
+                "range": "none",
+                "anim": "SC",
+                "seqtrans": "SC",
+                "monanim": "xx",
+                "ItemEffect": "1",
+                "reqlevel": "1",
+                "leftskill": "0",
+                "rightskill": "0",
+                "InTown": "1",
+                "InGame": "1",
+                "HitShift": "8",
+                "cost add": "0",
+                "*eol": "0"
+            }
+        },
+        {
+            "sourceId": "gen-0a40b77c",
+            "columnCount": 322,
+            "fields": {
+                "skill": "charge_quake_t0_r3",
+                "*Id": "592",
+                "srvdofunc": "28",
+                "srvmissilea": "charge_quake_t0_r3",
+                "enhanceable": "0",
+                "attackrank": "0",
+                "range": "none",
+                "anim": "SC",
+                "seqtrans": "SC",
+                "monanim": "xx",
+                "ItemEffect": "1",
+                "reqlevel": "1",
+                "leftskill": "0",
+                "rightskill": "0",
+                "InTown": "1",
+                "InGame": "1",
+                "HitShift": "8",
+                "cost add": "0",
+                "*eol": "0"
+            }
+        },
+        {
+            "sourceId": "gen-10e15e2c",
+            "columnCount": 322,
+            "fields": {
+                "skill": "charge_quake_t0_r4",
+                "*Id": "593",
+                "srvdofunc": "28",
+                "srvmissilea": "charge_quake_t0_r4",
+                "enhanceable": "0",
+                "attackrank": "0",
+                "range": "none",
+                "anim": "SC",
+                "seqtrans": "SC",
+                "monanim": "xx",
+                "ItemEffect": "1",
+                "reqlevel": "1",
+                "leftskill": "0",
+                "rightskill": "0",
+                "InTown": "1",
+                "InGame": "1",
+                "HitShift": "8",
+                "cost add": "0",
+                "*eol": "0"
+            }
+        },
+        {
+            "sourceId": "gen-69b2124b",
+            "columnCount": 322,
+            "fields": {
+                "skill": "charge_quake_t0_r5",
+                "*Id": "594",
+                "srvdofunc": "28",
+                "srvmissilea": "charge_quake_t0_r5",
+                "enhanceable": "0",
+                "attackrank": "0",
+                "range": "none",
+                "anim": "SC",
+                "seqtrans": "SC",
+                "monanim": "xx",
+                "ItemEffect": "1",
+                "reqlevel": "1",
+                "leftskill": "0",
+                "rightskill": "0",
+                "InTown": "1",
+                "InGame": "1",
+                "HitShift": "8",
+                "cost add": "0",
+                "*eol": "0"
+            }
+        },
+        {
+            "sourceId": "gen-1be3b992",
+            "columnCount": 322,
+            "fields": {
+                "skill": "charge_quake_t0_r6",
+                "*Id": "595",
+                "srvdofunc": "28",
+                "srvmissilea": "charge_quake_t0_r6",
+                "enhanceable": "0",
+                "attackrank": "0",
+                "range": "none",
+                "anim": "SC",
+                "seqtrans": "SC",
+                "monanim": "xx",
+                "ItemEffect": "1",
+                "reqlevel": "1",
+                "leftskill": "0",
+                "rightskill": "0",
+                "InTown": "1",
+                "InGame": "1",
+                "HitShift": "8",
+                "cost add": "0",
+                "*eol": "0"
+            }
+        },
+        {
+            "sourceId": "gen-76fee976",
+            "columnCount": 322,
+            "fields": {
+                "skill": "charge_quake_t0_r7",
+                "*Id": "596",
+                "srvdofunc": "28",
+                "srvmissilea": "charge_quake_t0_r7",
+                "enhanceable": "0",
+                "attackrank": "0",
+                "range": "none",
+                "anim": "SC",
+                "seqtrans": "SC",
+                "monanim": "xx",
+                "ItemEffect": "1",
+                "reqlevel": "1",
+                "leftskill": "0",
+                "rightskill": "0",
+                "InTown": "1",
+                "InGame": "1",
+                "HitShift": "8",
+                "cost add": "0",
+                "*eol": "0"
+            }
+        },
+        {
+            "sourceId": "gen-bbbee8d0",
+            "columnCount": 322,
+            "fields": {
+                "skill": "charge_quake_t0_r8",
+                "*Id": "597",
+                "srvdofunc": "28",
+                "srvmissilea": "charge_quake_t0_r8",
+                "enhanceable": "0",
+                "attackrank": "0",
+                "range": "none",
+                "anim": "SC",
+                "seqtrans": "SC",
+                "monanim": "xx",
+                "ItemEffect": "1",
+                "reqlevel": "1",
+                "leftskill": "0",
+                "rightskill": "0",
+                "InTown": "1",
+                "InGame": "1",
+                "HitShift": "8",
+                "cost add": "0",
+                "*eol": "0"
+            }
+        },
+        {
+            "sourceId": "gen-b1bdf936",
+            "columnCount": 322,
+            "fields": {
+                "skill": "charge_quake_t1_r2",
+                "*Id": "598",
+                "srvdofunc": "28",
+                "srvmissilea": "charge_quake_t1_r2",
+                "enhanceable": "0",
+                "attackrank": "0",
+                "range": "none",
+                "anim": "SC",
+                "seqtrans": "SC",
+                "monanim": "xx",
+                "ItemEffect": "1",
+                "reqlevel": "1",
+                "leftskill": "0",
+                "rightskill": "0",
+                "InTown": "1",
+                "InGame": "1",
+                "HitShift": "8",
+                "cost add": "0",
+                "*eol": "0"
+            }
+        },
+        {
+            "sourceId": "gen-22787af3",
+            "columnCount": 322,
+            "fields": {
+                "skill": "charge_quake_t1_r3",
+                "*Id": "599",
+                "srvdofunc": "28",
+                "srvmissilea": "charge_quake_t1_r3",
+                "enhanceable": "0",
+                "attackrank": "0",
+                "range": "none",
+                "anim": "SC",
+                "seqtrans": "SC",
+                "monanim": "xx",
+                "ItemEffect": "1",
+                "reqlevel": "1",
+                "leftskill": "0",
+                "rightskill": "0",
+                "InTown": "1",
+                "InGame": "1",
+                "HitShift": "8",
+                "cost add": "0",
+                "*eol": "0"
+            }
+        },
+        {
+            "sourceId": "gen-92f3fa86",
+            "columnCount": 322,
+            "fields": {
+                "skill": "charge_quake_t1_r4",
+                "*Id": "600",
+                "srvdofunc": "28",
+                "srvmissilea": "charge_quake_t1_r4",
+                "enhanceable": "0",
+                "attackrank": "0",
+                "range": "none",
+                "anim": "SC",
+                "seqtrans": "SC",
+                "monanim": "xx",
+                "ItemEffect": "1",
+                "reqlevel": "1",
+                "leftskill": "0",
+                "rightskill": "0",
+                "InTown": "1",
+                "InGame": "1",
+                "HitShift": "8",
+                "cost add": "0",
+                "*eol": "0"
+            }
+        },
+        {
+            "sourceId": "gen-a7d4a643",
+            "columnCount": 322,
+            "fields": {
+                "skill": "charge_quake_t1_r5",
+                "*Id": "601",
+                "srvdofunc": "28",
+                "srvmissilea": "charge_quake_t1_r5",
+                "enhanceable": "0",
+                "attackrank": "0",
+                "range": "none",
+                "anim": "SC",
+                "seqtrans": "SC",
+                "monanim": "xx",
+                "ItemEffect": "1",
+                "reqlevel": "1",
+                "leftskill": "0",
+                "rightskill": "0",
+                "InTown": "1",
+                "InGame": "1",
+                "HitShift": "8",
+                "cost add": "0",
+                "*eol": "0"
+            }
+        },
+        {
+            "sourceId": "gen-e937166c",
+            "columnCount": 322,
+            "fields": {
+                "skill": "charge_quake_t1_r6",
+                "*Id": "602",
+                "srvdofunc": "28",
+                "srvmissilea": "charge_quake_t1_r6",
+                "enhanceable": "0",
+                "attackrank": "0",
+                "range": "none",
+                "anim": "SC",
+                "seqtrans": "SC",
+                "monanim": "xx",
+                "ItemEffect": "1",
+                "reqlevel": "1",
+                "leftskill": "0",
+                "rightskill": "0",
+                "InTown": "1",
+                "InGame": "1",
+                "HitShift": "8",
+                "cost add": "0",
+                "*eol": "0"
+            }
+        },
+        {
+            "sourceId": "gen-3122fe89",
+            "columnCount": 322,
+            "fields": {
+                "skill": "charge_quake_t1_r7",
+                "*Id": "603",
+                "srvdofunc": "28",
+                "srvmissilea": "charge_quake_t1_r7",
+                "enhanceable": "0",
+                "attackrank": "0",
+                "range": "none",
+                "anim": "SC",
+                "seqtrans": "SC",
+                "monanim": "xx",
+                "ItemEffect": "1",
+                "reqlevel": "1",
+                "leftskill": "0",
+                "rightskill": "0",
+                "InTown": "1",
+                "InGame": "1",
+                "HitShift": "8",
+                "cost add": "0",
+                "*eol": "0"
+            }
+        },
+        {
+            "sourceId": "gen-5db36fb1",
+            "columnCount": 322,
+            "fields": {
+                "skill": "charge_quake_t1_r8",
+                "*Id": "604",
+                "srvdofunc": "28",
+                "srvmissilea": "charge_quake_t1_r8",
+                "enhanceable": "0",
+                "attackrank": "0",
+                "range": "none",
+                "anim": "SC",
+                "seqtrans": "SC",
+                "monanim": "xx",
+                "ItemEffect": "1",
+                "reqlevel": "1",
+                "leftskill": "0",
+                "rightskill": "0",
+                "InTown": "1",
+                "InGame": "1",
+                "HitShift": "8",
+                "cost add": "0",
+                "*eol": "0"
+            }
+        },
+        {
+            "sourceId": "gen-2343b6ae",
+            "columnCount": 322,
+            "fields": {
+                "skill": "charge_quake_t2_r2",
+                "*Id": "605",
+                "srvdofunc": "28",
+                "srvmissilea": "charge_quake_t2_r2",
+                "enhanceable": "0",
+                "attackrank": "0",
+                "range": "none",
+                "anim": "SC",
+                "seqtrans": "SC",
+                "monanim": "xx",
+                "ItemEffect": "1",
+                "reqlevel": "1",
+                "leftskill": "0",
+                "rightskill": "0",
+                "InTown": "1",
+                "InGame": "1",
+                "HitShift": "8",
+                "cost add": "0",
+                "*eol": "0"
+            }
+        },
+        {
+            "sourceId": "gen-7ce9664d",
+            "columnCount": 322,
+            "fields": {
+                "skill": "charge_quake_t2_r3",
+                "*Id": "606",
+                "srvdofunc": "28",
+                "srvmissilea": "charge_quake_t2_r3",
+                "enhanceable": "0",
+                "attackrank": "0",
+                "range": "none",
+                "anim": "SC",
+                "seqtrans": "SC",
+                "monanim": "xx",
+                "ItemEffect": "1",
+                "reqlevel": "1",
+                "leftskill": "0",
+                "rightskill": "0",
+                "InTown": "1",
+                "InGame": "1",
+                "HitShift": "8",
+                "cost add": "0",
+                "*eol": "0"
+            }
+        },
+        {
+            "sourceId": "gen-3f5a7135",
+            "columnCount": 322,
+            "fields": {
+                "skill": "charge_quake_t2_r4",
+                "*Id": "607",
+                "srvdofunc": "28",
+                "srvmissilea": "charge_quake_t2_r4",
+                "enhanceable": "0",
+                "attackrank": "0",
+                "range": "none",
+                "anim": "SC",
+                "seqtrans": "SC",
+                "monanim": "xx",
+                "ItemEffect": "1",
+                "reqlevel": "1",
+                "leftskill": "0",
+                "rightskill": "0",
+                "InTown": "1",
+                "InGame": "1",
+                "HitShift": "8",
+                "cost add": "0",
+                "*eol": "0"
+            }
+        },
+        {
+            "sourceId": "gen-167e16c5",
+            "columnCount": 322,
+            "fields": {
+                "skill": "charge_quake_t2_r5",
+                "*Id": "608",
+                "srvdofunc": "28",
+                "srvmissilea": "charge_quake_t2_r5",
+                "enhanceable": "0",
+                "attackrank": "0",
+                "range": "none",
+                "anim": "SC",
+                "seqtrans": "SC",
+                "monanim": "xx",
+                "ItemEffect": "1",
+                "reqlevel": "1",
+                "leftskill": "0",
+                "rightskill": "0",
+                "InTown": "1",
+                "InGame": "1",
+                "HitShift": "8",
+                "cost add": "0",
+                "*eol": "0"
+            }
+        },
+        {
+            "sourceId": "gen-a3398dda",
+            "columnCount": 322,
+            "fields": {
+                "skill": "charge_quake_t2_r6",
+                "*Id": "609",
+                "srvdofunc": "28",
+                "srvmissilea": "charge_quake_t2_r6",
+                "enhanceable": "0",
+                "attackrank": "0",
+                "range": "none",
+                "anim": "SC",
+                "seqtrans": "SC",
+                "monanim": "xx",
+                "ItemEffect": "1",
+                "reqlevel": "1",
+                "leftskill": "0",
+                "rightskill": "0",
+                "InTown": "1",
+                "InGame": "1",
+                "HitShift": "8",
+                "cost add": "0",
+                "*eol": "0"
+            }
+        },
+        {
+            "sourceId": "gen-09e90237",
+            "columnCount": 322,
+            "fields": {
+                "skill": "charge_quake_t2_r7",
+                "*Id": "610",
+                "srvdofunc": "28",
+                "srvmissilea": "charge_quake_t2_r7",
+                "enhanceable": "0",
+                "attackrank": "0",
+                "range": "none",
+                "anim": "SC",
+                "seqtrans": "SC",
+                "monanim": "xx",
+                "ItemEffect": "1",
+                "reqlevel": "1",
+                "leftskill": "0",
+                "rightskill": "0",
+                "InTown": "1",
+                "InGame": "1",
+                "HitShift": "8",
+                "cost add": "0",
+                "*eol": "0"
+            }
+        },
+        {
+            "sourceId": "gen-b4223d29",
+            "columnCount": 322,
+            "fields": {
+                "skill": "charge_quake_t2_r8",
+                "*Id": "611",
+                "srvdofunc": "28",
+                "srvmissilea": "charge_quake_t2_r8",
+                "enhanceable": "0",
+                "attackrank": "0",
+                "range": "none",
+                "anim": "SC",
+                "seqtrans": "SC",
+                "monanim": "xx",
+                "ItemEffect": "1",
+                "reqlevel": "1",
+                "leftskill": "0",
+                "rightskill": "0",
+                "InTown": "1",
+                "InGame": "1",
+                "HitShift": "8",
+                "cost add": "0",
+                "*eol": "0"
+            }
+        },
+        {
+            "sourceId": "gen-04011032",
+            "columnCount": 322,
+            "fields": {
+                "skill": "charge_quake_t3_r2",
+                "*Id": "612",
+                "srvdofunc": "28",
+                "srvmissilea": "charge_quake_t3_r2",
+                "enhanceable": "0",
+                "attackrank": "0",
+                "range": "none",
+                "anim": "SC",
+                "seqtrans": "SC",
+                "monanim": "xx",
+                "ItemEffect": "1",
+                "reqlevel": "1",
+                "leftskill": "0",
+                "rightskill": "0",
+                "InTown": "1",
+                "InGame": "1",
+                "HitShift": "8",
+                "cost add": "0",
+                "*eol": "0"
+            }
+        },
+        {
+            "sourceId": "gen-f141f9d9",
+            "columnCount": 322,
+            "fields": {
+                "skill": "charge_quake_t3_r3",
+                "*Id": "613",
+                "srvdofunc": "28",
+                "srvmissilea": "charge_quake_t3_r3",
+                "enhanceable": "0",
+                "attackrank": "0",
+                "range": "none",
+                "anim": "SC",
+                "seqtrans": "SC",
+                "monanim": "xx",
+                "ItemEffect": "1",
+                "reqlevel": "1",
+                "leftskill": "0",
+                "rightskill": "0",
+                "InTown": "1",
+                "InGame": "1",
+                "HitShift": "8",
+                "cost add": "0",
+                "*eol": "0"
+            }
+        },
+        {
+            "sourceId": "gen-202d80fb",
+            "columnCount": 322,
+            "fields": {
+                "skill": "charge_quake_t3_r4",
+                "*Id": "614",
+                "srvdofunc": "28",
+                "srvmissilea": "charge_quake_t3_r4",
+                "enhanceable": "0",
+                "attackrank": "0",
+                "range": "none",
+                "anim": "SC",
+                "seqtrans": "SC",
+                "monanim": "xx",
+                "ItemEffect": "1",
+                "reqlevel": "1",
+                "leftskill": "0",
+                "rightskill": "0",
+                "InTown": "1",
+                "InGame": "1",
+                "HitShift": "8",
+                "cost add": "0",
+                "*eol": "0"
+            }
+        },
+        {
+            "sourceId": "gen-e6a12ebe",
+            "columnCount": 322,
+            "fields": {
+                "skill": "charge_quake_t3_r5",
+                "*Id": "615",
+                "srvdofunc": "28",
+                "srvmissilea": "charge_quake_t3_r5",
+                "enhanceable": "0",
+                "attackrank": "0",
+                "range": "none",
+                "anim": "SC",
+                "seqtrans": "SC",
+                "monanim": "xx",
+                "ItemEffect": "1",
+                "reqlevel": "1",
+                "leftskill": "0",
+                "rightskill": "0",
+                "InTown": "1",
+                "InGame": "1",
+                "HitShift": "8",
+                "cost add": "0",
+                "*eol": "0"
+            }
+        },
+        {
+            "sourceId": "gen-57a9da94",
+            "columnCount": 322,
+            "fields": {
+                "skill": "charge_quake_t3_r6",
+                "*Id": "616",
+                "srvdofunc": "28",
+                "srvmissilea": "charge_quake_t3_r6",
+                "enhanceable": "0",
+                "attackrank": "0",
+                "range": "none",
+                "anim": "SC",
+                "seqtrans": "SC",
+                "monanim": "xx",
+                "ItemEffect": "1",
+                "reqlevel": "1",
+                "leftskill": "0",
+                "rightskill": "0",
+                "InTown": "1",
+                "InGame": "1",
+                "HitShift": "8",
+                "cost add": "0",
+                "*eol": "0"
+            }
+        },
+        {
+            "sourceId": "gen-9fc3f6b6",
+            "columnCount": 322,
+            "fields": {
+                "skill": "charge_quake_t3_r7",
+                "*Id": "617",
+                "srvdofunc": "28",
+                "srvmissilea": "charge_quake_t3_r7",
+                "enhanceable": "0",
+                "attackrank": "0",
+                "range": "none",
+                "anim": "SC",
+                "seqtrans": "SC",
+                "monanim": "xx",
+                "ItemEffect": "1",
+                "reqlevel": "1",
+                "leftskill": "0",
+                "rightskill": "0",
+                "InTown": "1",
+                "InGame": "1",
+                "HitShift": "8",
+                "cost add": "0",
+                "*eol": "0"
+            }
+        },
+        {
+            "sourceId": "gen-f9f6d58a",
+            "columnCount": 322,
+            "fields": {
+                "skill": "charge_quake_t3_r8",
+                "*Id": "618",
+                "srvdofunc": "28",
+                "srvmissilea": "charge_quake_t3_r8",
+                "enhanceable": "0",
+                "attackrank": "0",
+                "range": "none",
+                "anim": "SC",
+                "seqtrans": "SC",
+                "monanim": "xx",
+                "ItemEffect": "1",
+                "reqlevel": "1",
+                "leftskill": "0",
+                "rightskill": "0",
+                "InTown": "1",
                 "InGame": "1",
                 "HitShift": "8",
                 "cost add": "0",
