@@ -149,17 +149,19 @@ def hd_missiles(api, sources):
     return path, newline.join(lines).encode('utf-8')
 
 
-def generate(api, plans, combat, runtime):
-    """Build every kit. Returns the regenerated missiles table and the HD
-    missiles.json asset."""
+def generate(api, themes, combat, runtime):
+    """Build every kit. Returns the regenerated missiles table, HD missiles.json
+    asset, and per-theme kit metadata (proc skill IDs etc.) for map_tables.gen.h."""
     skills, props, monsters = combat[0], combat[2], combat[-1]
     missiles = api.Table(api.EXCEL / 'missiles.txt')
     missiles.drop_tagged(missiles.col('Missile'), 'rmap_')
     kit = Kit(api, skills, missiles, props)
+    kit.procs = {}  # theme_key -> (skill_id, base_chance, max_chance, base_level, per_tier)
     for module in KITS:
-        module.generate(api, plans, kit, monsters)
+        module.generate(api, themes, kit, monsters)
     import warden_encounters
-    warden_encounters.generate(api, kit, plans, monsters, runtime)
-    for plan in plans:
-        pace(api, monsters, monsters.find(monsters.col('Id'), f"rmap_{plan['item_code']}_boss"))
-    return missiles, hd_missiles(api, kit.sources)
+    warden_encounters.generate(api, kit, themes, monsters, runtime)
+    for tp in themes:
+        key = tp['theme']['key']
+        pace(api, monsters, monsters.find(monsters.col('Id'), f'rmap_{key}_boss'))
+    return missiles, hd_missiles(api, kit.sources), kit.procs

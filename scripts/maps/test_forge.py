@@ -18,10 +18,9 @@ class ForgeContract(unittest.TestCase):
     def test_manifest_matches_both_banks_and_ds1_anchors(self):
         block = self.header.split('ForgeArenas[] = {')[1].split('};')[0]
         entries = [tuple(map(int, cells.split(','))) for cells in re.findall(r'\{([\d, ]+)\}', block)]
-        plans = gen.plan()
-        expected = [i for i, p in enumerate(plans) if p['theme']['key'] == 'infernal']
+        themes = gen.theme_plans()
+        expected = [i for i, tp in enumerate(themes) if tp['theme']['key'] == 'infernal']
         self.assertEqual([e[0] for e in entries], expected)
-        self.assertEqual([plans[i]['tier'] for i in expected], list(range(1, 12)))
         for bank in (gen.EXCEL, gen.EXCEL / 'base'):
             levels = gen.Table(bank / 'levels.txt')
             ai_rows = gen.native_bytes(bank / 'monai.txt').decode('utf-8-sig').splitlines()[1:]
@@ -30,12 +29,12 @@ class ForgeContract(unittest.TestCase):
             self.assertEqual([i for i, r in enumerate(rows) if r[monsters.col('Skill7')] == 'rforge_pose'],
                              sorted(e[1] for e in entries))
             for index, mid, ai, cx, cy, x0, y0, x1, y1 in entries:
-                plan = plans[index]
-                self.assertEqual(rows[mid][0], f"rmap_{plan['item_code']}_boss")
+                tp = themes[index]
+                self.assertEqual(rows[mid][0], f"rmap_{tp['theme']['key']}_boss")
                 self.assertEqual(ai_rows[ai].split('\t')[0], rows[mid][monsters.col('AI')])
-                level = levels.find(levels.col('Id'), str(plan['boss_id']))
+                level = levels.find(levels.col('Id'), str(tp['boss_id']))
                 x, y = (5 * int(level[levels.col(field)]) for field in ('OffsetX', 'OffsetY'))
-                ds1 = gen.REPO / 'data/global/tiles/Maps' / (plan['item_code'] + '_boss.ds1')
+                ds1 = gen.REPO / 'data/global/tiles/Maps' / (tp['item_code'] + '_boss.ds1')
                 objects = boss_rooms.objects(ds1.read_bytes())[1]
                 self.assertEqual([(a + x, b + y) for kind, _, a, b, _ in objects if kind == 1], [(cx, cy)])
                 self.assertEqual((x0, y0, x1, y1), (x + 45, y + 45, x + 84, y + 84))

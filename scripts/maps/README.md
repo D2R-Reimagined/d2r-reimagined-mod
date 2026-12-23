@@ -308,7 +308,7 @@ rebuilt with it. Two things were confirmed live and drove this shape: a
 monstats `minion1/minion2` pair never spawns for a DS1-preset monster, and a
 skill-slot aura in mode `NU` does not activate on these AIs.
 
-`presentation.py` generates HD monster lookup entries for every map-owned monster ID, including Wardens and late-Hell drop variants. All 110 Warden IDs bind to the ten custom `warden_<theme>` models. The standard Season 2 build includes their animations, combat effects and projectile variants directly from `data/hd`. Pair it with the Season 2 Release Maps plugin and enter through a map portal to activate the scripted encounters.
+`presentation.py` generates HD monster lookup entries for every map-owned monster ID, including Wardens and late-Hell drop variants. The 110 map items share ten boss records, each bound to its own `warden_<theme>` model. The standard Season 2 build includes their animations, combat effects and projectile variants directly from `data/hd`. Pair it with the Season 2 Release Maps plugin and enter through a map portal to activate the scripted encounters.
 
 `generate_maps.py --check` verifies the generated lookups. Run `python -B -m unittest discover -s scripts/maps -p "test_warden_fx.py"` to check the packaged assets. The optional authoring tool `stage_warden_models.py` uses the offline model export, extracted base files and a local d2rl Studio build to regenerate and compare assets.
 

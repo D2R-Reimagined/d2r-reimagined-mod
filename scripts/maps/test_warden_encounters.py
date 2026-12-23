@@ -5,6 +5,7 @@ import unittest
 
 import boss_rooms
 import generate_maps as gen
+import maps_config as cfg
 import warden_encounters as encounters
 import warden_kits
 
@@ -13,19 +14,19 @@ class WardenEncounters(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.header = gen.DEFAULT_PLUGIN_HEADER.read_text(encoding='utf-8')
-        block = cls.header.split('WardenArenas[] = {')[1].split('};')[0]
+        block = cls.header.split('WardenArenas[ThemeCount] = {')[1].split('};')[0]
         cls.bindings = []
         for record in re.findall(r'\{ ([^{}]+) \}', block):
             parts = record.split(', ')
             cls.bindings.append(tuple(p.split('::')[1] if p.startswith('WardenKind::') else int(p) for p in parts))
 
     def test_all_warden_rows(self):
-        plans = gen.plan()
-        self.assertEqual(len(self.bindings), len(plans))
+        themes = gen.theme_plans()
+        self.assertEqual(len(self.bindings), len(themes))
         ai_ids = sorted({b[2] for b in self.bindings})
         self.assertEqual(len(ai_ids), 7)
         self.assertEqual(list(map(int, self.header.split('WardenAiIds[] = {')[1].split('}')[0].split(','))), ai_ids)
-        self.assertEqual(len({b[1] for b in self.bindings}), 110)
+        self.assertEqual(len({b[1] for b in self.bindings}), len(themes))
         modes = {'A1': 4, 'A2': 5, 'SC': 7, 'S1': 8, 'S2': 9, 'xx': 14}
         for bank in (gen.EXCEL, gen.EXCEL / 'base'):
             extra = gen.Table(bank / 'monstats2.txt')
@@ -36,29 +37,28 @@ class WardenEncounters(unittest.TestCase):
                                                 ('levels', 'monstats', 'superuniques', 'skills'))
             ai = gen.native_bytes(bank / 'monai.txt').decode('utf-8-sig').splitlines()[1:]
             rows = [r for r in monsters.rows if r[0].lower() != 'expansion']
-            for i, (plan, record) in enumerate(zip(plans, self.bindings)):
+            for i, (tp, record) in enumerate(zip(themes, self.bindings)):
                 (idx, mid, ai_id, kind, cx, cy, left, top, right, bottom, impact, a, b, lo, hi,
                  slot, mode, pose, stance, second, second_mode, cast, warning, strike) = record
-                code = plan['item_code']
-                self.assertEqual((idx, kind), (i, plan['theme']['key'].capitalize()))
+                key = tp['theme']['key']
+                self.assertEqual((idx, kind), (i, key.capitalize()))
                 boss = rows[mid]
-                self.assertEqual(boss[0], f'rmap_{code}_boss')
+                self.assertEqual(boss[0], f'rmap_{key}_boss')
                 self.assertEqual(boss[monsters.col('AI')], ai[ai_id].split('\t')[0])
                 self.assertEqual([rows[a][0], rows[b][0]], [boss[monsters.col(c)] for c in ('minion1', 'minion2')])
-                unique = uniques.find(uniques.col('Superunique'), f'rmap_{code}_warden')
+                unique = uniques.find(uniques.col('Superunique'), f'rmap_{key}_warden')
                 self.assertEqual((lo, hi), tuple(int(unique[uniques.col(c)]) for c in ('MinGrp', 'MaxGrp')))
-                self.assertEqual((lo, hi), boss_rooms.escort_count(plan))
+                self.assertEqual((lo, hi), boss_rooms.escort_count(tp))
                 if kind == 'Travincal':
                     self.assertEqual([rows[k][monsters.col('BaseId')] for k in (a, b)], ['zealot1', 'baboon1'])
                 if kind == 'Frozen':
                     self.assertEqual(rows[a][monsters.col('BaseId')], 'frozenhorror1')
-                if kind == 'Frozen' and plan['tier'] < 7:
+                if kind == 'Frozen' and cfg.WARDEN_KIT_UNLOCK_TIER < 7:
                     self.assertEqual((slot, mode), (0, 0))
                 else:
                     self.assertEqual(skills.rows[slot][0], boss[monsters.col('Skill1')])
                     self.assertEqual(mode, modes[boss[monsters.col('Sk1mode')]])
                 body = extra.find(0, boss[monsters.col('MonStatsEx')])
-                key = kind.lower()
                 motion = 'S1'
                 if key in encounters.SEQUENCES:
                     self.assertFalse(cast)
@@ -76,7 +76,7 @@ class WardenEncounters(unittest.TestCase):
                     self.assertEqual(stance, modes['S1'])
                     self.assertEqual(body[extra.col('mSQ')], '1')
                     self.assertEqual([boss[monsters.col(k)] for k in ('Skill6', 'Sk6mode', 'Sk6lvl')],
-                                     ['rwarden_cast_' + key, 'seq_rw_' + key, str(plan['tier'])])
+                                     ['rwarden_cast_' + key, 'seq_rw_' + key, str(cfg.WARDEN_KIT_BASE_LEVEL)])
                     self.assertEqual(skills.rows[cast][0], boss[monsters.col('Skill6')])
                     self.assertEqual([skills.rows[cast][skills.col(k)] for k in ('anim', 'seqtrans', 'monanim')],
                                      ['SQ', 'SQ', 'xx'])
@@ -98,7 +98,7 @@ class WardenEncounters(unittest.TestCase):
                     self.assertEqual(second_mode, modes[boss[monsters.col('Sk2mode')]])
                     self.assertIn(skills.rows[second][0], ('rmap_rift_wave', 'rmap_judgment',
                                                            'rmap_static_spray', 'rmap_glacial_orb'))
-                element = encounters.ENCOUNTERS[kind.lower()][1]
+                element = encounters.ENCOUNTERS[key][1]
                 art = encounters.CUES.get(element, ('firesmall', 'fireexplode'))
                 for marker, source, life in zip((warning, strike), art, ('8', '7')):
                     name = skills.rows[marker][0]
@@ -109,12 +109,12 @@ class WardenEncounters(unittest.TestCase):
                     for field in ('pSrvHitFunc', 'pSrvDmgFunc', 'Collision', 'CollideType', 'Vel',
                                   'Skill', 'EType', 'EMin', 'EMax', 'SrcDamage', 'HitSubMissile1'):
                         self.assertFalse(row[missiles.col(field)].strip('0'), (name, field))
-                level = levels.find(levels.col('Id'), str(plan['boss_id']))
+                level = levels.find(levels.col('Id'), str(tp['boss_id']))
                 x, y = (5 * int(level[levels.col(c)]) for c in ('OffsetX', 'OffsetY'))
                 local = cx - x, cy - y, left - x, top - y, right - x, bottom - y
                 self.assertEqual(local, (62, 64, 20, 40, 109, 89) if kind == 'Catacombs'
                                  else (62, 62, 45, 45, 84, 84))
-                ds1 = (gen.REPO / 'data/global/tiles/Maps' / f'{code}_boss.ds1').read_bytes()
+                ds1 = (gen.REPO / 'data/global/tiles/Maps' / f"{tp['item_code']}_boss.ds1").read_bytes()
                 spawn, = [r[2:4] for r in boss_rooms.objects(ds1)[1] if r[0] == 1]
                 self.assertEqual(spawn, (22, 64) if kind == 'Catacombs' else local[:2])
                 self.assertTrue(local[2] <= spawn[0] <= local[4] and local[3] <= spawn[1] <= local[5])

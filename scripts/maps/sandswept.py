@@ -22,6 +22,7 @@ casts Sandstorm in A2 (frame 7); the charge keeps the viper's own
 seq_serpentcharge. The DT-mode death portal sits in Skill8. Holy Shock and the
 random Dust Devils proc are gone.
 """
+import maps_config as cfg
 import warden_kits
 
 AI = 'Vampire'
@@ -71,16 +72,17 @@ def generate(api, plans, kit, monsters):
     kit.missile('dust_devils', SANDSTORM_DEVIL, {
         'Skill': SANDSTORM, 'Vel': str(DEVIL_SPEED), 'MaxVel': str(DEVIL_SPEED), 'Range': str(DEVIL_FRAMES)})
 
-    for plan in plans:
-        if plan['theme']['key'] != 'desert':
+    for tp in plans:
+        if tp['theme']['key'] != 'desert':
             continue
-        tier = plan['tier']
-        boss = monsters.find(monsters.col('Id'), f"rmap_{plan['item_code']}_boss")
+        unlock = cfg.WARDEN_KIT_UNLOCK_TIER
+        lvl = cfg.WARDEN_KIT_BASE_LEVEL
+        boss = monsters.find(monsters.col('Id'), 'rmap_desert_boss')
         assert boss[monsters.col('Code')] == BODY_CODE, boss[monsters.col('Code')]
-        rush, use_skill = TIERS[tier]
-        sandstorm = (SANDSTORM, CAST, tier)
+        rush, use_skill = TIERS[unlock]
+        sandstorm = (SANDSTORM, CAST, lvl)
         slots = {SANDSTORM_SLOT: sandstorm, SPARE_SLOT: sandstorm, REPEAT_SLOT: sandstorm,
-                 RUSH_SLOT: (RUSH, RUSH_MODE, tier) if rush else sandstorm,
+                 RUSH_SLOT: (RUSH, RUSH_MODE, lvl) if rush else sandstorm,
                  DEATH_SLOT: (warden_kits.death_skill(monsters, boss), 'DT', 1)}
         flags = FLAGS[SANDSTORM_SLOT] | (FLAGS[RUSH_SLOT] if rush else 0)
         warden_kits.layout(api, monsters, boss, AI, slots,

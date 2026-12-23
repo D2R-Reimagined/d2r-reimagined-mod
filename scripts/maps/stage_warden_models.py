@@ -65,7 +65,6 @@ def bindings():
     bodies = {r['Id']: r for r in table('monstats2')}
     skills = [r['skill'] for r in table('skills')]
     seq_id = skills.index('rwarden_pose_sq')
-    models = json.loads((JOB / 'data/hd/character/monsters.json').read_bytes())
     seen = set()
     for key in ENCOUNTERS:
         model = 'warden_' + key
@@ -80,8 +79,8 @@ def bindings():
         tracks = json.loads(track.read_bytes())['timelines']
         seconds = tracks['signature']['duration']
         ticks = round(25 * seconds)
-        if len(w['ids']) != 11 or w['clips']['signature']['samples'] != ticks + 1:
-            raise ValueError('Invalid tier count or signature length for ' + key)
+        if w['clips']['signature']['samples'] != ticks + 1:
+            raise ValueError('Invalid signature length for ' + key)
         mode = 'S1'
         skill = 'rforge_pose' if key == 'infernal' else 'rwarden_pose_s1'
         state = machine['states'][8]
@@ -108,17 +107,17 @@ def bindings():
         overrides[folder / 'animation/combined.timelines'] = warden_fx.render(key, JOB / 'data' / folder, w)
         if machine['states'][-1]['animationBindings'][w['weapon']] != [clip]:
             raise ValueError(f'Missing {clip} clip for {model}')
-        for uid in w['ids']:
-            row = monsters[uid]
-            body = bodies[row['MonStatsEx']]
-            if (uid in seen or live[uid] != model or models[uid] != model or row['Code'].upper() != w['code']
-                    or body['BaseW'].lower() != w['weapon'] or body['mSQ'] != '1'
-                    or (key in CASTS and (body['mS1'] != '1' or row['Skill6'] != skills[skill_id]
-                                          or row['Sk6mode'] != sequence))
-                    or (row['Skill7'], row['Sk7mode']) != (skill, mode)):
-                raise ValueError('Mismatched Warden binding ' + uid)
-            seen.add(uid)
-    if seen != {k for k, v in models.items() if v.startswith('warden_')}:
+        uid = f'rmap_{key}_boss'
+        row = monsters[uid]
+        body = bodies[row['MonStatsEx']]
+        if (uid in seen or live[uid] != model or row['Code'].upper() != w['code']
+                or body['BaseW'].lower() != w['weapon'] or body['mSQ'] != '1'
+                or (key in CASTS and (body['mS1'] != '1' or row['Skill6'] != skills[skill_id]
+                                      or row['Sk6mode'] != sequence))
+                or (row['Skill7'], row['Sk7mode']) != (skill, mode)):
+            raise ValueError('Mismatched Warden binding ' + uid)
+        seen.add(uid)
+    if seen != {k for k, v in live.items() if v.startswith('warden_')}:
         raise ValueError('Unexpected HD model registrations')
     overrides.update(projectiles(STUDIO))
     warden_fx.validate(overrides, STUDIO, STUDIO / 'hd/model_lod_desc.json')
@@ -158,7 +157,7 @@ def main():
             raise ValueError('Stale staged resource ' + str(path))
     cues = sum(len(t['animationEvents']) for path, data in overrides.items() if path.suffix == '.timelines'
                for t in json.loads(data)['timelines'].values())
-    print(f'Checked 110 bindings, {len(ENCOUNTERS)} SQ machines, {cues} combat cues, {len(paths)} HD files in {STAGE}')
+    print(f'Checked {len(ENCOUNTERS)} shared bindings, {len(ENCOUNTERS)} SQ machines, {cues} combat cues, {len(paths)} HD files in {STAGE}')
 
 
 if __name__ == '__main__':

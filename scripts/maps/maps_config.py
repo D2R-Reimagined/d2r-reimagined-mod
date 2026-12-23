@@ -20,22 +20,39 @@ ITEM_TAG = "RMap"         # misc.txt name column
 AFFIX_TAG = "rmapaffix"   # magicprefix/magicsuffix name column
 
 # --------------------------------------------------------------------------
-# Level id allocation
+# Level id allocation (Option B: 10 reusable theme level pairs + 100 reserved stubs)
 # --------------------------------------------------------------------------
 # The Forsaken Labyrinth occupies 138-165. Maps start immediately after.
-# Two level ids per (theme, tier): a body and a boss room.
-# Tiers 1-6 stay frozen at 166-285 so Azmodan (286), Cydaea (287) and Season 2
-# Pinnacle arenas (288-291) never shift; Tiers 7-11 append immediately after.
+# Two active level ids per theme (166-185): a body and a boss room.
+# Levels 186-285 hold 100 disabled reserved stubs so Azmodan (286), Cydaea (287),
+# and Season 2 Pinnacle arenas (288-291) NEVER shift IDs.
 
 FIRST_LEVEL_ID = 166
-SECOND_LEVEL_ID = 292
+RESERVED_LEVEL_FIRST = 186
+RESERVED_LEVEL_COUNT = 100
+RESERVED_LEVEL_STRING_KEY = "RMapReserved"
 
 # lvlprest.txt Def ids. The labyrinth presets used 1092-1104.
-# Tiers 1-6 boss presets use 1105-1164 and exterior presets use 1165-1310;
-# Azmodan (1311), Cydaea (1312) and Season 2 arenas (1313-1316) stay fixed;
-# Tiers 7-11 boss presets append at 1317-1366.
+# Option B uses 1105-1114 for the 10 theme boss presets, 1115-1164 for 50
+# disabled reserved stubs, and 1165-1310 for the 146 exterior presets so
+# Azmodan (1311), Cydaea (1312) and Season 2 arenas (1313-1316) stay fixed.
 FIRST_PREST_DEF = 1105
-SECOND_PREST_DEF = 1317
+RESERVED_PREST_FIRST = 1115
+RESERVED_PREST_COUNT = 50
+
+# monpreset.txt Act 5 slots 58-67 hold the 10 theme Wardens, and slots 68-117
+# hold 50 place_nothing stubs so azmodan stays frozen at Act 5 slot 118
+# (hardcoded in data/global/tiles/Maps/azmodan_core.ds1).
+RESERVED_MONPRESET_COUNT = 50
+
+# Balanced room count offset for shared theme bodies in lvlmaze.txt
+# (base + BALANCED_ROOM_TIER_OFFSET * per_tier -> Lair 92 rooms, Infernal 26).
+BALANCED_ROOM_TIER_OFFSET = 4
+
+# Shared Warden kit tier configuration (T5 unlocks full theme spell kits while
+# keeping Sk<n>lvl at base 1 for runtime tier scaling by d2rl-maps).
+WARDEN_KIT_UNLOCK_TIER = 5
+WARDEN_KIT_BASE_LEVEL = 1
 
 # The native automap save routine uses a fixed 100-entry DWORD directory.
 # Layer is an array index, not an extensible level ID. Using 100+ reads past
@@ -56,8 +73,7 @@ AUTOMAP_LAYER_COUNT = 100
 # Each map level now gets its own cell past the Labyrinth (which ends at
 # y 4137). Unit positions are 16-bit subtiles (5 per tile), so stay well under
 # 13107 tiles. generate_maps.py refuses any Act 5 overlap.
-MAP_WORLD_ORIGIN = (400, 4300)    # top-left of the Tier 1-6 body band (Y=4300..5113)
-SECOND_WORLD_ORIGIN = (400, 5800) # top-left of the Tier 7-11 body band (past Azmodan 5400 & S2Arenas 5600)
+MAP_WORLD_ORIGIN = (400, 4300)    # top-left of the 10-theme Option B band (Y=4300..4700)
 MAP_BODY_CELL = 220               # bodies are at most 200x200 tiles
 MAP_BODY_COLUMNS = 20
 MAP_ARENA_CELL = 130              # arena templates are up to 120x120 (custom ones shrink to 23x23)

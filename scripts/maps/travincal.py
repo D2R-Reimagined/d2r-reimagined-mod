@@ -20,6 +20,7 @@ it. The stock Hydra (cap 18), the inherited heal, the firewall proc and the
 healing Heirophant escort are gone; Zealots and Temple Guards escort it, and
 its melee is lightning. The DT-mode death portal sits in Skill8.
 """
+import maps_config as cfg
 import warden_kits
 
 AI = 'HighPriest'
@@ -92,15 +93,16 @@ def generate(api, plans, kit, monsters):
         'Skill': WRATH, 'Range': str(WRATH_DELAY), 'HitSubMissile1': WRATH_BOLT})
     kit.missile('starofbeth_bolts', WRATH_BOLT, {'CollideFriend': '0', **_missile_damage(WRATH_BOLT_DAMAGE)})
 
-    for plan in plans:
-        if plan['theme']['key'] != 'travincal':
+    for tp in plans:
+        if tp['theme']['key'] != 'travincal':
             continue
-        tier = plan['tier']
-        boss = monsters.find(monsters.col('Id'), f"rmap_{plan['item_code']}_boss")
+        unlock = cfg.WARDEN_KIT_UNLOCK_TIER
+        lvl = cfg.WARDEN_KIT_BASE_LEVEL
+        boss = monsters.find(monsters.col('Id'), 'rmap_travincal_boss')
         assert boss[monsters.col('Code')] == BODY_CODE, boss[monsters.col('Code')]
-        wrath, wrath_chance, delay = TIERS[tier]
-        judgment = (JUDGMENT, CAST, tier)
-        slots = {WRATH_SLOT: (WRATH, CAST, tier) if wrath else judgment, JUDGMENT_SLOT: judgment,
+        wrath, wrath_chance, delay = TIERS[unlock]
+        judgment = (JUDGMENT, CAST, lvl)
+        slots = {WRATH_SLOT: (WRATH, CAST, lvl) if wrath else judgment, JUDGMENT_SLOT: judgment,
                  DEATH_SLOT: (warden_kits.death_skill(monsters, boss), 'DT', 1)}
         warden_kits.layout(api, monsters, boss, AI, slots, (
             MELEE_CHANCE, JUDGMENT_CHANCE, delay, wrath_chance,

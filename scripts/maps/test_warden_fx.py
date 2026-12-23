@@ -107,10 +107,9 @@ class WardenEffects(unittest.TestCase):
         for key, flight in FLIGHTS.items():
             missile = 'rmap_' + flight.missile
             slot = 'Skill6' if key in CASTS else 'Skill2' if key in ('dunes', 'worldstone', 'frozen') else 'Skill1'
-            # Some lower tiers don't carry the secondary skill yet.
-            sources = {monsters[uid][slot] for uid in self.wardens[key]['ids']}
-            self.assertTrue(any(missile == value for name in sources if name
-                                for field, value in skills[name].items() if field.startswith('srvmissile')))
+            source = monsters[f'rmap_{key}_boss'][slot]
+            self.assertTrue(any(missile == value for field, value in skills[source].items()
+                                if field.startswith('srvmissile')))
             name = updated[missile]
             self.assertEqual(name, 'warden_' + key)
             unit = json.loads(self.output[Path(f'hd/missiles/{name}.json')])

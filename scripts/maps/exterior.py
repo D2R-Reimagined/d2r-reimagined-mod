@@ -160,12 +160,9 @@ def sanitize(data, *, exit_slot=None, marker=None, keep=()):
         else: raise ValueError(f'Warp marker would overwrite a wall at {x},{y}')
     return bytes(result)
 
-def generate(api,plans,presets,runtime,levels,object_presets):
+def generate(api,themes,presets,runtime,levels,object_presets):
     assets={}; mappings=[]; layouts=[]; warped=set()
     warps=api.Table(api.EXCEL/'lvlwarp.txt')
-    saved_insert = presets.insert_at
-    if hasattr(presets, 'exterior_insert_at') and presets.exterior_insert_at is not None:
-        presets.insert_at = presets.exterior_insert_at
     next_id=1+max(int(r[presets.col('Def')] or 0) for r in presets.head())
     stock={int(r[presets.col('Def')]):r for r in presets.rows if r[presets.col('Def')]}
     for theme_index,theme in enumerate(cfg.THEMES):
@@ -205,11 +202,11 @@ def generate(api,plans,presets,runtime,levels,object_presets):
                 if key=='travincal' and source==657:data=close_travincal_passage(data)
                 if any(warp_markers(data)):row[presets.col('Scan')]='1';warped.add(target_id)
                 for _,_,slot in warp_markers(data):
-                    for p in plans:
-                        if p['theme'] is not theme:continue
-                        body=levels.find(levels.col('Id'),str(p['body_id']))
-                        if int(body[levels.col(f'Vis{slot}')] or 0) not in (p['body_id'],p['boss_id']) or int(body[levels.col(f'Warp{slot}')] or -1)<0:
-                            raise ValueError(f'{target}: unlinked warp slot {slot} in level {p["body_id"]}')
+                    for tp in themes:
+                        if tp['theme'] is not theme:continue
+                        body=levels.find(levels.col('Id'),str(tp['body_id']))
+                        if int(body[levels.col(f'Vis{slot}')] or 0) not in (tp['body_id'],tp['boss_id']) or int(body[levels.col(f'Warp{slot}')] or -1)<0:
+                            raise ValueError(f'{target}: unlinked warp slot {slot} in level {tp["body_id"]}')
                 assets[api.REPO/f'data/global/tiles/{target}.ds1']=data
                 hd=boss_rooms._stock(Path('hd/env/preset')/(rel[:-4].lower()+'.json'))
                 hd_data=hd.read_bytes()
@@ -221,55 +218,39 @@ def generate(api,plans,presets,runtime,levels,object_presets):
         for lo,hi in RANGES[key]:
             for source in range(lo,hi+1):
                 if int(stock[source][presets.col('Files')] or 0)>0:
-                    # The plugin's arrival placement must know which pieces
-                    # the stock initializer can leave with a live warp.
                     target=clone(source)
                     mappings.append((theme_index,source,target,int(target in warped)))
         if theme.get('exit_preset'):exit_id=clone(theme['exit_preset'],'exit',7,keep_files=theme.get('exit_files'))
         if theme.get('entry_preset'):
-            # Outdoor bodies: a stock piece, built from this theme's private
-            # copy, that the plugin places as the arrival before the exit.
-            # A red portal lands in the first live-warp room of the room
-            # list, so every warp it carries must lead back to the body.
             entry_id=theme['entry_preset']
             if not theme.get('exit_preset') or not any(lo<=entry_id<=hi for lo,hi in RANGES[key]):
                 raise ValueError(f'{key}: entry_preset {entry_id} needs an exit_preset and a private copy')
             row=presets.find(presets.col('Def'),str(dict((s,r) for t,s,r,_ in mappings if t==theme_index)[entry_id]))
             files=[row[presets.col(f'File{i}')] for i in range(1,int(row[presets.col('Files')])+1)]
             slots={slot for f in files for _,_,slot in warp_markers(assets[api.REPO/f'data/global/tiles/{f}'])}
-            for p in plans:
-                if p['theme'] is not theme:continue
-                body=levels.find(levels.col('Id'),str(p['body_id']))
-                if not slots or any(int(body[levels.col(f'Vis{s}')] or 0)!=p['body_id'] for s in slots):
-                    raise ValueError(f'{key}: entry_preset {entry_id} warps {sorted(slots)} must link to body {p["body_id"]}')
+            for tp in themes:
+                if tp['theme'] is not theme:continue
+                body=levels.find(levels.col('Id'),str(tp['body_id']))
+                if not slots or any(int(body[levels.col(f'Vis{s}')] or 0)!=tp['body_id'] for s in slots):
+                    raise ValueError(f'{key}: entry_preset {entry_id} warps {sorted(slots)} must link to body {tp["body_id"]}')
         if theme.get('stairs_preset'):
-            # Maze bodies: the plugin places one stairs room of each copy
-            # after the native maze has grown. River of Flame's stairs room
-            # has no special tile, so the entry copy gets the red portal
-            # landing; the exit copy must not, or the portal may land there.
             (entry_slot,entry_warp),((exit_slot,_),)=theme['body_entry'],theme['body_exits']
             entry_id=clone(theme['stairs_preset'],'entry',entry_slot,entry_warp)
             exit_id=clone(theme['stairs_preset'],'exit',exit_slot)
-        for p in plans:
-            if p['theme'] is not theme:continue
+        for tp in themes:
+            if tp['theme'] is not theme:continue
             width,height=theme['body_size']
-            body=levels.find(levels.col('Id'),str(p['body_id']))
+            body=levels.find(levels.col('Id'),str(tp['body_id']))
             body_type=int(body[levels.col('LevelType')])
             if body_type!=int(theme.get('body_level_type') or levels.find(levels.col('Id'),str(theme['body_template']))[levels.col('LevelType')]):
-                raise ValueError(f"{key}: body {p['body_id']} LevelType {body_type} is not the theme's")
-            # The plugin writes this rectangle when the engine leaves the
-            # level unsized, so it must be the body's own levels.txt cell (the
-            # one check_world_layout and MapWorldRects use). A separate
-            # placement here once put bodies on Crystalline Passage,
-            # Nihlathak's Temple and the Throne of Destruction.
+                raise ValueError(f"{key}: body {tp['body_id']} LevelType {body_type} is not the theme's")
             x,y=int(body[levels.col('OffsetX')]),int(body[levels.col('OffsetY')])
-            if (x,y)!=api.world_offset(p,False) or x%4 or y%4:
-                raise ValueError(f"{key}: body {p['body_id']} offset {x},{y} is not its 4-aligned world cell")
-            layouts.append((p['body_id'],theme['body_template'],body_type,
+            if (x,y)!=api.world_offset(tp,False) or x%4 or y%4:
+                raise ValueError(f"{key}: body {tp['body_id']} offset {x},{y} is not its 4-aligned world cell")
+            layouts.append((tp['body_id'],theme['body_template'],body_type,
                 width,height,x,y,theme['initializer'],exit_id,theme_index,entry_id))
     runtime['exterior_layouts']=layouts;runtime['exterior_presets']=mappings
-    runtime['maze_presets']=maze_presets(plans,presets,levels)
-    presets.insert_at = saved_insert
+    runtime['maze_presets']=maze_presets(themes,presets,levels)
     return assets
 
 def maze_presets(plans,presets,levels):

@@ -5,6 +5,7 @@ import catacombs
 import dunes
 import forge
 import frozen
+import maps_config as cfg
 import steppes
 import worldstone
 
@@ -38,7 +39,7 @@ CASTS = {'infernal': ('rmap_hellfire', 16), 'kurast': ('rmap_pyre_bolt', 10),
          'travincal': ('rmap_judgment', 10), 'steppes': ('rmap_ash_skull', 16)}
 
 
-def sequences(api, bodies, plans):
+def sequences(api, bodies, themes):
     table = api.Table(api.EXCEL / 'monseq.txt')
     base = api.Table(api.EXCEL / 'base/monseq.txt')
     if table.rows != base.rows or table.header != base.header:
@@ -50,8 +51,8 @@ def sequences(api, bodies, plans):
     for key, (_, length) in CASTS.items():
         for t in range(24):
             table.append(['seq_rw_' + key, 'A1', str(t * length // 24), '', '2' if t == 13 else '', '0'])
-    for plan in plans:
-        body = bodies.find(0, f"rmap_{plan['item_code']}_boss")
+    for tp in themes:
+        body = bodies.find(0, f"rmap_{tp['theme']['key']}_boss")
         body[bodies.col('mSQ')] = '1'
     return table
 
@@ -89,7 +90,7 @@ def _ai_names(api, bank):
     return [line.split('\t', 1)[0] for line in lines[1:]]
 
 
-def generate(api, kit, plans, monsters, runtime):
+def generate(api, kit, themes, monsters, runtime):
     impacts = _impacts(kit, runtime)
     poses = {
         'S1': kit.skill('VampireFireball', 'rwarden_pose_s1', forge.POSE_BASE),
@@ -117,20 +118,20 @@ def generate(api, kit, plans, monsters, runtime):
     ids = api.monster_indices(monsters)
     bosses = {r[0]: r for r in monsters.rows if r[0].endswith('_boss')}
     result = runtime['warden_bindings'] = []
-    for plan in plans:
-        row = bosses[f"rmap_{plan['item_code']}_boss"]
+    for tp in themes:
+        key = tp['theme']['key']
+        row = bosses[f"rmap_{key}_boss"]
         name = row[monsters.col('AI')]
         if ai.count(name) != 1 or base_ai.count(name) != 1 or ai.index(name) != base_ai.index(name):
             raise ValueError(f'{row[0]}: missing, ambiguous or inconsistent AI {name}')
         escorts = tuple(ids[row[monsters.col(c)]] for c in ('minion1', 'minion2'))
         counts = tuple(int(row[monsters.col(c)]) for c in ('MinGrp', 'MaxGrp'))
-        if counts != boss_rooms.escort_count(plan):
+        if counts != boss_rooms.escort_count(tp):
             raise ValueError(f'{row[0]}: unexpected escort size {counts}')
         skill, mode = (row[monsters.col(c)] for c in ('Skill1', 'Sk1mode'))
         if bool(skill) != bool(mode) or mode == 'DT':
             raise ValueError(f'{row[0]}: invalid combat slot {skill!r} / {mode!r}')
         slot = (skills[skill], MODES.index(mode)) if skill else (0, 0)
-        key = plan['theme']['key']
         element = ENCOUNTERS[key][1]
         stance = 'xx' if key in SEQUENCES else 'S1'
         motion = 'seq_rw_' + key if key in SEQUENCES else 'S1'
@@ -146,7 +147,7 @@ def generate(api, kit, plans, monsters, runtime):
             if any(row[monsters.col(field)] for field in ('Skill6', 'Sk6mode', 'Sk6lvl')):
                 raise ValueError(f'{row[0]}: occupied Warden cast slot')
             api.set_cells(row, monsters, {'Skill6': 'rwarden_cast_' + key, 'Sk6mode': 'seq_rw_' + key,
-                                         'Sk6lvl': str(plan['tier'])})
+                                         'Sk6lvl': str(cfg.WARDEN_KIT_BASE_LEVEL)})
         # Only these short, directed skills are eligible from slot 2. Never
         # activate an early tier's filler, a sequence, or an autonomous storm.
         alternate = {'worldstone': worldstone.WAVE, 'travincal': 'rmap_judgment',
@@ -182,21 +183,21 @@ def _court(key, rect):
     return x + cx, y + cy, x + left, y + top, x + right, y + bottom
 
 
-def header(out, plans, runtime):
+def header(out, themes, runtime):
     bindings = runtime['warden_bindings']
     ai_ids = sorted({b[0] for b in bindings})
     coords = 'int32_t centerX, centerY, minX, minY, maxX, maxY;'
     identity = 'uint16_t mapIndex, monstatsId, monaiId;'
-    out.extend(('', '// One entry per Maps[] row. World subtiles, inclusive court bounds.',
+    out.extend(('', '// One entry per ThemeCount row. World subtiles, inclusive court bounds.',
                 'enum class WardenKind : uint8_t { ' + ', '.join(k.capitalize() for k in ENCOUNTERS) + ' };',
                 'struct WardenArena { ' + identity + ' WardenKind kind; ' + coords +
                 ' uint32_t impactSkill, escort1, escort2, minEscorts, maxEscorts, slot1Skill, slot1Mode; '+
                 'uint32_t poseSkill, poseMode, slot2Skill, slot2Mode, castSkill, warningSkill, strikeSkill; };',
                 'inline constexpr uint32_t WardenAiIds[] = { ' + ', '.join(map(str, ai_ids)) + ' };',
-                'inline constexpr WardenArena WardenArenas[] = {'))
+                'inline constexpr WardenArena WardenArenas[ThemeCount] = {'))
     pilot = []
-    for i, plan in enumerate(plans):
-        key = plan['theme']['key']
+    for i, tp in enumerate(themes):
+        key = tp['theme']['key']
         first = (i, runtime['warden_ids'][i], bindings[i][0])
         court = _court(key, runtime['world_rects'][i][1])
         fields = (*first, 'WardenKind::' + key.capitalize(), *court, *bindings[i][1:])
