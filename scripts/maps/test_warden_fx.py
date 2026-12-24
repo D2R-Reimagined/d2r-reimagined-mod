@@ -5,7 +5,7 @@ import struct
 import unittest
 
 from stage_warden_models import JOB, STUDIO, bindings, table
-from warden_encounters import CASTS, ENCOUNTERS
+from warden_encounters import CASTS, ENCOUNTERS, KITS
 import warden_fx
 from warden_fx import particles
 from warden_fx.missiles import FLIGHTS
@@ -32,6 +32,7 @@ class Scores(unittest.TestCase):
         registry = json.loads((hd / 'missiles/missiles.json').read_bytes())
         lods = json.loads((hd / 'model_lod_desc.json').read_bytes())
         skills = [row[0] for row in Table(EXCEL / 'skills.txt').rows]
+        monsters = Table(EXCEL / 'monstats.txt')
         for key, flight in FLIGHTS.items():
             name = 'warden_' + key
             actor = REPO / 'data' / folder(key)
@@ -41,11 +42,30 @@ class Scores(unittest.TestCase):
                     self.assertTrue((actor / f'torso_lod{level}.model').is_file())
                 self.assertTrue((actor / 'skeleton' / (name + '.skeleton')).is_file())
                 self.assertTrue((actor / 'animation/combined.animations').is_file())
+                body = json.loads((actor.parent / (name + '.json')).read_bytes())
+                scale, = [c['scale'] for c in body['entities'][0]['components'] if c['type'] == 'TransformDefinitionComponent']
+                self.assertEqual(scale, {'x': 1.5, 'y': 1.5, 'z': 1.5})
                 machine = json.loads((actor / (name + '_state_machine.json')).read_bytes())
-                sq, = [state for state in machine['states'] if state['modeId'] == 14]
-                skill = 'rwarden_cast_' + key if key in CASTS else 'rwarden_pose_sq'
-                self.assertEqual(skills.index(skill), sq['skillIndex'])
-                self.assertEqual(sq['animationBindings']['hth'], ['cast' if key in CASTS else 'signature'])
+                # Every sequence slot needs a state of its own, or there is no clip to play.
+                boss = monsters.find(0, f'rmap_{key}_boss')
+                slot = lambda i: (boss[monsters.col(f'Skill{i}')], boss[monsters.col(f'Sk{i}mode')])
+                clips = {number: clip for number, clip in filter(None, KITS[key]) if clip}
+                played = {used: clips.get(i) for i, (used, mode) in ((i, slot(i)) for i in range(1, 9))
+                          if mode.startswith('seq_')}
+                states = [state for state in machine['states'] if state['modeId'] == 14]
+                bound = {s['skillIndex']: s['animationBindings']['hth'] for s in states}
+                self.assertEqual(set(bound), {skills.index(used) for used in played})
+                self.assertEqual(len(states), len(bound))
+                for used, clip in played.items():
+                    if clip:
+                        self.assertEqual(bound[skills.index(used)], [clip], used)
+                if key not in CASTS:
+                    self.assertEqual(bound[skills.index('rwarden_pose_sq')], ['signature'])
+                ids = [s['stateId'] for s in machine['states']]
+                self.assertEqual(ids, list(range(len(ids))))
+                self.assertEqual([g['from'] for g in machine['transitions']], ids)
+                for group in machine['transitions']:
+                    self.assertEqual(sorted(t['to'] for t in group['settings']), ids)
                 tracks = json.loads((actor / 'animation/combined.timelines').read_bytes())['timelines']
                 for clip in ('attack1', 'attack2', 'cast', 'signature'):
                     events = tracks[clip]['animationEvents']
@@ -106,9 +126,8 @@ class WardenEffects(unittest.TestCase):
         ids = set()
         for key, flight in FLIGHTS.items():
             missile = 'rmap_' + flight.missile
-            slot = 'Skill6' if key in CASTS else 'Skill2' if key in ('dunes', 'worldstone', 'frozen') else 'Skill1'
-            source = monsters[f'rmap_{key}_boss'][slot]
-            self.assertTrue(any(missile == value for field, value in skills[source].items()
+            kit = [monsters[f'rmap_{key}_boss'][f'Skill{number}'] for number, _ in filter(None, KITS[key])]
+            self.assertTrue(any(missile == value for source in kit for field, value in skills[source].items()
                                 if field.startswith('srvmissile')))
             name = updated[missile]
             self.assertEqual(name, 'warden_' + key)

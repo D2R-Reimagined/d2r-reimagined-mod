@@ -12,6 +12,7 @@ import shutil
 
 import warden_fx
 from warden_fx.missiles import projectiles
+import warden_encounters as encounters
 from warden_encounters import CASTS, ENCOUNTERS, SEQUENCES, SIGNATURE_TICKS
 
 
@@ -30,11 +31,14 @@ def sequence_state(machine, skill_id, clip):
     """Add one skill-specific state, preserving existing transition timings."""
     states = machine['states']
     groups = machine['transitions']
-    if [s['modeId'] for s in states] != [*range(14), 15] or len(groups) != len(states):
+    if ([s['modeId'] for s in states[:15]] != [*range(14), 15] or any(s['modeId'] != 14 for s in states[15:])
+            or len(groups) != len(states)):
         raise ValueError('Unexpected base machine for ' + machine['name'])
+    if any(s['modeId'] == 14 and s['skillIndex'] == skill_id for s in states):
+        raise ValueError(f'{machine["name"]}: skill {skill_id} already has a state')
     new = len(states)
     name = 'Warden' + clip.title()
-    states.append(dict(states[8 if clip == 'signature' else 7], name='State_' + name, _name=name,
+    states.append(dict(states[{'signature': 8, 'attack2': 5}.get(clip, 7)], name='State_' + name, _name=name,
                        stateId=new, modeId=14, skillIndex=skill_id, stepIndex=0, loopCount=1))
     for group in groups:
         group['settings'].append(dict(type='AnimationTransitionItem', name='To' + name,
@@ -43,6 +47,68 @@ def sequence_state(machine, skill_id, clip):
                    'settings': [dict(type='AnimationTransitionItem', name=f'To{i}', to=i,
                                      crossfadeSeconds=.12 if i in (1, 2, 14) else 0.)
                                 for i in range(len(states))]})
+
+
+def bind_sequences(machine, key, slots, skills):
+    """Give every skill this boss plays as a sequence its own state. `slots` maps each
+    Skill slot to (skill name, mode). Starts from the 15 stock states each time."""
+    del machine['states'][15:], machine['transitions'][15:]
+    for group in machine['transitions']:
+        group['settings'] = [t for t in group['settings'] if t['to'] < 15]
+    clips = {number: clip for number, clip in filter(None, encounters.KITS[key]) if clip}
+    clips[encounters.POSE_SLOT.get(key, 5)] = 'cast'
+    if key in SEQUENCES:
+        clips[7] = 'signature'
+    sequenced = {n for n, (_, mode) in slots.items() if mode.startswith('seq_')}
+    extra = sequenced - clips.keys()
+    # The stock AI's filler slots repeat a skill that already has its state.
+    if clips.keys() - sequenced or any(slots[n][0] not in {slots[c][0] for c in clips} for n in extra):
+        raise ValueError(f'{key}: sequence slots {sorted(sequenced)}, clips {clips}')
+    for number, clip in sorted(clips.items()):
+        sequence_state(machine, skills.index(slots[number][0]), clip)
+    return clips
+
+
+def slots_of(row):
+    return {i: (row[f'Skill{i}'], row[f'Sk{i}mode']) for i in range(1, 9)}
+
+
+# The models stand 6 to 7 units tall, no bigger than a hero. A boss has to tower over one.
+BODY_SCALE = 1.5
+
+
+def resized(unit):
+    """A Warden's unit definition with its body at BODY_SCALE."""
+    unit = json.loads(unit)
+    root, = [e for e in unit['entities'] if e['name'] == 'entity_root']
+    transform, = [c for c in root['components'] if c['type'] == 'TransformDefinitionComponent']
+    transform['scale'] = dict.fromkeys('xyz', BODY_SCALE)
+    return json.dumps(unit, indent=2, ensure_ascii=False).encode()
+
+
+def write_data():
+    """Rebuild the shipped state machines and body sizes. Needs no model job."""
+    from generate_maps import EXCEL, REPO, Table
+    skills = [r[0] for r in Table(EXCEL / 'skills.txt').rows]
+    monsters = Table(EXCEL / 'monstats.txt')
+    changed = 0
+    for key in ENCOUNTERS:
+        unit = REPO / f'data/hd/character/enemy/warden_{key}.json'
+        old, size = unit.read_bytes(), resized(unit.read_bytes())
+        if b'\r\n' in old:
+            size = size.replace(b'\n', b'\r\n')
+        if old != size:
+            unit.write_bytes(size)
+            changed += 1
+        path = REPO / f'data/hd/character/enemy/warden_{key}/warden_{key}_state_machine.json'
+        machine = json.loads(path.read_bytes())
+        row = dict(zip(monsters.header, monsters.find(0, f'rmap_{key}_boss')))
+        bind_sequences(machine, key, slots_of(row), skills)
+        data = warden_fx.encode(machine)
+        if path.read_bytes().replace(b'\r\n', b'\n') != data:
+            path.write_bytes(data)
+            changed += 1
+    print(f'Warden bodies and state machines: {changed} changed')
 
 
 def digest(path):
@@ -64,7 +130,6 @@ def bindings():
     monsters = {r['Id']: r for r in table('monstats')}
     bodies = {r['Id']: r for r in table('monstats2')}
     skills = [r['skill'] for r in table('skills')]
-    seq_id = skills.index('rwarden_pose_sq')
     seen = set()
     for key in ENCOUNTERS:
         model = 'warden_' + key
@@ -73,6 +138,8 @@ def bindings():
         if lods.get(resource) != exported[resource]:
             raise ValueError('Missing or incorrect Season 2 LOD registration for ' + key)
         folder = Path('hd/character/enemy') / model
+        unit = Path('hd/character/enemy') / (model + '.json')
+        overrides[unit] = resized((JOB / 'data' / unit).read_bytes())
         path = folder / (model + '_state_machine.json')
         machine = json.loads((JOB / 'data' / path).read_bytes())
         track = JOB / 'data' / folder / 'animation/combined.timelines'
@@ -87,33 +154,29 @@ def bindings():
         sequence = 'seq_rw_' + key
         if key in SEQUENCES:
             mode, skill = sequence, 'rwarden_pose_sq'
-            clip, skill_id, frames = 'signature', seq_id, SEQUENCES[key]
+            clip, frames = 'signature', SEQUENCES[key]
             length, event, contact = SIGNATURE_TICKS, None, 23
-        else:
-            if ticks != w['contacts']['signature']['frames'] or state['animationBindings'][w['weapon']] != ['signature']:
-                raise ValueError('S1 mismatch for ' + key)
-            clip, skill_id, frames = 'cast', skills.index('rwarden_cast_' + key), CASTS[key][1]
-            length, event, contact = 24, 13, 13
-        if (w['contacts']['attack1']['frames'] != frames or round(25 * tracks[clip]['duration']) != length
-                or str(contact) not in w['combatCues'][clip]):
-            raise ValueError('Unexpected clip contact or Legacy frame count for ' + key)
-        for prefix in ('', 'base/'):
-            rows = [r for r in table(prefix + 'monseq') if r['sequence'] == sequence]
-            if len(rows) != length or any(r['event'] != ('2' if i == event else '') or r['mode'] != 'A1' or
-                    int(r['frame']) != i * frames // length for i, r in enumerate(rows)):
-                raise ValueError('Invalid sequence ' + sequence)
-        sequence_state(machine, skill_id, clip)
-        overrides[path] = warden_fx.encode(machine)
+            check_sequence(key, w, tracks, sequence, clip, frames, length, event, contact)
+        elif ticks != w['contacts']['signature']['frames'] or state['animationBindings'][w['weapon']] != ['signature']:
+            raise ValueError('S1 mismatch for ' + key)
+        frames = CASTS[key][1] if key in CASTS else SEQUENCES[key]
         overrides[folder / 'animation/combined.timelines'] = warden_fx.render(key, JOB / 'data' / folder, w)
-        if machine['states'][-1]['animationBindings'][w['weapon']] != [clip]:
-            raise ValueError(f'Missing {clip} clip for {model}')
+        clips = bind_sequences(machine, key, slots_of(monsters[f'rmap_{key}_boss']), skills)
+        for clip in sorted(set(clips.values()) - {'signature'}):
+            if key == 'desert' and clip == 'attack2':
+                continue  # the rush keeps the viper's own seq_serpentcharge
+            name, length, contact = encounters.clip_sequence(key, clip)
+            check_sequence(key, w, tracks, name, clip, frames, length, contact, contact)
+        for state in machine['states'][15:]:
+            if len(state['animationBindings'][w['weapon']]) != 1:
+                raise ValueError(f'Missing clip for {model}')
+        overrides[path] = warden_fx.encode(machine)
         uid = f'rmap_{key}_boss'
         row = monsters[uid]
         body = bodies[row['MonStatsEx']]
         if (uid in seen or live[uid] != model or row['Code'].upper() != w['code']
                 or body['BaseW'].lower() != w['weapon'] or body['mSQ'] != '1'
-                or (key in CASTS and (body['mS1'] != '1' or row['Skill6'] != skills[skill_id]
-                                      or row['Sk6mode'] != sequence))
+                or (key in CASTS and body['mS1'] != '1')
                 or (row['Skill7'], row['Sk7mode']) != (skill, mode)):
             raise ValueError('Mismatched Warden binding ' + uid)
         seen.add(uid)
@@ -122,6 +185,17 @@ def bindings():
     overrides.update(projectiles(STUDIO))
     warden_fx.validate(overrides, STUDIO, STUDIO / 'hd/model_lod_desc.json')
     return overrides
+
+
+def check_sequence(key, w, tracks, sequence, clip, frames, length, event, contact):
+    if (w['contacts']['attack1']['frames'] != frames or round(25 * tracks[clip]['duration']) != length
+            or str(contact) not in w['combatCues'][clip]):
+        raise ValueError(f'{key}/{clip}: unexpected contact or Legacy frame count')
+    for prefix in ('', 'base/'):
+        rows = [r for r in table(prefix + 'monseq') if r['sequence'] == sequence]
+        if len(rows) != length or any(r['event'] != ('2' if i == event else '') or r['mode'] != 'A1' or
+                int(r['frame']) != i * frames // length for i, r in enumerate(rows)):
+            raise ValueError('Invalid sequence ' + sequence)
 
 
 def matches(src, dst, generated):
@@ -135,7 +209,10 @@ def matches(src, dst, generated):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--check', action='store_true', help='Verify the existing stage without writing')
+    parser.add_argument('--data', action='store_true', help='Only rebuild the state machines and body sizes in data/hd')
     args = parser.parse_args()
+    if args.data:
+        return write_data()
     overrides = bindings()
     source = JOB / 'data'
     paths = {p.relative_to(source) for p in source.rglob('*') if p.is_file()}

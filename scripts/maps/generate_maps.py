@@ -1005,6 +1005,7 @@ def gen_plugin_header(themes: list[dict], items: list[dict], path: Path, runtime
     out.append("#pragma once")
     out.append("")
     out.append("#include <cstdint>")
+    out.append("#include <span>")
     out.append("")
     out.append("namespace RMap {")
     out.append("")

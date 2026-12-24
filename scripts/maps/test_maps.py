@@ -18,6 +18,18 @@ def profile_row_name(plan, population, slot):
     return f"rmap_{key}_{slot}"
 
 
+def scripted(key, slots):
+    """A theme kit's Skill slots after the encounter binding: every ordinary skill plays
+    the Warden's cast sequence, and one spare slot holds the second big attack's pose."""
+    from warden_encounters import KITS, POSE_SLOT, cast_sequence, clip_sequence
+    cast = cast_sequence(key)
+    for number, clip in filter(None, KITS[key]):
+        if clip and key != 'desert':  # the Serpent's rows already name sequences
+            slots[number] = (slots[number][0], clip_sequence(key, clip)[0], slots[number][2])
+    assert POSE_SLOT.get(key, 5) not in slots
+    return {**slots, POSE_SLOT.get(key, 5): ('rwart_pose', cast, '1')}
+
+
 class MappingContract(unittest.TestCase):
     def test_sandswept_arrives_on_stairs_up_and_leaves_by_trapdoor(self):
         # The Lair assigns its Next room first and the portal lands there. The
@@ -241,7 +253,7 @@ class MappingContract(unittest.TestCase):
                     expected[catacombs.MIASMA_SLOT] = (catacombs.MIASMA, 'SC', lvl)
                 if curse:
                     expected[catacombs.CURSE_SLOT] = (catacombs.CURSE, 'SC', str(curse))
-                self.assertEqual(uses, expected, row[0])
+                self.assertEqual(uses, scripted('catacombs', expected), row[0])
                 # The Summoner AI reads Skill1-5; the death portal must sit outside them.
                 self.assertGreater(catacombs.DEATH_SLOT, 5)
                 self.assertEqual((row[monsters.col('AI')], row[monsters.col('BaseId')]), ('Summoner', 'unraveler1'))
@@ -414,10 +426,9 @@ class MappingContract(unittest.TestCase):
                     for i in range(1, 9) if row[monsters.col(f'Skill{i}')]}
             expected = {infernal.SLOTS[s]: (s, 'S1', lvl) for s in spells}
             expected[infernal.REPEAT_SLOT] = (infernal.HELLFIRE, 'S1', lvl)
-            expected[6] = ('rwarden_cast_infernal', 'seq_rw_infernal', '1')
             expected[7] = ('rforge_pose', 'S1', '1')
             expected[infernal.DEATH_SLOT] = (boss_rooms.BOSS_DEATH_SKILL, 'DT', '1')
-            self.assertEqual(uses, expected, row[0])
+            self.assertEqual(uses, scripted('infernal', expected), row[0])
             self.assertEqual(infernal.DEATH_SLOT, 8)
             flags = sum(infernal.FLAGS[infernal.SLOTS[s]] for s in spells)
             self.assertEqual(row[monsters.col('aip5(H)')], str(flags))
@@ -455,7 +466,7 @@ class MappingContract(unittest.TestCase):
                         frozen.DEATH_SLOT: (boss_rooms.BOSS_DEATH_SKILL, 'DT', '1')}
             if mend:
                 expected[frozen.MEND_SLOT] = (frozen.MEND, 'S2', str(frozen.MEND_LEVEL))
-            self.assertEqual(uses, expected, row[0])
+            self.assertEqual(uses, scripted('frozen', expected), row[0])
             self.assertEqual(frozen.DEATH_SLOT, 8)
             self.assertEqual(row[monsters.col('aip5(H)')], warden_kits.paced(str(blink)))
             self.assertEqual(row[monsters.col('aip6(H)')], str(frozen.MEND_RANGE if mend else 0))
@@ -486,14 +497,13 @@ class MappingContract(unittest.TestCase):
             self.assertEqual((row[monsters.col('AI')], row[monsters.col('Code')]), ('OblivionKnight', 'HP'))
             uses = {i: (row[monsters.col(f'Skill{i}')], row[monsters.col(f'Sk{i}mode')], row[monsters.col(f'Sk{i}lvl')])
                     for i in range(1, 9) if row[monsters.col(f'Skill{i}')]}
-            self.assertEqual(uses, {
-                6: ('rwarden_cast_kurast', 'seq_rw_kurast', '1'),
+            self.assertEqual(uses, scripted('kurast', {
                 7: ('rwarden_pose_s1', 'S1', '1'),
                 durance.BOLT_SLOT: (durance.BOLT, 'S1', lvl),
                 durance.DIVIDE_SLOT: (durance.DIVIDE, 'S1', lvl),
-                durance.BLINK_SLOT: ('Imp Teleport', 'S1', '1'),
+                durance.BLINK_SLOT: ('rwart_blink', 'S1', '1'),
                 durance.SENTINEL_SLOT: (durance.SENTINEL, 'S1', lvl),
-                durance.DEATH_SLOT: (boss_rooms.BOSS_DEATH_SKILL, 'DT', '1')}, row[0])
+                durance.DEATH_SLOT: (boss_rooms.BOSS_DEATH_SKILL, 'DT', '1')}), row[0])
             self.assertEqual(row[monsters.col('aip3(H)')], warden_kits.paced(str(durance.TIERS[unlock])))
             self.assertEqual(row[monsters.col('aip1(H)')], str(durance.RUN_AWAY_RANGE))
             self.assertEqual(row[monsters.col('aip6(H)')], str(durance.BLINK_SHARE))
@@ -530,12 +540,11 @@ class MappingContract(unittest.TestCase):
             judgment = (travincal.JUDGMENT, 'S1', lvl)
             uses = {i: (row[monsters.col(f'Skill{i}')], row[monsters.col(f'Sk{i}mode')], row[monsters.col(f'Sk{i}lvl')])
                     for i in range(1, 9) if row[monsters.col(f'Skill{i}')]}
-            self.assertEqual(uses, {
-                6: ('rwarden_cast_travincal', 'seq_rw_travincal', '1'),
+            self.assertEqual(uses, scripted('travincal', {
                 7: ('rwarden_pose_s1', 'S1', '1'),
                 travincal.WRATH_SLOT: (travincal.WRATH, 'S1', lvl) if wrath else judgment,
                 travincal.JUDGMENT_SLOT: judgment,
-                travincal.DEATH_SLOT: (boss_rooms.BOSS_DEATH_SKILL, 'DT', '1')}, row[0])
+                travincal.DEATH_SLOT: (boss_rooms.BOSS_DEATH_SKILL, 'DT', '1')}), row[0])
             self.assertEqual((row[monsters.col('aip3(H)')], row[monsters.col('aip4(H)')]), (warden_kits.paced(str(delay)), str(wrath_chance)))
             self.assertEqual(row[monsters.col('El1Type')], 'ltng')
             for minion in ('minion1', 'minion2'):
@@ -562,22 +571,35 @@ class MappingContract(unittest.TestCase):
             row = monsters.find(monsters.col('Id'), 'rmap_desert_boss')
             self.assertEqual((row[monsters.col('AI')], row[monsters.col('Code')]), ('Vampire', 'SD'))
             rush, use_skill = sandswept.TIERS[unlock]
-            sandstorm = (sandswept.SANDSTORM, 'A2', lvl)
+            sandstorm = (sandswept.SANDSTORM, 'seq_rw_desert_cast', lvl)
             uses = {i: (row[monsters.col(f'Skill{i}')], row[monsters.col(f'Sk{i}mode')], row[monsters.col(f'Sk{i}lvl')])
                     for i in range(1, 9) if row[monsters.col(f'Skill{i}')]}
-            self.assertEqual(uses, {
+            self.assertEqual(uses, scripted('desert', {
                 7: ('rwarden_pose_sq', 'seq_rw_desert', '1'),
-                sandswept.SANDSTORM_SLOT: sandstorm, sandswept.SPARE_SLOT: sandstorm, sandswept.REPEAT_SLOT: sandstorm,
+                sandswept.SANDSTORM_SLOT: sandstorm, sandswept.REPEAT_SLOT: sandstorm,
+                sandswept.SPARE_SLOT: (sandswept.FAN, 'seq_rw_desert_cast', lvl),
                 sandswept.RUSH_SLOT: ('SerpentCharge', 'seq_serpentcharge', lvl) if rush else sandstorm,
-                sandswept.DEATH_SLOT: (boss_rooms.BOSS_DEATH_SKILL, 'DT', '1')}, row[0])
+                sandswept.DEATH_SLOT: (boss_rooms.BOSS_DEATH_SKILL, 'DT', '1')}), row[0])
             self.assertEqual(row[monsters.col('aip5(H)')], str(1 | (2 if rush else 0)))
             self.assertEqual(row[monsters.col('aip2(H)')], str(use_skill))
+            self.assertEqual([row[monsters.col(c)] for c in ('aidel', 'aidel(N)', 'aidel(H)')], [str(round(sandswept.AI_DELAY / cfg.WARDEN_PACE))] * 3)
             self.assertEqual([t for t in range(1, len(cfg.TIERS) + 1) if sandswept.TIERS[t][0]], list(range(1, len(cfg.TIERS) + 1)))
             storm = skills.find(skills.col('skill'), sandswept.SANDSTORM)
             self.assertEqual((storm[skills.col('srvdofunc')], storm[skills.col('srvmissilea')], storm[skills.col('calc1')]),
                              ('118', sandswept.SANDSTORM_DEVIL, sandswept.DEVILS))
+            self.assertEqual([storm[skills.col(c)] for c in ('anim', 'seqtrans', 'monanim', 'seqnum')], ['SQ', 'SQ', 'xx', ''])
+            sequences = gen.Table(bank / 'monseq.txt')
+            cast = [r for r in sequences.rows if r[0] == sandswept.CAST]
+            self.assertEqual([r[1:5] for r in cast],
+                             [['A1', str(t * 14 // 24), '', '2' if t == 13 else ''] for t in range(24)])
             devil = missiles.find(missiles.col('Missile'), sandswept.SANDSTORM_DEVIL)
             self.assertEqual((devil[missiles.col('Skill')], devil[missiles.col('Vel')]), (sandswept.SANDSTORM, str(sandswept.DEVIL_SPEED)))
+            fan = dict(zip(skills.header, skills.find(skills.col('skill'), sandswept.FAN)))
+            self.assertEqual([fan[c] for c in ('srvdofunc', 'srvmissilea', 'calc1', 'anim', 'monanim', 'charclass', 'EType', 'EMin')],
+                             ['8', sandswept.FAN_SPEAR, sandswept.SPEARS, 'SQ', 'xx', '', '', ''])
+            self.assertEqual([fan[c] for c in ('MinDam', 'MaxDam', 'HitShift')], [storm[skills.col(c)] for c in ('MinDam', 'MaxDam', 'HitShift')])
+            spear = dict(zip(missiles.header, missiles.find(missiles.col('Missile'), sandswept.FAN_SPEAR)))
+            self.assertEqual((spear['Skill'], spear['SrcDamage'], spear['Vel']), (sandswept.FAN, '', str(sandswept.SPEAR_SPEED)))
 
     def test_worldstone_warden_is_a_hell_bovine_on_the_pinhead_ai(self):
         import worldstone
@@ -590,11 +612,11 @@ class MappingContract(unittest.TestCase):
             slam = (worldstone.SLAM, 'A2', lvl)
             uses = {i: (row[monsters.col(f'Skill{i}')], row[monsters.col(f'Sk{i}mode')], row[monsters.col(f'Sk{i}lvl')])
                     for i in range(1, 9) if row[monsters.col(f'Skill{i}')]}
-            self.assertEqual(uses, {
+            self.assertEqual(uses, scripted('worldstone', {
                 7: ('rwarden_pose_sq', 'seq_rw_worldstone', '1'),
                 worldstone.SLAM_SLOT: slam,
                 worldstone.WAVE_SLOT: (worldstone.WAVE, 'A1', lvl) if wave else slam,
-                worldstone.DEATH_SLOT: (boss_rooms.BOSS_DEATH_SKILL, 'DT', '1')}, row[0])
+                worldstone.DEATH_SLOT: (boss_rooms.BOSS_DEATH_SKILL, 'DT', '1')}), row[0])
             self.assertEqual((row[monsters.col('aip5(H)')], row[monsters.col('aip6(H)')]), (str(slam_chance), str(wave_chance)))
             self.assertNotEqual(row[monsters.col('El1Type')], 'stun')
             self.assertEqual([t for t in range(1, len(cfg.TIERS) + 1) if worldstone.TIERS[t][0]], list(range(1, len(cfg.TIERS) + 1)))
@@ -620,7 +642,7 @@ class MappingContract(unittest.TestCase):
             expected.update({dunes.SLOTS[s]: (s, 'A2', lvl) for s in spells})
             expected[7] = ('rwarden_pose_sq', 'seq_rw_dunes', '1')
             expected[dunes.DEATH_SLOT] = (boss_rooms.BOSS_DEATH_SKILL, 'DT', '1')
-            self.assertEqual(uses, expected, row[0])
+            self.assertEqual(uses, scripted('dunes', expected), row[0])
             self.assertEqual(row[monsters.col('aip5(H)')], str(sum(dunes.FLAGS[dunes.SLOTS[s]] for s in spells)))
             self.assertEqual(row[monsters.col('aip2(H)')], str(use_skill))
             ball = missiles.find(missiles.col('Missile'), dunes.SUNFALL_BALL)
@@ -641,12 +663,12 @@ class MappingContract(unittest.TestCase):
             volley = (highlands.VOLLEY, 'A1', lvl)
             uses = {i: (row[monsters.col(f'Skill{i}')], row[monsters.col(f'Sk{i}mode')], row[monsters.col(f'Sk{i}lvl')])
                     for i in range(1, 9) if row[monsters.col(f'Skill{i}')]}
-            self.assertEqual(uses, {
+            self.assertEqual(uses, scripted('highlands', {
                 7: ('rwarden_pose_sq', 'seq_rw_highlands', '1'),
                 highlands.VOLLEY_SLOT: volley,
                 highlands.IMMOLATION_SLOT: (highlands.IMMOLATION, 'A1', lvl),
                 highlands.RAIN_SLOT: (highlands.RAIN, 'A1', lvl) if rain else volley,
-                highlands.DEATH_SLOT: (boss_rooms.BOSS_DEATH_SKILL, 'DT', '1')}, row[0])
+                highlands.DEATH_SLOT: (boss_rooms.BOSS_DEATH_SKILL, 'DT', '1')}), row[0])
             self.assertEqual((row[monsters.col('aip6(H)')], row[monsters.col('aip7(H)')]),
                              (str(immolation_chance), str(rain_chance)))
             self.assertEqual(rain_chance > 0, rain)
@@ -692,13 +714,12 @@ class MappingContract(unittest.TestCase):
             skull = (steppes.SKULL, 'S1', lvl)
             uses = {i: (row[monsters.col(f'Skill{i}')], row[monsters.col(f'Sk{i}mode')], row[monsters.col(f'Sk{i}lvl')])
                     for i in range(1, 9) if row[monsters.col(f'Skill{i}')]}
-            self.assertEqual(uses, {
-                6: ('rwarden_cast_steppes', 'seq_rw_steppes', '1'),
+            self.assertEqual(uses, scripted('steppes', {
                 7: ('rwarden_pose_s1', 'S1', '1'),
                 steppes.SKULL_SLOT: skull, steppes.SPIRIT_SLOT: (steppes.SPIRIT, 'S1', lvl),
                 steppes.CURSE_SLOT: (steppes.CURSE, 'S1', str(min(cfg.WARDEN_KIT_BASE_LEVEL, steppes.CURSE_MAX_LEVEL))) if curse else skull,
                 steppes.REPEAT_SLOT: skull,
-                steppes.DEATH_SLOT: (boss_rooms.BOSS_DEATH_SKILL, 'DT', '1')}, row[0])
+                steppes.DEATH_SLOT: (boss_rooms.BOSS_DEATH_SKILL, 'DT', '1')}), row[0])
             self.assertEqual((row[monsters.col('aip2(H)')], row[monsters.col('aip5(H)')]),
                              (str(use_skill), str(3 | (4 if curse else 0))))
             self.assertNotEqual(row[monsters.col('Code')], 'DM')
@@ -710,7 +731,7 @@ class MappingContract(unittest.TestCase):
             self.assertEqual(missiles.find(missiles.col('Missile'), steppes.SKULL_MISSILE)[missiles.col('EType')], 'fire')
             curse = skills.find(skills.col('skill'), steppes.CURSE)
             self.assertEqual((curse[skills.col('srvdofunc')], curse[skills.col('charclass')], curse[skills.col('monanim')]),
-                             ('30', '', 'S1'))
+                             ('30', '', 'xx'))
 
     def test_kit_missiles_never_hit_their_own_side(self):
         # CollideFriend = 1 lets a missile hit the caster and its allies (D2R

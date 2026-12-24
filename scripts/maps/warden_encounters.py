@@ -6,7 +6,9 @@ import dunes
 import forge
 import frozen
 import maps_config as cfg
+import sandswept
 import steppes
+import warden_art
 import worldstone
 
 
@@ -33,10 +35,54 @@ MODES = 'DT NU WL GH A1 A2 BL SC S1 S2 S3 S4 DD KB xx RN'.split()
 SEQUENCES = {'worldstone': 19, 'dunes': 16, 'highlands': 13, 'desert': 14,
              'frozen': 8, 'catacombs': 16}
 SIGNATURE_TICKS = 42
-# Keep the four native S1 tells exclusive to their signature. Their ordinary
-# spells get an independent 24-tick cast with exactly one release at F13.
+# Every kit skill and every arena pose plays one 24-tick cast sequence with exactly one
+# release, so a stock S1 clip only ever means the slam. The Abbot's cast is shorter.
+CAST_TICKS, CAST_RELEASE = {'catacombs': 16}, {'catacombs': 9}
+# These two bodies own a shorter second swing. A skill that borrows its clip takes its
+# (length, contact) too, or it would leave the hand well after the visible blow.
+OFFHAND = {'worldstone': (19, 8), 'dunes': (14, 10)}
+# The older single-spell wrappers. Nothing casts them now, but their rows hold their IDs.
 CASTS = {'infernal': ('rmap_hellfire', 16), 'kurast': ('rmap_pyre_bolt', 10),
          'travincal': ('rmap_judgment', 10), 'steppes': ('rmap_ash_skull', 16)}
+
+# Ordinary skills in Action order: Primary, Secondary, Tertiary, Quaternary. Each names
+# its Skill slot and the HD clip of the cast sequence. None keeps the row's own mode.
+KITS = {
+    'infernal': ((1, 'cast'), (2, 'attack2'), (3, 'cast')),
+    'worldstone': ((2, 'cast'), (1, 'attack2')),
+    'dunes': ((2, 'cast'), (1, 'cast'), (3, 'attack2')),
+    'highlands': ((1, 'attack2'), (2, 'attack2'), (3, 'cast')),
+    'kurast': ((1, 'cast'), (2, 'attack2'), (4, 'cast'), (3, 'cast')),
+    'desert': ((1, 'cast'), (2, 'attack2'), (3, 'cast')),
+    'steppes': ((1, 'cast'), (2, 'cast'), (3, 'attack2')),
+    'travincal': ((2, 'cast'), (1, 'attack2')),
+    'frozen': ((2, 'cast'), (4, 'attack2'), None, (3, None)),  # a blink is always the fourth
+    'catacombs': ((1, 'cast'), (2, 'cast'), (3, 'cast'), (5, None)),
+}
+# The Imp's teleport is an S1 skill, and S1 is the Hierarch's eye. Blink through a clone.
+BLINKS = {'kurast': 3}
+# The second pose is animation only, like the one in slot 7.
+POSE_SLOT = {'catacombs': 8}
+# Their older signature already crosses the room. It keeps slot 7, and the slam gets the cast.
+ARENA_FIRST = {'desert', 'frozen'}
+
+
+def cast_sequence(key):
+    if key in CASTS:
+        return 'seq_rw_' + key
+    return sandswept.CAST if key == 'desert' else f'seq_rw_{key}_cast'
+
+
+def clip_sequence(key, clip):
+    """(name, length, release) of the sequence that plays a kit skill's HD clip."""
+    if clip == 'attack2' and key in OFFHAND:
+        return (f'seq_rw_{key}_off', *OFFHAND[key])
+    return cast_sequence(key), CAST_TICKS.get(key, 24), CAST_RELEASE.get(key, 13)
+
+
+def mode_id(mode):
+    """MonMode index of a Skill slot's mode; every sequence runs in SQ."""
+    return MODES.index('xx' if mode.startswith('seq_') else mode)
 
 
 def sequences(api, bodies, themes):
@@ -48,22 +94,27 @@ def sequences(api, bodies, themes):
     for key, length in SEQUENCES.items():
         for t in range(SIGNATURE_TICKS):
             table.append(['seq_rw_' + key, 'A1', str(t * length // SIGNATURE_TICKS), '', '', '0'])
-    for key, (_, length) in CASTS.items():
-        for t in range(24):
-            table.append(['seq_rw_' + key, 'A1', str(t * length // 24), '', '2' if t == 13 else '', '0'])
+    for key in ENCOUNTERS:
+        length = CASTS[key][1] if key in CASTS else SEQUENCES[key]
+        for name, ticks, release in dict.fromkeys(clip_sequence(key, clip) for clip in ('cast', 'attack2')):
+            for t in range(ticks):
+                table.append([name, 'A1', str(t * length // ticks), '', '2' if t == release else '', '0'])
     for tp in themes:
         body = bodies.find(0, f"rmap_{tp['theme']['key']}_boss")
         body[bodies.col('mSQ')] = '1'
     return table
 
 
-# Animation-only warning / discharge pairs. Steam always means opportunity.
+# Retired floor cues. Their rows stay so that later skill and missile IDs do not move.
 CUES = {
     'physical': ('dust', 'teethexplode'),
     'ltng': ('sparkle', 'nova'),
     'cold': ('icesparkle', 'iceexplode'),
     'pois': ('corpsepoisoncloud', 'plaguejavlinexplode'),
 }
+
+
+SEQUENCED = {'anim': 'SQ', 'seqtrans': 'SQ', 'monanim': 'xx', 'seqnum': ''}
 
 
 def _impacts(kit, runtime):
@@ -98,40 +149,40 @@ def generate(api, kit, themes, monsters, runtime):
             **forge.POSE_BASE, 'anim': 'SQ', 'seqtrans': 'SQ', 'monanim': 'xx', 'seqnum': '',
             'stsound': '', 'dosound': '', 'castoverlay': ''}),
     }
-    casts = {key: kit.skill(source, 'rwarden_cast_' + key, {
-        'anim': 'SQ', 'seqtrans': 'SQ', 'monanim': 'xx', 'seqnum': ''})
-        for key, (source, _) in CASTS.items()}
+    for key, (source, _) in CASTS.items():
+        kit.skill(source, 'rwarden_cast_' + key, SEQUENCED)
     kit.missiles.insert_at = None
     kit.missiles.drop_tagged(0, 'rwarden_')
-    cues = {'fire': (runtime['forge_skills']['Warning'], runtime['forge_skills']['Band'])}
     for element, pair in CUES.items():
-        cues[element] = tuple(forge.marker(kit, f'rwarden_{element}_{phase}', art, frames)
-                              for art, phase, frames in zip(pair, ('warn', 'strike'), (8, 7)))
-    runtime['warden_last_skill'] = max(max(pair) for pair in cues.values())
+        for art, phase, frames in zip(pair, ('warn', 'strike'), (8, 7)):
+            forge.marker(kit, f'rwarden_{element}_{phase}', art, frames)
+    blink, arena_pose, mend, runtime['warden_arts'] = warden_art.rows(kit)
+    runtime['warden_last_skill'] = len(kit.skills.rows) - 1
     ai = _ai_names(api, api.EXCEL)
     base_ai = _ai_names(api, api.EXCEL / 'base')
     skills = {row[0]: i for i, row in enumerate(kit.skills.rows)}
     runtime['warden_skills'] = {
-        'KnightBurst': skills[steppes.BURST], 'MatronMend': skills[frozen.MEND],
-        'MatronBlink': skills[frozen.BLINK], 'AbbotBolt': skills[catacombs.BOLT],
+        'KnightBurst': skills[steppes.BURST], 'MatronMend': mend,
+        'MatronBlink': skills[frozen.BLINK], 'HierarchBlink': blink, 'AbbotBolt': skills[catacombs.BOLT],
     }
     ids = api.monster_indices(monsters)
     bosses = {r[0]: r for r in monsters.rows if r[0].endswith('_boss')}
+    # Only these bodies own a second swing. The plugin strikes with the others instead.
+    bodies = api.Table(api.EXCEL / 'monstats2.txt')
+    runtime['warden_sweeps'] = [key for key in ENCOUNTERS
+                                if bodies.find(0, f'rmap_{key}_boss')[bodies.col('mA2')] == '1']
     result = runtime['warden_bindings'] = []
     for tp in themes:
         key = tp['theme']['key']
         row = bosses[f"rmap_{key}_boss"]
-        name = row[monsters.col('AI')]
-        if ai.count(name) != 1 or base_ai.count(name) != 1 or ai.index(name) != base_ai.index(name):
-            raise ValueError(f'{row[0]}: missing, ambiguous or inconsistent AI {name}')
+        name_of_ai = row[monsters.col('AI')]
+        if (ai.count(name_of_ai) != 1 or base_ai.count(name_of_ai) != 1
+                or ai.index(name_of_ai) != base_ai.index(name_of_ai)):
+            raise ValueError(f'{row[0]}: missing, ambiguous or inconsistent AI {name_of_ai}')
         escorts = tuple(ids[row[monsters.col(c)]] for c in ('minion1', 'minion2'))
         counts = tuple(int(row[monsters.col(c)]) for c in ('MinGrp', 'MaxGrp'))
         if counts != boss_rooms.escort_count(tp):
             raise ValueError(f'{row[0]}: unexpected escort size {counts}')
-        skill, mode = (row[monsters.col(c)] for c in ('Skill1', 'Sk1mode'))
-        if bool(skill) != bool(mode) or mode == 'DT':
-            raise ValueError(f'{row[0]}: invalid combat slot {skill!r} / {mode!r}')
-        slot = (skills[skill], MODES.index(mode)) if skill else (0, 0)
         element = ENCOUNTERS[key][1]
         stance = 'xx' if key in SEQUENCES else 'S1'
         motion = 'seq_rw_' + key if key in SEQUENCES else 'S1'
@@ -143,20 +194,34 @@ def generate(api, kit, themes, monsters, runtime):
         pose = runtime['forge_skills']['Pose'] if key == 'infernal' else poses[stance]
         if skills[row[monsters.col('Skill7')]] != pose or row[monsters.col('Sk7mode')] != motion:
             raise ValueError(f'{row[0]}: wrong pose or mode')
-        if key in CASTS:
-            if any(row[monsters.col(field)] for field in ('Skill6', 'Sk6mode', 'Sk6lvl')):
-                raise ValueError(f'{row[0]}: occupied Warden cast slot')
-            api.set_cells(row, monsters, {'Skill6': 'rwarden_cast_' + key, 'Sk6mode': 'seq_rw_' + key,
-                                         'Sk6lvl': str(cfg.WARDEN_KIT_BASE_LEVEL)})
-        # Only these short, directed skills are eligible from slot 2. Never
-        # activate an early tier's filler, a sequence, or an autonomous storm.
-        alternate = {'worldstone': worldstone.WAVE, 'travincal': 'rmap_judgment',
-                     'dunes': 'rmap_static_spray', 'frozen': frozen.ORB}.get(key)
-        second = (0, 0)
-        if alternate and row[monsters.col('Skill2')] == alternate:
-            second = (skills[alternate], MODES.index(row[monsters.col('Sk2mode')]))
-        result.append((ai.index(name), impacts[element], *escorts, *counts, *slot,
-                       pose, MODES.index(stance), *second, casts.get(key, 0), *cues[element]))
+        spare = POSE_SLOT.get(key, 5)
+        if any(row[monsters.col(field)] for field in (f'Skill{spare}', f'Sk{spare}mode', f'Sk{spare}lvl')):
+            raise ValueError(f'{row[0]}: occupied arena pose slot')
+        cast = cast_sequence(key)
+        api.set_cells(row, monsters, {f'Skill{spare}': 'rwart_pose', f'Sk{spare}mode': cast, f'Sk{spare}lvl': '1'})
+        if key in BLINKS:
+            api.set_cells(row, monsters, {f'Skill{BLINKS[key]}': 'rwart_blink'})
+        moves = []
+        for move in KITS[key]:
+            if not move:
+                moves.append((0, 0, 0))
+                continue
+            number, clip = move
+            name = row[monsters.col(f'Skill{number}')]
+            if not name or row[monsters.col(f'Sk{number}mode')] == 'DT':
+                raise ValueError(f'{row[0]}: kit slot {number} is empty')
+            if clip and key != 'desert':  # the Serpent's rows already play sequences of their own
+                if name.startswith('rmap_'):
+                    api.set_cells(kit.skills.rows[skills[name]], kit.skills, SEQUENCED)
+                elif name != 'rwart_blink':
+                    raise ValueError(f'{row[0]}: {name} is not map-owned')
+                api.set_cells(row, monsters, {f'Sk{number}mode': clip_sequence(key, clip)[0]})
+            moves.append((skills.get(name, blink), number, mode_id(row[monsters.col(f'Sk{number}mode')])))
+        moves += [(0, 0, 0)] * (4 - len(moves))
+        slam, arena = (pose, 7, MODES.index(stance)), (arena_pose, spare, MODES.index('xx'))
+        if key in ARENA_FIRST:
+            slam, arena = arena, slam
+        result.append((ai.index(name_of_ai), impacts[element], *escorts, *counts, moves, (slam, arena)))
 
 
 def _court(key, rect):
@@ -190,9 +255,11 @@ def header(out, themes, runtime):
     identity = 'uint16_t mapIndex, monstatsId, monaiId;'
     out.extend(('', '// One entry per ThemeCount row. World subtiles, inclusive court bounds.',
                 'enum class WardenKind : uint8_t { ' + ', '.join(k.capitalize() for k in ENCOUNTERS) + ' };',
+                '// slot is the 1-based Skill column. An unused one has skill 0. pose[0] is the slam.',
+                'struct WardenSlot { uint32_t skill, slot, mode; };',
                 'struct WardenArena { ' + identity + ' WardenKind kind; ' + coords +
-                ' uint32_t impactSkill, escort1, escort2, minEscorts, maxEscorts, slot1Skill, slot1Mode; '+
-                'uint32_t poseSkill, poseMode, slot2Skill, slot2Mode, castSkill, warningSkill, strikeSkill; };',
+                ' uint32_t impactSkill, escort1, escort2, minEscorts, maxEscorts;' +
+                ' WardenSlot kit[4], pose[2]; };',
                 'inline constexpr uint32_t WardenAiIds[] = { ' + ', '.join(map(str, ai_ids)) + ' };',
                 'inline constexpr WardenArena WardenArenas[ThemeCount] = {'))
     pilot = []
@@ -200,14 +267,32 @@ def header(out, themes, runtime):
         key = tp['theme']['key']
         first = (i, runtime['warden_ids'][i], bindings[i][0])
         court = _court(key, runtime['world_rects'][i][1])
-        fields = (*first, 'WardenKind::' + key.capitalize(), *court, *bindings[i][1:])
+        *numbers, moves, poses = bindings[i][1:]
+        groups = ('{ ' + ', '.join('{ %d, %d, %d }' % m for m in slots) + ' }' for slots in (moves, poses))
+        fields = (*first, 'WardenKind::' + key.capitalize(), *court, *numbers, *groups)
         out.append('    { ' + ', '.join(map(str, fields)) + ' },')
         if key == 'infernal':
             pilot.append((*first, *court))
     out.append('};')
+    mask = sum(1 << list(ENCOUNTERS).index(key) for key in runtime['warden_sweeps'])
+    out.extend((f'// Bodies with an A2 of their own, by WardenKind: {", ".join(runtime["warden_sweeps"])}.',
+                f'inline constexpr uint32_t WardenSweeps = {mask:#x};'))
     for label, number in runtime['warden_skills'].items():
         out.append(f'inline constexpr uint32_t {label}Skill = {number};')
     out.append(f"inline constexpr uint32_t WardenLastSkill = {runtime['warden_last_skill']};")
+    found = runtime['warden_arts']
+    starts = [sum(len(found[k]) for k in warden_art.KEYS[:n]) for n in range(len(warden_art.KEYS) + 1)]
+    out.extend(('', '// In-world effects, in the order of warden_art.gen.h.',
+                'struct WardenArt { uint32_t skill, missile; };',
+                'inline constexpr WardenArt WardenArts[] = {'))
+    for key in warden_art.KEYS:
+        out.extend('    { %d, %d },' % pair for pair in found[key])
+    out.extend(('    { 0, 0 }, // end', '};',
+                'inline constexpr uint32_t WardenArtStart[] = { ' + ', '.join(map(str, starts)) + ' };',
+                'inline std::span<const WardenArt> ArtsOf(WardenKind kind) noexcept {',
+                '    const auto k = static_cast<size_t>(kind);',
+                '    return std::span(WardenArts).subspan(WardenArtStart[k], WardenArtStart[k + 1] - WardenArtStart[k]);',
+                '}'))
 
     # Retain the pilot API for the isolated Forgemaster harness.
     out.extend(('', '// Forgemaster pilot. World subtiles, inclusive court bounds.',

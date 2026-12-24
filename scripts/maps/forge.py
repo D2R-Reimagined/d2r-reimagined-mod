@@ -14,6 +14,9 @@ def impact(kit, name, values):
     return kit.skill('Telekinesis', name, {
         'monanim': infernal.CAST, 'TargetItem': '', 'InTown': '', 'rightskill': '',
         'stsound': '', 'dosound': '', 'castoverlay': '', 'Param1': '160', 'Param2': '0',
+        # cast_skill runs the engine's item-skill path. It asserts on a blank
+        # ItemEffect and refuses the cast. 1 means run the skill's own srvdofunc.
+        'ItemEffect': '1',
         'HitClass': '', 'EType': '', 'EMin': '', 'EMax': '',
         **{f'E{kind}Lev{i}': '' for kind in ('Min', 'Max') for i in range(1, 6)},
         **values})

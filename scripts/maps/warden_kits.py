@@ -128,7 +128,9 @@ def hd_key(missile):
 def hd_missiles(api, sources):
     """Bind authored Warden projectiles and preserve the other clone sources."""
     from warden_fx.missiles import FLIGHTS
+    import warden_art
     custom = {'rmap_' + flight.missile: 'warden_' + key for key, flight in FLIGHTS.items()}
+    custom.update(warden_art.bindings())
     if custom.keys() - sources.keys():
         raise ValueError(f'Missing Warden projectiles: {custom.keys() - sources.keys()}')
     path = api.REPO / 'data/hd/missiles/missiles.json'
@@ -136,7 +138,7 @@ def hd_missiles(api, sources):
     bindings = json.loads(text.lstrip('﻿'))
     # Keep the file's own line endings: it is stored with LF, but older CRLF checkouts still exist.
     newline = '\r\n' if '\r\n' in text else '\n'
-    lines = [l for l in text.split(newline) if not l.strip().startswith(('"rmap_', '"rforge_', '"rwarden_'))]
+    lines = [l for l in text.split(newline) if not l.strip().startswith(('"rmap_', '"rforge_', '"rwarden_', '"rwart_'))]
     added = []
     for name, source in sources.items():
         key = hd_key(source)

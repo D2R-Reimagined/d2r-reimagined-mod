@@ -6,8 +6,8 @@ import unittest
 import boss_rooms
 import generate_maps as gen
 import maps_config as cfg
+import warden_art
 import warden_encounters as encounters
-import warden_kits
 
 
 class WardenEncounters(unittest.TestCase):
@@ -16,9 +16,12 @@ class WardenEncounters(unittest.TestCase):
         cls.header = gen.DEFAULT_PLUGIN_HEADER.read_text(encoding='utf-8')
         block = cls.header.split('WardenArenas[ThemeCount] = {')[1].split('};')[0]
         cls.bindings = []
-        for record in re.findall(r'\{ ([^{}]+) \}', block):
-            parts = record.split(', ')
-            cls.bindings.append(tuple(p.split('::')[1] if p.startswith('WardenKind::') else int(p) for p in parts))
+        for line in filter(None, map(str.strip, block.splitlines())):
+            head, kit, poses = re.fullmatch(r'\{ (.+?), \{ (\{.+?\}) \}, \{ (\{.+?\}) \} \},', line).groups()
+            fields = [p.split('::')[1] if p.startswith('WardenKind::') else int(p) for p in head.split(', ')]
+            slots = [[tuple(map(int, m)) for m in re.findall(r'\{ (\d+), (\d+), (\d+) \}', group)]
+                     for group in (kit, poses)]
+            cls.bindings.append((*fields, *slots))
 
     def test_all_warden_rows(self):
         themes = gen.theme_plans()
@@ -27,7 +30,7 @@ class WardenEncounters(unittest.TestCase):
         self.assertEqual(len(ai_ids), 7)
         self.assertEqual(list(map(int, self.header.split('WardenAiIds[] = {')[1].split('}')[0].split(','))), ai_ids)
         self.assertEqual(len({b[1] for b in self.bindings}), len(themes))
-        modes = {'A1': 4, 'A2': 5, 'SC': 7, 'S1': 8, 'S2': 9, 'xx': 14}
+        sweeps = int(re.search(r'WardenSweeps = (0x[0-9a-f]+);', self.header)[1], 16)
         for bank in (gen.EXCEL, gen.EXCEL / 'base'):
             extra = gen.Table(bank / 'monstats2.txt')
             sequences = gen.Table(bank / 'monseq.txt')
@@ -39,7 +42,7 @@ class WardenEncounters(unittest.TestCase):
             rows = [r for r in monsters.rows if r[0].lower() != 'expansion']
             for i, (tp, record) in enumerate(zip(themes, self.bindings)):
                 (idx, mid, ai_id, kind, cx, cy, left, top, right, bottom, impact, a, b, lo, hi,
-                 slot, mode, pose, stance, second, second_mode, cast, warning, strike) = record
+                 kit, poses) = record
                 key = tp['theme']['key']
                 self.assertEqual((idx, kind), (i, key.capitalize()))
                 boss = rows[mid]
@@ -53,62 +56,12 @@ class WardenEncounters(unittest.TestCase):
                     self.assertEqual([rows[k][monsters.col('BaseId')] for k in (a, b)], ['zealot1', 'baboon1'])
                 if kind == 'Frozen':
                     self.assertEqual(rows[a][monsters.col('BaseId')], 'frozenhorror1')
-                if kind == 'Frozen' and cfg.WARDEN_KIT_UNLOCK_TIER < 7:
-                    self.assertEqual((slot, mode), (0, 0))
-                else:
-                    self.assertEqual(skills.rows[slot][0], boss[monsters.col('Skill1')])
-                    self.assertEqual(mode, modes[boss[monsters.col('Sk1mode')]])
                 body = extra.find(0, boss[monsters.col('MonStatsEx')])
-                motion = 'S1'
-                if key in encounters.SEQUENCES:
-                    self.assertFalse(cast)
-                    motion = 'seq_rw_' + key
-                    self.assertEqual(body[extra.col('mSQ')], '1')
-                    self.assertEqual(stance, 14)
-                    self.assertEqual([skills.rows[pose][skills.col(k)] for k in ('anim', 'seqtrans', 'monanim')],
-                                     ['SQ', 'SQ', 'xx'])
-                    seq = [r for r in sequences.rows if r[0] == motion]
-                    self.assertEqual(len(seq), 42)
-                    for t, row in enumerate(seq):
-                        self.assertEqual(row[1:5], ['A1', str(t * encounters.SEQUENCES[key] // 42), '', ''])
-                else:
-                    self.assertEqual(body[extra.col('mS1')], '1')
-                    self.assertEqual(stance, modes['S1'])
-                    self.assertEqual(body[extra.col('mSQ')], '1')
-                    self.assertEqual([boss[monsters.col(k)] for k in ('Skill6', 'Sk6mode', 'Sk6lvl')],
-                                     ['rwarden_cast_' + key, 'seq_rw_' + key, str(cfg.WARDEN_KIT_BASE_LEVEL)])
-                    self.assertEqual(skills.rows[cast][0], boss[monsters.col('Skill6')])
-                    self.assertEqual([skills.rows[cast][skills.col(k)] for k in ('anim', 'seqtrans', 'monanim')],
-                                     ['SQ', 'SQ', 'xx'])
-                    source, length = encounters.CASTS[key]
-                    original = skills.find(0, source)
-                    for col in ('srvdofunc', 'srvmissile', 'srvmissilea', 'cltdofunc', 'cltmissile', 'cltmissilea'):
-                        self.assertEqual(skills.rows[cast][skills.col(col)], original[skills.col(col)])
-                    seq = [r for r in sequences.rows if r[0] == 'seq_rw_' + key]
-                    self.assertEqual(len(seq), 24)
-                    for t, row in enumerate(seq):
-                        self.assertEqual(row[1:5], ['A1', str(t * length // 24), '', '2' if t == 13 else ''])
-                self.assertEqual((boss[monsters.col('Skill7')], boss[monsters.col('Sk7mode')]),
-                                 (skills.rows[pose][0], motion))
-                self.assertEqual(skills.rows[pose][skills.col('monanim')], encounters.MODES[stance])
-                self.assertFalse(any(v for k, v in zip(skills.header, skills.rows[pose])
-                                     if k.startswith(('srvmissile', 'cltmissile', 'srvdofunc', 'EType', 'SrcDam'))))
-                if second:
-                    self.assertEqual(skills.rows[second][0], boss[monsters.col('Skill2')])
-                    self.assertEqual(second_mode, modes[boss[monsters.col('Sk2mode')]])
-                    self.assertIn(skills.rows[second][0], ('rmap_rift_wave', 'rmap_judgment',
-                                                           'rmap_static_spray', 'rmap_glacial_orb'))
-                element = encounters.ENCOUNTERS[key][1]
-                art = encounters.CUES.get(element, ('firesmall', 'fireexplode'))
-                for marker, source, life in zip((warning, strike), art, ('8', '7')):
-                    name = skills.rows[marker][0]
-                    self.assertEqual(skills.rows[marker][skills.col('srvmissilea')], name)
-                    self.assertEqual(hd[name], hd[warden_kits.hd_key(source)])
-                    row = missiles.find(0, name)
-                    self.assertEqual(row[missiles.col('Range')], life)
-                    for field in ('pSrvHitFunc', 'pSrvDmgFunc', 'Collision', 'CollideType', 'Vel',
-                                  'Skill', 'EType', 'EMin', 'EMax', 'SrcDamage', 'HitSubMissile1'):
-                        self.assertFalse(row[missiles.col(field)].strip('0'), (name, field))
+                self.assertEqual(body[extra.col('mSQ')], '1')
+                self.assertEqual(sweeps >> list(encounters.ENCOUNTERS).index(key) & 1, body[extra.col('mA2')] == '1', key)
+                self.check_kit(key, kit, boss, monsters, skills)
+                self.check_poses(key, poses, boss, monsters, skills)
+                self.check_sequences(key, sequences)
                 level = levels.find(levels.col('Id'), str(tp['boss_id']))
                 x, y = (5 * int(level[levels.col(c)]) for c in ('OffsetX', 'OffsetY'))
                 local = cx - x, cy - y, left - x, top - y, right - x, bottom - y
@@ -118,6 +71,78 @@ class WardenEncounters(unittest.TestCase):
                 spawn, = [r[2:4] for r in boss_rooms.objects(ds1)[1] if r[0] == 1]
                 self.assertEqual(spawn, (22, 64) if kind == 'Catacombs' else local[:2])
                 self.assertTrue(local[2] <= spawn[0] <= local[4] and local[3] <= spawn[1] <= local[5])
+
+    def check_kit(self, key, kit, boss, monsters, skills):
+        self.assertEqual(len(kit), 4)
+        names = []
+        for slot, move in zip(kit, (*encounters.KITS[key], None, None)):
+            if not move:
+                self.assertEqual(slot, (0, 0, 0))
+                continue
+            skill, number, mode = slot
+            name, motion = (boss[monsters.col(f'S{c}')] for c in (f'kill{number}', f'k{number}mode'))
+            self.assertEqual((number, skills.rows[skill][0]), (move[0], name))
+            self.assertEqual(mode, encounters.mode_id(motion))
+            names.append(name)
+            if motion.startswith('seq_'):  # or the engine would play the skill's own mode instead
+                self.assertEqual([skills.rows[skill][skills.col(k)] for k in ('anim', 'monanim')], ['SQ', 'xx'], name)
+            else:
+                self.assertIsNone(move[1], name)
+        self.assertGreaterEqual(len(set(names)), 2)
+        self.assertEqual(len(set(names)), len(names))
+
+    def check_poses(self, key, poses, boss, monsters, skills):
+        self.assertEqual(len(poses), 2)
+        self.assertNotEqual(poses[0][1], poses[1][1])
+        signature = poses[key in encounters.ARENA_FIRST]
+        self.assertEqual(signature[1], 7)
+        self.assertEqual(signature[2], encounters.MODES.index('xx' if key in encounters.SEQUENCES else 'S1'))
+        for skill, number, mode in poses:
+            row = skills.rows[skill]
+            self.assertEqual(row[0], boss[monsters.col(f'Skill{number}')])
+            self.assertEqual(mode, encounters.mode_id(boss[monsters.col(f'Sk{number}mode')]))
+            self.assertEqual(row[skills.col('monanim')], encounters.MODES[mode])
+            self.assertFalse(any(v for k, v in zip(skills.header, row)
+                                 if k.startswith(('srvmissile', 'cltmissile', 'srvdofunc', 'EType', 'SrcDam'))))
+
+    def check_sequences(self, key, table):
+        rows = lambda name: [r[1:5] for r in table.rows if r[0] == name]
+        if key in encounters.SEQUENCES:
+            length = encounters.SEQUENCES[key]
+            self.assertEqual(rows('seq_rw_' + key), [['A1', str(t * length // 42), '', ''] for t in range(42)])
+        else:
+            length = encounters.CASTS[key][1]
+        expected = {encounters.cast_sequence(key): (16, 9) if key == 'catacombs' else (24, 13)}
+        if key in ('worldstone', 'dunes'):
+            expected[f'seq_rw_{key}_off'] = (19, 8) if key == 'worldstone' else (14, 10)
+        for name, (ticks, release) in expected.items():
+            self.assertEqual(rows(name), [['A1', str(t * length // ticks), '', '2' if t == release else '']
+                                          for t in range(ticks)], name)
+
+    def test_effects(self):
+        """Every in-world effect is a bare picture: placed or flown by the plugin, harmless, and bound in HD."""
+        block = self.header.split('WardenArts[] = {')[1].split('};')[0]
+        pairs = [tuple(map(int, m)) for m in re.findall(r'\{ (\d+), (\d+) \},(?! //)', block)]
+        starts = list(map(int, self.header.split('WardenArtStart[] = { ')[1].split(' }')[0].split(',')))
+        found = [(key, art) for key in warden_art.KEYS for art in warden_art.arts(key)]
+        self.assertEqual(len(pairs), len(found))
+        self.assertEqual(starts, [sum(k in warden_art.KEYS[:n] for k, _ in found) for n in range(11)])
+        hd = json.loads((gen.REPO / 'data/hd/missiles/missiles.json').read_text(encoding='utf-8-sig'))
+        for bank in (gen.EXCEL, gen.EXCEL / 'base'):
+            skills, missiles = (gen.Table(bank / (t + '.txt')) for t in ('skills', 'missiles'))
+            for (skill, missile), (key, art) in zip(pairs, found):
+                name = warden_art.missile(key, art)
+                self.assertEqual(skills.rows[skill][0], name)
+                self.assertEqual(skills.rows[skill][skills.col('srvmissilea')], name)
+                row = missiles.rows[missile]
+                self.assertEqual(row[0], name)
+                self.assertEqual(row[missiles.col('Range')], str(art.frames))
+                self.assertEqual(row[missiles.col('Vel')] or '0', str(art.vel))
+                for field in ('pSrvHitFunc', 'pSrvDmgFunc', 'Collision', 'CollideType', 'CollideKill', 'Accel',
+                              'Skill', 'EType', 'EMin', 'EMax', 'SrcDamage', 'HitSubMissile1'):
+                    self.assertFalse(row[missiles.col(field)].strip('0'), (name, field))
+                unit = hd[name]
+                self.assertTrue((gen.REPO / f'data/hd/missiles/{unit}.json').is_file(), unit)
 
     def test_impact_range_spans_every_court(self):
         for bank in (gen.EXCEL, gen.EXCEL / 'base'):
@@ -136,13 +161,17 @@ class WardenEncounters(unittest.TestCase):
         action_ids = dict(re.findall(r'uint32_t (\w+Skill) = (\d+);', self.header))
         for bank in (gen.EXCEL, gen.EXCEL / 'base'):
             skills = gen.Table(bank / 'skills.txt')
-            for constant, name in [('KnightBurstSkill', 'rmap_ember_burst'), ('MatronMendSkill', 'ZakarumHeal'),
-                                   ('MatronBlinkSkill', 'MonTeleport'), ('AbbotBoltSkill', 'rmap_blight_bolt')]:
+            for constant, name in [('KnightBurstSkill', 'rmap_ember_burst'), ('MatronMendSkill', 'rwart_mend'),
+                                   ('MatronBlinkSkill', 'MonTeleport'), ('HierarchBlinkSkill', 'rwart_blink'), ('AbbotBoltSkill', 'rmap_blight_bolt')]:
                 self.assertEqual(skills.rows[int(action_ids[constant])][0], name)
-            self.assertEqual(int(action_ids['WardenLastSkill']), max(max(r[-2:]) for r in self.bindings))
+            self.assertTrue(skills.rows[int(action_ids['WardenLastSkill'])][0].startswith('rwart_'))
+            self.assertEqual(int(action_ids['WardenLastSkill']), len(skills.rows) - 1)
+            self.assertEqual(skills.rows[int(action_ids['MatronMendSkill'])][skills.col('ItemEffect')], '1')
             for kind, impact in {(r[3], r[10]) for r in self.bindings}:
                 skill = dict(zip(skills.header, skills.rows[impact]))
                 self.assertEqual((skill['srvdofunc'], skill['Param2']), ('21', '0'))
+                # Blank makes the engine assert and refuse the server cast.
+                self.assertEqual((skill['ItemEffect'], skill['ItemTarget'], skill['ItemCheckStart']), ('1', '', ''))
                 self.assertFalse(any(v for c, v in skill.items() if c.startswith(('srvmissile', 'cltmissile'))))
                 self.assertEqual(skill['EType'] or 'physical', expected.get(kind, 'fire'))
                 if not skill['EType']:

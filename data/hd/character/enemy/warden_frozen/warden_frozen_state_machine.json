@@ -400,11 +400,71 @@
     },
     {
       "type": "AnimationState",
+      "name": "State_WardenCast",
+      "_name": "WardenCast",
+      "audioId": "",
+      "loopCount": 1,
+      "stateId": 15,
+      "enableVfxAttributes": false,
+      "modeId": 14,
+      "skillIndex": 557,
+      "stepIndex": 0,
+      "animationBindings": {
+        "hth": [
+          "cast"
+        ]
+      },
+      "enterEvents": [],
+      "exitEvents": [],
+      "exitBlendType": 0
+    },
+    {
+      "type": "AnimationState",
+      "name": "State_WardenAttack2",
+      "_name": "WardenAttack2",
+      "audioId": "",
+      "loopCount": 1,
+      "stateId": 16,
+      "enableVfxAttributes": false,
+      "modeId": 14,
+      "skillIndex": 558,
+      "stepIndex": 0,
+      "animationBindings": {
+        "hth": [
+          "attack2"
+        ]
+      },
+      "enterEvents": [],
+      "exitEvents": [],
+      "exitBlendType": 0
+    },
+    {
+      "type": "AnimationState",
+      "name": "State_WardenCast",
+      "_name": "WardenCast",
+      "audioId": "",
+      "loopCount": 1,
+      "stateId": 17,
+      "enableVfxAttributes": false,
+      "modeId": 14,
+      "skillIndex": 697,
+      "stepIndex": 0,
+      "animationBindings": {
+        "hth": [
+          "cast"
+        ]
+      },
+      "enterEvents": [],
+      "exitEvents": [],
+      "exitBlendType": 0
+    },
+    {
+      "type": "AnimationState",
       "name": "State_WardenSignature",
       "_name": "WardenSignature",
       "audioId": "",
       "loopCount": 1,
-      "stateId": 15,
+      "stateId": 18,
       "enableVfxAttributes": false,
       "modeId": 14,
       "skillIndex": 654,
@@ -517,9 +577,27 @@
         },
         {
           "type": "AnimationTransitionItem",
-          "name": "ToWardenSignature",
+          "name": "ToWardenCast",
           "crossfadeSeconds": 0.0,
           "to": 15
+        },
+        {
+          "type": "AnimationTransitionItem",
+          "name": "ToWardenAttack2",
+          "crossfadeSeconds": 0.0,
+          "to": 16
+        },
+        {
+          "type": "AnimationTransitionItem",
+          "name": "ToWardenCast",
+          "crossfadeSeconds": 0.0,
+          "to": 17
+        },
+        {
+          "type": "AnimationTransitionItem",
+          "name": "ToWardenSignature",
+          "crossfadeSeconds": 0.0,
+          "to": 18
         }
       ]
     },
@@ -620,9 +698,27 @@
         },
         {
           "type": "AnimationTransitionItem",
-          "name": "ToWardenSignature",
+          "name": "ToWardenCast",
           "crossfadeSeconds": 0.0,
           "to": 15
+        },
+        {
+          "type": "AnimationTransitionItem",
+          "name": "ToWardenAttack2",
+          "crossfadeSeconds": 0.0,
+          "to": 16
+        },
+        {
+          "type": "AnimationTransitionItem",
+          "name": "ToWardenCast",
+          "crossfadeSeconds": 0.0,
+          "to": 17
+        },
+        {
+          "type": "AnimationTransitionItem",
+          "name": "ToWardenSignature",
+          "crossfadeSeconds": 0.0,
+          "to": 18
         }
       ]
     },
@@ -723,9 +819,27 @@
         },
         {
           "type": "AnimationTransitionItem",
-          "name": "ToWardenSignature",
+          "name": "ToWardenCast",
           "crossfadeSeconds": 0.0,
           "to": 15
+        },
+        {
+          "type": "AnimationTransitionItem",
+          "name": "ToWardenAttack2",
+          "crossfadeSeconds": 0.0,
+          "to": 16
+        },
+        {
+          "type": "AnimationTransitionItem",
+          "name": "ToWardenCast",
+          "crossfadeSeconds": 0.0,
+          "to": 17
+        },
+        {
+          "type": "AnimationTransitionItem",
+          "name": "ToWardenSignature",
+          "crossfadeSeconds": 0.0,
+          "to": 18
         }
       ]
     },
@@ -826,9 +940,27 @@
         },
         {
           "type": "AnimationTransitionItem",
-          "name": "ToWardenSignature",
+          "name": "ToWardenCast",
           "crossfadeSeconds": 0.0,
           "to": 15
+        },
+        {
+          "type": "AnimationTransitionItem",
+          "name": "ToWardenAttack2",
+          "crossfadeSeconds": 0.0,
+          "to": 16
+        },
+        {
+          "type": "AnimationTransitionItem",
+          "name": "ToWardenCast",
+          "crossfadeSeconds": 0.0,
+          "to": 17
+        },
+        {
+          "type": "AnimationTransitionItem",
+          "name": "ToWardenSignature",
+          "crossfadeSeconds": 0.0,
+          "to": 18
         }
       ]
     },
@@ -929,9 +1061,27 @@
         },
         {
           "type": "AnimationTransitionItem",
-          "name": "ToWardenSignature",
+          "name": "ToWardenCast",
           "crossfadeSeconds": 0.0,
           "to": 15
+        },
+        {
+          "type": "AnimationTransitionItem",
+          "name": "ToWardenAttack2",
+          "crossfadeSeconds": 0.0,
+          "to": 16
+        },
+        {
+          "type": "AnimationTransitionItem",
+          "name": "ToWardenCast",
+          "crossfadeSeconds": 0.0,
+          "to": 17
+        },
+        {
+          "type": "AnimationTransitionItem",
+          "name": "ToWardenSignature",
+          "crossfadeSeconds": 0.0,
+          "to": 18
         }
       ]
     },
@@ -1032,9 +1182,27 @@
         },
         {
           "type": "AnimationTransitionItem",
-          "name": "ToWardenSignature",
+          "name": "ToWardenCast",
           "crossfadeSeconds": 0.0,
           "to": 15
+        },
+        {
+          "type": "AnimationTransitionItem",
+          "name": "ToWardenAttack2",
+          "crossfadeSeconds": 0.0,
+          "to": 16
+        },
+        {
+          "type": "AnimationTransitionItem",
+          "name": "ToWardenCast",
+          "crossfadeSeconds": 0.0,
+          "to": 17
+        },
+        {
+          "type": "AnimationTransitionItem",
+          "name": "ToWardenSignature",
+          "crossfadeSeconds": 0.0,
+          "to": 18
         }
       ]
     },
@@ -1135,9 +1303,27 @@
         },
         {
           "type": "AnimationTransitionItem",
-          "name": "ToWardenSignature",
+          "name": "ToWardenCast",
           "crossfadeSeconds": 0.0,
           "to": 15
+        },
+        {
+          "type": "AnimationTransitionItem",
+          "name": "ToWardenAttack2",
+          "crossfadeSeconds": 0.0,
+          "to": 16
+        },
+        {
+          "type": "AnimationTransitionItem",
+          "name": "ToWardenCast",
+          "crossfadeSeconds": 0.0,
+          "to": 17
+        },
+        {
+          "type": "AnimationTransitionItem",
+          "name": "ToWardenSignature",
+          "crossfadeSeconds": 0.0,
+          "to": 18
         }
       ]
     },
@@ -1238,9 +1424,27 @@
         },
         {
           "type": "AnimationTransitionItem",
-          "name": "ToWardenSignature",
+          "name": "ToWardenCast",
           "crossfadeSeconds": 0.0,
           "to": 15
+        },
+        {
+          "type": "AnimationTransitionItem",
+          "name": "ToWardenAttack2",
+          "crossfadeSeconds": 0.0,
+          "to": 16
+        },
+        {
+          "type": "AnimationTransitionItem",
+          "name": "ToWardenCast",
+          "crossfadeSeconds": 0.0,
+          "to": 17
+        },
+        {
+          "type": "AnimationTransitionItem",
+          "name": "ToWardenSignature",
+          "crossfadeSeconds": 0.0,
+          "to": 18
         }
       ]
     },
@@ -1341,9 +1545,27 @@
         },
         {
           "type": "AnimationTransitionItem",
-          "name": "ToWardenSignature",
+          "name": "ToWardenCast",
           "crossfadeSeconds": 0.0,
           "to": 15
+        },
+        {
+          "type": "AnimationTransitionItem",
+          "name": "ToWardenAttack2",
+          "crossfadeSeconds": 0.0,
+          "to": 16
+        },
+        {
+          "type": "AnimationTransitionItem",
+          "name": "ToWardenCast",
+          "crossfadeSeconds": 0.0,
+          "to": 17
+        },
+        {
+          "type": "AnimationTransitionItem",
+          "name": "ToWardenSignature",
+          "crossfadeSeconds": 0.0,
+          "to": 18
         }
       ]
     },
@@ -1444,9 +1666,27 @@
         },
         {
           "type": "AnimationTransitionItem",
-          "name": "ToWardenSignature",
+          "name": "ToWardenCast",
           "crossfadeSeconds": 0.0,
           "to": 15
+        },
+        {
+          "type": "AnimationTransitionItem",
+          "name": "ToWardenAttack2",
+          "crossfadeSeconds": 0.0,
+          "to": 16
+        },
+        {
+          "type": "AnimationTransitionItem",
+          "name": "ToWardenCast",
+          "crossfadeSeconds": 0.0,
+          "to": 17
+        },
+        {
+          "type": "AnimationTransitionItem",
+          "name": "ToWardenSignature",
+          "crossfadeSeconds": 0.0,
+          "to": 18
         }
       ]
     },
@@ -1547,9 +1787,27 @@
         },
         {
           "type": "AnimationTransitionItem",
-          "name": "ToWardenSignature",
+          "name": "ToWardenCast",
           "crossfadeSeconds": 0.0,
           "to": 15
+        },
+        {
+          "type": "AnimationTransitionItem",
+          "name": "ToWardenAttack2",
+          "crossfadeSeconds": 0.0,
+          "to": 16
+        },
+        {
+          "type": "AnimationTransitionItem",
+          "name": "ToWardenCast",
+          "crossfadeSeconds": 0.0,
+          "to": 17
+        },
+        {
+          "type": "AnimationTransitionItem",
+          "name": "ToWardenSignature",
+          "crossfadeSeconds": 0.0,
+          "to": 18
         }
       ]
     },
@@ -1650,9 +1908,27 @@
         },
         {
           "type": "AnimationTransitionItem",
-          "name": "ToWardenSignature",
+          "name": "ToWardenCast",
           "crossfadeSeconds": 0.0,
           "to": 15
+        },
+        {
+          "type": "AnimationTransitionItem",
+          "name": "ToWardenAttack2",
+          "crossfadeSeconds": 0.0,
+          "to": 16
+        },
+        {
+          "type": "AnimationTransitionItem",
+          "name": "ToWardenCast",
+          "crossfadeSeconds": 0.0,
+          "to": 17
+        },
+        {
+          "type": "AnimationTransitionItem",
+          "name": "ToWardenSignature",
+          "crossfadeSeconds": 0.0,
+          "to": 18
         }
       ]
     },
@@ -1753,9 +2029,27 @@
         },
         {
           "type": "AnimationTransitionItem",
-          "name": "ToWardenSignature",
+          "name": "ToWardenCast",
           "crossfadeSeconds": 0.0,
           "to": 15
+        },
+        {
+          "type": "AnimationTransitionItem",
+          "name": "ToWardenAttack2",
+          "crossfadeSeconds": 0.0,
+          "to": 16
+        },
+        {
+          "type": "AnimationTransitionItem",
+          "name": "ToWardenCast",
+          "crossfadeSeconds": 0.0,
+          "to": 17
+        },
+        {
+          "type": "AnimationTransitionItem",
+          "name": "ToWardenSignature",
+          "crossfadeSeconds": 0.0,
+          "to": 18
         }
       ]
     },
@@ -1856,9 +2150,27 @@
         },
         {
           "type": "AnimationTransitionItem",
-          "name": "ToWardenSignature",
+          "name": "ToWardenCast",
           "crossfadeSeconds": 0.0,
           "to": 15
+        },
+        {
+          "type": "AnimationTransitionItem",
+          "name": "ToWardenAttack2",
+          "crossfadeSeconds": 0.0,
+          "to": 16
+        },
+        {
+          "type": "AnimationTransitionItem",
+          "name": "ToWardenCast",
+          "crossfadeSeconds": 0.0,
+          "to": 17
+        },
+        {
+          "type": "AnimationTransitionItem",
+          "name": "ToWardenSignature",
+          "crossfadeSeconds": 0.0,
+          "to": 18
         }
       ]
     },
@@ -1959,15 +2271,33 @@
         },
         {
           "type": "AnimationTransitionItem",
-          "name": "ToWardenSignature",
+          "name": "ToWardenCast",
           "crossfadeSeconds": 0.0,
           "to": 15
+        },
+        {
+          "type": "AnimationTransitionItem",
+          "name": "ToWardenAttack2",
+          "crossfadeSeconds": 0.0,
+          "to": 16
+        },
+        {
+          "type": "AnimationTransitionItem",
+          "name": "ToWardenCast",
+          "crossfadeSeconds": 0.0,
+          "to": 17
+        },
+        {
+          "type": "AnimationTransitionItem",
+          "name": "ToWardenSignature",
+          "crossfadeSeconds": 0.0,
+          "to": 18
         }
       ]
     },
     {
       "type": "AnimationTransitionGroup",
-      "name": "FromWardenSignature",
+      "name": "FromWardenCast",
       "from": 15,
       "settings": [
         {
@@ -2064,6 +2394,387 @@
           "type": "AnimationTransitionItem",
           "name": "To15",
           "to": 15,
+          "crossfadeSeconds": 0.0
+        },
+        {
+          "type": "AnimationTransitionItem",
+          "name": "ToWardenAttack2",
+          "crossfadeSeconds": 0.0,
+          "to": 16
+        },
+        {
+          "type": "AnimationTransitionItem",
+          "name": "ToWardenCast",
+          "crossfadeSeconds": 0.0,
+          "to": 17
+        },
+        {
+          "type": "AnimationTransitionItem",
+          "name": "ToWardenSignature",
+          "crossfadeSeconds": 0.0,
+          "to": 18
+        }
+      ]
+    },
+    {
+      "type": "AnimationTransitionGroup",
+      "name": "FromWardenAttack2",
+      "from": 16,
+      "settings": [
+        {
+          "type": "AnimationTransitionItem",
+          "name": "To0",
+          "to": 0,
+          "crossfadeSeconds": 0.0
+        },
+        {
+          "type": "AnimationTransitionItem",
+          "name": "To1",
+          "to": 1,
+          "crossfadeSeconds": 0.12
+        },
+        {
+          "type": "AnimationTransitionItem",
+          "name": "To2",
+          "to": 2,
+          "crossfadeSeconds": 0.12
+        },
+        {
+          "type": "AnimationTransitionItem",
+          "name": "To3",
+          "to": 3,
+          "crossfadeSeconds": 0.0
+        },
+        {
+          "type": "AnimationTransitionItem",
+          "name": "To4",
+          "to": 4,
+          "crossfadeSeconds": 0.0
+        },
+        {
+          "type": "AnimationTransitionItem",
+          "name": "To5",
+          "to": 5,
+          "crossfadeSeconds": 0.0
+        },
+        {
+          "type": "AnimationTransitionItem",
+          "name": "To6",
+          "to": 6,
+          "crossfadeSeconds": 0.0
+        },
+        {
+          "type": "AnimationTransitionItem",
+          "name": "To7",
+          "to": 7,
+          "crossfadeSeconds": 0.0
+        },
+        {
+          "type": "AnimationTransitionItem",
+          "name": "To8",
+          "to": 8,
+          "crossfadeSeconds": 0.0
+        },
+        {
+          "type": "AnimationTransitionItem",
+          "name": "To9",
+          "to": 9,
+          "crossfadeSeconds": 0.0
+        },
+        {
+          "type": "AnimationTransitionItem",
+          "name": "To10",
+          "to": 10,
+          "crossfadeSeconds": 0.0
+        },
+        {
+          "type": "AnimationTransitionItem",
+          "name": "To11",
+          "to": 11,
+          "crossfadeSeconds": 0.0
+        },
+        {
+          "type": "AnimationTransitionItem",
+          "name": "To12",
+          "to": 12,
+          "crossfadeSeconds": 0.0
+        },
+        {
+          "type": "AnimationTransitionItem",
+          "name": "To13",
+          "to": 13,
+          "crossfadeSeconds": 0.0
+        },
+        {
+          "type": "AnimationTransitionItem",
+          "name": "To14",
+          "to": 14,
+          "crossfadeSeconds": 0.12
+        },
+        {
+          "type": "AnimationTransitionItem",
+          "name": "To15",
+          "to": 15,
+          "crossfadeSeconds": 0.0
+        },
+        {
+          "type": "AnimationTransitionItem",
+          "name": "To16",
+          "to": 16,
+          "crossfadeSeconds": 0.0
+        },
+        {
+          "type": "AnimationTransitionItem",
+          "name": "ToWardenCast",
+          "crossfadeSeconds": 0.0,
+          "to": 17
+        },
+        {
+          "type": "AnimationTransitionItem",
+          "name": "ToWardenSignature",
+          "crossfadeSeconds": 0.0,
+          "to": 18
+        }
+      ]
+    },
+    {
+      "type": "AnimationTransitionGroup",
+      "name": "FromWardenCast",
+      "from": 17,
+      "settings": [
+        {
+          "type": "AnimationTransitionItem",
+          "name": "To0",
+          "to": 0,
+          "crossfadeSeconds": 0.0
+        },
+        {
+          "type": "AnimationTransitionItem",
+          "name": "To1",
+          "to": 1,
+          "crossfadeSeconds": 0.12
+        },
+        {
+          "type": "AnimationTransitionItem",
+          "name": "To2",
+          "to": 2,
+          "crossfadeSeconds": 0.12
+        },
+        {
+          "type": "AnimationTransitionItem",
+          "name": "To3",
+          "to": 3,
+          "crossfadeSeconds": 0.0
+        },
+        {
+          "type": "AnimationTransitionItem",
+          "name": "To4",
+          "to": 4,
+          "crossfadeSeconds": 0.0
+        },
+        {
+          "type": "AnimationTransitionItem",
+          "name": "To5",
+          "to": 5,
+          "crossfadeSeconds": 0.0
+        },
+        {
+          "type": "AnimationTransitionItem",
+          "name": "To6",
+          "to": 6,
+          "crossfadeSeconds": 0.0
+        },
+        {
+          "type": "AnimationTransitionItem",
+          "name": "To7",
+          "to": 7,
+          "crossfadeSeconds": 0.0
+        },
+        {
+          "type": "AnimationTransitionItem",
+          "name": "To8",
+          "to": 8,
+          "crossfadeSeconds": 0.0
+        },
+        {
+          "type": "AnimationTransitionItem",
+          "name": "To9",
+          "to": 9,
+          "crossfadeSeconds": 0.0
+        },
+        {
+          "type": "AnimationTransitionItem",
+          "name": "To10",
+          "to": 10,
+          "crossfadeSeconds": 0.0
+        },
+        {
+          "type": "AnimationTransitionItem",
+          "name": "To11",
+          "to": 11,
+          "crossfadeSeconds": 0.0
+        },
+        {
+          "type": "AnimationTransitionItem",
+          "name": "To12",
+          "to": 12,
+          "crossfadeSeconds": 0.0
+        },
+        {
+          "type": "AnimationTransitionItem",
+          "name": "To13",
+          "to": 13,
+          "crossfadeSeconds": 0.0
+        },
+        {
+          "type": "AnimationTransitionItem",
+          "name": "To14",
+          "to": 14,
+          "crossfadeSeconds": 0.12
+        },
+        {
+          "type": "AnimationTransitionItem",
+          "name": "To15",
+          "to": 15,
+          "crossfadeSeconds": 0.0
+        },
+        {
+          "type": "AnimationTransitionItem",
+          "name": "To16",
+          "to": 16,
+          "crossfadeSeconds": 0.0
+        },
+        {
+          "type": "AnimationTransitionItem",
+          "name": "To17",
+          "to": 17,
+          "crossfadeSeconds": 0.0
+        },
+        {
+          "type": "AnimationTransitionItem",
+          "name": "ToWardenSignature",
+          "crossfadeSeconds": 0.0,
+          "to": 18
+        }
+      ]
+    },
+    {
+      "type": "AnimationTransitionGroup",
+      "name": "FromWardenSignature",
+      "from": 18,
+      "settings": [
+        {
+          "type": "AnimationTransitionItem",
+          "name": "To0",
+          "to": 0,
+          "crossfadeSeconds": 0.0
+        },
+        {
+          "type": "AnimationTransitionItem",
+          "name": "To1",
+          "to": 1,
+          "crossfadeSeconds": 0.12
+        },
+        {
+          "type": "AnimationTransitionItem",
+          "name": "To2",
+          "to": 2,
+          "crossfadeSeconds": 0.12
+        },
+        {
+          "type": "AnimationTransitionItem",
+          "name": "To3",
+          "to": 3,
+          "crossfadeSeconds": 0.0
+        },
+        {
+          "type": "AnimationTransitionItem",
+          "name": "To4",
+          "to": 4,
+          "crossfadeSeconds": 0.0
+        },
+        {
+          "type": "AnimationTransitionItem",
+          "name": "To5",
+          "to": 5,
+          "crossfadeSeconds": 0.0
+        },
+        {
+          "type": "AnimationTransitionItem",
+          "name": "To6",
+          "to": 6,
+          "crossfadeSeconds": 0.0
+        },
+        {
+          "type": "AnimationTransitionItem",
+          "name": "To7",
+          "to": 7,
+          "crossfadeSeconds": 0.0
+        },
+        {
+          "type": "AnimationTransitionItem",
+          "name": "To8",
+          "to": 8,
+          "crossfadeSeconds": 0.0
+        },
+        {
+          "type": "AnimationTransitionItem",
+          "name": "To9",
+          "to": 9,
+          "crossfadeSeconds": 0.0
+        },
+        {
+          "type": "AnimationTransitionItem",
+          "name": "To10",
+          "to": 10,
+          "crossfadeSeconds": 0.0
+        },
+        {
+          "type": "AnimationTransitionItem",
+          "name": "To11",
+          "to": 11,
+          "crossfadeSeconds": 0.0
+        },
+        {
+          "type": "AnimationTransitionItem",
+          "name": "To12",
+          "to": 12,
+          "crossfadeSeconds": 0.0
+        },
+        {
+          "type": "AnimationTransitionItem",
+          "name": "To13",
+          "to": 13,
+          "crossfadeSeconds": 0.0
+        },
+        {
+          "type": "AnimationTransitionItem",
+          "name": "To14",
+          "to": 14,
+          "crossfadeSeconds": 0.12
+        },
+        {
+          "type": "AnimationTransitionItem",
+          "name": "To15",
+          "to": 15,
+          "crossfadeSeconds": 0.0
+        },
+        {
+          "type": "AnimationTransitionItem",
+          "name": "To16",
+          "to": 16,
+          "crossfadeSeconds": 0.0
+        },
+        {
+          "type": "AnimationTransitionItem",
+          "name": "To17",
+          "to": 17,
+          "crossfadeSeconds": 0.0
+        },
+        {
+          "type": "AnimationTransitionItem",
+          "name": "To18",
+          "to": 18,
           "crossfadeSeconds": 0.0
         }
       ]
