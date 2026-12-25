@@ -1,0 +1,1455 @@
+{
+  "dependencies": {
+    "particles": [
+      {
+        "path": "data/hd/vfx/particles/character/player/sorceress/sorcselect_finger_sparks.particles"
+      },
+      {
+        "path": "data/hd/vfx/particles/character/enemy/hydra1/vfx_hydra1_muzzleflash.particles"
+      },
+      {
+        "path": "data/hd/vfx/particles/character/hit_react/vfx_attacksuccess_point_dust.particles"
+      },
+      {
+        "path": "data/hd/vfx/particles/character/enemy/bear/vfx_bear_skill1_lightflash.particles"
+      }
+    ],
+    "models": [],
+    "skeletons": [],
+    "animations": [],
+    "textures": [
+      {
+        "path": "data/hd/vfx/textures/mask/T_FX_soft_glowcard.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/default/White.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/pyro/T_FX_fire_plate_med_04.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/mask/T_FX_Blurry_Smoke_Mask_01.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/noise/T_FX_Noise_Plasma_Ropey_01.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/distortion/T_FX_goopy_distortion_02.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/default/Black.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/gradient/T_FX_flame_gradient_02.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/volumetric/T_FX_Vol_Puffy_Cloud_Tile_Mono.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/volumetric/T_FX_Vol_Misty_Coud_Tile.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/energy/T_FX_warcrywave_mono_02.texture"
+      },
+      {
+        "path": "data/hd/vfx/Library/PopcornFXCore/Materials/DefaultTextures/Distort.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/distortion/T_FX_gaussian_distortion.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/noise/T_FX_Noise_01.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/volumetric/T_FX_Vol_ChunkyCloud_Atlas_2x2.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/gradient/T_FX_FadedYellow_Gradient.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/mask/T_FX_WobbleWave.texture"
+      }
+    ],
+    "physics": [],
+    "json": [],
+    "variantdata": [],
+    "objecteffects": [],
+    "other": []
+  },
+  "type": "AnimationTimelines",
+  "name": "AnimationTimelines",
+  "timelines": {
+    "neutral": {
+      "type": "AnimationTimeline",
+      "name": "neutral",
+      "duration": 2.0,
+      "timeStep": 0.04,
+      "animationEvents": []
+    },
+    "walk": {
+      "type": "AnimationTimeline",
+      "name": "walk",
+      "duration": 0.96,
+      "timeStep": 0.04,
+      "animationEvents": []
+    },
+    "run": {
+      "type": "AnimationTimeline",
+      "name": "run",
+      "duration": 0.64,
+      "timeStep": 0.04,
+      "animationEvents": []
+    },
+    "attack1": {
+      "type": "AnimationTimeline",
+      "name": "attack1",
+      "duration": 0.4,
+      "timeStep": 0.04,
+      "animationEvents": [
+        {
+          "type": "SpawnVFX",
+          "name": "SpawnVFX_Item000",
+          "eventTimestamp": 0.12,
+          "duration": 0.0,
+          "isCritical": false,
+          "eventParams": [
+            {
+              "type": "VFXSourceAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_filename000",
+              "parameterName": "filename",
+              "value": "data/hd/vfx/particles/character/player/sorceress/sorcselect_finger_sparks.particles"
+            },
+            {
+              "type": "AttachToEntityAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_attachToEntity000",
+              "parameterName": "attachToEntity",
+              "value": true
+            },
+            {
+              "type": "BoneNameAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_boneName000",
+              "parameterName": "boneName",
+              "value": "rdigit1"
+            },
+            {
+              "type": "OrientationBoneNameAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_orientationBoneName000",
+              "parameterName": "orientationBoneName",
+              "value": ""
+            },
+            {
+              "type": "TranslationOffsetAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_translationOffset000",
+              "parameterName": "translationOffset",
+              "value": {
+                "x": -0.065,
+                "y": 0.496,
+                "z": 0.149
+              }
+            },
+            {
+              "type": "RotationOffsetAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_rotationOffset000",
+              "parameterName": "rotationOffset",
+              "value": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              }
+            },
+            {
+              "type": "HardKillVFXAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_hardKillOnTimeout000",
+              "parameterName": "hardKillOnTimeout",
+              "value": false
+            }
+          ]
+        },
+        {
+          "type": "SpawnVFX",
+          "name": "SpawnVFX_Item001",
+          "eventTimestamp": 0.2,
+          "duration": 0.0,
+          "isCritical": false,
+          "eventParams": [
+            {
+              "type": "VFXSourceAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_filename001",
+              "parameterName": "filename",
+              "value": "data/hd/vfx/particles/character/enemy/hydra1/vfx_hydra1_muzzleflash.particles"
+            },
+            {
+              "type": "AttachToEntityAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_attachToEntity001",
+              "parameterName": "attachToEntity",
+              "value": true
+            },
+            {
+              "type": "BoneNameAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_boneName001",
+              "parameterName": "boneName",
+              "value": "rpalm"
+            },
+            {
+              "type": "OrientationBoneNameAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_orientationBoneName001",
+              "parameterName": "orientationBoneName",
+              "value": ""
+            },
+            {
+              "type": "TranslationOffsetAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_translationOffset001",
+              "parameterName": "translationOffset",
+              "value": {
+                "x": 0.055,
+                "y": 0.223,
+                "z": 0.19
+              }
+            },
+            {
+              "type": "RotationOffsetAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_rotationOffset001",
+              "parameterName": "rotationOffset",
+              "value": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              }
+            },
+            {
+              "type": "HardKillVFXAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_hardKillOnTimeout001",
+              "parameterName": "hardKillOnTimeout",
+              "value": false
+            }
+          ]
+        },
+        {
+          "type": "SpawnVFX",
+          "name": "SpawnVFX_Item002",
+          "eventTimestamp": 0.28,
+          "duration": 0.0,
+          "isCritical": false,
+          "eventParams": [
+            {
+              "type": "VFXSourceAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_filename002",
+              "parameterName": "filename",
+              "value": "data/hd/vfx/particles/character/hit_react/vfx_attacksuccess_point_dust.particles"
+            },
+            {
+              "type": "AttachToEntityAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_attachToEntity002",
+              "parameterName": "attachToEntity",
+              "value": true
+            },
+            {
+              "type": "BoneNameAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_boneName002",
+              "parameterName": "boneName",
+              "value": "rpalm"
+            },
+            {
+              "type": "OrientationBoneNameAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_orientationBoneName002",
+              "parameterName": "orientationBoneName",
+              "value": ""
+            },
+            {
+              "type": "TranslationOffsetAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_translationOffset002",
+              "parameterName": "translationOffset",
+              "value": {
+                "x": 0.055,
+                "y": 0.223,
+                "z": 0.19
+              }
+            },
+            {
+              "type": "RotationOffsetAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_rotationOffset002",
+              "parameterName": "rotationOffset",
+              "value": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              }
+            },
+            {
+              "type": "HardKillVFXAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_hardKillOnTimeout002",
+              "parameterName": "hardKillOnTimeout",
+              "value": false
+            }
+          ]
+        }
+      ]
+    },
+    "attack2": {
+      "type": "AnimationTimeline",
+      "name": "attack2",
+      "duration": 0.96,
+      "timeStep": 0.04,
+      "animationEvents": [
+        {
+          "type": "SpawnVFX",
+          "name": "SpawnVFX_Item000",
+          "eventTimestamp": 0.2,
+          "duration": 0.0,
+          "isCritical": false,
+          "eventParams": [
+            {
+              "type": "VFXSourceAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_filename000",
+              "parameterName": "filename",
+              "value": "data/hd/vfx/particles/character/player/sorceress/sorcselect_finger_sparks.particles"
+            },
+            {
+              "type": "AttachToEntityAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_attachToEntity000",
+              "parameterName": "attachToEntity",
+              "value": true
+            },
+            {
+              "type": "BoneNameAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_boneName000",
+              "parameterName": "boneName",
+              "value": "lcenser"
+            },
+            {
+              "type": "OrientationBoneNameAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_orientationBoneName000",
+              "parameterName": "orientationBoneName",
+              "value": ""
+            },
+            {
+              "type": "TranslationOffsetAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_translationOffset000",
+              "parameterName": "translationOffset",
+              "value": {
+                "x": 0,
+                "y": -0.946,
+                "z": 0
+              }
+            },
+            {
+              "type": "RotationOffsetAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_rotationOffset000",
+              "parameterName": "rotationOffset",
+              "value": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              }
+            },
+            {
+              "type": "HardKillVFXAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_hardKillOnTimeout000",
+              "parameterName": "hardKillOnTimeout",
+              "value": false
+            }
+          ]
+        },
+        {
+          "type": "SpawnVFX",
+          "name": "SpawnVFX_Item001",
+          "eventTimestamp": 0.28,
+          "duration": 0.0,
+          "isCritical": false,
+          "eventParams": [
+            {
+              "type": "VFXSourceAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_filename001",
+              "parameterName": "filename",
+              "value": "data/hd/vfx/particles/character/player/sorceress/sorcselect_finger_sparks.particles"
+            },
+            {
+              "type": "AttachToEntityAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_attachToEntity001",
+              "parameterName": "attachToEntity",
+              "value": true
+            },
+            {
+              "type": "BoneNameAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_boneName001",
+              "parameterName": "boneName",
+              "value": "lpalm"
+            },
+            {
+              "type": "OrientationBoneNameAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_orientationBoneName001",
+              "parameterName": "orientationBoneName",
+              "value": ""
+            },
+            {
+              "type": "TranslationOffsetAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_translationOffset001",
+              "parameterName": "translationOffset",
+              "value": {
+                "x": -0.055,
+                "y": 0.223,
+                "z": 0.19
+              }
+            },
+            {
+              "type": "RotationOffsetAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_rotationOffset001",
+              "parameterName": "rotationOffset",
+              "value": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              }
+            },
+            {
+              "type": "HardKillVFXAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_hardKillOnTimeout001",
+              "parameterName": "hardKillOnTimeout",
+              "value": false
+            }
+          ]
+        },
+        {
+          "type": "SpawnVFX",
+          "name": "SpawnVFX_Item002",
+          "eventTimestamp": 0.44,
+          "duration": 0.0,
+          "isCritical": false,
+          "eventParams": [
+            {
+              "type": "VFXSourceAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_filename002",
+              "parameterName": "filename",
+              "value": "data/hd/vfx/particles/character/player/sorceress/sorcselect_finger_sparks.particles"
+            },
+            {
+              "type": "AttachToEntityAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_attachToEntity002",
+              "parameterName": "attachToEntity",
+              "value": true
+            },
+            {
+              "type": "BoneNameAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_boneName002",
+              "parameterName": "boneName",
+              "value": "ldigit3"
+            },
+            {
+              "type": "OrientationBoneNameAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_orientationBoneName002",
+              "parameterName": "orientationBoneName",
+              "value": ""
+            },
+            {
+              "type": "TranslationOffsetAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_translationOffset002",
+              "parameterName": "translationOffset",
+              "value": {
+                "x": -0.179,
+                "y": 0.347,
+                "z": 0.236
+              }
+            },
+            {
+              "type": "RotationOffsetAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_rotationOffset002",
+              "parameterName": "rotationOffset",
+              "value": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              }
+            },
+            {
+              "type": "HardKillVFXAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_hardKillOnTimeout002",
+              "parameterName": "hardKillOnTimeout",
+              "value": false
+            }
+          ]
+        },
+        {
+          "type": "SpawnVFX",
+          "name": "SpawnVFX_Item003",
+          "eventTimestamp": 0.52,
+          "duration": 0.0,
+          "isCritical": false,
+          "eventParams": [
+            {
+              "type": "VFXSourceAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_filename003",
+              "parameterName": "filename",
+              "value": "data/hd/vfx/particles/character/enemy/hydra1/vfx_hydra1_muzzleflash.particles"
+            },
+            {
+              "type": "AttachToEntityAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_attachToEntity003",
+              "parameterName": "attachToEntity",
+              "value": true
+            },
+            {
+              "type": "BoneNameAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_boneName003",
+              "parameterName": "boneName",
+              "value": "lpalm"
+            },
+            {
+              "type": "OrientationBoneNameAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_orientationBoneName003",
+              "parameterName": "orientationBoneName",
+              "value": ""
+            },
+            {
+              "type": "TranslationOffsetAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_translationOffset003",
+              "parameterName": "translationOffset",
+              "value": {
+                "x": -0.055,
+                "y": 0.223,
+                "z": 0.19
+              }
+            },
+            {
+              "type": "RotationOffsetAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_rotationOffset003",
+              "parameterName": "rotationOffset",
+              "value": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              }
+            },
+            {
+              "type": "HardKillVFXAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_hardKillOnTimeout003",
+              "parameterName": "hardKillOnTimeout",
+              "value": false
+            }
+          ]
+        },
+        {
+          "type": "SpawnVFX",
+          "name": "SpawnVFX_Item004",
+          "eventTimestamp": 0.68,
+          "duration": 0.0,
+          "isCritical": false,
+          "eventParams": [
+            {
+              "type": "VFXSourceAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_filename004",
+              "parameterName": "filename",
+              "value": "data/hd/vfx/particles/character/hit_react/vfx_attacksuccess_point_dust.particles"
+            },
+            {
+              "type": "AttachToEntityAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_attachToEntity004",
+              "parameterName": "attachToEntity",
+              "value": true
+            },
+            {
+              "type": "BoneNameAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_boneName004",
+              "parameterName": "boneName",
+              "value": "ldigit0"
+            },
+            {
+              "type": "OrientationBoneNameAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_orientationBoneName004",
+              "parameterName": "orientationBoneName",
+              "value": ""
+            },
+            {
+              "type": "TranslationOffsetAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_translationOffset004",
+              "parameterName": "translationOffset",
+              "value": {
+                "x": 0.187,
+                "y": 0.414,
+                "z": 0.13
+              }
+            },
+            {
+              "type": "RotationOffsetAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_rotationOffset004",
+              "parameterName": "rotationOffset",
+              "value": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              }
+            },
+            {
+              "type": "HardKillVFXAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_hardKillOnTimeout004",
+              "parameterName": "hardKillOnTimeout",
+              "value": false
+            }
+          ]
+        }
+      ]
+    },
+    "cast": {
+      "type": "AnimationTimeline",
+      "name": "cast",
+      "duration": 0.96,
+      "timeStep": 0.04,
+      "animationEvents": [
+        {
+          "type": "SpawnVFX",
+          "name": "SpawnVFX_Item000",
+          "eventTimestamp": 0.2,
+          "duration": 0.0,
+          "isCritical": false,
+          "eventParams": [
+            {
+              "type": "VFXSourceAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_filename000",
+              "parameterName": "filename",
+              "value": "data/hd/vfx/particles/character/player/sorceress/sorcselect_finger_sparks.particles"
+            },
+            {
+              "type": "AttachToEntityAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_attachToEntity000",
+              "parameterName": "attachToEntity",
+              "value": true
+            },
+            {
+              "type": "BoneNameAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_boneName000",
+              "parameterName": "boneName",
+              "value": "lcenser"
+            },
+            {
+              "type": "OrientationBoneNameAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_orientationBoneName000",
+              "parameterName": "orientationBoneName",
+              "value": ""
+            },
+            {
+              "type": "TranslationOffsetAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_translationOffset000",
+              "parameterName": "translationOffset",
+              "value": {
+                "x": 0,
+                "y": -0.946,
+                "z": 0
+              }
+            },
+            {
+              "type": "RotationOffsetAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_rotationOffset000",
+              "parameterName": "rotationOffset",
+              "value": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              }
+            },
+            {
+              "type": "HardKillVFXAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_hardKillOnTimeout000",
+              "parameterName": "hardKillOnTimeout",
+              "value": false
+            }
+          ]
+        },
+        {
+          "type": "SpawnVFX",
+          "name": "SpawnVFX_Item001",
+          "eventTimestamp": 0.28,
+          "duration": 0.0,
+          "isCritical": false,
+          "eventParams": [
+            {
+              "type": "VFXSourceAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_filename001",
+              "parameterName": "filename",
+              "value": "data/hd/vfx/particles/character/player/sorceress/sorcselect_finger_sparks.particles"
+            },
+            {
+              "type": "AttachToEntityAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_attachToEntity001",
+              "parameterName": "attachToEntity",
+              "value": true
+            },
+            {
+              "type": "BoneNameAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_boneName001",
+              "parameterName": "boneName",
+              "value": "rcenser"
+            },
+            {
+              "type": "OrientationBoneNameAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_orientationBoneName001",
+              "parameterName": "orientationBoneName",
+              "value": ""
+            },
+            {
+              "type": "TranslationOffsetAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_translationOffset001",
+              "parameterName": "translationOffset",
+              "value": {
+                "x": 0,
+                "y": -1.186,
+                "z": 0
+              }
+            },
+            {
+              "type": "RotationOffsetAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_rotationOffset001",
+              "parameterName": "rotationOffset",
+              "value": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              }
+            },
+            {
+              "type": "HardKillVFXAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_hardKillOnTimeout001",
+              "parameterName": "hardKillOnTimeout",
+              "value": false
+            }
+          ]
+        },
+        {
+          "type": "SpawnVFX",
+          "name": "SpawnVFX_Item002",
+          "eventTimestamp": 0.4,
+          "duration": 0.0,
+          "isCritical": false,
+          "eventParams": [
+            {
+              "type": "VFXSourceAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_filename002",
+              "parameterName": "filename",
+              "value": "data/hd/vfx/particles/character/player/sorceress/sorcselect_finger_sparks.particles"
+            },
+            {
+              "type": "AttachToEntityAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_attachToEntity002",
+              "parameterName": "attachToEntity",
+              "value": true
+            },
+            {
+              "type": "BoneNameAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_boneName002",
+              "parameterName": "boneName",
+              "value": "lpalm"
+            },
+            {
+              "type": "OrientationBoneNameAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_orientationBoneName002",
+              "parameterName": "orientationBoneName",
+              "value": ""
+            },
+            {
+              "type": "TranslationOffsetAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_translationOffset002",
+              "parameterName": "translationOffset",
+              "value": {
+                "x": -0.055,
+                "y": 0.223,
+                "z": 0.19
+              }
+            },
+            {
+              "type": "RotationOffsetAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_rotationOffset002",
+              "parameterName": "rotationOffset",
+              "value": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              }
+            },
+            {
+              "type": "HardKillVFXAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_hardKillOnTimeout002",
+              "parameterName": "hardKillOnTimeout",
+              "value": false
+            }
+          ]
+        },
+        {
+          "type": "SpawnVFX",
+          "name": "SpawnVFX_Item003",
+          "eventTimestamp": 0.44,
+          "duration": 0.0,
+          "isCritical": false,
+          "eventParams": [
+            {
+              "type": "VFXSourceAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_filename003",
+              "parameterName": "filename",
+              "value": "data/hd/vfx/particles/character/player/sorceress/sorcselect_finger_sparks.particles"
+            },
+            {
+              "type": "AttachToEntityAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_attachToEntity003",
+              "parameterName": "attachToEntity",
+              "value": true
+            },
+            {
+              "type": "BoneNameAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_boneName003",
+              "parameterName": "boneName",
+              "value": "rpalm"
+            },
+            {
+              "type": "OrientationBoneNameAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_orientationBoneName003",
+              "parameterName": "orientationBoneName",
+              "value": ""
+            },
+            {
+              "type": "TranslationOffsetAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_translationOffset003",
+              "parameterName": "translationOffset",
+              "value": {
+                "x": 0.055,
+                "y": 0.223,
+                "z": 0.19
+              }
+            },
+            {
+              "type": "RotationOffsetAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_rotationOffset003",
+              "parameterName": "rotationOffset",
+              "value": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              }
+            },
+            {
+              "type": "HardKillVFXAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_hardKillOnTimeout003",
+              "parameterName": "hardKillOnTimeout",
+              "value": false
+            }
+          ]
+        },
+        {
+          "type": "SpawnVFX",
+          "name": "SpawnVFX_Item004",
+          "eventTimestamp": 0.52,
+          "duration": 0.0,
+          "isCritical": false,
+          "eventParams": [
+            {
+              "type": "VFXSourceAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_filename004",
+              "parameterName": "filename",
+              "value": "data/hd/vfx/particles/character/enemy/hydra1/vfx_hydra1_muzzleflash.particles"
+            },
+            {
+              "type": "AttachToEntityAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_attachToEntity004",
+              "parameterName": "attachToEntity",
+              "value": true
+            },
+            {
+              "type": "BoneNameAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_boneName004",
+              "parameterName": "boneName",
+              "value": "yoke"
+            },
+            {
+              "type": "OrientationBoneNameAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_orientationBoneName004",
+              "parameterName": "orientationBoneName",
+              "value": ""
+            },
+            {
+              "type": "TranslationOffsetAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_translationOffset004",
+              "parameterName": "translationOffset",
+              "value": {
+                "x": 0,
+                "y": 1.56,
+                "z": 0.43
+              }
+            },
+            {
+              "type": "RotationOffsetAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_rotationOffset004",
+              "parameterName": "rotationOffset",
+              "value": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              }
+            },
+            {
+              "type": "HardKillVFXAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_hardKillOnTimeout004",
+              "parameterName": "hardKillOnTimeout",
+              "value": false
+            }
+          ]
+        }
+      ]
+    },
+    "signature": {
+      "type": "AnimationTimeline",
+      "name": "signature",
+      "duration": 0.56,
+      "timeStep": 0.04,
+      "animationEvents": [
+        {
+          "type": "SpawnVFX",
+          "name": "SpawnVFX_Item000",
+          "eventTimestamp": 0.04,
+          "duration": 0.0,
+          "isCritical": false,
+          "eventParams": [
+            {
+              "type": "VFXSourceAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_filename000",
+              "parameterName": "filename",
+              "value": "data/hd/vfx/particles/character/player/sorceress/sorcselect_finger_sparks.particles"
+            },
+            {
+              "type": "AttachToEntityAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_attachToEntity000",
+              "parameterName": "attachToEntity",
+              "value": true
+            },
+            {
+              "type": "BoneNameAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_boneName000",
+              "parameterName": "boneName",
+              "value": "upper"
+            },
+            {
+              "type": "OrientationBoneNameAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_orientationBoneName000",
+              "parameterName": "orientationBoneName",
+              "value": ""
+            },
+            {
+              "type": "TranslationOffsetAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_translationOffset000",
+              "parameterName": "translationOffset",
+              "value": {
+                "x": -0.4,
+                "y": 0,
+                "z": 0.446
+              }
+            },
+            {
+              "type": "RotationOffsetAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_rotationOffset000",
+              "parameterName": "rotationOffset",
+              "value": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              }
+            },
+            {
+              "type": "HardKillVFXAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_hardKillOnTimeout000",
+              "parameterName": "hardKillOnTimeout",
+              "value": false
+            }
+          ]
+        },
+        {
+          "type": "SpawnVFX",
+          "name": "SpawnVFX_Item001",
+          "eventTimestamp": 0.04,
+          "duration": 0.0,
+          "isCritical": false,
+          "eventParams": [
+            {
+              "type": "VFXSourceAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_filename001",
+              "parameterName": "filename",
+              "value": "data/hd/vfx/particles/character/player/sorceress/sorcselect_finger_sparks.particles"
+            },
+            {
+              "type": "AttachToEntityAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_attachToEntity001",
+              "parameterName": "attachToEntity",
+              "value": true
+            },
+            {
+              "type": "BoneNameAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_boneName001",
+              "parameterName": "boneName",
+              "value": "lower"
+            },
+            {
+              "type": "OrientationBoneNameAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_orientationBoneName001",
+              "parameterName": "orientationBoneName",
+              "value": ""
+            },
+            {
+              "type": "TranslationOffsetAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_translationOffset001",
+              "parameterName": "translationOffset",
+              "value": {
+                "x": 0.4,
+                "y": 0,
+                "z": 0.446
+              }
+            },
+            {
+              "type": "RotationOffsetAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_rotationOffset001",
+              "parameterName": "rotationOffset",
+              "value": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              }
+            },
+            {
+              "type": "HardKillVFXAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_hardKillOnTimeout001",
+              "parameterName": "hardKillOnTimeout",
+              "value": false
+            }
+          ]
+        },
+        {
+          "type": "SpawnVFX",
+          "name": "SpawnVFX_Item002",
+          "eventTimestamp": 0.08,
+          "duration": 0.0,
+          "isCritical": false,
+          "eventParams": [
+            {
+              "type": "VFXSourceAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_filename002",
+              "parameterName": "filename",
+              "value": "data/hd/vfx/particles/character/player/sorceress/sorcselect_finger_sparks.particles"
+            },
+            {
+              "type": "AttachToEntityAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_attachToEntity002",
+              "parameterName": "attachToEntity",
+              "value": true
+            },
+            {
+              "type": "BoneNameAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_boneName002",
+              "parameterName": "boneName",
+              "value": "upper"
+            },
+            {
+              "type": "OrientationBoneNameAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_orientationBoneName002",
+              "parameterName": "orientationBoneName",
+              "value": ""
+            },
+            {
+              "type": "TranslationOffsetAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_translationOffset002",
+              "parameterName": "translationOffset",
+              "value": {
+                "x": 0.4,
+                "y": 0,
+                "z": 0.446
+              }
+            },
+            {
+              "type": "RotationOffsetAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_rotationOffset002",
+              "parameterName": "rotationOffset",
+              "value": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              }
+            },
+            {
+              "type": "HardKillVFXAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_hardKillOnTimeout002",
+              "parameterName": "hardKillOnTimeout",
+              "value": false
+            }
+          ]
+        },
+        {
+          "type": "SpawnVFX",
+          "name": "SpawnVFX_Item003",
+          "eventTimestamp": 0.08,
+          "duration": 0.0,
+          "isCritical": false,
+          "eventParams": [
+            {
+              "type": "VFXSourceAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_filename003",
+              "parameterName": "filename",
+              "value": "data/hd/vfx/particles/character/player/sorceress/sorcselect_finger_sparks.particles"
+            },
+            {
+              "type": "AttachToEntityAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_attachToEntity003",
+              "parameterName": "attachToEntity",
+              "value": true
+            },
+            {
+              "type": "BoneNameAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_boneName003",
+              "parameterName": "boneName",
+              "value": "lower"
+            },
+            {
+              "type": "OrientationBoneNameAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_orientationBoneName003",
+              "parameterName": "orientationBoneName",
+              "value": ""
+            },
+            {
+              "type": "TranslationOffsetAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_translationOffset003",
+              "parameterName": "translationOffset",
+              "value": {
+                "x": -0.4,
+                "y": 0,
+                "z": 0.446
+              }
+            },
+            {
+              "type": "RotationOffsetAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_rotationOffset003",
+              "parameterName": "rotationOffset",
+              "value": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              }
+            },
+            {
+              "type": "HardKillVFXAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_hardKillOnTimeout003",
+              "parameterName": "hardKillOnTimeout",
+              "value": false
+            }
+          ]
+        },
+        {
+          "type": "SpawnVFX",
+          "name": "SpawnVFX_Item004",
+          "eventTimestamp": 0.12,
+          "duration": 0.0,
+          "isCritical": false,
+          "eventParams": [
+            {
+              "type": "VFXSourceAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_filename004",
+              "parameterName": "filename",
+              "value": "data/hd/vfx/particles/character/enemy/bear/vfx_bear_skill1_lightflash.particles"
+            },
+            {
+              "type": "AttachToEntityAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_attachToEntity004",
+              "parameterName": "attachToEntity",
+              "value": true
+            },
+            {
+              "type": "BoneNameAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_boneName004",
+              "parameterName": "boneName",
+              "value": "yoke"
+            },
+            {
+              "type": "OrientationBoneNameAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_orientationBoneName004",
+              "parameterName": "orientationBoneName",
+              "value": ""
+            },
+            {
+              "type": "TranslationOffsetAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_translationOffset004",
+              "parameterName": "translationOffset",
+              "value": {
+                "x": 0,
+                "y": 1.56,
+                "z": 0.43
+              }
+            },
+            {
+              "type": "RotationOffsetAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_rotationOffset004",
+              "parameterName": "rotationOffset",
+              "value": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              }
+            },
+            {
+              "type": "HardKillVFXAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_hardKillOnTimeout004",
+              "parameterName": "hardKillOnTimeout",
+              "value": false
+            }
+          ]
+        },
+        {
+          "type": "SpawnVFX",
+          "name": "SpawnVFX_Item005",
+          "eventTimestamp": 0.16,
+          "duration": 0.0,
+          "isCritical": false,
+          "eventParams": [
+            {
+              "type": "VFXSourceAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_filename005",
+              "parameterName": "filename",
+              "value": "data/hd/vfx/particles/character/enemy/hydra1/vfx_hydra1_muzzleflash.particles"
+            },
+            {
+              "type": "AttachToEntityAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_attachToEntity005",
+              "parameterName": "attachToEntity",
+              "value": true
+            },
+            {
+              "type": "BoneNameAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_boneName005",
+              "parameterName": "boneName",
+              "value": "lpalm"
+            },
+            {
+              "type": "OrientationBoneNameAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_orientationBoneName005",
+              "parameterName": "orientationBoneName",
+              "value": ""
+            },
+            {
+              "type": "TranslationOffsetAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_translationOffset005",
+              "parameterName": "translationOffset",
+              "value": {
+                "x": -0.055,
+                "y": 0.223,
+                "z": 0.19
+              }
+            },
+            {
+              "type": "RotationOffsetAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_rotationOffset005",
+              "parameterName": "rotationOffset",
+              "value": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              }
+            },
+            {
+              "type": "HardKillVFXAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_hardKillOnTimeout005",
+              "parameterName": "hardKillOnTimeout",
+              "value": false
+            }
+          ]
+        },
+        {
+          "type": "SpawnVFX",
+          "name": "SpawnVFX_Item006",
+          "eventTimestamp": 0.2,
+          "duration": 0.0,
+          "isCritical": false,
+          "eventParams": [
+            {
+              "type": "VFXSourceAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_filename006",
+              "parameterName": "filename",
+              "value": "data/hd/vfx/particles/character/enemy/hydra1/vfx_hydra1_muzzleflash.particles"
+            },
+            {
+              "type": "AttachToEntityAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_attachToEntity006",
+              "parameterName": "attachToEntity",
+              "value": true
+            },
+            {
+              "type": "BoneNameAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_boneName006",
+              "parameterName": "boneName",
+              "value": "rpalm"
+            },
+            {
+              "type": "OrientationBoneNameAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_orientationBoneName006",
+              "parameterName": "orientationBoneName",
+              "value": ""
+            },
+            {
+              "type": "TranslationOffsetAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_translationOffset006",
+              "parameterName": "translationOffset",
+              "value": {
+                "x": 0.055,
+                "y": 0.223,
+                "z": 0.19
+              }
+            },
+            {
+              "type": "RotationOffsetAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_rotationOffset006",
+              "parameterName": "rotationOffset",
+              "value": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              }
+            },
+            {
+              "type": "HardKillVFXAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_hardKillOnTimeout006",
+              "parameterName": "hardKillOnTimeout",
+              "value": false
+            }
+          ]
+        },
+        {
+          "type": "SpawnVFX",
+          "name": "SpawnVFX_Item007",
+          "eventTimestamp": 0.28,
+          "duration": 0.0,
+          "isCritical": false,
+          "eventParams": [
+            {
+              "type": "VFXSourceAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_filename007",
+              "parameterName": "filename",
+              "value": "data/hd/vfx/particles/character/player/sorceress/sorcselect_finger_sparks.particles"
+            },
+            {
+              "type": "AttachToEntityAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_attachToEntity007",
+              "parameterName": "attachToEntity",
+              "value": true
+            },
+            {
+              "type": "BoneNameAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_boneName007",
+              "parameterName": "boneName",
+              "value": "lcenser"
+            },
+            {
+              "type": "OrientationBoneNameAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_orientationBoneName007",
+              "parameterName": "orientationBoneName",
+              "value": ""
+            },
+            {
+              "type": "TranslationOffsetAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_translationOffset007",
+              "parameterName": "translationOffset",
+              "value": {
+                "x": 0,
+                "y": -0.946,
+                "z": 0
+              }
+            },
+            {
+              "type": "RotationOffsetAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_rotationOffset007",
+              "parameterName": "rotationOffset",
+              "value": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              }
+            },
+            {
+              "type": "HardKillVFXAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_hardKillOnTimeout007",
+              "parameterName": "hardKillOnTimeout",
+              "value": false
+            }
+          ]
+        },
+        {
+          "type": "SpawnVFX",
+          "name": "SpawnVFX_Item008",
+          "eventTimestamp": 0.32,
+          "duration": 0.0,
+          "isCritical": false,
+          "eventParams": [
+            {
+              "type": "VFXSourceAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_filename008",
+              "parameterName": "filename",
+              "value": "data/hd/vfx/particles/character/player/sorceress/sorcselect_finger_sparks.particles"
+            },
+            {
+              "type": "AttachToEntityAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_attachToEntity008",
+              "parameterName": "attachToEntity",
+              "value": true
+            },
+            {
+              "type": "BoneNameAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_boneName008",
+              "parameterName": "boneName",
+              "value": "rcenser"
+            },
+            {
+              "type": "OrientationBoneNameAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_orientationBoneName008",
+              "parameterName": "orientationBoneName",
+              "value": ""
+            },
+            {
+              "type": "TranslationOffsetAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_translationOffset008",
+              "parameterName": "translationOffset",
+              "value": {
+                "x": 0,
+                "y": -1.186,
+                "z": 0
+              }
+            },
+            {
+              "type": "RotationOffsetAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_rotationOffset008",
+              "parameterName": "rotationOffset",
+              "value": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              }
+            },
+            {
+              "type": "HardKillVFXAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_hardKillOnTimeout008",
+              "parameterName": "hardKillOnTimeout",
+              "value": false
+            }
+          ]
+        }
+      ]
+    },
+    "gethit": {
+      "type": "AnimationTimeline",
+      "name": "gethit",
+      "duration": 0.36,
+      "timeStep": 0.04,
+      "animationEvents": []
+    },
+    "death": {
+      "type": "AnimationTimeline",
+      "name": "death",
+      "duration": 2.12,
+      "timeStep": 0.04,
+      "animationEvents": []
+    },
+    "dead": {
+      "type": "AnimationTimeline",
+      "name": "dead",
+      "duration": 0.08,
+      "timeStep": 0.04,
+      "animationEvents": []
+    }
+  }
+}

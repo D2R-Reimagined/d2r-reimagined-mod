@@ -1,0 +1,117 @@
+{
+    "dependencies": {
+        "particles": [
+            {
+                "path": "data/hd/vfx/particles/mtx_harrowing/vfx_mtx_harrowing_aura.particles"
+            }
+        ],
+        "models": [
+            {
+                "path": "data/hd/vfx/meshes/character/enemy/mephisto/fx_mesh_mephistoCylinderSkirt.model"
+            },
+            {
+                "path": "data/hd/vfx/meshes/fx_mesh_polarDisc.model"
+            }
+        ],
+        "skeletons": [],
+        "animations": [],
+        "textures": [
+            {
+                "path": "data/hd/vfx/textures/mtx_harrowing/t_fx_mtx_harrowing_aura_grad.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/mtx_harrowing/t_fx_mtx_harrowing_aura_exp.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/graphic/T_FX_Graphic_Skulls_Mephisto.texture"
+            }
+        ],
+        "physics": [],
+        "json": [],
+        "variantdata": [],
+        "objecteffects": [],
+        "other": []
+    },
+    "type": "OverlayDefinition",
+    "name": "mtx_harrowing_aura",
+    "entities": [
+        {
+            "type": "Entity",
+            "name": "mtx_aura_shroud",
+            "id": 475347157,
+            "components": [
+                {
+                    "type": "TransformDefinitionComponent",
+                    "name": "mtx_aura_shroud_Transform",
+                    "position": {
+                        "x": 0.0,
+                        "y": 2.0,
+                        "z": 0.0
+                    },
+                    "orientation": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.0,
+                        "w": 1.0
+                    },
+                    "scale": {
+                        "x": 0.405,
+                        "y": 0.405,
+                        "z": 0.405
+                    },
+                    "inheritOnlyPosition": false
+                },
+                {
+                    "type": "VfxDefinitionComponent",
+                    "name": "mtx_aura_shroud_Vfx",
+                    "filename": "data/hd/vfx/particles/mtx_harrowing/vfx_mtx_harrowing_aura.particles",
+                    "hardKillOnDestroy": false
+                }
+            ]
+        },
+        {
+            "type": "Entity",
+            "name": "mtx_aura_light",
+            "id": 1318348783,
+            "components": [
+                {
+                    "type": "TransformDefinitionComponent",
+                    "name": "mtx_aura_light_Transform",
+                    "position": {
+                        "x": 0.0,
+                        "y": 3.5,
+                        "z": 0.3
+                    },
+                    "orientation": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.0,
+                        "w": 1.0
+                    },
+                    "scale": {
+                        "x": 1.0,
+                        "y": 1.0,
+                        "z": 1.0
+                    },
+                    "inheritOnlyPosition": false
+                },
+                {
+                    "type": "PointLightDefinitionComponent",
+                    "name": "mtx_aura_light_Light",
+                    "color": {
+                        "x": 0.58,
+                        "y": 0.24,
+                        "z": 0.96
+                    },
+                    "power": 360.0,
+                    "radius": 2.7,
+                    "attenuation": 16.0,
+                    "lightMask": 19,
+                    "isLocalLight": true,
+                    "diffuseContribution": 1.0,
+                    "specularContribution": 0.5
+                }
+            ]
+        }
+    ]
+}

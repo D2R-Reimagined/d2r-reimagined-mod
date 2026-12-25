@@ -1,0 +1,168 @@
+{
+  "dependencies": {
+    "particles": [
+      {
+        "path": "data/hd/vfx/particles/missiles/lightningbolt_big/lightning_bolt_big_cairn.particles"
+      },
+      {
+        "path": "data/hd/vfx/particles/wardens/art_travincal_verdict_1.particles"
+      }
+    ],
+    "models": [],
+    "skeletons": [],
+    "animations": [],
+    "textures": [
+      {
+        "path": "data/hd/vfx/textures/gradient/T_FX_Max_Grad_01.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/default/White.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/mask/T_FX_soft_glowcard.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/mask/T_FX_Blurry_Smoke_Mask_01.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/light/T_FX_glow_flare_01.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/energy/T_FX_HOG_Bell_01.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/wardens/art_travincal_verdict_1_0.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/energy/T_FX_HOG_Bell_02.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/default/Default_AlphaMap.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/gradient/T_FX_Mirror_Gradient.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/gradient/T_FX_Mirror_Gradient_Vertical.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/gradient/T_FX_linearGradient_test_v1.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/mask/T_FX_SoftTrail_Mask_01.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/mask/T_FX_Mirror_Mask_01.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/mask/T_FX_guitarPick_01.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/volumetric/T_FX_Vol_Misty_Coud_Tile.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/energy/FX_T_LightningMask_01.texture"
+      }
+    ],
+    "physics": [],
+    "json": [],
+    "variantdata": [],
+    "objecteffects": [],
+    "other": []
+  },
+  "type": "UnitDefinition",
+  "name": "warden_art_travincal_verdict",
+  "entities": [
+    {
+      "type": "Entity",
+      "name": "entity_root",
+      "id": 2138703000,
+      "components": [
+        {
+          "type": "UnitRootComponent",
+          "name": "component_root",
+          "state_machine_filename": "",
+          "doNotInheritRotation": false,
+          "rotationOverride": {
+            "x": 0.0,
+            "y": 0.3826834,
+            "z": 0.0,
+            "w": 0.9238795
+          },
+          "doNotUseHDHeight": false,
+          "hideAllMeshWhenInOpenedMode": false,
+          "onCreateEventName": "",
+          "animations": []
+        }
+      ]
+    },
+    {
+      "type": "Entity",
+      "name": "entity_vfx1",
+      "id": 2138703010,
+      "components": [
+        {
+          "type": "VfxDefinitionComponent",
+          "name": "component_vfx1",
+          "filename": "data/hd/vfx/particles/missiles/lightningbolt_big/lightning_bolt_big_cairn.particles",
+          "hardKillOnDestroy": false
+        },
+        {
+          "type": "TransformDefinitionComponent",
+          "name": "component_transform1",
+          "position": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "orientation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          },
+          "scale": {
+            "x": 1.1,
+            "y": 1.1,
+            "z": 1.1
+          },
+          "inheritOnlyPosition": false
+        }
+      ]
+    },
+    {
+      "type": "Entity",
+      "name": "entity_vfx2",
+      "id": 2138703011,
+      "components": [
+        {
+          "type": "VfxDefinitionComponent",
+          "name": "component_vfx2",
+          "filename": "data/hd/vfx/particles/wardens/art_travincal_verdict_1.particles",
+          "hardKillOnDestroy": false
+        },
+        {
+          "type": "TransformDefinitionComponent",
+          "name": "component_transform2",
+          "position": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "orientation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          },
+          "scale": {
+            "x": 2.0,
+            "y": 2.0,
+            "z": 2.0
+          },
+          "inheritOnlyPosition": false
+        }
+      ]
+    }
+  ]
+}

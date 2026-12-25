@@ -1,0 +1,277 @@
+{
+  "dependencies": {
+    "particles": [
+      {
+        "path": "data/hd/vfx/particles/missiles/teethexplode/vfx_teeth_explode.particles"
+      },
+      {
+        "path": "data/hd/vfx/particles/character/enemy/boneprison1/boneprison_death.particles"
+      },
+      {
+        "path": "data/hd/vfx/particles/wardens/art_desert_shed_2.particles"
+      }
+    ],
+    "models": [
+      {
+        "path": "data/hd/vfx/meshes/FX_Mesh_boneFrag01.model"
+      },
+      {
+        "path": "data/hd/vfx/meshes/FX_Mesh_boneFrag02.model"
+      },
+      {
+        "path": "data/hd/vfx/meshes/FX_Mesh_boneFrag04.model"
+      },
+      {
+        "path": "data/hd/vfx/meshes/FX_Mesh_boneFrag03.model"
+      }
+    ],
+    "skeletons": [],
+    "animations": [],
+    "textures": [
+      {
+        "path": "data/hd/vfx/textures/volumetric/T_FX_Vol_Puffy_Cloud_Tile_Mono.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/default/White.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/mask/vfx_thin_smoke_mask_01.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/mask/T_FX_Generic_Smoke_Mask_01.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/default/Black.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/distortion/T_FX_goopy_distortion_02.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/light/T_FX_light_flare_01.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/light/T_FX_glow_flare_01.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/mask/T_FX_radialGradient_Mask_soft_02.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/light/T_FX_light_flare_ring_01.texture"
+      },
+      {
+        "path": "data/hd/vfx/Library/PopcornFXCore/Materials/DefaultTextures/White.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/default/default_NRM.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/common/FX_T_bone_ORM.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/volumetric/T_FX_Vol_ChunkyCloud_Atlas_2x2.texture"
+      },
+      {
+        "path": "data/hd/vfx/Library/PopcornFXCore/Materials/DefaultTextures/Distort.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/noise/T_FX_Noise_01.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/noise/T_FX_billowy_cloud_noise.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/volumetric/T_FX_puffy_smoke_plate.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/distortion/T_FX_cloudy_distortion.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/wardens/art_desert_shed_2_0.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/mask/T_FX_ray_ring_mask_01.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/debris/T_FX_debris_basic.texture"
+      }
+    ],
+    "physics": [],
+    "json": [],
+    "variantdata": [],
+    "objecteffects": [],
+    "other": []
+  },
+  "type": "UnitDefinition",
+  "name": "warden_art_desert_shed",
+  "entities": [
+    {
+      "type": "Entity",
+      "name": "entity_root",
+      "id": 2138511000,
+      "components": [
+        {
+          "type": "UnitRootComponent",
+          "name": "component_root",
+          "state_machine_filename": "",
+          "doNotInheritRotation": false,
+          "rotationOverride": {
+            "x": 0.0,
+            "y": 0.3826834,
+            "z": 0.0,
+            "w": 0.9238795
+          },
+          "doNotUseHDHeight": false,
+          "hideAllMeshWhenInOpenedMode": false,
+          "onCreateEventName": "",
+          "animations": []
+        }
+      ]
+    },
+    {
+      "type": "Entity",
+      "name": "entity_vfx1",
+      "id": 2138511010,
+      "components": [
+        {
+          "type": "VfxDefinitionComponent",
+          "name": "component_vfx1",
+          "filename": "data/hd/vfx/particles/missiles/teethexplode/vfx_teeth_explode.particles",
+          "hardKillOnDestroy": false
+        },
+        {
+          "type": "TransformDefinitionComponent",
+          "name": "component_transform1",
+          "position": {
+            "x": 0.0,
+            "y": 1.5,
+            "z": 0.0
+          },
+          "orientation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          },
+          "scale": {
+            "x": 1.0,
+            "y": 1.0,
+            "z": 1.0
+          },
+          "inheritOnlyPosition": false
+        }
+      ]
+    },
+    {
+      "type": "Entity",
+      "name": "entity_vfx2",
+      "id": 2138511011,
+      "components": [
+        {
+          "type": "VfxDefinitionComponent",
+          "name": "component_vfx2",
+          "filename": "data/hd/vfx/particles/character/enemy/boneprison1/boneprison_death.particles",
+          "hardKillOnDestroy": false
+        },
+        {
+          "type": "TransformDefinitionComponent",
+          "name": "component_transform2",
+          "position": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "orientation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          },
+          "scale": {
+            "x": 1.0,
+            "y": 1.0,
+            "z": 1.0
+          },
+          "inheritOnlyPosition": false
+        }
+      ]
+    },
+    {
+      "type": "Entity",
+      "name": "entity_vfx3",
+      "id": 2138511012,
+      "components": [
+        {
+          "type": "VfxDefinitionComponent",
+          "name": "component_vfx3",
+          "filename": "data/hd/vfx/particles/wardens/art_desert_shed_2.particles",
+          "hardKillOnDestroy": false
+        },
+        {
+          "type": "TransformDefinitionComponent",
+          "name": "component_transform3",
+          "position": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "orientation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          },
+          "scale": {
+            "x": 1.0,
+            "y": 1.0,
+            "z": 1.0
+          },
+          "inheritOnlyPosition": false
+        }
+      ]
+    },
+    {
+      "type": "Entity",
+      "name": "entity_warden_light",
+      "id": 2138511050,
+      "components": [
+        {
+          "type": "TransformDefinitionComponent",
+          "name": "entity_light_crimson_Transform",
+          "position": {
+            "x": 0.0,
+            "y": 3.5,
+            "z": 0.0
+          },
+          "orientation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          },
+          "scale": {
+            "x": 1.0,
+            "y": 1.0,
+            "z": 1.0
+          },
+          "inheritOnlyPosition": false
+        },
+        {
+          "type": "PointLightDefinitionComponent",
+          "name": "entity_light_crimson_Light",
+          "color": {
+            "x": 1.0,
+            "y": 0.82,
+            "z": 0.55
+          },
+          "power": 2500.0,
+          "radius": 8.0,
+          "attenuation": 16.0,
+          "lightMask": 19,
+          "isLocalLight": true,
+          "diffuseContribution": 1.0,
+          "specularContribution": 0.42
+        }
+      ]
+    }
+  ]
+}

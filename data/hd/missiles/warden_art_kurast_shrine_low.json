@@ -1,0 +1,145 @@
+{
+  "dependencies": {
+    "particles": [
+      {
+        "path": "data/hd/vfx/particles/missiles/horadric_light_beamstreaks/fx_horadric_light.particles"
+      }
+    ],
+    "models": [
+      {
+        "path": "data/hd/objects/env_pillars/mephisto_pillar_1/model/torso.model"
+      }
+    ],
+    "skeletons": [],
+    "animations": [],
+    "textures": [
+      {
+        "path": "data/hd/vfx/textures/default/White.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/noise/T_FX_perlin_noise_bigger_02.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/light/T_FX_light_beam_angled_atlas_2x2_02.texture"
+      },
+      {
+        "path": "data/hd/vfx/Library/PopcornFXCore/Materials/DefaultTextures/Distort.texture"
+      },
+      {
+        "path": "data/hd/objects/env_pillars/mephisto_pillar_1/texture/mephisto_pillar_1_alb.texture"
+      },
+      {
+        "path": "data/hd/objects/env_pillars/mephisto_pillar_1/texture/mephisto_pillar_1_nrm.texture"
+      },
+      {
+        "path": "data/hd/objects/env_pillars/mephisto_pillar_1/texture/mephisto_pillar_1_orm.texture"
+      }
+    ],
+    "physics": [],
+    "json": [],
+    "variantdata": [],
+    "objecteffects": [],
+    "other": []
+  },
+  "type": "UnitDefinition",
+  "name": "warden_art_kurast_shrine_low",
+  "entities": [
+    {
+      "type": "Entity",
+      "name": "entity_root",
+      "id": 2138410000,
+      "components": [
+        {
+          "type": "UnitRootComponent",
+          "name": "component_root",
+          "state_machine_filename": "",
+          "doNotInheritRotation": false,
+          "rotationOverride": {
+            "x": 0.0,
+            "y": 0.3826834,
+            "z": 0.0,
+            "w": 0.9238795
+          },
+          "doNotUseHDHeight": false,
+          "hideAllMeshWhenInOpenedMode": false,
+          "onCreateEventName": "",
+          "animations": []
+        }
+      ]
+    },
+    {
+      "type": "Entity",
+      "name": "entity_vfx1",
+      "id": 2138410010,
+      "components": [
+        {
+          "type": "VfxDefinitionComponent",
+          "name": "component_vfx1",
+          "filename": "data/hd/vfx/particles/missiles/horadric_light_beamstreaks/fx_horadric_light.particles",
+          "hardKillOnDestroy": false
+        },
+        {
+          "type": "TransformDefinitionComponent",
+          "name": "component_transform1",
+          "position": {
+            "x": 0.0,
+            "y": 1.0,
+            "z": 0.0
+          },
+          "orientation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          },
+          "scale": {
+            "x": 0.8,
+            "y": 0.8,
+            "z": 0.8
+          },
+          "inheritOnlyPosition": false
+        }
+      ]
+    },
+    {
+      "type": "Entity",
+      "name": "entity_model",
+      "id": 2138410080,
+      "components": [
+        {
+          "type": "ModelDefinitionComponent",
+          "name": "entity_model_ModelDefinition",
+          "filename": "data/hd/objects/env_pillars/mephisto_pillar_1/model/torso.model",
+          "visibleLayers": 1,
+          "lightMask": 19,
+          "shadowMask": 3,
+          "ghostShadows": false,
+          "floorModel": false,
+          "terrainBlendEnableYUpBlend": false,
+          "terrainBlendMode": 1
+        },
+        {
+          "type": "TransformDefinitionComponent",
+          "name": "entity_model_TransformDefinition",
+          "position": {
+            "x": 1.121,
+            "y": -8.0,
+            "z": 1.121
+          },
+          "orientation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          },
+          "scale": {
+            "x": 1.9,
+            "y": 1.9,
+            "z": 1.9
+          },
+          "inheritOnlyPosition": false
+        }
+      ]
+    }
+  ]
+}

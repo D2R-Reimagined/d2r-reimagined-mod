@@ -1,0 +1,687 @@
+{
+    "dependencies": {
+        "particles": [
+            {
+                "path": "data/hd/vfx/particles/character/enemy/skmage_cold1/vfx_skmage_cold1_wrist.particles"
+            },
+            {
+                "path": "data/hd/vfx/particles/character/enemy/skmage_ltng1/vfx_skmage_ltng_wrist.particles"
+            },
+            {
+                "path": "data/hd/vfx/particles/season2/boss_tc_spire_boreal.particles"
+            },
+            {
+                "path": "data/hd/vfx/particles/character/enemy/skmage_pois1/vfx_skmage_pois1_wrist.particles"
+            }
+        ],
+        "models": [
+            {
+                "path": "data/hd/character/enemy/s2_tempestchoir/torso.model"
+            }
+        ],
+        "skeletons": [
+            {
+                "path": "data/hd/character/enemy/s2_tempestchoir/skeleton/s2_tempestchoir.skeleton"
+            }
+        ],
+        "animations": [],
+        "textures": [
+            {
+                "path": "data/hd/character/enemy/s2_tempestchoir/textures/d2rr_s2_tempestchoir_alb.texture"
+            },
+            {
+                "path": "data/hd/character/enemy/s2_tempestchoir/textures/d2rr_s2_tempestchoir_ktint.texture"
+            },
+            {
+                "path": "data/hd/character/enemy/s2_tempestchoir/textures/d2rr_s2_tempestchoir_nrm.texture"
+            },
+            {
+                "path": "data/hd/character/enemy/s2_tempestchoir/textures/d2rr_s2_tempestchoir_orm.texture"
+            },
+            {
+                "path": "data/hd/character/enemy/s2_tempestchoir/textures/d2rr_s2_tempestchoir_sss.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/season2/boss_tc_boreal_grad.texture"
+            }
+        ],
+        "physics": [],
+        "json": [
+            {
+                "path": "data/hd/character/enemy/s2_tempestchoir/s2_tempestchoir_state_machine.json"
+            },
+            {
+                "path": "data/hd/missiles/s2_tc_blight.json"
+            },
+            {
+                "path": "data/hd/missiles/s2_tc_boreal_shatter.json"
+            },
+            {
+                "path": "data/hd/missiles/s2_tc_deluge.json"
+            },
+            {
+                "path": "data/hd/missiles/s2_tc_glacial.json"
+            },
+            {
+                "path": "data/hd/missiles/s2_tc_harmonic.json"
+            },
+            {
+                "path": "data/hd/missiles/s2_tc_lash.json"
+            },
+            {
+                "path": "data/hd/missiles/s2_tc_solar.json"
+            },
+            {
+                "path": "data/hd/missiles/s2_tc_solar_center.json"
+            },
+            {
+                "path": "data/hd/missiles/s2_tc_solar_fire.json"
+            },
+            {
+                "path": "data/hd/missiles/s2_tc_voltaic.json"
+            }
+        ],
+        "variantdata": [
+            {
+                "path": "data/hd/character/enemy/s2_tempestchoir/s2_tempestchoir_variant.json"
+            }
+        ],
+        "objecteffects": [],
+        "other": []
+    },
+    "type": "UnitDefinition",
+    "name": "s2_tempestchoir",
+    "entities": [
+        {
+            "type": "Entity",
+            "name": "entity_root",
+            "id": 1671599436,
+            "components": [
+                {
+                    "type": "UnitRootComponent",
+                    "name": "component_root",
+                    "state_machine_filename": "data/hd/character/enemy/s2_tempestchoir/s2_tempestchoir_state_machine.json",
+                    "doNotInheritRotation": false,
+                    "rotationOverride": {
+                        "x": 0.0,
+                        "y": 0.3826834,
+                        "z": 0.0,
+                        "w": 0.9238795
+                    },
+                    "doNotUseHDHeight": false,
+                    "hideAllMeshWhenInOpenedMode": false,
+                    "onCreateEventName": "",
+                    "animations": []
+                },
+                {
+                    "type": "SkeletonDefinitionComponent",
+                    "name": "component_skeleton",
+                    "filename": "data/hd/character/enemy/s2_tempestchoir/skeleton/s2_tempestchoir.skeleton",
+                    "enableWeaponAttachInertialization": false
+                },
+                {
+                    "type": "VariantDefinitionComponent",
+                    "name": "component_variant",
+                    "filename": "data/hd/character/enemy/s2_tempestchoir/s2_tempestchoir_variant.json"
+                },
+                {
+                    "type": "MoveAnimationSelectComponent",
+                    "name": "entity_root_MoveAnimationSelect",
+                    "animationOptions": [
+                        {
+                            "type": "MoveAnimationOption",
+                            "name": "entity_root_MoveAnimationSelect_animationOptions_0",
+                            "validForWalk": true,
+                            "validForRun": true,
+                            "validInsideTown": true,
+                            "validOutsideTown": true,
+                            "minMoveSpeed": 0.0,
+                            "maxMoveSpeed": 99.0,
+                            "baseMoveSpeed": 18.5,
+                            "animationName": "Walk"
+                        }
+                    ],
+                    "defaultAnimationName": "Walk"
+                },
+                {
+                    "type": "DefinitionPreloadComponent",
+                    "name": "Root_DefinitionPreloadComponent",
+                    "missiles": [
+                        {
+                            "type": "UnitDefinitionListEntry",
+                            "name": "Root_UnitDefinitionList_Entry1",
+                            "filename": "data/hd/missiles/s2_tc_blight.json"
+                        },
+                        {
+                            "type": "UnitDefinitionListEntry",
+                            "name": "Root_UnitDefinitionList_Entry2",
+                            "filename": "data/hd/missiles/s2_tc_deluge.json"
+                        },
+                        {
+                            "type": "UnitDefinitionListEntry",
+                            "name": "Root_UnitDefinitionList_Entry3",
+                            "filename": "data/hd/missiles/s2_tc_glacial.json"
+                        },
+                        {
+                            "type": "UnitDefinitionListEntry",
+                            "name": "Root_UnitDefinitionList_Entry4",
+                            "filename": "data/hd/missiles/s2_tc_harmonic.json"
+                        },
+                        {
+                            "type": "UnitDefinitionListEntry",
+                            "name": "Root_UnitDefinitionList_Entry5",
+                            "filename": "data/hd/missiles/s2_tc_lash.json"
+                        },
+                        {
+                            "type": "UnitDefinitionListEntry",
+                            "name": "Root_UnitDefinitionList_Entry6",
+                            "filename": "data/hd/missiles/s2_tc_solar.json"
+                        },
+                        {
+                            "type": "UnitDefinitionListEntry",
+                            "name": "Root_UnitDefinitionList_Entry7",
+                            "filename": "data/hd/missiles/s2_tc_solar_center.json"
+                        },
+                        {
+                            "type": "UnitDefinitionListEntry",
+                            "name": "Root_UnitDefinitionList_Entry8",
+                            "filename": "data/hd/missiles/s2_tc_solar_fire.json"
+                        },
+                        {
+                            "type": "UnitDefinitionListEntry",
+                            "name": "Root_UnitDefinitionList_Entry9",
+                            "filename": "data/hd/missiles/s2_tc_voltaic.json"
+                        },
+                        {
+                            "type": "UnitDefinitionListEntry",
+                            "name": "Root_UnitDefinitionList_Entry10",
+                            "filename": "data/hd/missiles/s2_tc_boreal_shatter.json"
+                        }
+                    ],
+                    "overlays": [],
+                    "minions": []
+                },
+                {
+                    "type": "DeadAnimationSpeedOverrideComponent",
+                    "name": "entity_root_DeadAnimationSpeedOverrideComponent",
+                    "speed": 1.0
+                }
+            ]
+        },
+        {
+            "type": "Entity",
+            "name": "entity_torso",
+            "id": 2526923268,
+            "components": [
+                {
+                    "type": "UnitPartComponent",
+                    "name": "component_part_torso",
+                    "part": "torso",
+                    "variant": "lit"
+                },
+                {
+                    "type": "ModelDefinitionComponent",
+                    "name": "component_model_torso",
+                    "filename": "data/hd/character/enemy/s2_tempestchoir/torso.model",
+                    "visibleLayers": 1,
+                    "lightMask": 19,
+                    "shadowMask": 3,
+                    "ghostShadows": false,
+                    "floorModel": false,
+                    "terrainBlendEnableYUpBlend": false,
+                    "terrainBlendMode": 1
+                }
+            ]
+        },
+        {
+            "type": "Entity",
+            "name": "entity_vfx_spire_cold",
+            "id": 3102482001,
+            "components": [
+                {
+                    "type": "TransformDefinitionComponent",
+                    "name": "entity_vfx_spire_cold_Transform",
+                    "position": {
+                        "x": 0,
+                        "y": 0,
+                        "z": 0
+                    },
+                    "orientation": {
+                        "x": 0,
+                        "y": 0,
+                        "z": 0,
+                        "w": 1
+                    },
+                    "scale": {
+                        "x": 1.0,
+                        "y": 1.0,
+                        "z": 1.0
+                    },
+                    "inheritOnlyPosition": false
+                },
+                {
+                    "type": "EntityAttachmentDefinitionComponent",
+                    "name": "entity_vfx_spire_cold_Attach",
+                    "targetbone": "cold"
+                },
+                {
+                    "type": "VfxDefinitionComponent",
+                    "name": "entity_vfx_spire_cold_Vfx",
+                    "filename": "data/hd/vfx/particles/character/enemy/skmage_cold1/vfx_skmage_cold1_wrist.particles",
+                    "hardKillOnDestroy": true
+                }
+            ]
+        },
+        {
+            "type": "Entity",
+            "name": "entity_vfx_spire_light",
+            "id": 3102482002,
+            "components": [
+                {
+                    "type": "TransformDefinitionComponent",
+                    "name": "entity_vfx_spire_light_Transform",
+                    "position": {
+                        "x": 0,
+                        "y": 0,
+                        "z": 0
+                    },
+                    "orientation": {
+                        "x": 0,
+                        "y": 0,
+                        "z": 0,
+                        "w": 1
+                    },
+                    "scale": {
+                        "x": 1.0,
+                        "y": 1.0,
+                        "z": 1.0
+                    },
+                    "inheritOnlyPosition": false
+                },
+                {
+                    "type": "EntityAttachmentDefinitionComponent",
+                    "name": "entity_vfx_spire_light_Attach",
+                    "targetbone": "light"
+                },
+                {
+                    "type": "VfxDefinitionComponent",
+                    "name": "entity_vfx_spire_light_Vfx",
+                    "filename": "data/hd/vfx/particles/character/enemy/skmage_ltng1/vfx_skmage_ltng_wrist.particles",
+                    "hardKillOnDestroy": true
+                }
+            ]
+        },
+        {
+            "type": "Entity",
+            "name": "entity_vfx_spire_boreal",
+            "id": 3102482003,
+            "components": [
+                {
+                    "type": "TransformDefinitionComponent",
+                    "name": "entity_vfx_spire_boreal_Transform",
+                    "position": {
+                        "x": 0,
+                        "y": 0,
+                        "z": 0
+                    },
+                    "orientation": {
+                        "x": 0,
+                        "y": 0,
+                        "z": 0,
+                        "w": 1
+                    },
+                    "scale": {
+                        "x": 1.0,
+                        "y": 1.0,
+                        "z": 1.0
+                    },
+                    "inheritOnlyPosition": false
+                },
+                {
+                    "type": "EntityAttachmentDefinitionComponent",
+                    "name": "entity_vfx_spire_boreal_Attach",
+                    "targetbone": "boreal"
+                },
+                {
+                    "type": "VfxDefinitionComponent",
+                    "name": "entity_vfx_spire_boreal_Vfx",
+                    "filename": "data/hd/vfx/particles/season2/boss_tc_spire_boreal.particles",
+                    "hardKillOnDestroy": true
+                }
+            ]
+        },
+        {
+            "type": "Entity",
+            "name": "entity_vfx_spire_poison",
+            "id": 3102482004,
+            "components": [
+                {
+                    "type": "TransformDefinitionComponent",
+                    "name": "entity_vfx_spire_poison_Transform",
+                    "position": {
+                        "x": 0,
+                        "y": 0,
+                        "z": 0
+                    },
+                    "orientation": {
+                        "x": 0,
+                        "y": 0,
+                        "z": 0,
+                        "w": 1
+                    },
+                    "scale": {
+                        "x": 1.0,
+                        "y": 1.0,
+                        "z": 1.0
+                    },
+                    "inheritOnlyPosition": false
+                },
+                {
+                    "type": "EntityAttachmentDefinitionComponent",
+                    "name": "entity_vfx_spire_poison_Attach",
+                    "targetbone": "poison"
+                },
+                {
+                    "type": "VfxDefinitionComponent",
+                    "name": "entity_vfx_spire_poison_Vfx",
+                    "filename": "data/hd/vfx/particles/character/enemy/skmage_pois1/vfx_skmage_pois1_wrist.particles",
+                    "hardKillOnDestroy": true
+                }
+            ]
+        },
+        {
+            "type": "Entity",
+            "name": "entity_light_spire_cold",
+            "id": 3102481001,
+            "components": [
+                {
+                    "type": "TransformDefinitionComponent",
+                    "name": "entity_light_spire_cold_Transform",
+                    "position": {
+                        "x": 0,
+                        "y": 0,
+                        "z": 0
+                    },
+                    "orientation": {
+                        "x": 0,
+                        "y": 0,
+                        "z": 0,
+                        "w": 1
+                    },
+                    "scale": {
+                        "x": 1.0,
+                        "y": 1.0,
+                        "z": 1.0
+                    },
+                    "inheritOnlyPosition": false
+                },
+                {
+                    "type": "EntityAttachmentDefinitionComponent",
+                    "name": "entity_light_spire_cold_Attach",
+                    "targetbone": "cold"
+                },
+                {
+                    "type": "PointLightDefinitionComponent",
+                    "name": "entity_light_spire_cold_Light",
+                    "color": {
+                        "x": 0.2,
+                        "y": 0.84,
+                        "z": 1.0
+                    },
+                    "power": 4200.0,
+                    "radius": 5.0,
+                    "attenuation": 16.0,
+                    "lightMask": 19,
+                    "isLocalLight": true,
+                    "diffuseContribution": 1.0,
+                    "specularContribution": 0.35
+                }
+            ]
+        },
+        {
+            "type": "Entity",
+            "name": "entity_light_spire_light",
+            "id": 3102481002,
+            "components": [
+                {
+                    "type": "TransformDefinitionComponent",
+                    "name": "entity_light_spire_light_Transform",
+                    "position": {
+                        "x": 0,
+                        "y": 0,
+                        "z": 0
+                    },
+                    "orientation": {
+                        "x": 0,
+                        "y": 0,
+                        "z": 0,
+                        "w": 1
+                    },
+                    "scale": {
+                        "x": 1.0,
+                        "y": 1.0,
+                        "z": 1.0
+                    },
+                    "inheritOnlyPosition": false
+                },
+                {
+                    "type": "EntityAttachmentDefinitionComponent",
+                    "name": "entity_light_spire_light_Attach",
+                    "targetbone": "light"
+                },
+                {
+                    "type": "PointLightDefinitionComponent",
+                    "name": "entity_light_spire_light_Light",
+                    "color": {
+                        "x": 1.0,
+                        "y": 0.84,
+                        "z": 0.18
+                    },
+                    "power": 4200.0,
+                    "radius": 5.0,
+                    "attenuation": 16.0,
+                    "lightMask": 19,
+                    "isLocalLight": true,
+                    "diffuseContribution": 1.0,
+                    "specularContribution": 0.35
+                }
+            ]
+        },
+        {
+            "type": "Entity",
+            "name": "entity_light_spire_boreal",
+            "id": 3102481003,
+            "components": [
+                {
+                    "type": "TransformDefinitionComponent",
+                    "name": "entity_light_spire_boreal_Transform",
+                    "position": {
+                        "x": 0,
+                        "y": 0,
+                        "z": 0
+                    },
+                    "orientation": {
+                        "x": 0,
+                        "y": 0,
+                        "z": 0,
+                        "w": 1
+                    },
+                    "scale": {
+                        "x": 1.0,
+                        "y": 1.0,
+                        "z": 1.0
+                    },
+                    "inheritOnlyPosition": false
+                },
+                {
+                    "type": "EntityAttachmentDefinitionComponent",
+                    "name": "entity_light_spire_boreal_Attach",
+                    "targetbone": "boreal"
+                },
+                {
+                    "type": "PointLightDefinitionComponent",
+                    "name": "entity_light_spire_boreal_Light",
+                    "color": {
+                        "x": 0.45,
+                        "y": 0.82,
+                        "z": 1.0
+                    },
+                    "power": 4200.0,
+                    "radius": 5.0,
+                    "attenuation": 16.0,
+                    "lightMask": 19,
+                    "isLocalLight": true,
+                    "diffuseContribution": 1.0,
+                    "specularContribution": 0.35
+                }
+            ]
+        },
+        {
+            "type": "Entity",
+            "name": "entity_light_spire_poison",
+            "id": 3102481004,
+            "components": [
+                {
+                    "type": "TransformDefinitionComponent",
+                    "name": "entity_light_spire_poison_Transform",
+                    "position": {
+                        "x": 0,
+                        "y": 0,
+                        "z": 0
+                    },
+                    "orientation": {
+                        "x": 0,
+                        "y": 0,
+                        "z": 0,
+                        "w": 1
+                    },
+                    "scale": {
+                        "x": 1.0,
+                        "y": 1.0,
+                        "z": 1.0
+                    },
+                    "inheritOnlyPosition": false
+                },
+                {
+                    "type": "EntityAttachmentDefinitionComponent",
+                    "name": "entity_light_spire_poison_Attach",
+                    "targetbone": "poison"
+                },
+                {
+                    "type": "PointLightDefinitionComponent",
+                    "name": "entity_light_spire_poison_Light",
+                    "color": {
+                        "x": 0.16,
+                        "y": 0.96,
+                        "z": 0.3
+                    },
+                    "power": 4200.0,
+                    "radius": 5.0,
+                    "attenuation": 16.0,
+                    "lightMask": 19,
+                    "isLocalLight": true,
+                    "diffuseContribution": 1.0,
+                    "specularContribution": 0.35
+                }
+            ]
+        },
+        {
+            "type": "Entity",
+            "name": "entity_light_chest_chime",
+            "id": 3102481005,
+            "components": [
+                {
+                    "type": "TransformDefinitionComponent",
+                    "name": "entity_light_chest_chime_Transform",
+                    "position": {
+                        "x": 0,
+                        "y": 0,
+                        "z": 0.12
+                    },
+                    "orientation": {
+                        "x": 0,
+                        "y": 0,
+                        "z": 0,
+                        "w": 1
+                    },
+                    "scale": {
+                        "x": 1.0,
+                        "y": 1.0,
+                        "z": 1.0
+                    },
+                    "inheritOnlyPosition": false
+                },
+                {
+                    "type": "EntityAttachmentDefinitionComponent",
+                    "name": "entity_light_chest_chime_Attach",
+                    "targetbone": "heart"
+                },
+                {
+                    "type": "PointLightDefinitionComponent",
+                    "name": "entity_light_chest_chime_Light",
+                    "color": {
+                        "x": 0.52,
+                        "y": 0.84,
+                        "z": 1.0
+                    },
+                    "power": 5200.0,
+                    "radius": 5.5,
+                    "attenuation": 16.0,
+                    "lightMask": 19,
+                    "isLocalLight": true,
+                    "diffuseContribution": 1.0,
+                    "specularContribution": 0.38
+                }
+            ]
+        },
+        {
+            "type": "Entity",
+            "name": "entity_light_bronze_rim",
+            "id": 3102481006,
+            "components": [
+                {
+                    "type": "TransformDefinitionComponent",
+                    "name": "entity_light_bronze_rim_Transform",
+                    "position": {
+                        "x": 0,
+                        "y": 0.15,
+                        "z": -0.1
+                    },
+                    "orientation": {
+                        "x": 0,
+                        "y": 0,
+                        "z": 0,
+                        "w": 1
+                    },
+                    "scale": {
+                        "x": 1.0,
+                        "y": 1.0,
+                        "z": 1.0
+                    },
+                    "inheritOnlyPosition": false
+                },
+                {
+                    "type": "EntityAttachmentDefinitionComponent",
+                    "name": "entity_light_bronze_rim_Attach",
+                    "targetbone": "diadem"
+                },
+                {
+                    "type": "PointLightDefinitionComponent",
+                    "name": "entity_light_bronze_rim_Light",
+                    "color": {
+                        "x": 1.0,
+                        "y": 0.78,
+                        "z": 0.42
+                    },
+                    "power": 3800.0,
+                    "radius": 4.8,
+                    "attenuation": 16.0,
+                    "lightMask": 19,
+                    "isLocalLight": true,
+                    "diffuseContribution": 1.0,
+                    "specularContribution": 0.45
+                }
+            ]
+        }
+    ]
+}

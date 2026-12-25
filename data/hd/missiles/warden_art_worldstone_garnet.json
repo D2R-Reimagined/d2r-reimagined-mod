@@ -1,0 +1,188 @@
+{
+  "dependencies": {
+    "particles": [
+      {
+        "path": "data/hd/vfx/particles/wardens/art_worldstone_garnet_0.particles"
+      },
+      {
+        "path": "data/hd/vfx/particles/missiles/horadric_light_beamstreaks/fx_horadric_light.particles"
+      }
+    ],
+    "models": [],
+    "skeletons": [],
+    "animations": [],
+    "textures": [
+      {
+        "path": "data/hd/vfx/textures/mask/T_FX_Redemption_Mask_05.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/default/White.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/mask/T_FX_tinydotmask.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/default/Default_AlphaMap.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/wardens/art_worldstone_garnet_0_0.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/mask/T_FX_Redemption_Mask_02.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/noise/T_FX_perlin_noise_bigger_02.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/light/T_FX_light_beam_angled_atlas_2x2_02.texture"
+      },
+      {
+        "path": "data/hd/vfx/Library/PopcornFXCore/Materials/DefaultTextures/Distort.texture"
+      }
+    ],
+    "physics": [],
+    "json": [],
+    "variantdata": [],
+    "objecteffects": [],
+    "other": []
+  },
+  "type": "UnitDefinition",
+  "name": "warden_art_worldstone_garnet",
+  "entities": [
+    {
+      "type": "Entity",
+      "name": "entity_root",
+      "id": 2138107000,
+      "components": [
+        {
+          "type": "UnitRootComponent",
+          "name": "component_root",
+          "state_machine_filename": "",
+          "doNotInheritRotation": false,
+          "rotationOverride": {
+            "x": 0.0,
+            "y": 0.3826834,
+            "z": 0.0,
+            "w": 0.9238795
+          },
+          "doNotUseHDHeight": false,
+          "hideAllMeshWhenInOpenedMode": false,
+          "onCreateEventName": "",
+          "animations": []
+        }
+      ]
+    },
+    {
+      "type": "Entity",
+      "name": "entity_vfx1",
+      "id": 2138107010,
+      "components": [
+        {
+          "type": "VfxDefinitionComponent",
+          "name": "component_vfx1",
+          "filename": "data/hd/vfx/particles/wardens/art_worldstone_garnet_0.particles",
+          "hardKillOnDestroy": false
+        },
+        {
+          "type": "TransformDefinitionComponent",
+          "name": "component_transform1",
+          "position": {
+            "x": 0.0,
+            "y": 0.2,
+            "z": 0.0
+          },
+          "orientation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          },
+          "scale": {
+            "x": 1.5,
+            "y": 1.5,
+            "z": 1.5
+          },
+          "inheritOnlyPosition": false
+        }
+      ]
+    },
+    {
+      "type": "Entity",
+      "name": "entity_vfx2",
+      "id": 2138107011,
+      "components": [
+        {
+          "type": "VfxDefinitionComponent",
+          "name": "component_vfx2",
+          "filename": "data/hd/vfx/particles/missiles/horadric_light_beamstreaks/fx_horadric_light.particles",
+          "hardKillOnDestroy": false
+        },
+        {
+          "type": "TransformDefinitionComponent",
+          "name": "component_transform2",
+          "position": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "orientation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          },
+          "scale": {
+            "x": 1.4,
+            "y": 1.4,
+            "z": 1.4
+          },
+          "inheritOnlyPosition": false
+        }
+      ]
+    },
+    {
+      "type": "Entity",
+      "name": "entity_warden_light",
+      "id": 2138107050,
+      "components": [
+        {
+          "type": "TransformDefinitionComponent",
+          "name": "entity_light_crimson_Transform",
+          "position": {
+            "x": 0.0,
+            "y": 3.5,
+            "z": 0.0
+          },
+          "orientation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          },
+          "scale": {
+            "x": 1.0,
+            "y": 1.0,
+            "z": 1.0
+          },
+          "inheritOnlyPosition": false
+        },
+        {
+          "type": "PointLightDefinitionComponent",
+          "name": "entity_light_crimson_Light",
+          "color": {
+            "x": 1.0,
+            "y": 0.8,
+            "z": 0.35
+          },
+          "power": 5000.0,
+          "radius": 12.0,
+          "attenuation": 16.0,
+          "lightMask": 19,
+          "isLocalLight": true,
+          "diffuseContribution": 1.0,
+          "specularContribution": 0.42
+        }
+      ]
+    }
+  ]
+}

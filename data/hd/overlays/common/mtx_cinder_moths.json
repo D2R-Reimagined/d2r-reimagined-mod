@@ -1,0 +1,110 @@
+{
+    "dependencies": {
+        "particles": [
+            {
+                "path": "data/hd/vfx/particles/env/common/generic/fx_ashembers_10x10.particles"
+            }
+        ],
+        "models": [],
+        "skeletons": [],
+        "animations": [],
+        "textures": [
+            {
+                "path": "data/hd/vfx/textures/mask/T_FX_CircleSoft_Mask_01.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/default/White.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/gradient/T_FX_RedOrange_Gradient5.texture"
+            }
+        ],
+        "physics": [],
+        "json": [],
+        "variantdata": [],
+        "objecteffects": [],
+        "other": []
+    },
+    "type": "OverlayDefinition",
+    "name": "mtx_cinder_moths",
+    "entities": [
+        {
+            "type": "Entity",
+            "name": "mtx_cinder_moths_core",
+            "id": 3621703210,
+            "components": [
+                {
+                    "type": "TransformDefinitionComponent",
+                    "name": "mtx_cinder_moths_core_Transform",
+                    "position": {
+                        "x": 0.0,
+                        "y": 2.42,
+                        "z": 0.0
+                    },
+                    "orientation": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.0,
+                        "w": 1.0
+                    },
+                    "scale": {
+                        "x": 0.23,
+                        "y": 0.23,
+                        "z": 0.23
+                    },
+                    "inheritOnlyPosition": false
+                },
+                {
+                    "type": "VfxDefinitionComponent",
+                    "name": "mtx_cinder_moths_core_Vfx",
+                    "filename": "data/hd/vfx/particles/env/common/generic/fx_ashembers_10x10.particles",
+                    "hardKillOnDestroy": true
+                }
+            ]
+        },
+        {
+            "type": "Entity",
+            "name": "mtx_cinder_moths_light",
+            "id": 3621703211,
+            "components": [
+                {
+                    "type": "TransformDefinitionComponent",
+                    "name": "mtx_cinder_moths_light_Transform",
+                    "position": {
+                        "x": 0.0,
+                        "y": 3.85,
+                        "z": 0.0
+                    },
+                    "orientation": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.0,
+                        "w": 1.0
+                    },
+                    "scale": {
+                        "x": 1.0,
+                        "y": 1.0,
+                        "z": 1.0
+                    },
+                    "inheritOnlyPosition": false
+                },
+                {
+                    "type": "PointLightDefinitionComponent",
+                    "name": "mtx_cinder_moths_light_Light",
+                    "color": {
+                        "x": 1.0,
+                        "y": 0.285,
+                        "z": 0.045
+                    },
+                    "power": 94.0,
+                    "radius": 1.95,
+                    "attenuation": 16.0,
+                    "lightMask": 19,
+                    "isLocalLight": true,
+                    "diffuseContribution": 1.0,
+                    "specularContribution": 0.5
+                }
+            ]
+        }
+    ]
+}

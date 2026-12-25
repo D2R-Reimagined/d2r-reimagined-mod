@@ -1,0 +1,199 @@
+{
+  "dependencies": {
+    "particles": [
+      {
+        "path": "data/hd/vfx/particles/wardens/art_catacombs_inhale_0.particles"
+      },
+      {
+        "path": "data/hd/vfx/particles/wardens/art_catacombs_inhale_1.particles"
+      },
+      {
+        "path": "data/hd/vfx/particles/wardens/art_catacombs_inhale_2.particles"
+      }
+    ],
+    "models": [
+      {
+        "path": "data/hd/character/enemy/wraith1/torso.model"
+      },
+      {
+        "path": "data/hd/vfx/meshes/fx_mesh_polarDisc_reduced.model"
+      },
+      {
+        "path": "data/hd/character/enemy/wraith1/l_torso.model"
+      },
+      {
+        "path": "data/hd/character/enemy/wraith1/r_torso.model"
+      }
+    ],
+    "skeletons": [
+      {
+        "path": "data/hd/character/enemy/wraith1/skeleton/wraith1.skeleton"
+      }
+    ],
+    "animations": [
+      {
+        "path": "data/hd/character/enemy/wraith1/animation/neutral.animation"
+      }
+    ],
+    "textures": [
+      {
+        "path": "data/hd/vfx/textures/noise/T_FX_billowy_cloud_noise_gray.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/default/White.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/wardens/art_catacombs_inhale_0_0.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/mask/T_FX_Hemisphere_Exponential.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/noise/T_FX_Noise_Cells_Conviction_softenedpeaks_3_half.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/gradient/T_FX_linearGradient.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/wardens/art_catacombs_inhale_1_0.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/wardens/art_catacombs_inhale_2_0.texture"
+      }
+    ],
+    "physics": [],
+    "json": [],
+    "variantdata": [],
+    "objecteffects": [],
+    "other": []
+  },
+  "type": "UnitDefinition",
+  "name": "warden_art_catacombs_inhale",
+  "entities": [
+    {
+      "type": "Entity",
+      "name": "entity_root",
+      "id": 2138902000,
+      "components": [
+        {
+          "type": "UnitRootComponent",
+          "name": "component_root",
+          "state_machine_filename": "",
+          "doNotInheritRotation": false,
+          "rotationOverride": {
+            "x": 0.0,
+            "y": 0.3826834,
+            "z": 0.0,
+            "w": 0.9238795
+          },
+          "doNotUseHDHeight": false,
+          "hideAllMeshWhenInOpenedMode": false,
+          "onCreateEventName": "",
+          "animations": []
+        }
+      ]
+    },
+    {
+      "type": "Entity",
+      "name": "entity_vfx1",
+      "id": 2138902010,
+      "components": [
+        {
+          "type": "VfxDefinitionComponent",
+          "name": "component_vfx1",
+          "filename": "data/hd/vfx/particles/wardens/art_catacombs_inhale_0.particles",
+          "hardKillOnDestroy": false
+        },
+        {
+          "type": "TransformDefinitionComponent",
+          "name": "component_transform1",
+          "position": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "orientation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          },
+          "scale": {
+            "x": 0.8,
+            "y": 0.8,
+            "z": 0.8
+          },
+          "inheritOnlyPosition": false
+        }
+      ]
+    },
+    {
+      "type": "Entity",
+      "name": "entity_vfx2",
+      "id": 2138902011,
+      "components": [
+        {
+          "type": "VfxDefinitionComponent",
+          "name": "component_vfx2",
+          "filename": "data/hd/vfx/particles/wardens/art_catacombs_inhale_1.particles",
+          "hardKillOnDestroy": false
+        },
+        {
+          "type": "TransformDefinitionComponent",
+          "name": "component_transform2",
+          "position": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "orientation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          },
+          "scale": {
+            "x": 0.8,
+            "y": 0.8,
+            "z": 0.8
+          },
+          "inheritOnlyPosition": false
+        }
+      ]
+    },
+    {
+      "type": "Entity",
+      "name": "entity_vfx3",
+      "id": 2138902012,
+      "components": [
+        {
+          "type": "VfxDefinitionComponent",
+          "name": "component_vfx3",
+          "filename": "data/hd/vfx/particles/wardens/art_catacombs_inhale_2.particles",
+          "hardKillOnDestroy": false
+        },
+        {
+          "type": "TransformDefinitionComponent",
+          "name": "component_transform3",
+          "position": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "orientation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          },
+          "scale": {
+            "x": 0.8,
+            "y": 0.8,
+            "z": 0.8
+          },
+          "inheritOnlyPosition": false
+        }
+      ]
+    }
+  ]
+}

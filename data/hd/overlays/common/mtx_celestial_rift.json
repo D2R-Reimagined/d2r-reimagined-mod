@@ -1,0 +1,160 @@
+{
+    "dependencies": {
+        "particles": [
+            {
+                "path": "data/hd/vfx/particles/mtx_forge/celestial_rift.particles"
+            },
+            {
+                "path": "data/hd/vfx/particles/mtx_forge/celestial_rift_wake.particles"
+            }
+        ],
+        "models": [],
+        "skeletons": [],
+        "animations": [],
+        "textures": [
+            {
+                "path": "data/hd/vfx/textures/mask/T_FX_RoundBottomTightGradient01.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/mtx_forge/celestial_rift_nebula.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/default/White.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/distortion/T_FX_gaussian_distortion_strong.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/default/Black.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/mtx_forge/celestial_rift_fade.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/mtx_forge/celestial_rift_ramp.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/mask/T_FX_radialGradient_Mask_soft_01.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/mtx_forge/celestial_rift_glow.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/decal/FX_T_normal_NRM.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/noise/T_FX_billowy_cloud_noise.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/mtx_forge/celestial_rift_sky.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/mtx_forge/celestial_rift_normal.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/mtx_forge/celestial_rift_orm.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/mtx_forge/celestial_rift_streak.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/mtx_forge/celestial_rift_rays.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/mtx_forge/celestial_rift_drop.texture"
+            },
+            {
+                "path": "data/hd/vfx/Library/PopcornFXCore/Materials/DefaultTextures/Distort.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/mtx_forge/celestial_rift_ripple.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/gradient/T_FX_linearGradient_parabolicfalloff.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/gradient/T_FX_linearGradient_horizontal.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/mtx_forge/celestial_rift_starfield.texture"
+            }
+        ],
+        "physics": [],
+        "json": [],
+        "variantdata": [],
+        "objecteffects": [],
+        "other": []
+    },
+    "type": "OverlayDefinition",
+    "name": "mtx_celestial_rift",
+    "entities": [
+        {
+            "type": "Entity",
+            "name": "mtx_celestial_rift_core",
+            "id": 3621703220,
+            "components": [
+                {
+                    "type": "TransformDefinitionComponent",
+                    "name": "mtx_celestial_rift_core_Transform",
+                    "position": {
+                        "x": -0.128,
+                        "y": 0.048,
+                        "z": 0.0
+                    },
+                    "orientation": {
+                        "x": 0.0,
+                        "y": -0.03299401082611982,
+                        "z": 0.0,
+                        "w": 0.9994555494115813
+                    },
+                    "scale": {
+                        "x": 1.24,
+                        "y": 1.24,
+                        "z": 1.24
+                    },
+                    "inheritOnlyPosition": false
+                },
+                {
+                    "type": "VfxDefinitionComponent",
+                    "name": "mtx_celestial_rift_core_Vfx",
+                    "filename": "data/hd/vfx/particles/mtx_forge/celestial_rift.particles",
+                    "hardKillOnDestroy": false
+                }
+            ]
+        },
+        {
+            "type": "Entity",
+            "name": "mtx_celestial_rift_contact",
+            "id": 3621703221,
+            "components": [
+                {
+                    "type": "TransformDefinitionComponent",
+                    "name": "mtx_celestial_rift_contact_Transform",
+                    "position": {
+                        "x": -0.128,
+                        "y": 0.089,
+                        "z": 0.0
+                    },
+                    "orientation": {
+                        "x": 0.0,
+                        "y": -0.03299401082611982,
+                        "z": 0.0,
+                        "w": 0.9994555494115813
+                    },
+                    "scale": {
+                        "x": 0.89,
+                        "y": 0.89,
+                        "z": 0.89
+                    },
+                    "inheritOnlyPosition": false
+                },
+                {
+                    "type": "VfxDefinitionComponent",
+                    "name": "mtx_celestial_rift_contact_Vfx",
+                    "filename": "data/hd/vfx/particles/mtx_forge/celestial_rift_wake.particles",
+                    "hardKillOnDestroy": false
+                }
+            ]
+        }
+    ]
+}

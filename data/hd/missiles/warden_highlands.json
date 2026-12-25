@@ -1,0 +1,238 @@
+{
+  "dependencies": {
+    "particles": [
+      {
+        "path": "data/hd/vfx/particles/missiles/fire_arrow/fx_fire_projectile_arrow.particles"
+      },
+      {
+        "path": "data/hd/vfx/particles/wardens/highlands.particles"
+      }
+    ],
+    "models": [
+      {
+        "path": "data/hd/missiles/arrow/arrow.model"
+      }
+    ],
+    "skeletons": [],
+    "animations": [],
+    "textures": [
+      {
+        "path": "data/hd/missiles/arrow/missiles_arrow_ALB.texture"
+      },
+      {
+        "path": "data/hd/missiles/arrow/missiles_arrow_NRM.texture"
+      },
+      {
+        "path": "data/hd/missiles/arrow/missiles_arrow_ORM.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/debug/white.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/light/T_FX_light_basic_glow.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/noise/T_FX_Noise_Wispy_Spectral_Magic_Tile_Mono.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/default/White.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/default/Default_AlphaMap.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/noise/T_FX_gaussian_noise_gray.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/noise/T_FX_Noise_Cells_Conviction_glow_02.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/energy/FX_T_LightningMask_01.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/gradient/T_FX_AlphaRemapLinear.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/gradient/T_FX_BlueMana_Gradient.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/mask/FX_T_HOGM_Trail_01_rotated.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/mask/T_FX_CloudyGradient_Mask_04.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/mask/T_FX_trailgradient_fromleft_mask_01.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/gradient/T_FX_AlphaRemapCurve.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/wardens/highlands.texture"
+      }
+    ],
+    "physics": [],
+    "json": [],
+    "variantdata": [],
+    "objecteffects": [],
+    "other": []
+  },
+  "type": "UnitDefinition",
+  "name": "warden_highlands",
+  "entities": [
+    {
+      "type": "Entity",
+      "name": "entity_root",
+      "id": 2137000300,
+      "components": [
+        {
+          "type": "UnitRootComponent",
+          "name": "component_root",
+          "state_machine_filename": "",
+          "doNotInheritRotation": false,
+          "rotationOverride": {
+            "x": 0.0,
+            "y": 0.3826834,
+            "z": 0.0,
+            "w": 0.9238795
+          },
+          "doNotUseHDHeight": false,
+          "hideAllMeshWhenInOpenedMode": false,
+          "onCreateEventName": "",
+          "animations": []
+        },
+        {
+          "type": "ModelFadeInDefinitionComponent",
+          "name": "entity_root_ModelFadeInDefinition",
+          "blendInTimeSec": 0.25,
+          "alpha": 0.2,
+          "blendFunction": 1,
+          "isMirroredBladesOnly": true
+        }
+      ]
+    },
+    {
+      "type": "Entity",
+      "name": "entity_vfx1",
+      "id": 2137000301,
+      "components": [
+        {
+          "type": "TransformDefinitionComponent",
+          "name": "component_transform1",
+          "position": {
+            "x": 0.0,
+            "y": 5.0,
+            "z": 1.0
+          },
+          "orientation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          },
+          "scale": {
+            "x": 1.0,
+            "y": 1.0,
+            "z": 1.0
+          },
+          "inheritOnlyPosition": false
+        },
+        {
+          "type": "VfxDefinitionComponent",
+          "name": "entity_vfx1_VfxDefinition",
+          "filename": "data/hd/vfx/particles/missiles/fire_arrow/fx_fire_projectile_arrow.particles",
+          "hardKillOnDestroy": false
+        },
+        {
+          "type": "TrackReleasePointDefinitionComponent",
+          "name": "entity_vfx1_TrackReleasePointDefinition",
+          "transitionTime": 0.5
+        }
+      ]
+    },
+    {
+      "type": "Entity",
+      "name": "entity_model",
+      "id": 2137000302,
+      "components": [
+        {
+          "type": "ModelDefinitionComponent",
+          "name": "entity_model_ModelDefinition",
+          "filename": "data/hd/missiles/arrow/arrow.model",
+          "visibleLayers": 1,
+          "lightMask": 19,
+          "shadowMask": 3,
+          "ghostShadows": false,
+          "floorModel": false,
+          "terrainBlendEnableYUpBlend": false,
+          "terrainBlendMode": 1
+        },
+        {
+          "type": "TransformDefinitionComponent",
+          "name": "entity_model_TransformDefinition",
+          "position": {
+            "x": 0.0,
+            "y": 5.0,
+            "z": -0.35
+          },
+          "orientation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          },
+          "scale": {
+            "x": 1.0,
+            "y": 1.0,
+            "z": 1.0
+          },
+          "inheritOnlyPosition": false
+        },
+        {
+          "type": "TrackReleasePointDefinitionComponent",
+          "name": "entity_model_TrackReleasePointDefinition",
+          "transitionTime": 0.5
+        }
+      ]
+    },
+    {
+      "type": "Entity",
+      "name": "entity_warden_trail",
+      "id": 2137000310,
+      "components": [
+        {
+          "type": "VfxDefinitionComponent",
+          "name": "warden_component_vfx1",
+          "filename": "data/hd/vfx/particles/wardens/highlands.particles",
+          "hardKillOnDestroy": true
+        },
+        {
+          "type": "TransformDefinitionComponent",
+          "name": "warden_component_transform1",
+          "position": {
+            "x": 0.0,
+            "y": 5.0,
+            "z": 1.0
+          },
+          "orientation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          },
+          "scale": {
+            "x": 0.43,
+            "y": 0.43,
+            "z": 0.43
+          },
+          "inheritOnlyPosition": false
+        },
+        {
+          "type": "TrackReleasePointDefinitionComponent",
+          "name": "warden_release",
+          "transitionTime": 0.5
+        }
+      ]
+    }
+  ]
+}
