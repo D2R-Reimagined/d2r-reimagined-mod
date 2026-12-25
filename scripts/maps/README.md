@@ -356,6 +356,6 @@ On the `ladder` profile, Rune and Jewel Pliers drop from map monsters instead of
 `ladder_pliers.py` writes the rules in `compatibility/ladder/maps-ladder/` on every generator
 run, from the generated `RMap T<tier> Loot` classes. Item quantity (IIQ) rolls that class
 again, so it scales pliers directly. Item rarity (IIR) is magic find and cannot affect them;
-the odds rise with the tier's base IIR instead, from about 1 in 35,100 loot rolls at tier 1 to
-1 in 20,100 at tier 11 for each type. Tune `BASE_ODDS` there. The shared tables and the other
+the odds rise with the tier's base IIR instead, from about 1 in 70,100 loot rolls at tier 1 to
+1 in 40,100 at tier 11 for each type. Tune `BASE_ODDS` there. The shared tables and the other
 profiles are unchanged.

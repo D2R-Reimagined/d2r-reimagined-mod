@@ -12,7 +12,7 @@ Map monsters have their own treasure classes, so their odds are written here:
     not count.
 
 Every other weight in the class is multiplied by the same factor, which leaves the rest of
-the loot as it was (within 1 in 10,000). The rules depend on generated rows, so they are
+the loot as it was (within 1 in 20,000). The rules depend on generated rows, so they are
 rewritten after every generator run: change them here, not in Studio.
 """
 from __future__ import annotations
@@ -30,7 +30,7 @@ BANKS = ("global/excel/treasureclassex.txt", "global/excel/base/treasureclassex.
 PLIERS = ("jwp", "rup")
 
 # One in this many loot rolls, for each type, before the tier's IIR.
-BASE_ODDS = 40_000
+BASE_ODDS = 80_000
 UNIQUE_MF_FACTOR = 250  # the game's diminishing returns: mf * 250 / (mf + 250)
 
 

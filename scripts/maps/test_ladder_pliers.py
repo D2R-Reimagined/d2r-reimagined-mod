@@ -40,7 +40,7 @@ class LadderPliers(unittest.TestCase):
                 self.assertEqual(shares['jwp'], shares['rup'])
                 self.assertAlmostEqual(shares['jwp'] * ladder_pliers.odds(tier), 1, delta=0.01)
                 self.assertGreater(shares['jwp'], last)
-                self.assertLess(shares['jwp'], 1 / 15_000)
+                self.assertLess(shares['jwp'], 1 / 30_000)
                 last = shares['jwp']
 
     def test_other_map_loot_keeps_its_rate(self):
@@ -49,7 +49,7 @@ class LadderPliers(unittest.TestCase):
                 before, after = self.shares(old), self.shares(new)
                 self.assertEqual(set(after) - set(before), set(ladder_pliers.PLIERS))
                 for item, share in before.items():
-                    self.assertAlmostEqual(after[item] / share, 1, delta=2e-4)
+                    self.assertAlmostEqual(after[item] / share, 1, delta=1e-4)
 
     def test_shared_tables_have_no_map_pliers(self):
         # Vendors still sell them outside the ladder.
