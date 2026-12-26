@@ -1,0 +1,15 @@
+{
+    "rules": [
+        {
+            "table": "missiles",
+            "record": "row-00092",
+            "reason": "Soft-mod build (no Reimagined Loader): Blessed Hammer bouncing needs the hammer-bounce plugin and the \"Wall Passing Missiles\" patch; without it CollideType 5 misses hostile players",
+            "changes": {
+                "CollideType": {
+                    "expect": "5",
+                    "value": "3"
+                }
+            }
+        }
+    ]
+}
