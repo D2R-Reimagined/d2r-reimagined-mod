@@ -26,18 +26,34 @@ class ExteriorContract(unittest.TestCase):
         table=gen.Table(gen.EXCEL/'lvlprest.txt')
         clones=[dict(zip(table.header,r)) for r in table.rows if r[0].startswith('RMAP Exterior ')]
         self.assertGreater(len(clones),100)
+        obj_presets=gen.Table(gen.EXCEL/'objpreset.txt')
+        act5_objs={int(r[obj_presets.col('Index')]):r[obj_presets.col('ObjectClass')]
+                   for r in obj_presets.rows if r[obj_presets.col('Act')]=='5'}
         for row in clones:
             _,_,theme,source,*variant=row['Name'].split()
             original=table.find(table.col('Def'),str(exterior.CLOSED_PRESETS.get((theme,int(source)),int(source))))
+            override=None if variant else exterior.PRESET_FILE_OVERRIDES.get((theme,int(source)))
+            if override:
+                self.assertEqual(row['Dt1Mask'],override['dt1_mask'],row['Name'])
             for i in range(1,int(row['Files'])+1):
                 rel=row[f'File{i}'].replace('\\','/')
                 data=(gen.REPO/'data/global/tiles'/rel).read_bytes()
                 if (theme,source,variant)==('travincal','654',[]):
                     (stairs,)=exterior.objects(data)[1]
                     self.assertEqual(stairs[2:],exterior.TRAVINCAL_STAIRS['door'][2:])
+                elif (theme,source,variant)==('steppes','811',['exit']):
+                    kept=exterior.objects(data)[1]
+                    self.assertTrue(kept,rel)
+                    classes={act5_objs[r[1]] for r in kept}
+                    self.assertTrue(classes.issubset(set(exterior.STEPPES_EXIT_OBJECTS.values())),classes)
+                    self.assertNotIn('WaypointOutsideAct4',classes)
                 else:self.assertEqual(exterior.objects(data)[1],[])
                 self.assertEqual(struct.unpack_from('<I',data,12)[0],4)
-                source_rel=original[table.col(f'File{i}')].replace('\\','/')
+                if override and i in override['files']:
+                    override_row=table.find(table.col('Def'),str(override['files'][i]))
+                    source_rel=override_row[table.col('File1')].replace('\\','/')
+                else:
+                    source_rel=original[table.col(f'File{i}')].replace('\\','/')
                 hd=gen.REPO/'data/hd/env/preset'/(rel[:-4].lower()+'.json')
                 stock_hd=boss_rooms._stock('hd/env/preset/'+source_rel[:-4].lower()+'.json').read_bytes()
                 if theme=='travincal' and source=='657':
@@ -86,6 +102,9 @@ class ExteriorContract(unittest.TestCase):
         self.assertIn((15,20,6),list(exterior.warp_markers(data)))
         for source in (390,391):
             closed=(gen.REPO/f'data/global/tiles/Maps/Exterior/dunes_{source}_1.ds1').read_bytes()
+            self.assertEqual(list(exterior.warp_markers(closed)),[])
+        for source in (24,25):
+            closed=(gen.REPO/f'data/global/tiles/Maps/Exterior/highlands_{source}_1.ds1').read_bytes()
             self.assertEqual(list(exterior.warp_markers(closed)),[])
 
     def test_travincal_stairs_open_the_warden_warp(self):
@@ -158,7 +177,7 @@ class ExteriorContract(unittest.TestCase):
         layouts={int(v[0]):int(v[10]) for v in re.findall(r'^ \{(\d+(?:, \d+){10})\},$',header,re.M) for v in [v.split(', ')]}
         tiles=gen.REPO/'data/global/tiles'
         themed=[t for t in cfg.THEMES if t.get('entry_preset') and t.get('exterior')]
-        self.assertEqual({t['key'] for t in themed},{'highlands','steppes'})
+        self.assertEqual({t['key'] for t in themed},{'dunes','highlands','steppes'})
         for theme in themed:
             copy=presets.find(presets.col('Name'),f"RMAP Exterior {theme['key']} {theme['entry_preset']}")
             files=[copy[presets.col(f'File{i}')] for i in range(1,int(copy[presets.col('Files')])+1)]

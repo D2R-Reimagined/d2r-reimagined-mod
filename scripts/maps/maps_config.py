@@ -227,6 +227,7 @@ THEMES = [
         # (+6 per tier across T1-T11) is ~6,800 tiles at T1 and ~12,800 at T11.
         "body_rooms": (68, 68, 68),
         "body_rooms_per_tier": 6,
+        "body_merge": 1000,
         # The Warden's sanctum is purpose-built (arenas.py): a 26x26 tomb hall
         # in the Tomb tileset. Level 138 only supplies the row: LevelType 17,
         # Dt1Mask 639 and the slot-2 red portal (lvlwarp 83) the room keeps.
@@ -247,6 +248,7 @@ THEMES = [
         # Flayer Dungeon 1 is a four-room maze; the Warden was never more than
         # a doorway away. Match the Labyrinth-derived bodies instead.
         "body_rooms": (12, 18, 24),
+        "body_merge": 1000,
         # The Warden's council chamber is purpose-built (arenas.py), 20x20 in
         # the Durance of Hate's tiles. Durance of Hate 3 (102) supplies the
         # row: LevelType 22, Dt1Mask 53256 and slot 2 = Mephisto Up (lvlwarp
@@ -259,6 +261,7 @@ THEMES = [
         "key": "catacombs",
         "name": "Forsaken Catacombs",
         "body_template": 157,    # Forsaken Labyrinth 19, LevelType 10 maze
+        "body_merge": 1000,
         "body_exits": [(1, 18)], # Act 1 Catacombs Down
         # Catacombs makes the origin room the Prev room: level centre.
         "body_entry": (0, 17),   # Act 1 Catacombs Up (as Catacombs 2 -> 1)
@@ -277,13 +280,15 @@ THEMES = [
         "body_template": 159,    # Forsaken Labyrinth 21, LevelType 33 maze
         # Pinned so Labyrinth floor tuning doesn't resize this map.
         "body_rooms": (12, 18, 36),
+        "body_merge": 850,
         # Ice assigns Prev, then Next, then Down, so the portal lands in the
-        # Prev room and the arena keeps the Down floor warp. Next stays dead:
-        # its stairs look like a way down but cannot be clicked. Linking them
-        # into the arena too (2026-09-30) crashed the client on hover with
-        # BC_ASSERT hDungeonRoomOther (DrlgRoom.cpp:765, 2026-10-06): the
-        # arena has one return warp, so the second way in had no room on the
-        # other side. Every exit needs its own return in the destination.
+        # Prev room and the arena keeps the Down floor warp. Next's stock stairs
+        # look like a way down but cannot be clicked (linking them into the arena
+        # crashed on hover with BC_ASSERT hDungeonRoomOther). Swap Next (1022-1025)
+        # with the stock warp-free Ice Theme rooms (1030-1033) at construction:
+        # same size, door side and flags, turning the fake stairs into a treasure room.
+        "body_presets": {1022: 1030, 1023: 1031, 1024: 1032, 1025: 1033,
+                         1030: 1022, 1031: 1023, 1032: 1024, 1033: 1025},
         "body_exits": [(2, 75)], # Act 5 Ice Caves Down Floor
         "body_entry": (0, 73),   # Act 5 Ice Caves Up: the Prev room's stairs
         # The Warden's glacier hall is purpose-built (arenas.py), 20x20 in the
@@ -298,8 +303,9 @@ THEMES = [
         "key": "worldstone",
         "name": "Worldstone Keep",
         "body_template": 164,    # Forsaken Labyrinth 24, LevelType 34 maze
-        # Pinned so Labyrinth floor tuning doesn't resize this map.
-        "body_rooms": (12, 18, 48),
+        # Pinned so Labyrinth floor tuning doesn't resize this map (40 + 8 = 48 in Hell).
+        "body_rooms": (12, 18, 40),
+        "body_merge": 1000,
         "body_exits": [(1, 82)], # Act 5 Baal Temple Down
         # Baal Temple makes the origin room the Prev room: level centre.
         "body_entry": (0, 81),   # Act 5 Baal Temple Up
@@ -342,7 +348,7 @@ THEMES += [
          body_size=(80,80), body_entries=[(0,33),(1,34),(2,35),(3,36)], body_entry=(0,33),
          # TombEnt1.ds1 only: the other three mounds' warp tiles use lvlwarps
          # 34-36 (other click boxes and exit walks), not slot 7's 33.
-         body_exits=[(7,33)], exit_preset=388, exit_files=1, initializer=0x3fbd10,
+         body_exits=[(7,33)], exit_preset=388, exit_files=1, entry_preset=388, initializer=0x3fbd10,
          arena_template=138, arena_ds1="custom:dunes", arena_return=(2,83)),
     dict(key="highlands", name="Forsaken Highlands", body_template=7, exterior=True,
          body_size=(80,80), body_entries=[(3,0),(4,1),(5,2),(6,3)], body_entry=(3,0),
@@ -386,6 +392,7 @@ THEMES += [
     # as the maze allows. Both are real DT1 warps, visible and clickable.
     dict(key="infernal", name="Infernal Rift", body_template=125, exterior=True,
          body_level_type=28, body_size=(200,200), body_rooms=(22,22,22), body_rooms_per_tier=1,
+         body_merge=1000,
          body_entry=(6,70), body_exits=[(7,70)], stairs_preset=852, initializer=0,
          # Purpose-built hellforge in the Infernal Pit's fortress style
          # (arenas.py). Level 165 supplies the row: Act 4 Lava tiles and its

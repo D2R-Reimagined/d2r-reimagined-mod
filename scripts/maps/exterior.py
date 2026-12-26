@@ -21,9 +21,48 @@ RANGES = {'dunes': [(364,413)], 'highlands': [(4,51)],
 # crash. Abaddon's own entry rooms carry exactly this hidden tile (0x82100081).
 RED_PORTAL_LANDING = 33
 
-# These lair mouths carry slot 4, which Dry Hills maps do not link. Use a
-# same-size solid mesa (including its HD counterpart), not an orphan warp.
-CLOSED_PRESETS = {('dunes',390):398, ('dunes',391):398}
+# These lair mouths carry slot 4, which Dry Hills maps do not link, and the
+# Highlands wild cliff caves (24/25) spawn as decoy entrances in half of runs.
+# Use same-size solid replacements (including their HD counterparts).
+CLOSED_PRESETS = {
+    ('dunes', 390): 398,
+    ('dunes', 391): 398,
+    ('highlands', 24): 17,
+    ('highlands', 25): 16,
+}
+
+# Per-preset file overrides for private copies (stock preset -> replacement
+# Dt1Mask and {1-based File index: replacement stock preset whose File1
+# supplies both DS1 and HD scene}). For Dunes, swapping extra cliff-wall
+# variants to the matching pass piece adds a second/third ridge pass in ~89%
+# of maps instead of leaving a single 1-tile bottleneck.
+PRESET_FILE_OVERRIDES = {
+    ('dunes', 377): {'dt1_mask': '523', 'files': {2: 378}},
+    ('dunes', 380): {'dt1_mask': '531', 'files': {2: 381, 3: 381}},
+}
+
+# Steppes arrival and Warden exit both use preset 811. Keep the stock fire,
+# brazier, light and smoke props on the Warden exit copy (remapped to Act 5,
+# excluding object 0 WaypointOutsideAct4) so the exit is visually distinct.
+STEPPES_EXIT_OBJECTS = {16: 'HellLight3', 17: 'HellBrazier1', 18: 'HellBrazier2', 55: 'HellSmoke'}
+
+def steppes_exit_decor(data, object_presets):
+    """Decorative Act 4 fire/brazier/light/smoke objects for the Steppes exit."""
+    _, rows, _, _ = objects(data)
+    kept = []
+    for r in rows:
+        if r[0] != 2 or r[1] not in STEPPES_EXIT_OBJECTS:
+            continue
+        expected_cls = STEPPES_EXIT_OBJECTS[r[1]]
+        if object_presets.object_class(4, r[1]) != expected_cls:
+            raise ValueError(f'Steppes exit objpreset witness changed for {r[1]}')
+        remapped = object_presets.remap(4, r[1])
+        if remapped is None:
+            raise ValueError(f'Steppes exit object {expected_cls} was excluded')
+        kept.append((r[0], remapped, *r[2:]))
+    if not kept:
+        raise ValueError('Steppes exit preset has no decorative objects')
+    return kept
 
 # Travincal's way down is an object, not a tile: lvlwarp 64 is NoInteract, so
 # TravN's slot-0 warp only works under an OpenWarp object. Stock that is
@@ -182,10 +221,19 @@ def generate(api,themes,presets,runtime,levels,object_presets):
                 if not 0<keep_files<=files:raise ValueError(f'Exterior preset {source} has {files} files')
                 for file_index in range(keep_files+1,files+1):row[presets.col(f'File{file_index}')]='0'
                 files=keep_files;row[presets.col('Files')]=str(files)
+            override = None if role else PRESET_FILE_OVERRIDES.get((key, source))
+            if override:
+                for repl_src in override['files'].values():
+                    if any(stock[repl_src][presets.col(c)] != stock[source][presets.col(c)] for c in ('SizeX', 'SizeY')):
+                        raise ValueError('Override exterior replacement dimensions differ')
+                row[presets.col('Dt1Mask')] = override['dt1_mask']
             api.set_cells(row,presets,{'Name':f'RMAP Exterior {key} {source}'+(f' {role}' if role else ''),
                                      'Def':str(target_id),'LevelId':'0'})
             for file_index in range(1,files+1):
-                rel=original[presets.col(f'File{file_index}')].replace('\\','/')
+                if override and file_index in override['files']:
+                    rel=stock[override['files'][file_index]][presets.col('File1')].replace('\\','/')
+                else:
+                    rel=original[presets.col(f'File{file_index}')].replace('\\','/')
                 path=boss_rooms._stock(Path('global/tiles')/rel)
                 data=path.read_bytes();marker=None
                 if key=='travincal' and source==657: marker=(15,20,6)
@@ -197,7 +245,12 @@ def generate(api,themes,presets,runtime,levels,object_presets):
                     marker=((wx*5+int(walk[warps.col('ExitWalkX')]))//5,
                             (wy*5+int(walk[warps.col('ExitWalkY')]))//5,RED_PORTAL_LANDING)
                 target=f'Maps/Exterior/{key}_{source}_{file_index}'+(f'_{role}' if role else '')
-                keep=travincal_stairs(data,object_presets) if (key,source,role)==('travincal',TRAVINCAL_STAIRS['source'],None) else ()
+                if (key,source,role)==('travincal',TRAVINCAL_STAIRS['source'],None):
+                    keep=travincal_stairs(data,object_presets)
+                elif (key,source,role)==('steppes',811,'exit'):
+                    keep=steppes_exit_decor(data,object_presets)
+                else:
+                    keep=()
                 data=sanitize(data,exit_slot=warp_slot,marker=marker,keep=keep)
                 if key=='travincal' and source==657:data=close_travincal_passage(data)
                 if any(warp_markers(data)):row[presets.col('Scan')]='1';warped.add(target_id)

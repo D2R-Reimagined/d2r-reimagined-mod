@@ -444,6 +444,8 @@ def gen_lvlmaze(themes: list[dict]) -> Table:
         for i, col in enumerate(("Rooms", "Rooms(N)", "Rooms(H)")):
             base = base_rooms[i] if base_rooms else int(tpl[t.col(col)] or 0)
             row[t.col(col)] = str(base + cfg.BALANCED_ROOM_TIER_OFFSET * per_tier)
+        if tp["theme"].get("body_merge") is not None:
+            row[t.col("Merge")] = str(tp["theme"]["body_merge"])
         t.append(row)
     return t
 

@@ -547,7 +547,7 @@ inline constexpr MerchantBase MerchantBases[] = { {0x20706163,0}, {0x20706B73,0}
 // bodies place it (a stock ID, built from its private copy) as the arrival, then the exit.
 struct ExteriorLayout { uint32_t level, source, type, width, height, x, y; uintptr_t initializer; uint32_t exitPreset, theme, entryPreset; };
 inline constexpr ExteriorLayout ExteriorLayouts[] {
- {176, 42, 16, 80, 80, 1500, 4300, 4177168, 1210, 5, 0},
+ {176, 42, 16, 80, 80, 1500, 4300, 4177168, 1210, 5, 388},
  {178, 7, 2, 80, 80, 1720, 4300, 4172816, 1256, 6, 51},
  {180, 83, 22, 64, 64, 1940, 4300, 4180960, 0, 7, 0},
  {182, 104, 27, 80, 64, 2160, 4300, 4185088, 1292, 8, 811},
@@ -622,8 +622,8 @@ inline constexpr ExteriorPreset ExteriorPresets[] {
  {6, 21, 1228, 0},
  {6, 22, 1229, 0},
  {6, 23, 1230, 0},
- {6, 24, 1231, 1},
- {6, 25, 1232, 1},
+ {6, 24, 1231, 0},
+ {6, 25, 1232, 0},
  {6, 29, 1233, 0},
  {6, 30, 1234, 0},
  {6, 31, 1235, 0},
@@ -710,6 +710,14 @@ inline constexpr MazePresetSwap MazePresetSwaps[] {
  {166, 18, 502, 498},
  {166, 18, 503, 499},
  {166, 18, 504, 500},
+ {172, 33, 1022, 1030},
+ {172, 33, 1023, 1031},
+ {172, 33, 1024, 1032},
+ {172, 33, 1025, 1033},
+ {172, 33, 1030, 1022},
+ {172, 33, 1031, 1023},
+ {172, 33, 1032, 1024},
+ {172, 33, 1033, 1025},
 };
 
 inline constexpr uint32_t MapBaseAutomapLayers[ThemeCount][2] = { {44,55}, {62,76}, {22,0}, {80,83}, {96,78}, {27,55}, {0,0}, {57,76}, {77,78}, {92,78} };

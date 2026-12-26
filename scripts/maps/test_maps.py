@@ -42,18 +42,45 @@ class MappingContract(unittest.TestCase):
         presets = gen.Table(gen.EXCEL / 'lvlprest.txt')
         for p in self.plans:
             row = self.levels.find(self.levels.col('Id'), str(p['body_id']))
-            if p['theme']['key'] != 'desert':
-                self.assertFalse(any(s[0] == p['body_id'] for s in swaps))
-                continue
-            self.assertEqual((row[self.levels.col('Vis0')], row[self.levels.col('Warp0')]), (str(p['body_id']), '48'))
-            self.assertEqual((row[self.levels.col('Vis1')], row[self.levels.col('Warp1')]), (str(p['boss_id']), '49'))
-            for side, (prev, nxt) in zip('WESN', ((497, 501), (498, 502), (499, 503), (500, 504))):
-                self.assertIn((p['body_id'], 18, nxt, prev), swaps)
-                self.assertIn((p['body_id'], 18, prev, nxt), swaps)
-                for def_id, slot in ((prev, 0), (nxt, 1)):
-                    rel = presets.find(presets.col('Def'), str(def_id))[presets.col('File1')]
+            if p['theme']['key'] == 'desert':
+                self.assertEqual((row[self.levels.col('Vis0')], row[self.levels.col('Warp0')]), (str(p['body_id']), '48'))
+                self.assertEqual((row[self.levels.col('Vis1')], row[self.levels.col('Warp1')]), (str(p['boss_id']), '49'))
+                for side, (prev, nxt) in zip('WESN', ((497, 501), (498, 502), (499, 503), (500, 504))):
+                    self.assertIn((p['body_id'], 18, nxt, prev), swaps)
+                    self.assertIn((p['body_id'], 18, prev, nxt), swaps)
+                    for def_id, slot in ((prev, 0), (nxt, 1)):
+                        rel = presets.find(presets.col('Def'), str(def_id))[presets.col('File1')]
+                        data = boss_rooms._stock(gen.Path('global/tiles') / rel).read_bytes()
+                        self.assertEqual({s for _, _, s in exterior.warp_markers(data)}, {slot}, rel)
+            elif p['theme']['key'] == 'frozen':
+                # Frozen swaps its unlinked Next stairs (1022-1025) with warp-free Theme rooms (1030-1033).
+                for nxt, theme_def in ((1022, 1030), (1023, 1031), (1024, 1032), (1025, 1033)):
+                    self.assertIn((p['body_id'], 33, nxt, theme_def), swaps)
+                    self.assertIn((p['body_id'], 33, theme_def, nxt), swaps)
+                    rel = presets.find(presets.col('Def'), str(theme_def))[presets.col('File1')]
                     data = boss_rooms._stock(gen.Path('global/tiles') / rel).read_bytes()
-                    self.assertEqual({s for _, _, s in exterior.warp_markers(data)}, {slot}, rel)
+                    self.assertEqual(list(exterior.warp_markers(data)), [], rel)
+            else:
+                self.assertFalse(any(s[0] == p['body_id'] for s in swaps))
+
+    def test_maze_merge_and_room_tuning(self):
+        maze = gen.Table(gen.EXCEL / 'lvlmaze.txt')
+        expected_merge = {
+            'desert': '1000',
+            'kurast': '1000',
+            'catacombs': '1000',
+            'frozen': '850',
+            'worldstone': '1000',
+            'infernal': '1000',
+        }
+        for p in self.plans:
+            key = p['theme']['key']
+            if key not in expected_merge:
+                continue
+            row = maze.find(maze.col('Level'), str(p['body_id']))
+            self.assertEqual(row[maze.col('Merge')], expected_merge[key], key)
+            if key == 'worldstone':
+                self.assertEqual(row[maze.col('Rooms(H)')], '48')
 
     def test_map_populations_are_varied_and_fit_the_native_region(self):
         for key, codes in cfg.MAP_MONSTERS.items():
