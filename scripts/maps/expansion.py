@@ -43,7 +43,7 @@ def generate(api, themes, monsters, props, runtime):
                 'Id': name, '*hcIdx': str(index), 'NextInClass': '',
                 'MonProp': '', 'noAura': '0',
                 'noRatio': '0', 'boss': '0', 'primeevil': '0',
-                'MinGrp': '3', 'MaxGrp': '5', 'enabled': '1',
+                **cfg.spawn_cells(cfg.EXPANSION_ROLE), 'enabled': '1',
                 'spawn': '', 'minion1': '', 'minion2': '',
                 'TCQuestId': '', 'TCQuestCP': '',
             })
