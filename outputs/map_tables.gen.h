@@ -548,9 +548,9 @@ inline constexpr MerchantBase MerchantBases[] = { {0x20706163,0}, {0x20706B73,0}
 struct ExteriorLayout { uint32_t level, source, type, width, height, x, y; uintptr_t initializer; uint32_t exitPreset, theme, entryPreset; };
 inline constexpr ExteriorLayout ExteriorLayouts[] {
  {176, 42, 16, 80, 80, 1500, 4300, 4177168, 1210, 5, 388},
- {178, 7, 2, 80, 80, 1720, 4300, 4172816, 1256, 6, 51},
+ {178, 7, 2, 80, 80, 1720, 4300, 4172816, 0, 6, 51},
  {180, 83, 22, 64, 64, 1940, 4300, 4180960, 0, 7, 0},
- {182, 104, 27, 80, 64, 2160, 4300, 4185088, 1292, 8, 811},
+ {182, 104, 27, 88, 64, 2160, 4300, 4185088, 1292, 8, 811},
  {184, 125, 28, 200, 200, 2380, 4300, 0, 1310, 9, 1309},
 };
 // warps: the private copy carries a live (self-linked) warp, so a red
@@ -648,8 +648,8 @@ inline constexpr ExteriorPreset ExteriorPresets[] {
  {6, 50, 1254, 0},
  {6, 51, 1255, 1},
  {7, 653, 1257, 0},
- {7, 654, 1258, 1},
- {7, 655, 1259, 0},
+ {7, 654, 1258, 0},
+ {7, 655, 1259, 1},
  {7, 656, 1260, 0},
  {7, 657, 1261, 1},
  {7, 658, 1262, 0},
@@ -702,14 +702,6 @@ inline constexpr ExteriorPreset ExteriorPresets[] {
 // Maze bodies whose arrival room needs the other special-room piece.
 struct MazePresetSwap { uint32_t level, type, source, replacement; };
 inline constexpr MazePresetSwap MazePresetSwaps[] {
- {166, 18, 497, 501},
- {166, 18, 498, 502},
- {166, 18, 499, 503},
- {166, 18, 500, 504},
- {166, 18, 501, 497},
- {166, 18, 502, 498},
- {166, 18, 503, 499},
- {166, 18, 504, 500},
  {172, 33, 1022, 1030},
  {172, 33, 1023, 1031},
  {172, 33, 1024, 1032},
@@ -720,27 +712,27 @@ inline constexpr MazePresetSwap MazePresetSwaps[] {
  {172, 33, 1033, 1025},
 };
 
-inline constexpr uint32_t MapBaseAutomapLayers[ThemeCount][2] = { {44,55}, {62,76}, {22,0}, {80,83}, {96,78}, {27,55}, {0,0}, {57,76}, {77,78}, {92,78} };
+inline constexpr uint32_t MapBaseAutomapLayers[ThemeCount][2] = { {38,55}, {75,76}, {22,0}, {80,83}, {96,78}, {27,55}, {0,0}, {57,76}, {77,78}, {92,78} };
 struct MapWarpLink {
 	uint16_t bodyLevel, bossLevel;
 	uint8_t  bodyEntrySlot, bodyExitSlot, arenaReturnSlot;
 	int16_t  bodyEntryWarp, bodyExitWarp, arenaReturnWarp;
 };
 inline constexpr MapWarpLink MapWarpLinks[ThemeCount] = {
-	{ 166, 167, 0, 1, 2, 48, 49, 83 },
-	{ 168, 169, 1, 0, 2, 55, 56, 65 },
+	{ 166, 167, 0, 4, 2, 45, 46, 83 },
+	{ 168, 169, 2, 0, 2, 65, 67, 65 },
 	{ 170, 171, 0, 1, 0, 17, 18, 17 },
 	{ 172, 173, 0, 2, 0, 73, 75, 73 },
 	{ 174, 175, 0, 1, 0, 81, 82, 81 },
 	{ 176, 177, 0, 7, 2, 33, 33, 83 },
-	{ 178, 179, 3, 7, 2, 0, 2, 83 },
+	{ 178, 179, 5, 3, 2, 2, 0, 83 },
 	{ 180, 181, 6, 0, 2, 83, 64, 83 },
 	{ 182, 183, 1, 7, 0, 69, 69, 83 },
 	{ 184, 185, 6, 7, 0, 70, 70, 83 },
 };
 // Act 5 tile rectangles {x, y, w, h} of each theme body and arena (OffsetX/Y, largest Size).
 struct WorldRect { int32_t x, y, w, h; };
-inline constexpr WorldRect MapWorldRects[ThemeCount][2] = { {{400,4300,200,200}, {400,4520,23,23}}, {{620,4300,200,200}, {530,4520,23,23}}, {{840,4300,200,200}, {660,4520,23,23}}, {{1060,4300,200,200}, {790,4520,23,23}}, {{1280,4300,200,200}, {920,4520,23,23}}, {{1500,4300,80,80}, {1050,4520,23,23}}, {{1720,4300,80,80}, {1180,4520,23,23}}, {{1940,4300,64,64}, {1310,4520,23,23}}, {{2160,4300,80,64}, {1440,4520,23,23}}, {{2380,4300,200,200}, {1570,4520,23,23}} };
+inline constexpr WorldRect MapWorldRects[ThemeCount][2] = { {{400,4300,200,200}, {400,4520,23,23}}, {{620,4300,200,200}, {530,4520,23,23}}, {{840,4300,200,200}, {660,4520,23,23}}, {{1060,4300,200,200}, {790,4520,23,23}}, {{1280,4300,200,200}, {920,4520,23,23}}, {{1500,4300,80,80}, {1050,4520,23,23}}, {{1720,4300,80,80}, {1180,4520,23,23}}, {{1940,4300,64,64}, {1310,4520,23,23}}, {{2160,4300,88,64}, {1440,4520,23,23}}, {{2380,4300,200,200}, {1570,4520,23,23}} };
 
 // One entry per ThemeCount row. World subtiles, inclusive court bounds.
 enum class WardenKind : uint8_t { Infernal, Worldstone, Dunes, Highlands, Kurast, Desert, Steppes, Travincal, Frozen, Catacombs };

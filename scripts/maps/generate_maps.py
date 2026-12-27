@@ -251,16 +251,28 @@ def gen_levels(themes: list[dict]) -> Table:
         siblings = [r for r in t.rows
                     if r[c_type] == body_tpl[c_type] and r[c_drlg] == "1"
                     and not r[c_name].startswith(cfg.ROW_TAG)]
-        if len(theme["body_exits"]) != 1:
+        exclusive_exits = bool(theme.get("exclusive_exits", False))
+        exit_slots = [slot for slot, _ in theme["body_exits"]]
+        if not theme["body_exits"] or (len(theme["body_exits"]) != 1 and not exclusive_exits):
             raise SystemExit(
-                f"theme {theme['key']}: body_exits must be exactly one warp; the "
-                f"arena has one return, so another way in crashes the client")
+                f"theme {theme['key']}: body_exits must be exactly one warp "
+                f"(or set exclusive_exits=True for mutually exclusive orientation slots); "
+                f"the arena has one return, so another way in crashes the client")
+        if len(exit_slots) != len(set(exit_slots)):
+            raise SystemExit(
+                f"theme {theme['key']}: duplicate Vis slot in body_exits")
         entry_slot, entry_warp = theme["body_entry"]
-        if entry_slot in {slot for slot, _ in theme["body_exits"]}:
+        entries = theme.get("body_entries", [(entry_slot, entry_warp)])
+        entry_slots = [slot for slot, _ in entries]
+        if (entry_slot, entry_warp) not in entries or len(entry_slots) != len(set(entry_slots)):
             raise SystemExit(
-                f"theme {theme['key']}: body_entry slot {entry_slot} is also an "
-                f"arena exit; the entry room must be a different warp piece")
-        for slot, warp_id in ([] if exterior else [*theme["body_exits"], (entry_slot, entry_warp)]):
+                f"theme {theme['key']}: body_entries must contain unique slots including body_entry")
+        overlap = set(entry_slots) & set(exit_slots)
+        if overlap:
+            raise SystemExit(
+                f"theme {theme['key']}: body_entry slot(s) {sorted(overlap)} also in "
+                f"body_exits; the entry room must be a different warp piece")
+        for slot, warp_id in ([] if exterior else [*theme["body_exits"], *entries]):
             if not any(r[warp[slot]] == str(warp_id) and r[vis[slot]] != "0"
                        for r in siblings):
                 raise SystemExit(
@@ -286,7 +298,7 @@ def gen_levels(themes: list[dict]) -> Table:
             for col in ("MonLvl", "MonLvl(N)", "MonLvl(H)",
                         "MonLvlEx", "MonLvlEx(N)", "MonLvlEx(H)"):
                 row[t.col(col)] = mlvl
-            den = "0" if is_boss else str(spec["density"])
+            den = "0" if is_boss else str(theme.get("body_density", spec["density"]))
             for col in ("MonDen", "MonDen(N)", "MonDen(H)"):
                 row[t.col(col)] = den
             umin = "0" if is_boss else str(spec["umin"])
@@ -1168,7 +1180,7 @@ def gen_plugin_header(themes: list[dict], items: list[dict], path: Path, runtime
     for tp in themes:
         th = tp["theme"]
         e_slot, e_warp = th["body_entry"]
-        (x_slot, x_warp), = th["body_exits"]
+        x_slot, x_warp = th["body_exits"][0]
         r_slot, r_warp = th["arena_return"]
         out.append(
             f"\t{{ {tp['body_id']}, {tp['boss_id']}, {e_slot}, {x_slot}, {r_slot}, "
