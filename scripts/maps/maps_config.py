@@ -353,20 +353,34 @@ THEME_CODE_LETTERS = {
 # Append only: the first thirty maps retain their IDs, codes and roll themes.
 THEMES += [
     dict(key="dunes", name="Sunscar Dunes", body_template=42, exterior=True,
-         body_size=(80,80), body_entries=[(0,33),(1,34),(2,35),(3,36)], body_entry=(0,33),
+         # Arrival uses a plain walkable desert cell (dunes_388_1..4 cloned from
+         # 404 Desert2/3) with a hidden bit-31 slot-0 marker on NoInteract
+         # lvlwarp 50 so the red portal lands in open desert with zero entrance
+         # mound and zero self-teleport click box. Slots 1-3 also use lvlwarp 50
+         # so cloned Act 2 desert presets 389/412 remain linked and inert.
+         # 80x64 (10x8 cells, -20% area vs 80x80) is built by the plugin's
+         # Layouts::Dunes::Build (bypassing stock 42's hardcoded 10x10 cliffs);
+         # WarpDist=400 (20 subtiles = 4-tile radius vs template 42's 2025/9-tile
+         # dead zone) keeps monsters spawning around the Warden exit while the
+         # arrival cell remains safe via Populate=0 (DRLGROOMFLAG_POPULATION_ZERO).
+         body_size=(80,64), body_level_overrides={"WarpDist": "400"},
+         body_entries=[(0,50),(1,50),(2,50),(3,50)], body_entry=(0,50),
          # TombEnt1.ds1 only: the other three mounds' warp tiles use lvlwarps
          # 34-36 (other click boxes and exit walks), not slot 7's 33.
          body_exits=[(7,33)], exit_preset=388, exit_files=1, entry_preset=388, initializer=0x3fbd10,
          arena_template=138, arena_ds1="custom:dunes", arena_return=(2,83)),
     dict(key="highlands", name="Forsaken Highlands", body_template=7, exterior=True,
-         body_size=(80,80), body_entries=[(5,2),(6,3)], body_entry=(5,2),
+         body_size=(80,80), body_position=1, body_entries=[], body_entry=None,
+         entry_landing_tile=(4,4),
          # Template 7's wilderness initializer always places exactly one cliff
          # cave on the north (24, slot 4, lvlwarp 1) or west (25, slot 3,
          # lvlwarp 0) cliff wall, never both. Both link to the Warden arena;
-         # the plugin places arrival mound 51 (slots 5/6, self-linked) far from
-         # whichever cliff cave spawned. Keep a disabled stub row where the
-         # retired cloned 52 exit sat (Def 1256) so later exterior presets and
-         # Azmodan (1311)..Season 2 arenas (1316) stay frozen.
+         # red-portal arrival uses Position=1 with a hidden RED_PORTAL_LANDING
+         # (main 33, 0x82100081) tile stamped onto open Act 1 grass clearing
+         # Circle.ds1 (Def 1255, preset 51) — zero cave mound, zero clickable
+         # dummy entrance, zero self-linked Vis/Warp slots. Keep a disabled stub
+         # row where the retired cloned 52 exit sat (Def 1256) so later exterior
+         # presets and Azmodan (1311)..Season 2 arenas (1316) stay frozen.
          body_exits=[(3,0),(4,1)], exclusive_exits=True,
          stock_exit_presets=(24,25), reserved_exit_stub=True, initializer=0x3fac10,
          entry_preset=51,
@@ -374,11 +388,21 @@ THEMES += [
          # 158 only supplies the row and its slot-2 red portal; arenas.LEVEL
          # switches it to the Act 1 wilderness tiles.
          arena_template=158, arena_ds1="custom:highlands", arena_return=(2,83)),
-    dict(key="travincal", name="Fallen Travincal", body_template=83, exterior=True,
-         # Sealing one outer-ring arm trims ~6% of reachable floor (1,751 -> ~1,650);
-         # compensate static MonDen ~1.06x (1100 -> 1170). Note: plugin overrides live
-         # density from TierSpecs.baseDensity in map_affixes.cpp.
-         body_size=(64,64), body_density=1170, body_entry=(6,83), body_exits=[(0,64)], initializer=0x3fcbe0,
+    dict(key="travincal", name="Fallen Travincal", body_template=101,
+         # Custom modular 16x16 sunlit Zakarum temple courtyards (travincal_rooms.py):
+         # 38 private lvlprest rows allocated inside reserved slots 1115..1152
+         # (ordinary x2 + blood-altar shrine themes + entry plazas + Council exit
+         # sanctums), paired with a plugin-shaped winding temple procession.
+         # Keeps 6 disabled reserved stubs at Def 1257..1262 where the retired
+         # outdoor Travincal copies sat so 1263..1316 stay frozen.
+         custom_maze_rooms="travincal", retired_exterior_presets=6,
+         body_rooms=(18, 18, 18), body_rooms_per_tier=0, body_merge=1000,
+         body_room_size=(16, 16),
+         body_level_overrides={"Intensity": "0", "Red": "0", "Green": "0", "Blue": "0",
+                               "Layer": "57", "SoundEnv": "25"},
+         # Hidden NoInteract lvlwarp 50 on slot 6 + RED_PORTAL_LANDING (main 33)
+         # gives a clean open-plaza arrival with zero phantom self-teleport click box.
+         body_entry=(6, 50), body_exits=[(0, 64)],
          # Purpose-built High Council courtyard walled by Travincal's stone
          # terraces (arenas.py). Level 148 supplies the row and its slot-2 red
          # portal; arenas.PRESET adds Kurast's terraces to its Dt1Mask.

@@ -15,8 +15,7 @@ import maps_config as cfg
 # stock files (zero objects and zero warps), so leaving them out of RANGES keeps
 # Azmodan pinned at lvlprest Def 1311.
 RANGES = {'dunes': [(364,413)], 'highlands': [(4,51)],
-          'travincal': [(653,658)], 'steppes': [(799,827)],
-          'infernal': [(836,851)]}
+          'steppes': [(799,827)], 'infernal': [(836,851)]}
 
 # A red portal lands on an orientation 10 special tile with main index 33: the
 # tile scanner (0x3e0ff9) files it as type 11, and the portal's spawn lookup
@@ -34,18 +33,37 @@ CLOSED_PRESETS = {
 
 # Per-preset file overrides for private copies (stock preset -> optional
 # replacement 'dt1_mask', optional 'files': {1-based File index: replacement
-# stock preset whose File1 supplies DS1+HD}, and/or optional 'sources': ordered
-# list for File1..FileK where each item is a 1-based file index of the original
-# preset or a (stock_preset_def, 1-based_file_index) tuple).
-# - Dunes: swapping extra cliff-wall variants to the matching pass piece adds a
-#   second/third ridge pass in ~89% of maps instead of a single bottleneck.
+# stock preset whose File1 supplies DS1+HD}, optional 'sources': ordered list
+# for File1..FileK where each item is a 1-based file index of the original
+# preset or a (stock_preset_def, 1-based_file_index) tuple, and/or optional
+# 'marker': (x, y, slot) synthetic hidden bit-31 landing marker).
+# - Dunes 377/378/380/381/382: swapping extra cliff-wall variants to the
+#   matching pass piece adds a second/third ridge pass; enabling Populate=1 on
+#   these 5 interior cliff presets (all single-component, zero disconnected
+#   slivers) eliminates the 282-tile monster dead band across the ridge.
+#   Rim 364-375 and cliff ends 376/379 stay Populate=0.
+# - Dunes 388 (arrival Def 1184; role='exit' Def 1210 still clones stock 388
+#   TombEnt1.ds1): replace the clickable tomb mound with open desert sand cells
+#   (404 Desert2/Desert3, keeping 4 files to match stock 388) carrying a hidden
+#   bit-31 slot-0 marker on NoInteract lvlwarp 50 so the red portal lands cleanly
+#   in open desert with no entrance mound or self-teleport click target.
 # - Infernal: drop the 6 dirty 2-door corridor twins that hold 15-32% dead-end
 #   lava platforms (70-123 subtiles deep), keeping only the clean twin per
 #   orientation, and attach a LevelType-28-cleaned copy of stock preset 1058's
 #   Act4/Expansion/LavaNS.ds1 as File2 of 848 (NS) for NS corridor variety.
+# - Highlands 51 (arrival Def 1255): replace the clickable cave mound
+#   (CaveDr1/CaveDr2) with open Act 1 grass clearing Circle.ds1 (Def 29, 8x8,
+#   keeping Files=2 to match stock 51) carrying only a hidden RED_PORTAL_LANDING
+#   (main 33, 0x82100081) special tile at open center (4, 4) for Position=1
+#   landing — zero cave mound, zero clickable dummy entrance, zero warps.
 PRESET_FILE_OVERRIDES = {
-    ('dunes', 377): {'dt1_mask': '523', 'files': {2: 378}},
-    ('dunes', 380): {'dt1_mask': '531', 'files': {2: 381, 3: 381}},
+    ('dunes', 377): {'dt1_mask': '523', 'files': {2: 378}, 'populate': '1'},
+    ('dunes', 378): {'populate': '1'},
+    ('dunes', 380): {'dt1_mask': '531', 'files': {2: 381, 3: 381}, 'populate': '1'},
+    ('dunes', 381): {'populate': '1'},
+    ('dunes', 382): {'populate': '1'},
+    ('dunes', 388): {'dt1_mask': '263169', 'sources': [(404, 2), (404, 3), (404, 2), (404, 3)], 'marker': (4, 4, 0)},
+    ('highlands', 51): {'dt1_mask': '278529', 'files': {1: 29, 2: 29}, 'marker': (4, 4, RED_PORTAL_LANDING)},
     ('infernal', 839): {'sources': [2]},
     ('infernal', 841): {'sources': [2]},
     ('infernal', 842): {'sources': [2]},
@@ -162,28 +180,6 @@ def polish_steppes_exit_hd(hd_data, ds1_data, object_presets):
     append_accent(haze_tpl, 'RMAP_steppes_exit_stair_haze', (sx, -2.0, sz))
     return (json.dumps(scene, separators=(',', ':')) + '\n').encode()
 
-# Travincal's way down is an object, not a tile: lvlwarp 64 is NoInteract, so
-# TravN's slot-0 warp only works under an OpenWarp object. Stock that is
-# MephistoDoor (Act 3 objpreset 111), unselectable until the Compelling Orb is
-# smashed with Khalim's Will. The map copy keeps the stairs where they stand as
-# UnfoldingStairRight (Act 3 objpreset 14, objects.txt 195): the same "sv"
-# stairs, clickable from the start, which is how Kurast's temples open their
-# NoInteract warps (lvlwarp 61). Every other campaign object is still removed.
-TRAVINCAL_STAIRS = dict(source=654, door=(2,111,74,83,0), warps=[(15,17,0)], stairs=14)
-
-def travincal_stairs(data,object_presets):
-    """The TravN object block for a map: the Durance stairs, opened."""
-    spec=TRAVINCAL_STAIRS
-    _,rows,_,_=objects(data)
-    if struct.unpack_from('<I',data,12)[0]!=2 or list(warp_markers(data))!=spec['warps'] \
-            or [r for r in rows if r[:2]==spec['door'][:2]]!=[spec['door']]:
-        raise ValueError('Travincal stairs witness changed')
-    if object_presets.object_class(3,spec['door'][1])!='MephistoDoor' \
-            or object_presets.object_class(3,spec['stairs'])!='UnfoldingStairRight':
-        raise ValueError('Travincal stairs objpreset rows changed')
-    # sanitize stamps the copy Act 5, which moves objects into that namespace.
-    return [(2,object_presets.remap(3,spec['stairs']),*spec['door'][2:])]
-
 def warp_markers(data):
     width,height,layers=wall_layers(data)
     for cells,types in layers:
@@ -192,328 +188,6 @@ def warp_markers(data):
             kind=struct.unpack_from('<I',data,types+4*i)[0]&255
             if cell&255 and kind in (10,11) and (cell>>20)&63<8:
                 yield i%width,i//width,(cell>>20)&63
-
-# Four seeded whole-map processional circuit variants for Fallen Travincal
-# (private copies of stock presets 653..658, populated as File1..File4).
-# The plugin rolls one index 0..3 from the level seed and applies it to all
-# six pieces so plugs, sealed arms and the arrival marker always agree.
-#
-# Arrival invariant: the Warden stairs (slot 0, lvlwarp 64) sit in 654, and a
-# red portal lands in the last-scanned piece carrying a live warp. Piece 653
-# (scanned before 654) must therefore NEVER carry a marker; every variant puts
-# slot 6 on exactly one piece in 655..658 (657 for V1..3, 655 for V4).
-TRAVINCAL_VARIANT_COUNT = 4
-
-# Sealed outer-ring arms: floor tiles marked 0x20000 (no-walk) so no monsters
-# or events can spawn trapped behind the plugs. Local inclusive rects (x0,x1,y0,y1).
-TRAVINCAL_EAST_ARM_FLOORS = {
-    655: ((9, 11, 13, 31),),
-    657: ((24, 31, 24, 26),),
-    658: ((9, 11, 0, 23), (0, 12, 24, 26), (9, 12, 27, 27)),
-}
-TRAVINCAL_WEST_ARM_FLOORS = {
-    653: ((6, 7, 13, 28), (6, 8, 29, 31)),
-    656: ((6, 7, 0, 7), (6, 8, 8, 23), (5, 15, 24, 26), (5, 8, 27, 27)),
-    657: ((0, 6, 24, 26),),
-}
-
-# Stock 654 (travn.json) stair entities at north gates g1 and g2, removed when
-# those gates are walled over in variants 2 and 4.
-TRAVINCAL_NORTH_GATE_HD_STAIRS = (
-    3512208862, 3029377767, 1641741474, 605336355,  # g1
-    2640173093, 2496999515, 769640426, 4044586602,  # g2
-)
-
-# HD stone-terrace plug specs keyed by plug name:
-#   (tag, remove_ids, [(source_id, witness_pos, [target_pos, ...]), ...])
-# Each plug clones adjacent wall_elevation_stone01 + wall_stone_buttress01
-# entities with physics from the same stock scene (10 HD units = 1 DS1 tile).
-TRAVINCAL_HD_PLUGS = {
-    'south_east': (
-        'south_east', (), (
-            (1603066928, (235.5, 4.898979, 273.0),
-             ((244.5, 9.797959, 254.0), (244.5, 9.797959, 264.0), (244.5, 9.797959, 274.0))),
-            (2806305136, (236.0, 4.898979, 283.5),
-             ((245.0, 9.797959, 254.0), (245.0, 9.797959, 264.0), (245.0, 9.797959, 274.0))),
-        ),
-    ),
-    'south_west': (
-        'south_west', (), (
-            (1603066928, (235.5, 4.898979, 273.0),
-             ((84.5, 9.797959, 254.0), (84.5, 9.797959, 264.0), (84.5, 9.797959, 274.0))),
-            (2806305136, (236.0, 4.898979, 283.5),
-             ((85.0, 9.797959, 254.0), (85.0, 9.797959, 264.0), (85.0, 9.797959, 274.0))),
-        ),
-    ),
-    'east_channel': (
-        'east_channel', (), (
-            (3076757084, (93.5, 4.898979, 125.5),
-             ((104.0, 9.797959, 134.5), (114.0, 9.797959, 134.5), (124.0, 9.797959, 134.5))),
-            (968314581, (53.5, 4.898979, 126.0),
-             ((103.5, 9.797959, 135.0), (113.5, 9.797959, 135.0), (123.5, 9.797959, 135.0))),
-        ),
-    ),
-    'west_channel': (
-        'west_channel', (), (
-            (3963344768, (104.0, 4.898979, 125.5),
-             ((74.0, 9.797959, 134.5), (84.0, 9.797959, 134.5), (94.0, 9.797959, 134.5))),
-            (3242997055, (103.5, 4.898979, 126.0),
-             ((73.5, 9.797959, 135.0), (83.5, 9.797959, 135.0), (93.5, 9.797959, 135.0))),
-        ),
-    ),
-    'ne_terrace': (
-        'ne_terrace', (), (
-            (3564334414, (125.5, 4.898979, 133.5),
-             ((104.5, 9.797959, 100.5), (104.5, 9.797959, 110.5), (104.5, 9.797959, 120.5))),
-            (2909917859, (126.0, 4.898979, 133.5),
-             ((105.0, 9.797959, 100.5), (105.0, 9.797959, 110.5), (105.0, 9.797959, 120.5))),
-        ),
-    ),
-    'north_gates': (
-        'north_gates', TRAVINCAL_NORTH_GATE_HD_STAIRS, (
-            (2755771307, (74.0, 4.898979, 125.5),
-             ((94.0, 4.898979, 125.5), (104.0, 4.898979, 125.5))),
-            (2400634429, (73.5, 4.898979, 126.0),
-             ((93.5, 4.898979, 126.0), (103.5, 4.898979, 126.0))),
-            (2948814684, (234.0, 4.898979, 125.5),
-             ((254.0, 4.898979, 125.5), (264.0, 4.898979, 125.5))),
-            (4091718248, (233.5, 4.898979, 126.0),
-             ((253.5, 4.898979, 126.0), (263.5, 4.898979, 126.0))),
-        ),
-    ),
-}
-
-# 1-based File index -> variant plan:
-#   marker:      (piece_def, (local_x, local_y, slot))
-#   ds1_plugs:   {piece_def: [(orientation, ((x, y), ...)), ...]}
-#   hd_plugs:    {piece_def: (plug_key, ...)}
-#   close_gates: whether piece 654 closes north gates g1 and g2
-#   seal_floors: {piece_def: ((x0, x1, y0, y1), ...)}
-TRAVINCAL_VARIANTS = {
-    # Variant 1 (A): West arm, all north gates open; east arm plugged & sealed.
-    1: {
-        'marker': (657, (15, 27, 6)),
-        'ds1_plugs': {
-            657: ((1, ((23, 24), (23, 25), (23, 26))),),
-            655: ((2, ((9, 12), (10, 12), (11, 12))),),
-        },
-        'hd_plugs': {657: ('south_east',), 655: ('east_channel',)},
-        'close_gates': False,
-        'seal_floors': TRAVINCAL_EAST_ARM_FLOORS,
-    },
-    # Variant 2 (B): West arm, only gate g3 open (g1 & g2 closed); east arm sealed.
-    2: {
-        'marker': (657, (15, 27, 6)),
-        'ds1_plugs': {
-            657: ((1, ((23, 24), (23, 25), (23, 26))),),
-            655: ((2, ((9, 12), (10, 12), (11, 12))),),
-        },
-        'hd_plugs': {657: ('south_east',), 655: ('east_channel',), 654: ('north_gates',)},
-        'close_gates': True,
-        'seal_floors': TRAVINCAL_EAST_ARM_FLOORS,
-    },
-    # Variant 3 (C): East arm, all north gates open; west arm plugged & sealed.
-    3: {
-        'marker': (657, (15, 27, 6)),
-        'ds1_plugs': {
-            657: ((1, ((7, 24), (7, 25), (7, 26))),),
-            653: ((2, ((6, 12), (7, 12))),),
-        },
-        'hd_plugs': {657: ('south_west',), 653: ('west_channel',)},
-        'close_gates': False,
-        'seal_floors': TRAVINCAL_WEST_ARM_FLOORS,
-    },
-    # Variant 4 (D): Full spiral NE ring -> South -> West -> North -> g3.
-    4: {
-        'marker': (655, (10, 11, 6)),
-        'ds1_plugs': {
-            655: ((1, ((9, 8), (9, 9), (9, 10))),),
-        },
-        'hd_plugs': {655: ('ne_terrace',), 654: ('north_gates',)},
-        'close_gates': True,
-        'seal_floors': {},
-    },
-}
-
-
-def travincal_variant_marker(source, file_index):
-    piece, marker = TRAVINCAL_VARIANTS[file_index]['marker']
-    if piece == 653:
-        raise ValueError('Travincal arrival marker must never be placed in piece 653')
-    return marker if source == piece else None
-
-
-def _add_travincal_wall_plug(data, cells_xy, orientation):
-    """Place a terrace wall (0x1f00081) on the first empty wall layer and mark
-    all non-zero floor layers 0x20000 (no-walk) at each cell."""
-    result = bytearray(data)
-    width, height, layers, floors, count = layer_info(result)
-    for x, y in cells_xy:
-        at = 4 * (y * width + x)
-        for cells, types in layers:
-            if struct.unpack_from('<I', result, cells + at)[0] == 0:
-                struct.pack_into('<I', result, cells + at, 0x1f00081)
-                struct.pack_into('<I', result, types + at, orientation)
-                break
-        else:
-            raise ValueError(f'No free wall layer for Travincal plug at ({x},{y})')
-        for layer in range(count):
-            offset = floors + layer * width * height * 4 + at
-            value = struct.unpack_from('<I', result, offset)[0]
-            if value & 255:
-                struct.pack_into('<I', result, offset, value | 0x20000)
-    return bytes(result)
-
-
-def _close_travincal_north_gates_ds1(data):
-    """Close north gates g1 (x=6..9, y=11) and g2 (x=22..25, y=11) in piece 654."""
-    result = bytearray(data)
-    width, height, _, floors, count = layer_info(result)
-    if (width, height) != (33, 33):
-        raise ValueError('Travincal north gate dimensions changed')
-    for x0 in (6, 22):
-        got = [struct.unpack_from('<I', result, floors + 4 * (11 * width + x0 + dx))[0] for dx in range(4)]
-        if got != [0x1f004c2, 0x1f006c2, 0x1f007c2, 0x1f008c2]:
-            raise ValueError(f'Travincal north gate witness changed at x={x0}: {[hex(v) for v in got]}')
-        for dx in range(4):
-            at = 4 * (11 * width + x0 + dx)
-            struct.pack_into('<I', result, floors + at, 0x1f004c2 | 0x20000)
-            for layer in range(1, count):
-                offset = floors + layer * width * height * 4 + at
-                value = struct.unpack_from('<I', result, offset)[0]
-                if value & 255:
-                    struct.pack_into('<I', result, offset, value | 0x20000)
-    return bytes(result)
-
-
-def _seal_travincal_floors(data, rects):
-    """Set floor no-walk bit 0x20000 across sealed-arm inclusive rectangles."""
-    result = bytearray(data)
-    width, height, _, floors, count = layer_info(result)
-    for x0, x1, y0, y1 in rects:
-        for y in range(y0, y1 + 1):
-            for x in range(x0, x1 + 1):
-                at = 4 * (y * width + x)
-                for layer in range(count):
-                    offset = floors + layer * width * height * 4 + at
-                    value = struct.unpack_from('<I', result, offset)[0]
-                    if value & 255:
-                        struct.pack_into('<I', result, offset, value | 0x20000)
-    return bytes(result)
-
-
-def apply_travincal_variant_ds1(source, file_index, data):
-    """Apply shared and per-variant DS1 edits for Travincal preset `source`."""
-    spec = TRAVINCAL_VARIANTS[file_index]
-    if source == 657:
-        data = close_travincal_passage(data)
-    if source == 654 and spec['close_gates']:
-        data = _close_travincal_north_gates_ds1(data)
-    for orientation, cells_xy in spec['ds1_plugs'].get(source, ()):
-        data = _add_travincal_wall_plug(data, cells_xy, orientation)
-    rects = spec['seal_floors'].get(source)
-    if rects:
-        data = _seal_travincal_floors(data, rects)
-    return data
-
-
-def _apply_travincal_plugs_hd(data, plug_keys):
-    """Clone stone-terrace wall/buttress entities with physics for each plug."""
-    scene = json.loads(data)
-    ids = {e['id'] for e in scene['entities']}
-    for plug_key in plug_keys:
-        tag, remove_ids, placements = TRAVINCAL_HD_PLUGS[plug_key]
-        if remove_ids:
-            remove_set = set(remove_ids)
-            present = {e['id'] for e in scene['entities'] if e['id'] in remove_set}
-            if present != remove_set:
-                raise ValueError(f'Travincal HD gate stair witness changed for {tag}')
-            scene['entities'] = [e for e in scene['entities'] if e['id'] not in remove_set]
-        for source_id, (wx, wy, wz), targets in placements:
-            matches = [e for e in scene['entities'] if e['id'] == source_id]
-            if len(matches) != 1:
-                raise ValueError(f'Travincal HD plug witness {source_id} changed for {tag}')
-            entity = matches[0]
-            transform = next(c for c in entity['components'] if c['type'] == 'TransformDefinitionComponent')
-            if transform['position'] != {'x': wx, 'y': wy, 'z': wz}:
-                raise ValueError(f'Travincal HD plug position changed for {tag} ({source_id})')
-            if not any(c['type'] == 'PhysicsBodyDefinitionComponent' for c in entity['components']):
-                raise ValueError(f'Travincal HD plug witness {source_id} lacks physics')
-            for index, (tx, ty, tz) in enumerate(targets):
-                clone = copy.deepcopy(entity)
-                identity = 0x7f000000 + len(ids)
-                while identity in ids:
-                    identity += 1
-                ids.add(identity)
-                clone['id'] = identity
-                clone['name'] = f'RMAP_trav_plug_{tag}_{source_id}_{index}'
-                pos = next(c for c in clone['components'] if c['type'] == 'TransformDefinitionComponent')['position']
-                pos['x'], pos['y'], pos['z'] = tx, ty, tz
-                for comp in clone['components']:
-                    if comp['type'] == 'PhysicsBodyDefinitionComponent':
-                        comp['filter'] = 'wall'
-                scene['entities'].append(clone)
-    return (json.dumps(scene, separators=(',', ':')) + '\n').encode()
-
-
-def apply_travincal_variant_hd(source, file_index, data):
-    """Apply shared and per-variant HD scene edits for Travincal preset `source`."""
-    if source == 657:
-        data = close_travincal_hd(data)
-    plug_keys = TRAVINCAL_VARIANTS[file_index]['hd_plugs'].get(source, ())
-    if plug_keys:
-        data = _apply_travincal_plugs_hd(data, plug_keys)
-    return data
-
-def close_travincal_passage(data):
-    """Extend the existing southern terrace across the Kurast causeway.
-
-    Local row 24 is the courtyard edge, before the descending stairs. Main
-    index 31/orientation 2 resolves to Kurast/Terraces.dt1, including native
-    collision and legacy graphics. The paired HD edit extends that same wall.
-    """
-    result=bytearray(data)
-    width,height,layers,floors,count=layer_info(result)
-    if (width,height)!=(33,33):raise ValueError('Travincal passage dimensions changed')
-    cells,types=layers[0]
-    read=lambda offset,x:struct.unpack_from('<I',result,offset+4*(24*width+x))[0]
-    if [(read(cells,x),read(types,x)) for x in (13,14,15,16)] != [
-            (0x1f00081,2),(0x1f00081,7),(0,0),(0x1f00081,6)]:
-        raise ValueError('Travincal passage wall witness changed')
-    for x in (14,15,16):
-        at=4*(24*width+x)
-        struct.pack_into('<I',result,cells+at,0x1f00081)
-        struct.pack_into('<I',result,types+at,2)
-        # Also prohibit landing in the closed doorway. Do not change DT1s
-        # shared with campaign areas or the interior entry marker at (15,20).
-        for layer in range(count):
-            offset=floors+layer*width*height*4+at
-            value=struct.unpack_from('<I',result,offset)[0]
-            if value&255:struct.pack_into('<I',result,offset,value|0x20000)
-    return bytes(result)
-
-def close_travincal_hd(data):
-    scene=json.loads(data)
-    # Authored adjacent segments: preserve model/physics/orientation/height.
-    # Each segment is ten HD units (one DS1 tile) long.
-    sources={4218006683:(143.0,250.0),2143631721:(143.5,249.5)}
-    ids={e['id'] for e in scene['entities']}
-    for source,(x,z) in sources.items():
-        matches=[e for e in scene['entities'] if e['id']==source]
-        if len(matches)!=1:raise ValueError('Travincal HD wall witness changed')
-        entity=matches[0]
-        transform=next(c for c in entity['components'] if c['type']=='TransformDefinitionComponent')
-        if transform['position']!={'x':x,'y':4.898979,'z':z}:
-            raise ValueError('Travincal HD wall position changed')
-        for shift in (10,20):
-            clone=copy.deepcopy(entity)
-            identity=0x7f000000+len(ids)
-            if identity in ids:raise ValueError('Exterior wall entity ID collision')
-            ids.add(identity);clone['id']=identity
-            clone['name']=f'RMAP_closed_causeway_{source}_{shift}'
-            next(c for c in clone['components'] if c['type']=='TransformDefinitionComponent')['position']['x']+=shift
-            scene['entities'].append(clone)
-    return (json.dumps(scene,separators=(',',':'))+'\n').encode()
 
 # --------------------------------------------------------------------------
 # Sunscar Dunes directional landmarks (HD scenes only; DS1 collision untouched)
@@ -912,7 +586,17 @@ def generate(api,themes,presets,runtime,levels,object_presets):
     next_id=1+max(int(r[presets.col('Def')] or 0) for r in presets.head())
     stock={int(r[presets.col('Def')]):r for r in presets.rows if r[presets.col('Def')]}
     for theme_index,theme in enumerate(cfg.THEMES):
-        if not theme.get('exterior'):continue
+        if not theme.get('exterior'):
+            retired=int(theme.get('retired_exterior_presets',0))
+            for n in range(1,retired+1):
+                # Keep retired exterior preset Defs occupied so later exterior
+                # presets and Azmodan (1311)..Season 2 arenas (1316) stay frozen.
+                stub=list(stock[0])
+                api.set_cells(stub,presets,{'Name':f"{cfg.ROW_TAG} reserved {theme['key']} {n}",
+                                            'Def':str(next_id),'LevelId':'0'})
+                next_id+=1
+                presets.append(stub)
+            continue
         key=theme['key']; exit_id=0; entry_id=0
         def clone(source,role=None,warp_slot=None,landing_warp=None,keep_files=None):
             nonlocal next_id
@@ -953,21 +637,15 @@ def generate(api,themes,presets,runtime,levels,object_presets):
                         raise ValueError('Override exterior replacement dimensions differ')
                 if 'dt1_mask' in override:
                     row[presets.col('Dt1Mask')] = override['dt1_mask']
-            if key=='travincal' and role is None:
-                files=TRAVINCAL_VARIANT_COUNT
-                row[presets.col('Files')]=str(files)
+                if 'populate' in override:
+                    row[presets.col('Populate')] = override['populate']
             api.set_cells(row,presets,{'Name':f'RMAP Exterior {key} {source}'+(f' {role}' if role else ''),
                                      'Def':str(target_id),'LevelId':'0'})
             dests=set()
             for file_index in range(1,files+1):
-                if key=='travincal' and role is None:
-                    rel=original[presets.col('File1')].replace('\\','/')
-                else:
-                    rel=override_source_rel(presets, original, override, file_index, lookup=stock.__getitem__)
+                rel=override_source_rel(presets, original, override, file_index, lookup=stock.__getitem__)
                 path=boss_rooms._stock(Path('global/tiles')/rel)
-                data=path.read_bytes();marker=None
-                if key=='travincal' and role is None:
-                    marker=travincal_variant_marker(source,file_index)
+                data=path.read_bytes();marker=override.get('marker') if override else None
                 if landing_warp is not None:
                     # Where these stairs put a player arriving by them: the
                     # warp tile plus the lvlwarp's ExitWalk (in subtiles).
@@ -976,19 +654,15 @@ def generate(api,themes,presets,runtime,levels,object_presets):
                     marker=((wx*5+int(walk[warps.col('ExitWalkX')]))//5,
                             (wy*5+int(walk[warps.col('ExitWalkY')]))//5,RED_PORTAL_LANDING)
                 target=f'Maps/Exterior/{key}_{source}_{file_index}'+(f'_{role}' if role else '')
-                if (key,source,role)==('travincal',TRAVINCAL_STAIRS['source'],None):
-                    keep=travincal_stairs(data,object_presets)
-                elif (key,source,role)==('steppes',811,'exit'):
+                if (key,source,role)==('steppes',811,'exit'):
                     keep=steppes_exit_decor(data,object_presets)
                 else:
                     keep=()
                 data=sanitize(data,exit_slot=warp_slot,marker=marker,keep=keep)
-                if key=='travincal' and role is None:
-                    data=apply_travincal_variant_ds1(source,file_index,data)
                 if (key,source,role)==('infernal',848,None) and rel.lower()=='act4/expansion/lavans.ds1':
                     data=clean_expansion_lavans(data)
                 markers=list(warp_markers(data))
-                if markers:row[presets.col('Scan')]='1'
+                if markers or marker:row[presets.col('Scan')]='1'
                 for _,_,slot in markers:
                     for tp in themes:
                         if tp['theme'] is not theme:continue
@@ -1000,9 +674,7 @@ def generate(api,themes,presets,runtime,levels,object_presets):
                 assets[api.REPO/f'data/global/tiles/{target}.ds1']=data
                 hd=boss_rooms._stock(Path('hd/env/preset')/(rel[:-4].lower()+'.json'))
                 hd_data=hd.read_bytes()
-                if key=='travincal' and role is None:
-                    hd_data=apply_travincal_variant_hd(source,file_index,hd_data)
-                elif (key,source,role)==('steppes',811,'exit'):
+                if (key,source,role)==('steppes',811,'exit'):
                     hd_data=polish_steppes_exit_hd(hd_data,data,object_presets)
                 elif (key,source,role)==('infernal',848,None) and rel.lower()=='act4/expansion/lavans.ds1':
                     hd_data=clean_expansion_lavans_hd(hd_data)
@@ -1064,11 +736,32 @@ def generate(api,themes,presets,runtime,levels,object_presets):
             row=presets.find(presets.col('Def'),str(dict((s,r) for t,s,r,_ in mappings if t==theme_index)[entry_id]))
             files=[row[presets.col(f'File{i}')] for i in range(1,int(row[presets.col('Files')])+1)]
             slots={slot for f in files for _,_,slot in warp_markers(assets[api.REPO/f'data/global/tiles/{f}'])}
-            for tp in themes:
-                if tp['theme'] is not theme:continue
-                body=levels.find(levels.col('Id'),str(tp['body_id']))
-                if not slots or any(int(body[levels.col(f'Vis{s}')] or 0)!=tp['body_id'] for s in slots):
-                    raise ValueError(f'{key}: entry_preset {entry_id} warps {sorted(slots)} must link to body {tp["body_id"]}')
+            if theme.get('entry_landing_tile'):
+                if slots:
+                    raise ValueError(f'{key}: warp-free entry_preset {entry_id} must not carry warp markers {sorted(slots)}')
+                if row[presets.col('Scan')]!='1':
+                    raise ValueError(f'{key}: entry_preset {entry_id} must have Scan=1 for RED_PORTAL_LANDING')
+                lx,ly=theme['entry_landing_tile']
+                for f in files:
+                    fdata=assets[api.REPO/f'data/global/tiles/{f}']
+                    w,_,layers=wall_layers(fdata)
+                    landings=[(i%w,i//w,struct.unpack_from('<I',fdata,c+4*i)[0],struct.unpack_from('<I',fdata,t+4*i)[0])
+                              for c,t in layers for i in range(len(fdata[c:t])//4)
+                              if struct.unpack_from('<I',fdata,t+4*i)[0]&255 in (10,11)
+                              and (struct.unpack_from('<I',fdata,c+4*i)[0]>>20)&63==RED_PORTAL_LANDING]
+                    if landings!=[(lx,ly,0x80000081|(RED_PORTAL_LANDING<<20),10)]:
+                        raise ValueError(f'{key}: {f} missing hidden RED_PORTAL_LANDING at {(lx,ly)}: {landings}')
+                for tp in themes:
+                    if tp['theme'] is not theme:continue
+                    body=levels.find(levels.col('Id'),str(tp['body_id']))
+                    if body[levels.col('Position')]!='1':
+                        raise ValueError(f'{key}: warp-free landing pad requires Position=1 in level {tp["body_id"]}')
+            else:
+                for tp in themes:
+                    if tp['theme'] is not theme:continue
+                    body=levels.find(levels.col('Id'),str(tp['body_id']))
+                    if not slots or any(int(body[levels.col(f'Vis{s}')] or 0)!=tp['body_id'] for s in slots):
+                        raise ValueError(f'{key}: entry_preset {entry_id} warps {sorted(slots)} must link to body {tp["body_id"]}')
         if theme.get('stairs_preset'):
             (entry_slot,entry_warp),((exit_slot,_),)=theme['body_entry'],theme['body_exits']
             entry_id=clone(theme['stairs_preset'],'entry',entry_slot,entry_warp)

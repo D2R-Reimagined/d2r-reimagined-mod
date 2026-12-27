@@ -37,6 +37,8 @@ class ExteriorContract(unittest.TestCase):
             override=None if variant else exterior.PRESET_FILE_OVERRIDES.get((theme,int(source)))
             if override and 'dt1_mask' in override:
                 self.assertEqual(row['Dt1Mask'],override['dt1_mask'],row['Name'])
+            if override and 'populate' in override:
+                self.assertEqual(row['Populate'],override['populate'],row['Name'])
             if override and 'sources' in override:
                 self.assertEqual(int(row['Files']),len(override['sources']),row['Name'])
                 for unused in range(len(override['sources'])+1,7):
@@ -44,10 +46,7 @@ class ExteriorContract(unittest.TestCase):
             for i in range(1,int(row['Files'])+1):
                 rel=row[f'File{i}'].replace('\\','/')
                 data=(gen.REPO/'data/global/tiles'/rel).read_bytes()
-                if (theme,source,variant)==('travincal','654',[]):
-                    (stairs,)=exterior.objects(data)[1]
-                    self.assertEqual(stairs[2:],exterior.TRAVINCAL_STAIRS['door'][2:])
-                elif (theme,source,variant)==('steppes','811',['exit']):
+                if (theme,source,variant)==('steppes','811',['exit']):
                     kept=exterior.objects(data)[1]
                     self.assertTrue(kept,rel)
                     classes={act5_objs[r[1]] for r in kept}
@@ -55,33 +54,14 @@ class ExteriorContract(unittest.TestCase):
                     self.assertNotIn('WaypointOutsideAct4',classes)
                 else:self.assertEqual(exterior.objects(data)[1],[])
                 self.assertEqual(struct.unpack_from('<I',data,12)[0],4)
-                if theme=='travincal' and not variant:
-                    source_rel=original[table.col('File1')].replace('\\','/')
-                else:
-                    source_rel=exterior.override_source_rel(table,original,override,i)
+                source_rel=exterior.override_source_rel(table,original,override,i)
                 cleaned_lavans=(theme=='infernal' and source=='848' and not variant
                                 and source_rel.lower()=='act4/expansion/lavans.ds1')
                 role=variant[0] if variant else None
                 dunes_kind=exterior.dunes_hd_kind(theme,int(source),role,source_rel)
                 hd=gen.REPO/'data/hd/env/preset'/(rel[:-4].lower()+'.json')
                 stock_hd=boss_rooms._stock('hd/env/preset/'+source_rel[:-4].lower()+'.json').read_bytes()
-                trav_hd_plugs=exterior.TRAVINCAL_VARIANTS[i]['hd_plugs'].get(int(source),()) if (theme=='travincal' and not variant) else ()
-                if theme=='travincal' and not variant and (source=='657' or trav_hd_plugs):
-                    before=json.loads(stock_hd);after=json.loads(hd.read_bytes())
-                    removed_ids={eid for pk in trav_hd_plugs for eid in exterior.TRAVINCAL_HD_PLUGS[pk][1]}
-                    kept_before=[e for e in before['entities'] if e['id'] not in removed_ids]
-                    expected_added=(4 if source=='657' else 0)+sum(
-                        len(targets) for pk in trav_hd_plugs for _,_,targets in exterior.TRAVINCAL_HD_PLUGS[pk][2])
-                    self.assertEqual(after['entities'][:-expected_added],kept_before,rel)
-                    for k in before:
-                        if k!='entities':self.assertEqual(after[k],before[k])
-                    self.assertEqual(len({e['id'] for e in after['entities']}),len(after['entities']))
-                    added=after['entities'][-expected_added:]
-                    for e in added:
-                        self.assertGreaterEqual(e['id'],0x7f000000,rel)
-                        self.assertTrue(e['name'].startswith(('RMAP_closed_causeway_','RMAP_trav_plug_')),e['name'])
-                        self.assertIn('PhysicsBodyDefinitionComponent',[c['type'] for c in e['components']])
-                elif (theme,source,variant)==('steppes','811',['exit']):
+                if (theme,source,variant)==('steppes','811',['exit']):
                     before=json.loads(stock_hd);after=json.loads(hd.read_bytes())
                     self.assertEqual(after['entities'][:-4],before['entities'])
                     for k in before:
@@ -140,21 +120,17 @@ class ExteriorContract(unittest.TestCase):
                                 self.assertTrue(path.lower().startswith(valid_prefixes),f'{rel}: {path}')
                 else:self.assertEqual(hd.read_bytes(),stock_hd,rel)
                 self.assertEqual(json.loads(hd.read_bytes())['type'],'Preset')
-                # Except for intentional marker/plug/seal edits, all terrain layers stay
-                # identical. Every removed object was campaign-owned.
+                # Every removed object was campaign-owned; terrain layers match stock
+                # (except cleaned Expansion LavaNS and synthetic hidden arrival markers).
                 stock=boss_rooms._stock('global/tiles/'+source_rel).read_bytes()
-                trav_ds1_edited=(theme=='travincal' and not variant and (
-                    source=='657'
-                    or exterior.travincal_variant_marker(int(source),i) is not None
-                    or (source=='654' and exterior.TRAVINCAL_VARIANTS[i]['close_gates'])
-                    or int(source) in exterior.TRAVINCAL_VARIANTS[i]['ds1_plugs']
-                    or int(source) in exterior.TRAVINCAL_VARIANTS[i]['seal_floors']
-                ))
-                if not variant and not trav_ds1_edited:
-                    expected=exterior.clean_expansion_lavans(stock) if cleaned_lavans else stock
-                    end=exterior.objects(expected)[0]
-                    self.assertEqual(data[:12],expected[:12],rel)
-                    self.assertEqual(data[16:end],expected[16:end],rel)
+                if not variant:
+                    if override and override.get('marker'):
+                        self.assertEqual(data,exterior.sanitize(stock,marker=override['marker']),rel)
+                    else:
+                        expected=exterior.clean_expansion_lavans(stock) if cleaned_lavans else stock
+                        end=exterior.objects(expected)[0]
+                        self.assertEqual(data[:12],expected[:12],rel)
+                        self.assertEqual(data[16:end],expected[16:end],rel)
 
     def test_every_exterior_warp_is_scanned_and_has_a_map_destination(self):
         presets=gen.Table(gen.EXCEL/'lvlprest.txt');levels=gen.Table(gen.EXCEL/'levels.txt')
@@ -171,29 +147,15 @@ class ExteriorContract(unittest.TestCase):
                         self.assertIn(int(body[levels.col(f'Vis{slot}')]),(p['body_id'],p['boss_id']))
                         self.assertGreaterEqual(int(body[levels.col(f'Warp{slot}')]),0)
 
-    def test_travincal_causeway_is_closed_before_stairs(self):
-        for variant in range(1,exterior.TRAVINCAL_VARIANT_COUNT+1):
-            data=(gen.REPO/f'data/global/tiles/Maps/Exterior/travincal_657_{variant}.ds1').read_bytes()
-            width,_,layers,floor,_=exterior.layer_info(data)
-            cells,types=layers[0]
-            for x in (14,15,16):
-                at=4*(24*width+x)
-                self.assertEqual(struct.unpack_from('<I',data,cells+at)[0],0x1f00081)
-                self.assertEqual(struct.unpack_from('<I',data,types+at)[0],2)
-                self.assertTrue(struct.unpack_from('<I',data,floor+at)[0]&0x20000)
-            if variant in (1,2,3):
-                self.assertEqual(list(exterior.warp_markers(data)),[(15,27,6)])
-            else:
-                self.assertEqual(list(exterior.warp_markers(data)),[])
-                ne=(gen.REPO/f'data/global/tiles/Maps/Exterior/travincal_655_{variant}.ds1').read_bytes()
-                self.assertEqual(list(exterior.warp_markers(ne)),[(10,11,6)])
+    def test_dunes_lair_mouths_are_closed(self):
         for source in (390,391):
             closed=(gen.REPO/f'data/global/tiles/Maps/Exterior/dunes_{source}_1.ds1').read_bytes()
             self.assertEqual(list(exterior.warp_markers(closed)),[])
 
     def test_travincal_stairs_open_the_warden_warp(self):
-        # lvlwarp 64 is NoInteract: without an OpenWarp object on TravN's
-        # slot-0 tile the body had no way into the arena (2026-10-12).
+        # lvlwarp 64 is NoInteract: without an OpenWarp object on the exit
+        # room's slot-0 tile the body has no way into the Warden Sanctum.
+        import travincal_rooms as tr
         warps=gen.Table(gen.EXCEL/'lvlwarp.txt');levels=gen.Table(gen.EXCEL/'levels.txt')
         self.assertEqual(warps.find(warps.col('Id'),'64')[warps.col('NoInteract')],'1')
         presets=gen.Table(gen.EXCEL/'objpreset.txt')
@@ -201,34 +163,62 @@ class ExteriorContract(unittest.TestCase):
         objects=gen.Table(gen.EXCEL/'objects.txt')
         row=objects.find(objects.col('Class'),'UnfoldingStairRight')
         self.assertEqual([row[objects.col(c)] for c in ('Selectable0','OpenWarp','InitFn')],['1','1','0'])
-        for variant in range(1,exterior.TRAVINCAL_VARIANT_COUNT+1):
-            data=(gen.REPO/f'data/global/tiles/Maps/Exterior/travincal_654_{variant}.ds1').read_bytes()
-            self.assertEqual(list(exterior.warp_markers(data)),[(15,17,0)])
-            (stairs,)=exterior.objects(data)[1]
-            self.assertEqual(act5[str(stairs[1])],'UnfoldingStairRight')
+        for label,_ in tr.SPECIAL_DOORS:
+            data=(gen.REPO/f'data/global/tiles/Maps/Travincal/trav_exit_{label}_1.ds1').read_bytes()
+            self.assertEqual(list(exterior.warp_markers(data)),[(tr.EXIT_WARP_TILE[0],tr.EXIT_WARP_TILE[1],0)],label)
+            objs=exterior.objects(data)[1]
+            stairs=[r for r in objs if act5[str(r[1])]=='UnfoldingStairRight']
+            self.assertEqual(len(stairs),1,label)
+            self.assertEqual((stairs[0][2],stairs[0][3]),tr.EXIT_STAIR_SUBTILE,label)
+            # Warp tile, UnfoldingStairRight object, and ExitWalk (+5,+5 subtiles)
+            # must all lie strictly inside sub-room (1,1) (tiles 8..15, subtiles 40..79).
+            wx,wy=tr.EXIT_WARP_TILE
+            sx,sy=tr.EXIT_STAIR_SUBTILE
+            self.assertEqual((wx//8,wy//8),(1,1))
+            self.assertEqual((sx//40,sy//40),(1,1))
+            self.assertEqual(((wx*5+5)//40,(wy*5+5)//40),(1,1))
         for p in gen.plan():
             if p['theme']['key']!='travincal':continue
             body=levels.find(levels.col('Id'),str(p['body_id']))
             self.assertEqual((body[levels.col('Vis0')],body[levels.col('Warp0')]),(str(p['boss_id']),'64'))
+            self.assertEqual((body[levels.col('Vis6')],body[levels.col('Warp6')]),(str(p['body_id']),'50'))
 
     def test_synthetic_markers_never_request_missing_dt1_art(self):
+        import travincal_rooms as tr
         warps=gen.Table(gen.EXCEL/'lvlwarp.txt')
-        hidden=warps.find(warps.col('Id'),'83')
+        hidden=warps.find(warps.col('Id'),'50')
         self.assertEqual(hidden[warps.col('LitVersion')],'0')
-        paths=[gen.REPO/f'data/global/tiles/Maps/Exterior/travincal_{piece}_{variant}.ds1'
-               for variant,spec in exterior.TRAVINCAL_VARIANTS.items()
-               for piece,_ in [spec['marker']]]
-        for path in paths:
+        self.assertEqual(hidden[warps.col('NoInteract')],'1')
+        dunes_warp=warps.find(warps.col('Id'),'50')
+        self.assertEqual(dunes_warp[warps.col('LitVersion')],'0')
+        self.assertEqual(dunes_warp[warps.col('NoInteract')],'1')
+        self.assertEqual((dunes_warp[warps.col('SelectDX')],dunes_warp[warps.col('SelectDY')]),('0','0'))
+        for n in range(1,5):
+            path=gen.REPO/f'data/global/tiles/Maps/Exterior/dunes_388_{n}.ds1'
             data=path.read_bytes();w,h,layers=exterior.wall_layers(data)
-            found=0
+            self.assertEqual(list(exterior.warp_markers(data)),[(4,4,0)],path.name)
+            at=4*(4*w+4)
+            hidden_hits=[struct.unpack_from('<I',data,c+at)[0] for c,t in layers
+                         if struct.unpack_from('<I',data,t+at)[0]&255 in (10,11)
+                         and ((struct.unpack_from('<I',data,c+at)[0]>>20)&63)==0]
+            self.assertEqual(hidden_hits,[0x80000081],path.name)
+        for label,_ in tr.SPECIAL_DOORS:
+            path=gen.REPO/f'data/global/tiles/Maps/Travincal/trav_entry_{label}_1.ds1'
+            data=path.read_bytes();w,h,layers=exterior.wall_layers(data)
+            slot6=0;landing=0
             for cells,types in layers:
                 for i in range(w*h):
                     cell=struct.unpack_from('<I',data,cells+4*i)[0]
                     kind=struct.unpack_from('<I',data,types+4*i)[0]&255
-                    if cell&255 and kind in (10,11) and (cell>>20)&63 in (6,7):
-                        self.assertTrue(cell&0x80000000,path.name)
-                        found+=1
-            self.assertEqual(found,1,path.name)
+                    if cell&255 and kind in (10,11):
+                        main=(cell>>20)&63
+                        if main==6:
+                            self.assertTrue(cell&0x80000000,path.name)
+                            slot6+=1
+                        elif main==exterior.RED_PORTAL_LANDING:
+                            self.assertTrue(cell&0x80000000,path.name)
+                            landing+=1
+            self.assertEqual((slot6,landing),(1,1),path.name)
 
     def test_warden_exits_are_freestanding_and_match_their_lvlwarp(self):
         presets=gen.Table(gen.EXCEL/'lvlprest.txt');levels=gen.Table(gen.EXCEL/'levels.txt')
@@ -276,14 +266,23 @@ class ExteriorContract(unittest.TestCase):
             copy=presets.find(presets.col('Name'),f"RMAP Exterior {theme['key']} {theme['entry_preset']}")
             files=[copy[presets.col(f'File{i}')] for i in range(1,int(copy[presets.col('Files')])+1)]
             slots={s for f in files for _,_,s in exterior.warp_markers((tiles/f).read_bytes())}
-            self.assertTrue(slots,theme['key'])
-            for body in levels.rows:
-                if body[0] == f"{cfg.ROW_TAG} {theme['key']}":
-                    body_id=int(body[levels.col('Id')])
-                    self.assertEqual(layouts[body_id],theme['entry_preset'])
-                    for s in slots:
-                        self.assertEqual(int(body[levels.col(f'Vis{s}')]),body_id,f"{theme['key']} slot {s}")
-                        self.assertGreaterEqual(int(body[levels.col(f'Warp{s}')]),0)
+            if theme.get('entry_landing_tile'):
+                self.assertEqual(slots,set(),theme['key'])
+                self.assertEqual(copy[presets.col('Scan')],'1',theme['key'])
+                for body in levels.rows:
+                    if body[0] == f"{cfg.ROW_TAG} {theme['key']}":
+                        body_id=int(body[levels.col('Id')])
+                        self.assertEqual(layouts[body_id],theme['entry_preset'])
+                        self.assertEqual(body[levels.col('Position')],'1')
+            else:
+                self.assertTrue(slots,theme['key'])
+                for body in levels.rows:
+                    if body[0] == f"{cfg.ROW_TAG} {theme['key']}":
+                        body_id=int(body[levels.col('Id')])
+                        self.assertEqual(layouts[body_id],theme['entry_preset'])
+                        for s in slots:
+                            self.assertEqual(int(body[levels.col(f'Vis{s}')]),body_id,f"{theme['key']} slot {s}")
+                            self.assertGreaterEqual(int(body[levels.col(f'Warp{s}')]),0)
         by_theme={p['theme_index']:p for p in gen.theme_plans()}
         for theme_index,source_id,replacement_id,warps_flag in preset_rows:
             plan=by_theme[theme_index]
@@ -309,16 +308,14 @@ class ExteriorContract(unittest.TestCase):
             if plain.exists():self.assertNotIn(7,slots(plain.read_bytes()))
         self.assertEqual(slots((tiles/'highlands_24_1.ds1').read_bytes()),{4})
         self.assertEqual(slots((tiles/'highlands_25_1.ds1').read_bytes()),{3})
-        self.assertEqual(slots((tiles/'highlands_51_1.ds1').read_bytes()),{5})
-        self.assertEqual(slots((tiles/'highlands_51_2.ds1').read_bytes()),{6})
+        self.assertEqual(slots((tiles/'highlands_51_1.ds1').read_bytes()),set())
+        self.assertEqual(slots((tiles/'highlands_51_2.ds1').read_bytes()),set())
         self.assertFalse((tiles/'highlands_52_1_exit.ds1').exists())
-        for variant,spec in exterior.TRAVINCAL_VARIANTS.items():
-            entry_piece=spec['marker'][0]
-            self.assertEqual(slots((tiles/f'travincal_654_{variant}.ds1').read_bytes()),{0})
-            self.assertEqual(slots((tiles/f'travincal_{entry_piece}_{variant}.ds1').read_bytes()),{6})
-            for source in range(653,659):
-                if source not in (654,entry_piece):
-                    self.assertEqual(slots((tiles/f'travincal_{source}_{variant}.ds1').read_bytes()),set())
+        self.assertEqual(list(tiles.glob('travincal_65*.ds1')),[])
+        trav_tiles=gen.REPO/'data/global/tiles/Maps/Travincal'
+        for label in ('w','e','s','n'):
+            self.assertEqual(slots((trav_tiles/f'trav_entry_{label}_1.ds1').read_bytes()),{6})
+            self.assertEqual(slots((trav_tiles/f'trav_exit_{label}_1.ds1').read_bytes()),{0})
         for variant in (1,2):
             self.assertEqual(slots((tiles/f'infernal_852_{variant}_entry.ds1').read_bytes()),{6})
             self.assertEqual(slots((tiles/f'infernal_852_{variant}_exit.ds1').read_bytes()),{7})
@@ -468,16 +465,36 @@ class ExteriorContract(unittest.TestCase):
         self.assertFalse((hd_dir/'highlands_52_1_exit.json').exists())
         self.assertEqual(list(exterior.warp_markers((tiles/'highlands_24_1.ds1').read_bytes())),[(6,5,4),(7,5,4)])
         self.assertEqual(list(exterior.warp_markers((tiles/'highlands_25_1.ds1').read_bytes())),[(5,2,3),(5,3,3)])
-        self.assertEqual(list(exterior.warp_markers((tiles/'highlands_51_1.ds1').read_bytes())),[(3,4,5)])
-        self.assertEqual(list(exterior.warp_markers((tiles/'highlands_51_2.ds1').read_bytes())),[(3,4,6)])
+        circle_ds1=boss_rooms._stock('global/tiles/Act1/Outdoors/Circle.ds1').read_bytes()
+        circle_hd=boss_rooms._stock('hd/env/preset/act1/outdoors/circle.json').read_bytes()
+        circle_end=exterior.objects(circle_ds1)[0]
+        for idx in (1,2):
+            data=(tiles/f'highlands_51_{idx}.ds1').read_bytes()
+            self.assertEqual(list(exterior.warp_markers(data)),[])
+            self.assertEqual((hd_dir/f'highlands_51_{idx}.json').read_bytes(),circle_hd)
+            w,_,layers=exterior.wall_layers(data)
+            landings=[(i%w,i//w,struct.unpack_from('<I',data,c+4*i)[0],struct.unpack_from('<I',data,t+4*i)[0])
+                      for c,t in layers for i in range(len(data[c:t])//4)
+                      if struct.unpack_from('<I',data,t+4*i)[0]&255 in (10,11)
+                      and (struct.unpack_from('<I',data,c+4*i)[0]>>20)&63==exterior.RED_PORTAL_LANDING]
+            self.assertEqual(landings,[(4,4,0x82100081,10)])
+            self.assertEqual(data[:12],circle_ds1[:12])
+            changed=sum(data[i]!=circle_ds1[i] for i in range(16,circle_end))
+            self.assertEqual(changed,sum(b!=0 for b in (0x81,0x00,0x10,0x82,0x0a)))
         for bank in ('','base/'):
             levels=gen.Table(gen.EXCEL/(bank+'levels.txt'))
             body=levels.find(levels.col('Id'),'178')
+            self.assertEqual(body[levels.col('Position')],'1')
             self.assertEqual([(body[levels.col(f'Vis{i}')],body[levels.col(f'Warp{i}')]) for i in range(8)],
-                             [('0','-1'),('0','-1'),('0','-1'),('179','0'),('179','1'),('178','2'),('178','3'),('0','-1')])
+                             [('0','-1'),('0','-1'),('0','-1'),('179','0'),('179','1'),('0','-1'),('0','-1'),('0','-1')])
             presets=gen.Table(gen.EXCEL/(bank+'lvlprest.txt'))
             non_exp=[r for r in presets.rows if r[0].lower()!='expansion']
             self.assertEqual([int(r[presets.col('Def')]) for r in non_exp],list(range(len(non_exp))))
+            for src,def_id,mask in ((24,1231,'513'),(25,1232,'1025'),(51,1255,'278529')):
+                row=presets.find(presets.col('Def'),str(def_id))
+                self.assertEqual(row[presets.col('Name')],f'RMAP Exterior highlands {src}')
+                self.assertEqual(row[presets.col('Scan')],'1')
+                self.assertEqual(row[presets.col('Dt1Mask')],mask)
             stub=presets.find(presets.col('Def'),'1256')
             self.assertEqual(stub[presets.col('Name')],'RMAP reserved highlands exit')
             self.assertEqual((stub[presets.col('LevelId')],stub[presets.col('Files')]),('0','0'))
@@ -496,7 +513,8 @@ class ExteriorContract(unittest.TestCase):
                     for v in re.findall(r'^ \{(\d+, \d+, \d+, \d+)\},$',preset_block,re.M) for v in [v.split(', ')]}
         self.assertEqual(preset_map[(6,24)],(1231,0))
         self.assertEqual(preset_map[(6,25)],(1232,0))
-        self.assertEqual(preset_map[(6,51)],(1255,1))
+        self.assertEqual(preset_map[(6,51)],(1255,0))
+        self.assertIn('{ 178, 179, 0, 3, 2, -1, 0, 83 },',header)
 
     def test_steppes_serpent_bounds_and_azmodan_pin(self):
         steppes_cfg=next(t for t in cfg.THEMES if t['key']=='steppes')
@@ -511,62 +529,123 @@ class ExteriorContract(unittest.TestCase):
         self.assertRegex(layouts,r'\{182, 104, 27, 88, 64, 2160, 4300, \d+, 1292, 8, 811\},')
         self.assertIn('{2160,4300,88,64}',header)
 
-    def test_travincal_seeded_variants_contract(self):
+    def test_travincal_custom_courtyard_kit_contract(self):
+        import travincal_rooms as tr
+        for bank in ('','base/'):
+            levels=gen.Table(gen.EXCEL/(bank+'levels.txt'))
+            maze=gen.Table(gen.EXCEL/(bank+'lvlmaze.txt'))
+            presets=gen.Table(gen.EXCEL/(bank+'lvlprest.txt'))
+            body=levels.find(levels.col('Id'),'180')
+            self.assertEqual((body[levels.col('DrlgType')],body[levels.col('LevelType')]),('1','22'))
+            for col in ('SizeX','SizeY','SizeX(N)','SizeY(N)','SizeX(H)','SizeY(H)'):
+                self.assertEqual(body[levels.col(col)],'200',col)
+            for col,want in (('Intensity','0'),('Red','0'),('Green','0'),('Blue','0'),
+                             ('Layer','57'),('SoundEnv','25'),('DrawEdges','0')):
+                self.assertEqual(body[levels.col(col)],want,col)
+            mrow=maze.find(maze.col('Level'),'180')
+            for col in ('Rooms','Rooms(N)','Rooms(H)'):
+                self.assertEqual(mrow[maze.col(col)],'18',col)
+            self.assertEqual((mrow[maze.col('SizeX')],mrow[maze.col('SizeY')],mrow[maze.col('Merge')]),('16','16','1000'))
+            # 38 courtyard presets in 1115..1152, 12 reserved stubs in 1153..1164,
+            # 6 retired exterior stubs in 1257..1262, Azmodan..S2Arenas frozen at 1311..1316.
+            for offset in range(tr.PRESET_COUNT):
+                row=presets.find(presets.col('Def'),str(cfg.RESERVED_PREST_FIRST+offset))
+                self.assertTrue(row[0].startswith('RMAP Travincal '),row[0])
+                self.assertEqual((row[presets.col('SizeX')],row[presets.col('SizeY')]),('16','16'))
+                self.assertEqual((row[presets.col('KillEdge')],row[presets.col('Outdoors')]),('1','1'))
+                self.assertEqual(row[presets.col('Dt1Mask')],str(tr.TRAV_COURTYARD_DT1_MASK))
+            for def_id in range(cfg.RESERVED_PREST_FIRST+tr.PRESET_COUNT,cfg.RESERVED_PREST_FIRST+cfg.RESERVED_PREST_COUNT):
+                row=presets.find(presets.col('Def'),str(def_id))
+                self.assertTrue(row[0].startswith('RMAP reserved preset '),row[0])
+            for idx,def_id in enumerate(range(1257,1263),start=1):
+                row=presets.find(presets.col('Def'),str(def_id))
+                self.assertEqual(row[0],f'RMAP reserved travincal {idx}')
+                self.assertEqual((row[presets.col('LevelId')],row[presets.col('Files')]),('0','0'))
+            self.assertEqual(presets.find(presets.col('Def'),'1311')[0],'Azmodan Core of Arreat')
+            self.assertEqual(presets.find(presets.col('Def'),'1312')[0],'Cydaea Silken Sanctum')
+
+        # Obsolete outdoor travincal_65* assets must stay deleted.
+        self.assertEqual(list((gen.REPO/'data/global/tiles/Maps/Exterior').glob('travincal_65*.ds1')),[])
+        self.assertEqual(list((gen.REPO/'data/hd/env/preset/maps/exterior').glob('travincal_65*.json')),[])
+
+        # Validate all 53 generated courtyard DS1 + HD files (walkability, 0x07 LOS/missile
+        # wall blocking, exact 29-subtile gateways, and grounded HD scenes).
+        dt1_root=Path(os.environ.get('D2R_STOCK_DATA',cfg.STOCK_DATA))/'global/tiles'
+        dt1_map={}
+        for rel in ('Act3/Kurast/Floors.dt1','Act3/Travincal/Floors.dt1',
+                    'Act3/Travincal/Terraces.dt1','Act3/Travincal/Walls.dt1'):
+            p=dt1_root/rel
+            if p.exists():
+                b=p.read_bytes();n,off=struct.unpack_from('<2I',b,268)
+                for i in range(n):
+                    o=off+96*i;ori,main,sub=struct.unpack_from('<3I',b,o+20)
+                    dt1_map.setdefault((ori,main,sub),b[o+40:o+65])
+
         presets=gen.Table(gen.EXCEL/'lvlprest.txt')
-        levels=gen.Table(gen.EXCEL/'levels.txt')
-        obj_presets=gen.Table(gen.EXCEL/'objpreset.txt')
-        act5={int(r[obj_presets.col('Index')]):r[obj_presets.col('ObjectClass')]
-              for r in obj_presets.rows if r[obj_presets.col('Act')]=='5'}
-        self.assertEqual(presets.find(presets.col('Def'),'1311')[0],'Azmodan Core of Arreat')
-        trav_body=levels.find(levels.col('Id'),'180')
-        for col in ('MonDen','MonDen(N)','MonDen(H)'):
-            self.assertEqual(trav_body[levels.col(col)],'1170')
-        header=gen.DEFAULT_PLUGIN_HEADER.read_text(encoding='utf-8')
-        ext_block=header.split('ExteriorPresets[] {',1)[1].split('};',1)[0]
-        ext_warps={int(m.group(1)):int(m.group(2))
-                   for m in re.finditer(r'\{7, (\d+), \d+, (\d+)\}',ext_block)}
-        for source in range(653,659):
-            row=presets.find(presets.col('Name'),f'RMAP Exterior travincal {source}')
-            self.assertEqual(row[presets.col('Files')],'4',row[0])
-            for v in range(1,5):
-                self.assertEqual(row[presets.col(f'File{v}')],f'Maps/Exterior/travincal_{source}_{v}.ds1')
-            for v in (5,6):
-                self.assertEqual(row[presets.col(f'File{v}')],'0')
-            # ExteriorPresets.warps marks self-linked arrival landings only (655, 657);
-            # 654 carries the boss exit warp so Scan=1 while warps=0.
-            self.assertEqual(ext_warps[source],int(source in (655,657)),source)
-            if source in (654,655,657):
-                self.assertEqual(row[presets.col('Scan')],'1',row[0])
-        tiles=gen.REPO/'data/global/tiles/Maps/Exterior'
-        hd_dir=gen.REPO/'data/hd/env/preset/maps/exterior'
-        for v in range(1,5):
-            spec=exterior.TRAVINCAL_VARIANTS[v]
-            self.assertEqual(list(exterior.warp_markers((tiles/f'travincal_653_{v}.ds1').read_bytes())),[],f'653 v{v}')
-            north=(tiles/f'travincal_654_{v}.ds1').read_bytes()
-            self.assertEqual(list(exterior.warp_markers(north)),[(15,17,0)],f'654 v{v}')
-            (stairs,)=exterior.objects(north)[1]
-            self.assertEqual(act5[stairs[1]],'UnfoldingStairRight',f'654 v{v}')
-            slot6_pieces=[]
-            for source in range(655,659):
-                data=(tiles/f'travincal_{source}_{v}.ds1').read_bytes()
-                w,h,layers,floors,fcount=exterior.layer_info(data)
-                markers=list(exterior.warp_markers(data))
-                slot6=[m for m in markers if m[2]==6]
-                self.assertEqual(len(slot6),len(markers),f'{source} v{v}')
-                if slot6:
-                    self.assertEqual(len(slot6),1)
-                    mx,my,_=slot6[0];at=4*(my*w+mx)
-                    hidden_hits=[struct.unpack_from('<I',data,c+at)[0] for c,t in layers
-                                 if struct.unpack_from('<I',data,t+at)[0]&255 in (10,11)
-                                 and ((struct.unpack_from('<I',data,c+at)[0]>>20)&63)==6]
-                    self.assertEqual(hidden_hits,[0x80000081|(6<<20)])
-                    slot6_pieces.append(source)
-            self.assertEqual(slot6_pieces,[spec['marker'][0]],f'v{v}')
-            for source in range(653,659):
-                hd_doc=json.loads((hd_dir/f'travincal_{source}_{v}.json').read_bytes())
-                self.assertEqual(hd_doc['type'],'Preset')
+        tiles_dir=gen.REPO/'data/global/tiles'
+        hd_dir=gen.REPO/'data/hd/env/preset'
+        checked=0
+        for offset in range(tr.PRESET_COUNT):
+            row=presets.find(presets.col('Def'),str(cfg.RESERVED_PREST_FIRST+offset))
+            role=row[0].split()[2]
+            label=row[0].split()[3]
+            mask=(tr.DOOR_N if 'n' in label else 0)|(tr.DOOR_S if 's' in label else 0)|(tr.DOOR_E if 'e' in label else 0)|(tr.DOOR_W if 'w' in label else 0)
+            for v in range(1,int(row[presets.col('Files')])+1):
+                rel=row[presets.col(f'File{v}')]
+                ds1=(tiles_dir/rel).read_bytes()
+                hd_doc=json.loads((hd_dir/(rel[:-4].lower()+'.json')).read_bytes())
+                self.assertEqual(hd_doc['type'],'Preset',rel)
+                self.assertEqual(hd_doc['biomeFilename'],tr.TRAV_COURTYARD_BIOME,rel)
                 ids=[e['id'] for e in hd_doc['entities']]
-                self.assertEqual(len(ids),len(set(ids)),f'{source} v{v} duplicate HD IDs')
+                self.assertEqual(len(ids),len(set(ids)),rel)
+                scale=next(c for c in hd_doc['terrain']['components'] if 'scale' in c)['scale']
+                self.assertAlmostEqual(scale['x']*170.0,160.0,places=3)
+                self.assertAlmostEqual(scale['z']*170.0,160.0,places=3)
+                for e in hd_doc['entities']:
+                    trc=next((c for c in e['components'] if 'position' in c),None)
+                    if trc:
+                        self.assertGreaterEqual(trc['position']['y'],-0.5,f"{rel} {e['name']}")
+                        self.assertLessEqual(trc['position']['y'],7.0,f"{rel} {e['name']}")
+                if dt1_map:
+                    w,h,layers,floor_off,fcount=exterior.layer_info(ds1)
+                    self.assertEqual((w,h),(17,17),rel)
+                    G=[[0]*80 for _ in range(80)]
+                    for ty in range(16):
+                        for tx in range(16):
+                            idx=ty*w+tx
+                            f0=struct.unpack_from('<I',ds1,floor_off+4*idx)[0]
+                            if not (f0&255) or ((f0>>20)&63)==30 or (f0&0x20000):
+                                for s in range(25): G[ty*5+s//5][tx*5+s%5]|=1
+                            else:
+                                fl=dt1_map[(0,(f0>>20)&63,(f0>>8)&255)]
+                                for s in range(25): G[ty*5+4-s//5][tx*5+s%5]|=fl[s]
+                            for c_off,t_off in layers:
+                                val=struct.unpack_from('<I',ds1,c_off+4*idx)[0]
+                                ori=struct.unpack_from('<I',ds1,t_off+4*idx)[0]&255
+                                if val&255 and ori not in (10,11) and not (val>>31):
+                                    for tt in ((ori,4) if ori==3 else (ori,)):
+                                        fl=dt1_map[(tt,(val>>20)&63,(val>>8)&255)]
+                                        for s in range(25): G[ty*5+4-s//5][tx*5+s%5]|=fl[s]
+                    # Verify 0x07 LOS & missile blocking on all closed edges from center (40,40).
+                    for flag_bit in (0x01,0x02,0x04):
+                        seen={(40,40)};q=[(40,40)]
+                        while q:
+                            cx,cy=q.pop()
+                            for nx,ny in ((cx+1,cy),(cx-1,cy),(cx,cy+1),(cx,cy-1)):
+                                if 0<=nx<80 and 0<=ny<80 and (nx,ny) not in seen and not (G[ny][nx]&flag_bit):
+                                    seen.add((nx,ny));q.append((nx,ny))
+                        for side,bit,pts in (('N',tr.DOOR_N,[(x,0) for x in range(80)]),
+                                             ('S',tr.DOOR_S,[(x,79) for x in range(80)]),
+                                             ('W',tr.DOOR_W,[(0,y) for y in range(80)]),
+                                             ('E',tr.DOOR_E,[(79,y) for y in range(80)])):
+                            hits=[p for p in pts if p in seen]
+                            if not (mask&bit):
+                                self.assertEqual(hits,[],f'{rel}: bit {flag_bit} leaked to closed {side}')
+                            else:
+                                coords=sorted(p[0] if side in ('N','S') else p[1] for p in hits)
+                                self.assertEqual(coords,list(range(26,55)),f'{rel}: open {side} bit {flag_bit}')
+                checked+=1
+        self.assertEqual(checked,53)
 
     def test_dunes_hd_landmarks_are_distinct_grounded_and_cached(self):
         for key, rel in exterior.DUNES_HD_SOURCES.items():
@@ -577,8 +656,12 @@ class ExteriorContract(unittest.TestCase):
         self.assertEqual((hd_dir / 'dunes_380_3.json').read_bytes(), (hd_dir / 'dunes_381_1.json').read_bytes())
         self.assertNotEqual((hd_dir / 'dunes_388_1_exit.json').read_bytes(), (hd_dir / 'dunes_388_1.json').read_bytes())
         for n in range(1, 5):
-            arrival = json.loads((hd_dir / f'dunes_388_{n}.json').read_bytes())
+            arrival_bytes = (hd_dir / f'dunes_388_{n}.json').read_bytes()
+            expected_berm = (hd_dir / f'dunes_404_{2 if n % 2 else 3}.json').read_bytes()
+            self.assertEqual(arrival_bytes, expected_berm, f'dunes_388_{n}.json should match plain desert berm')
+            arrival = json.loads(arrival_bytes)
             self.assertFalse(any(e['name'].startswith('RMAP_dunes_') for e in arrival['entities']))
+            self.assertFalse(any(e['name'] == 'entrance01' for e in arrival['entities']))
         for filename, kind in (('dunes_378_1.json', 'cliffrp'),
                                ('dunes_381_1.json', 'clifflp'),
                                ('dunes_388_1_exit.json', 'exit')):
@@ -587,5 +670,28 @@ class ExteriorContract(unittest.TestCase):
             spec = exterior.DUNES_HD_LANDMARKS[kind]
             expected = len(spec['braziers']) * 3 + len(spec['obelisks']) + len(spec['banners']) * 2
             self.assertEqual(len(added), expected, filename)
+
+    def test_dunes_compact_size_warp_dist_and_cliff_population(self):
+        levels = gen.Table(gen.EXCEL / 'levels.txt')
+        presets = gen.Table(gen.EXCEL / 'lvlprest.txt')
+        for p in gen.plan():
+            if p['theme']['key'] != 'dunes':
+                continue
+            body = levels.find(levels.col('Id'), str(p['body_id']))
+            for col in ('SizeX', 'SizeX(N)', 'SizeX(H)'):
+                self.assertEqual(body[levels.col(col)], '80', col)
+            for col in ('SizeY', 'SizeY(N)', 'SizeY(H)'):
+                self.assertEqual(body[levels.col(col)], '64', col)
+            self.assertEqual(body[levels.col('WarpDist')], '400')
+        # Interior ridge cliffs populate monsters; rim 364..375 and mounds 388 stay Populate=0.
+        for src in (377, 378, 380, 381, 382):
+            row = presets.find(presets.col('Name'), f'RMAP Exterior dunes {src}')
+            self.assertEqual(row[presets.col('Populate')], '1', row[0])
+        for src in range(364, 376):
+            row = presets.find(presets.col('Name'), f'RMAP Exterior dunes {src}')
+            self.assertEqual(row[presets.col('Populate')], '0', row[0])
+        for name in ('RMAP Exterior dunes 388', 'RMAP Exterior dunes 388 exit'):
+            row = presets.find(presets.col('Name'), name)
+            self.assertEqual(row[presets.col('Populate')], '0', name)
 
 if __name__=='__main__':unittest.main()

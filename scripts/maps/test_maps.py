@@ -64,6 +64,13 @@ class MappingContract(unittest.TestCase):
                     rel = presets.find(presets.col('Def'), str(theme_def))[presets.col('File1')]
                     data = boss_rooms._stock(gen.Path('global/tiles') / rel).read_bytes()
                     self.assertEqual(list(exterior.warp_markers(data)), [], rel)
+            elif p['theme']['key'] == 'travincal':
+                import travincal_rooms as tr
+                trav_swaps = [s for s in swaps if s[0] == p['body_id']]
+                self.assertEqual(len(trav_swaps), tr.PRESET_COUNT)
+                for offset in range(tr.PRESET_COUNT):
+                    self.assertIn((p['body_id'], 22, tr.STOCK_ORDINARY_FIRST + offset,
+                                   cfg.RESERVED_PREST_FIRST + offset), swaps)
             else:
                 self.assertFalse(any(s[0] == p['body_id'] for s in swaps))
 
@@ -75,6 +82,7 @@ class MappingContract(unittest.TestCase):
             'catacombs': '1000',
             'frozen': '1000',
             'worldstone': '1000',
+            'travincal': '1000',
             'infernal': '1000',
         }
         for p in self.plans:
@@ -86,6 +94,10 @@ class MappingContract(unittest.TestCase):
             if key == 'desert':
                 for col in ('Rooms', 'Rooms(N)', 'Rooms(H)'):
                     self.assertEqual(row[maze.col(col)], '24', col)
+                self.assertEqual((row[maze.col('SizeX')], row[maze.col('SizeY')]), ('16', '16'))
+            if key == 'travincal':
+                for col in ('Rooms', 'Rooms(N)', 'Rooms(H)'):
+                    self.assertEqual(row[maze.col(col)], '18', col)
                 self.assertEqual((row[maze.col('SizeX')], row[maze.col('SizeY')]), ('16', '16'))
             if key == 'kurast':
                 self.assertEqual(row[maze.col('Rooms(H)')], '28')
@@ -190,6 +202,8 @@ class MappingContract(unittest.TestCase):
                     self.assertGreaterEqual(layer,0)
                     self.assertLess(layer,100)
                     expected=template[levels.col('Layer')]
+                    if role=='body' and p['theme'].get('body_level_overrides'):
+                        expected=p['theme']['body_level_overrides'].get('Layer', expected)
                     spec=boss_rooms.arena_spec(p['theme'], p['tier'])
                     if role=='boss' and spec.startswith('custom:'):
                         import arenas
@@ -1485,7 +1499,10 @@ class MappingContract(unittest.TestCase):
             # that is what makes the portal land there instead of at the
             # arena stairs. Nothing else may link out of the body.
             entries = {(i, int(body[warp[i]])) for i in range(8) if body[vis[i]] == str(p['body_id'])}
-            self.assertEqual(entries, set(theme.get('body_entries', [tuple(theme['body_entry'])])))
+            expected_entries = set(theme.get('body_entries', [tuple(theme['body_entry'])] if theme.get('body_entry') is not None else []))
+            self.assertEqual(entries, expected_entries)
+            if not expected_entries:
+                self.assertEqual(body[self.levels.col('Position')], '1')
             self.assertFalse(any(body[vis[i]] not in ('0', str(p['boss_id']), str(p['body_id']))
                                  for i in range(8)))
             self.assertTrue(all(body[warp[i]] == '-1' for i in range(8) if body[vis[i]] == '0'))
@@ -1494,15 +1511,17 @@ class MappingContract(unittest.TestCase):
             self.assertEqual(boss[vis[theme['arena_return'][0]]], str(p['body_id']))
 
     def test_themes_use_distinct_tilesets(self):
-        # Durance of Hate indoor maze (DrlgType 1) and outdoor Travincal
-        # (DrlgType 3) both live in LevelType 22 (Act 3 Kurast/Travincal/Durance),
-        # so themes must be distinct on (DrlgType, LevelType).
+        # Corrupted Durance (stock 12x12 indoor Durance maze) and Fallen Travincal
+        # (custom 16x16 sunlit Zakarum courtyard kit) both live in (DrlgType 1,
+        # LevelType 22), distinguished by custom_maze_rooms so no two themes share
+        # the same stock room pool.
         c_id = self.levels.col('Id')
         c_drlg = self.levels.col('DrlgType')
         c_type = self.levels.col('LevelType')
         types = [(self.levels.find(c_id, str(t['body_template']))[c_drlg],
                   str(t.get('body_level_type') or
-                      self.levels.find(c_id, str(t['body_template']))[c_type]))
+                      self.levels.find(c_id, str(t['body_template']))[c_type]),
+                  t.get('custom_maze_rooms', ''))
                  for t in cfg.THEMES]
         self.assertEqual(len(set(types)), len(types))
 
