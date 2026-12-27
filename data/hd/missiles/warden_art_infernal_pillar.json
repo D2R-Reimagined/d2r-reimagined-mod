@@ -1,0 +1,129 @@
+{
+  "dependencies": {
+    "particles": [
+      {
+        "path": "data/hd/vfx/particles/missiles/andariel_flame_death/andariel_flame_death.particles"
+      }
+    ],
+    "models": [
+      {
+        "path": "data/hd/vfx/meshes/fx_mesh_fire_cylinder.model"
+      }
+    ],
+    "skeletons": [],
+    "animations": [],
+    "textures": [
+      {
+        "path": "data/hd/vfx/textures/pyro/T_FX_fire_plate_med_04.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/mask/T_FX_soft_glowcard.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/noise/T_FX_Noise_Plasma_Ropey_01.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/distortion/T_FX_goopy_distortion_02.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/default/Black.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/gradient/T_FX_AlphaRemapCurve_blinkfix.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/gradient/T_FX_flame_gradient_07.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/noise/T_FX_Noise_Generic_Magic_Tile_Mono_SandEdit_quaterRez.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/pyro/T_FX_fire_plate_med_03.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/gradient/T_FX_Mirror_Gradient.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/default/White.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/noise/T_FX_gaussian_noise_01.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/gradient/T_FX_AlphaRemapLinear_inverted.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/distortion/T_FX_gaussian_distortion_strong.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/gradient/T_FX_AlphaRemapCurve.texture"
+      }
+    ],
+    "physics": [],
+    "json": [],
+    "variantdata": [],
+    "objecteffects": [],
+    "other": []
+  },
+  "type": "UnitDefinition",
+  "name": "warden_art_infernal_pillar",
+  "entities": [
+    {
+      "type": "Entity",
+      "name": "entity_root",
+      "id": 2138011000,
+      "components": [
+        {
+          "type": "UnitRootComponent",
+          "name": "component_root",
+          "state_machine_filename": "",
+          "doNotInheritRotation": false,
+          "rotationOverride": {
+            "x": 0.0,
+            "y": 0.3826834,
+            "z": 0.0,
+            "w": 0.9238795
+          },
+          "doNotUseHDHeight": false,
+          "hideAllMeshWhenInOpenedMode": false,
+          "onCreateEventName": "",
+          "animations": []
+        }
+      ]
+    },
+    {
+      "type": "Entity",
+      "name": "entity_vfx1",
+      "id": 2138011010,
+      "components": [
+        {
+          "type": "VfxDefinitionComponent",
+          "name": "component_vfx1",
+          "filename": "data/hd/vfx/particles/missiles/andariel_flame_death/andariel_flame_death.particles",
+          "hardKillOnDestroy": false
+        },
+        {
+          "type": "TransformDefinitionComponent",
+          "name": "component_transform1",
+          "position": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "orientation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          },
+          "scale": {
+            "x": 0.65,
+            "y": 0.65,
+            "z": 0.65
+          },
+          "inheritOnlyPosition": false
+        }
+      ]
+    }
+  ]
+}

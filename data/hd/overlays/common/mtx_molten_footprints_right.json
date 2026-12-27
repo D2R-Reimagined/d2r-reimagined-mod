@@ -1,0 +1,160 @@
+{
+    "dependencies": {
+        "particles": [
+            {
+                "path": "data/hd/vfx/particles/mtx_forge/molten_right.particles"
+            },
+            {
+                "path": "data/hd/vfx/particles/mtx_forge/molten_ash.particles"
+            }
+        ],
+        "models": [],
+        "skeletons": [],
+        "animations": [],
+        "textures": [
+            {
+                "path": "data/hd/vfx/textures/mask/T_FX_RoundBottomTightGradient01.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/noise/T_FX_Noise_Wispy_Spectral_Tile_Rotated.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/default/White.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/distortion/T_FX_gaussian_distortion_strong.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/default/Black.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/mtx_forge/molten_fade.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/mtx_forge/heat.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/mask/T_FX_radialGradient_Mask_soft_01.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/mtx_forge/core_right.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/decal/FX_T_normal_NRM.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/noise/T_FX_billowy_cloud_noise.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/mtx_forge/tread_right.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/mtx_forge/molten_normal_right.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/mtx_forge/molten_orm_right.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/mtx_forge/molten_streak.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/mtx_forge/molten_rays.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/light/T_FX_light_pane_02.texture"
+            },
+            {
+                "path": "data/hd/vfx/Library/PopcornFXCore/Materials/DefaultTextures/Distort.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/volumetric/T_FX_puffy_smoke_plate.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/volumetric/T_FX_Vol_ChunkyCloud_Atlas_2x2.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/distortion/T_FX_cloudy_distortion.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/mtx_forge/molten_ash.texture"
+            }
+        ],
+        "physics": [],
+        "json": [],
+        "variantdata": [],
+        "objecteffects": [],
+        "other": []
+    },
+    "type": "OverlayDefinition",
+    "name": "mtx_molten_footprints_right",
+    "entities": [
+        {
+            "type": "Entity",
+            "name": "mtx_molten_footprints_right_core",
+            "id": 3621703202,
+            "components": [
+                {
+                    "type": "TransformDefinitionComponent",
+                    "name": "mtx_molten_footprints_right_core_Transform",
+                    "position": {
+                        "x": 0.245,
+                        "y": 0.048,
+                        "z": 0.0
+                    },
+                    "orientation": {
+                        "x": 0.0,
+                        "y": 0.056969139513712616,
+                        "z": 0.0,
+                        "w": 0.9983759397857438
+                    },
+                    "scale": {
+                        "x": 0.94,
+                        "y": 0.94,
+                        "z": 0.94
+                    },
+                    "inheritOnlyPosition": false
+                },
+                {
+                    "type": "VfxDefinitionComponent",
+                    "name": "mtx_molten_footprints_right_core_Vfx",
+                    "filename": "data/hd/vfx/particles/mtx_forge/molten_right.particles",
+                    "hardKillOnDestroy": false
+                }
+            ]
+        },
+        {
+            "type": "Entity",
+            "name": "mtx_molten_footprints_right_contact",
+            "id": 3621703203,
+            "components": [
+                {
+                    "type": "TransformDefinitionComponent",
+                    "name": "mtx_molten_footprints_right_contact_Transform",
+                    "position": {
+                        "x": 0.245,
+                        "y": 0.089,
+                        "z": 0.0
+                    },
+                    "orientation": {
+                        "x": 0.0,
+                        "y": 0.056969139513712616,
+                        "z": 0.0,
+                        "w": 0.9983759397857438
+                    },
+                    "scale": {
+                        "x": 0.64,
+                        "y": 0.64,
+                        "z": 0.64
+                    },
+                    "inheritOnlyPosition": false
+                },
+                {
+                    "type": "VfxDefinitionComponent",
+                    "name": "mtx_molten_footprints_right_contact_Vfx",
+                    "filename": "data/hd/vfx/particles/mtx_forge/molten_ash.particles",
+                    "hardKillOnDestroy": false
+                }
+            ]
+        }
+    ]
+}

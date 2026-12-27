@@ -1,0 +1,141 @@
+{
+  "dependencies": {
+    "particles": [
+      {
+        "path": "data/hd/vfx/particles/missiles/charged_bolt/ChragedBolt.particles"
+      },
+      {
+        "path": "data/hd/vfx/particles/wardens/dunes.particles"
+      }
+    ],
+    "models": [],
+    "skeletons": [],
+    "animations": [],
+    "textures": [
+      {
+        "path": "data/hd/vfx/textures/gradient/T_FX_lightning_Grad_04.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/gradient/T_FX_Max_Grad_01.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/default/White.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/mask/T_FX_soft_glowcard.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/gradient/T_FX_LinearGradient_Inset_portal_carpet_Flip.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/mask/FX_T_HOGM_Trail_01_rotated_padded_faded_256flipped.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/gradient/T_FX_LightBlue_Gradient_02.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/wardens/dunes.texture"
+      }
+    ],
+    "physics": [],
+    "json": [],
+    "variantdata": [],
+    "objecteffects": [],
+    "other": []
+  },
+  "type": "UnitDefinition",
+  "name": "warden_dunes",
+  "entities": [
+    {
+      "type": "Entity",
+      "name": "entity_root",
+      "id": 2137000200,
+      "components": [
+        {
+          "type": "UnitRootComponent",
+          "name": "component_root",
+          "state_machine_filename": "",
+          "doNotInheritRotation": false,
+          "rotationOverride": {
+            "x": 0.0,
+            "y": 0.3826834,
+            "z": 0.0,
+            "w": 0.9238795
+          },
+          "doNotUseHDHeight": false,
+          "hideAllMeshWhenInOpenedMode": false,
+          "onCreateEventName": "",
+          "animations": []
+        }
+      ]
+    },
+    {
+      "type": "Entity",
+      "name": "entity_vfx1",
+      "id": 2137000201,
+      "components": [
+        {
+          "type": "VfxDefinitionComponent",
+          "name": "component_vfx1",
+          "filename": "data/hd/vfx/particles/missiles/charged_bolt/ChragedBolt.particles",
+          "hardKillOnDestroy": false
+        },
+        {
+          "type": "TransformDefinitionComponent",
+          "name": "component_transform1",
+          "position": {
+            "x": 0.0,
+            "y": -0.25,
+            "z": 0.0
+          },
+          "orientation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          },
+          "scale": {
+            "x": 1.0,
+            "y": 1.0,
+            "z": 1.0
+          },
+          "inheritOnlyPosition": false
+        }
+      ]
+    },
+    {
+      "type": "Entity",
+      "name": "entity_warden_trail",
+      "id": 2137000210,
+      "components": [
+        {
+          "type": "VfxDefinitionComponent",
+          "name": "warden_component_vfx1",
+          "filename": "data/hd/vfx/particles/wardens/dunes.particles",
+          "hardKillOnDestroy": true
+        },
+        {
+          "type": "TransformDefinitionComponent",
+          "name": "warden_component_transform1",
+          "position": {
+            "x": 0.0,
+            "y": 0.12,
+            "z": 0.0
+          },
+          "orientation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          },
+          "scale": {
+            "x": 0.34,
+            "y": 0.34,
+            "z": 0.34
+          },
+          "inheritOnlyPosition": false
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,165 @@
+{
+  "dependencies": {
+    "particles": [],
+    "models": [],
+    "skeletons": [],
+    "animations": [
+      {
+        "path": "data/hd/objects/vfx_only/fissure/animation/fissure_neutral.animation"
+      },
+      {
+        "path": "data/hd/objects/vfx_only/fissure/animation/fissure_opened.animation"
+      },
+      {
+        "path": "data/hd/objects/vfx_only/fissure/animation/fissure_operating.animation"
+      }
+    ],
+    "textures": [],
+    "physics": [],
+    "json": [],
+    "variantdata": [],
+    "objecteffects": [],
+    "other": []
+  },
+  "type": "AnimationStateMachine",
+  "name": "hellrift_crack_iron_statemachine",
+  "unitType": "UNIT_OBJECT",
+  "animations": [
+    {
+      "type": "AnimationItem",
+      "name": "fissure_neutral",
+      "filename": "data/hd/objects/vfx_only/fissure/animation/fissure_neutral.animation"
+    },
+    {
+      "type": "AnimationItem",
+      "name": "fissure_operating",
+      "filename": "data/hd/objects/vfx_only/fissure/animation/fissure_operating.animation"
+    },
+    {
+      "type": "AnimationItem",
+      "name": "fissure_opened",
+      "filename": "data/hd/objects/vfx_only/fissure/animation/fissure_opened.animation"
+    }
+  ],
+  "states": [
+    {
+      "type": "AnimationState",
+      "name": "Neutral",
+      "_name": "",
+      "audioId": "",
+      "loopCount": 0,
+      "stateId": 0,
+      "enableVfxAttributes": false,
+      "modeId": 0,
+      "skillIndex": -1,
+      "stepIndex": 0,
+      "animationBindings": {
+        "hth": [
+          "fissure_neutral"
+        ]
+      },
+      "enterEvents": [],
+      "exitEvents": [],
+      "exitBlendType": 0
+    },
+    {
+      "type": "AnimationState",
+      "name": "Operating",
+      "_name": "",
+      "audioId": "",
+      "loopCount": 1,
+      "stateId": 1,
+      "enableVfxAttributes": false,
+      "modeId": 1,
+      "skillIndex": -1,
+      "stepIndex": 0,
+      "animationBindings": {
+        "hth": [
+          "fissure_operating"
+        ]
+      },
+      "enterEvents": [],
+      "exitEvents": [],
+      "exitBlendType": 0
+    },
+    {
+      "type": "AnimationState",
+      "name": "Opened",
+      "_name": "",
+      "audioId": "",
+      "loopCount": 0,
+      "stateId": 2,
+      "enableVfxAttributes": false,
+      "modeId": 2,
+      "skillIndex": -1,
+      "stepIndex": 0,
+      "animationBindings": {
+        "hth": [
+          "fissure_opened"
+        ]
+      },
+      "enterEvents": [],
+      "exitEvents": [],
+      "exitBlendType": 0
+    }
+  ],
+  "transitions": [
+    {
+      "type": "AnimationTransitionGroup",
+      "name": "Neutral_transitions",
+      "from": 0,
+      "settings": [
+        {
+          "type": "AnimationTransitionItem",
+          "name": "Neutral_transition_to_Operating",
+          "crossfadeSeconds": 0.01,
+          "to": 1
+        },
+        {
+          "type": "AnimationTransitionItem",
+          "name": "Neutral_transition_to_Opened",
+          "crossfadeSeconds": 0.01,
+          "to": 2
+        }
+      ]
+    },
+    {
+      "type": "AnimationTransitionGroup",
+      "name": "Operating_transitions",
+      "from": 1,
+      "settings": [
+        {
+          "type": "AnimationTransitionItem",
+          "name": "Operating_transition_to_Neutral",
+          "crossfadeSeconds": 0.01,
+          "to": 0
+        },
+        {
+          "type": "AnimationTransitionItem",
+          "name": "Operating_transition_to_Opened",
+          "crossfadeSeconds": 0.01,
+          "to": 2
+        }
+      ]
+    },
+    {
+      "type": "AnimationTransitionGroup",
+      "name": "Opened_transitions",
+      "from": 2,
+      "settings": [
+        {
+          "type": "AnimationTransitionItem",
+          "name": "Opened_transition_to_Neutral",
+          "crossfadeSeconds": 0.01,
+          "to": 0
+        },
+        {
+          "type": "AnimationTransitionItem",
+          "name": "Opened_transition_to_Operating",
+          "crossfadeSeconds": 0.01,
+          "to": 1
+        }
+      ]
+    }
+  ]
+}

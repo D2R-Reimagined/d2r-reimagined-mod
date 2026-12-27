@@ -1,0 +1,679 @@
+{
+    "dependencies": {
+        "particles": [
+            {
+                "path": "data/hd/vfx/particles/character/hit_react/vfx_AttackSuccess_Point.particles"
+            },
+            {
+                "path": "data/hd/vfx/particles/character/hit_react/vfx_AttackSuccess_Slash.particles"
+            },
+            {
+                "path": "data/hd/vfx/particles/season2/boss_bw_censer_blood.particles"
+            }
+        ],
+        "models": [
+            {
+                "path": "data/hd/character/enemy/s2_bloodwright/torso.model"
+            },
+            {
+                "path": "data/hd/vfx/meshes/fx_mesh_polarDisc.model"
+            }
+        ],
+        "skeletons": [
+            {
+                "path": "data/hd/character/enemy/s2_bloodwright/skeleton/s2_bloodwright.skeleton"
+            }
+        ],
+        "animations": [],
+        "textures": [
+            {
+                "path": "data/hd/character/enemy/s2_bloodwright/textures/d2rr_s2_bloodwright_alb.texture"
+            },
+            {
+                "path": "data/hd/character/enemy/s2_bloodwright/textures/d2rr_s2_bloodwright_ktint.texture"
+            },
+            {
+                "path": "data/hd/character/enemy/s2_bloodwright/textures/d2rr_s2_bloodwright_nrm.texture"
+            },
+            {
+                "path": "data/hd/character/enemy/s2_bloodwright/textures/d2rr_s2_bloodwright_orm.texture"
+            },
+            {
+                "path": "data/hd/character/enemy/s2_bloodwright/textures/d2rr_s2_bloodwright_sss.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/gradient/T_FX_AlphaRemapCurve_blinkfix.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/gradient/T_FX_Max_Grad_01.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/noise/T_FX_cloud_noise_03.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/default/White.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/mask/T_FX_trailgradient_fromleft_mask_02.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/noise/T_FX_billowy_cloud_noise.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/noise/T_FX_Noise_stringy_liquid_Tile_Mono_Bright.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/mask/FX_T_HOGM_Trail_01_rotated.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/noise/T_FX_Noise_Plasma_Caustic_mono.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/season2/boss_bw_blood_pool_grad.texture"
+            }
+        ],
+        "physics": [],
+        "json": [
+            {
+                "path": "data/hd/character/enemy/s2_bloodwright/s2_bloodwright_state_machine.json"
+            },
+            {
+                "path": "data/hd/missiles/s2_bw_lance.json"
+            },
+            {
+                "path": "data/hd/missiles/s2_bw_orb.json"
+            },
+            {
+                "path": "data/hd/missiles/s2_bw_pool.json"
+            },
+            {
+                "path": "data/hd/missiles/s2_bw_guillotine.json"
+            },
+            {
+                "path": "data/hd/missiles/s2_bw_guillotine_center.json"
+            },
+            {
+                "path": "data/hd/missiles/s2_bw_exsanguinate.json"
+            },
+            {
+                "path": "data/hd/missiles/s2_bw_beam.json"
+            },
+            {
+                "path": "data/hd/missiles/s2_bw_siphon.json"
+            },
+            {
+                "path": "data/hd/missiles/s2_bw_splash.json"
+            },
+            {
+                "path": "data/hd/overlays/common/healing.json"
+            },
+            {
+                "path": "data/hd/overlays/amazon/receiving.json"
+            },
+            {
+                "path": "data/hd/overlays/common/vampiresteal.json"
+            },
+            {
+                "path": "data/hd/overlays/monster/tentacleheadbloodripple.json"
+            },
+            {
+                "path": "data/hd/overlays/common/blood_mana.json"
+            }
+        ],
+        "variantdata": [
+            {
+                "path": "data/hd/character/enemy/s2_bloodwright/s2_bloodwright_variant.json"
+            }
+        ],
+        "objecteffects": [],
+        "other": []
+    },
+    "type": "UnitDefinition",
+    "name": "s2_bloodwright",
+    "entities": [
+        {
+            "type": "Entity",
+            "name": "entity_root",
+            "id": 2064953875,
+            "components": [
+                {
+                    "type": "UnitRootComponent",
+                    "name": "component_root",
+                    "state_machine_filename": "data/hd/character/enemy/s2_bloodwright/s2_bloodwright_state_machine.json",
+                    "doNotInheritRotation": false,
+                    "rotationOverride": {
+                        "x": 0.0,
+                        "y": 0.3826834,
+                        "z": 0.0,
+                        "w": 0.9238795
+                    },
+                    "doNotUseHDHeight": false,
+                    "hideAllMeshWhenInOpenedMode": false,
+                    "onCreateEventName": "",
+                    "animations": []
+                },
+                {
+                    "type": "SkeletonDefinitionComponent",
+                    "name": "component_skeleton",
+                    "filename": "data/hd/character/enemy/s2_bloodwright/skeleton/s2_bloodwright.skeleton",
+                    "enableWeaponAttachInertialization": false
+                },
+                {
+                    "type": "VariantDefinitionComponent",
+                    "name": "component_variant",
+                    "filename": "data/hd/character/enemy/s2_bloodwright/s2_bloodwright_variant.json"
+                },
+                {
+                    "type": "DefinitionPreloadComponent",
+                    "name": "Root_DefinitionPreloadComponent",
+                    "missiles": [
+                        {
+                            "type": "UnitDefinitionListEntry",
+                            "name": "Root_UnitDefinitionList_Entry1",
+                            "filename": "data/hd/missiles/s2_bw_lance.json"
+                        },
+                        {
+                            "type": "UnitDefinitionListEntry",
+                            "name": "Root_UnitDefinitionList_Entry2",
+                            "filename": "data/hd/missiles/s2_bw_orb.json"
+                        },
+                        {
+                            "type": "UnitDefinitionListEntry",
+                            "name": "Root_UnitDefinitionList_Entry3",
+                            "filename": "data/hd/missiles/s2_bw_pool.json"
+                        },
+                        {
+                            "type": "UnitDefinitionListEntry",
+                            "name": "Root_UnitDefinitionList_Entry4",
+                            "filename": "data/hd/missiles/s2_bw_guillotine.json"
+                        },
+                        {
+                            "type": "UnitDefinitionListEntry",
+                            "name": "Root_UnitDefinitionList_Entry5",
+                            "filename": "data/hd/missiles/s2_bw_guillotine_center.json"
+                        },
+                        {
+                            "type": "UnitDefinitionListEntry",
+                            "name": "Root_UnitDefinitionList_Entry6",
+                            "filename": "data/hd/missiles/s2_bw_exsanguinate.json"
+                        },
+                        {
+                            "type": "UnitDefinitionListEntry",
+                            "name": "Root_UnitDefinitionList_Entry7",
+                            "filename": "data/hd/missiles/s2_bw_beam.json"
+                        },
+                        {
+                            "type": "UnitDefinitionListEntry",
+                            "name": "Root_UnitDefinitionList_Entry8",
+                            "filename": "data/hd/missiles/s2_bw_siphon.json"
+                        },
+                        {
+                            "type": "UnitDefinitionListEntry",
+                            "name": "Root_UnitDefinitionList_Entry9",
+                            "filename": "data/hd/missiles/s2_bw_splash.json"
+                        }
+                    ],
+                    "overlays": [
+                        {
+                            "type": "OverlayDefinitionListEntry",
+                            "name": "Root_OverlayDefinitionList_Entry1",
+                            "filename": "data/hd/overlays/common/healing.json"
+                        },
+                        {
+                            "type": "OverlayDefinitionListEntry",
+                            "name": "Root_OverlayDefinitionList_Entry2",
+                            "filename": "data/hd/overlays/amazon/receiving.json"
+                        },
+                        {
+                            "type": "OverlayDefinitionListEntry",
+                            "name": "Root_OverlayDefinitionList_Entry3",
+                            "filename": "data/hd/overlays/common/vampiresteal.json"
+                        },
+                        {
+                            "type": "OverlayDefinitionListEntry",
+                            "name": "Root_OverlayDefinitionList_Entry4",
+                            "filename": "data/hd/overlays/monster/tentacleheadbloodripple.json"
+                        },
+                        {
+                            "type": "OverlayDefinitionListEntry",
+                            "name": "Root_OverlayDefinitionList_Entry5",
+                            "filename": "data/hd/overlays/common/blood_mana.json"
+                        }
+                    ],
+                    "minions": []
+                },
+                {
+                    "type": "DamageFXComponent",
+                    "name": "entity_root_DamageFX",
+                    "vfxSpawnBones": [],
+                    "attackAttemptVfxOverrides": {},
+                    "disableAttemptVfx": false,
+                    "attackSuccessVfxOverrides": {
+                        "type": "AttackVFXTable",
+                        "name": "AttackSuccess_Blood",
+                        "rules": [
+                            {
+                                "type": "AttackVFXRule",
+                                "name": "AttackSuccess_Blood_rules_0",
+                                "acceptedHitClasses": 828,
+                                "acceptedVictims": 15,
+                                "acceptedBloodTypes": 7,
+                                "vfxFile": "data/hd/vfx/particles/character/hit_react/vfx_AttackSuccess_Slash.particles",
+                                "soundId": "player_impact_gore_blood_hd2"
+                            },
+                            {
+                                "type": "AttackVFXRule",
+                                "name": "AttackSuccess_Blood_rules_1",
+                                "acceptedHitClasses": 7362,
+                                "acceptedVictims": 15,
+                                "acceptedBloodTypes": 7,
+                                "vfxFile": "data/hd/vfx/particles/character/hit_react/vfx_AttackSuccess_Point.particles",
+                                "soundId": "player_impact_gore_blood_hd2"
+                            }
+                        ],
+                        "defaultVfxFile": "",
+                        "defaultSoundId": "player_impact_gore_blood_hd2"
+                    },
+                    "disableSuccessVfx": false,
+                    "attackFailVfxOverrides": {},
+                    "disableFailVfx": false
+                },
+                {
+                    "type": "DeadAnimationSpeedOverrideComponent",
+                    "name": "entity_root_DeadAnimationSpeedOverrideComponent",
+                    "speed": 1.0
+                },
+                {
+                    "type": "MoveAnimationSelectComponent",
+                    "name": "entity_root_MoveAnimationSelect",
+                    "animationOptions": [
+                        {
+                            "type": "MoveAnimationOption",
+                            "name": "entity_root_MoveAnimationSelect_animationOptions_0",
+                            "validForWalk": true,
+                            "validForRun": true,
+                            "validInsideTown": true,
+                            "validOutsideTown": true,
+                            "minMoveSpeed": 0.0,
+                            "maxMoveSpeed": 8.0,
+                            "baseMoveSpeed": 7.0,
+                            "animationName": "Walk"
+                        },
+                        {
+                            "type": "MoveAnimationOption",
+                            "name": "entity_root_MoveAnimationSelect_animationOptions_1",
+                            "validForWalk": true,
+                            "validForRun": true,
+                            "validInsideTown": true,
+                            "validOutsideTown": true,
+                            "minMoveSpeed": 8.0,
+                            "maxMoveSpeed": 99.0,
+                            "baseMoveSpeed": 16.0,
+                            "animationName": "Run"
+                        }
+                    ],
+                    "defaultAnimationName": "Walk"
+                },
+                {
+                    "type": "TransformDefinitionComponent",
+                    "name": "entity_root_TransformDefinition",
+                    "position": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.0
+                    },
+                    "orientation": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.0,
+                        "w": 1.0
+                    },
+                    "scale": {
+                        "x": 1.12,
+                        "y": 1.15,
+                        "z": 1.12
+                    },
+                    "inheritOnlyPosition": false
+                }
+            ]
+        },
+        {
+            "type": "Entity",
+            "name": "entity_torso",
+            "id": 2630886559,
+            "components": [
+                {
+                    "type": "UnitPartComponent",
+                    "name": "component_part_torso",
+                    "part": "torso",
+                    "variant": "lit"
+                },
+                {
+                    "type": "ModelDefinitionComponent",
+                    "name": "component_model_torso",
+                    "filename": "data/hd/character/enemy/s2_bloodwright/torso.model",
+                    "visibleLayers": 9,
+                    "lightMask": 19,
+                    "shadowMask": 3,
+                    "ghostShadows": false,
+                    "floorModel": false,
+                    "terrainBlendEnableYUpBlend": false,
+                    "terrainBlendMode": 1
+                }
+            ]
+        },
+        {
+            "type": "Entity",
+            "name": "entity_light_blood_heart",
+            "id": 1870854840,
+            "components": [
+                {
+                    "type": "TransformDefinitionComponent",
+                    "name": "entity_light_blood_heart_Transform",
+                    "position": {
+                        "x": 0,
+                        "y": 0,
+                        "z": 0.12
+                    },
+                    "orientation": {
+                        "x": 0,
+                        "y": 0,
+                        "z": 0,
+                        "w": 1
+                    },
+                    "scale": {
+                        "x": 1.0,
+                        "y": 1.0,
+                        "z": 1.0
+                    },
+                    "inheritOnlyPosition": false
+                },
+                {
+                    "type": "EntityAttachmentDefinitionComponent",
+                    "name": "entity_light_blood_heart_Attach",
+                    "targetbone": "heart"
+                },
+                {
+                    "type": "PointLightDefinitionComponent",
+                    "name": "entity_light_blood_heart_Light",
+                    "color": {
+                        "x": 1.0,
+                        "y": 0.14,
+                        "z": 0.15
+                    },
+                    "power": 5600.0,
+                    "radius": 5.5,
+                    "attenuation": 16.0,
+                    "lightMask": 19,
+                    "isLocalLight": true,
+                    "diffuseContribution": 1.0,
+                    "specularContribution": 0.42
+                }
+            ]
+        },
+        {
+            "type": "Entity",
+            "name": "entity_light_ruby_gaze",
+            "id": 1832018903,
+            "components": [
+                {
+                    "type": "TransformDefinitionComponent",
+                    "name": "entity_light_ruby_gaze_Transform",
+                    "position": {
+                        "x": 0,
+                        "y": 0.03,
+                        "z": 0.58
+                    },
+                    "orientation": {
+                        "x": 0,
+                        "y": 0,
+                        "z": 0,
+                        "w": 1
+                    },
+                    "scale": {
+                        "x": 1.0,
+                        "y": 1.0,
+                        "z": 1.0
+                    },
+                    "inheritOnlyPosition": false
+                },
+                {
+                    "type": "EntityAttachmentDefinitionComponent",
+                    "name": "entity_light_ruby_gaze_Attach",
+                    "targetbone": "head"
+                },
+                {
+                    "type": "PointLightDefinitionComponent",
+                    "name": "entity_light_ruby_gaze_Light",
+                    "color": {
+                        "x": 1.0,
+                        "y": 0.24,
+                        "z": 0.18
+                    },
+                    "power": 3200.0,
+                    "radius": 3.6,
+                    "attenuation": 16.0,
+                    "lightMask": 19,
+                    "isLocalLight": true,
+                    "diffuseContribution": 1.0,
+                    "specularContribution": 0.4
+                }
+            ]
+        },
+        {
+            "type": "Entity",
+            "name": "entity_light_censer_left",
+            "id": 882734940,
+            "components": [
+                {
+                    "type": "TransformDefinitionComponent",
+                    "name": "entity_light_censer_left_Transform",
+                    "position": {
+                        "x": 0,
+                        "y": 0,
+                        "z": 0.13
+                    },
+                    "orientation": {
+                        "x": 0,
+                        "y": 0,
+                        "z": 0,
+                        "w": 1
+                    },
+                    "scale": {
+                        "x": 1.0,
+                        "y": 1.0,
+                        "z": 1.0
+                    },
+                    "inheritOnlyPosition": false
+                },
+                {
+                    "type": "EntityAttachmentDefinitionComponent",
+                    "name": "entity_light_censer_left_Attach",
+                    "targetbone": "censer_l"
+                },
+                {
+                    "type": "PointLightDefinitionComponent",
+                    "name": "entity_light_censer_left_Light",
+                    "color": {
+                        "x": 1.0,
+                        "y": 0.06,
+                        "z": 0.1
+                    },
+                    "power": 2400.0,
+                    "radius": 3.8,
+                    "attenuation": 16.0,
+                    "lightMask": 19,
+                    "isLocalLight": true,
+                    "diffuseContribution": 1.0,
+                    "specularContribution": 0.35
+                }
+            ]
+        },
+        {
+            "type": "Entity",
+            "name": "entity_light_censer_right",
+            "id": 2502982449,
+            "components": [
+                {
+                    "type": "TransformDefinitionComponent",
+                    "name": "entity_light_censer_right_Transform",
+                    "position": {
+                        "x": 0,
+                        "y": 0,
+                        "z": 0.13
+                    },
+                    "orientation": {
+                        "x": 0,
+                        "y": 0,
+                        "z": 0,
+                        "w": 1
+                    },
+                    "scale": {
+                        "x": 1.0,
+                        "y": 1.0,
+                        "z": 1.0
+                    },
+                    "inheritOnlyPosition": false
+                },
+                {
+                    "type": "EntityAttachmentDefinitionComponent",
+                    "name": "entity_light_censer_right_Attach",
+                    "targetbone": "censer_r"
+                },
+                {
+                    "type": "PointLightDefinitionComponent",
+                    "name": "entity_light_censer_right_Light",
+                    "color": {
+                        "x": 1.0,
+                        "y": 0.06,
+                        "z": 0.1
+                    },
+                    "power": 2400.0,
+                    "radius": 3.8,
+                    "attenuation": 16.0,
+                    "lightMask": 19,
+                    "isLocalLight": true,
+                    "diffuseContribution": 1.0,
+                    "specularContribution": 0.35
+                }
+            ]
+        },
+        {
+            "type": "Entity",
+            "name": "entity_vfx_blood_heart",
+            "id": 3194205811,
+            "components": [
+                {
+                    "type": "TransformDefinitionComponent",
+                    "name": "entity_vfx_blood_heart_Transform",
+                    "position": {
+                        "x": 0,
+                        "y": 0,
+                        "z": 0.12
+                    },
+                    "orientation": {
+                        "x": 0,
+                        "y": 0,
+                        "z": 0,
+                        "w": 1
+                    },
+                    "scale": {
+                        "x": 0.45,
+                        "y": 0.45,
+                        "z": 0.45
+                    },
+                    "inheritOnlyPosition": false
+                },
+                {
+                    "type": "EntityAttachmentDefinitionComponent",
+                    "name": "entity_vfx_blood_heart_Attach",
+                    "targetbone": "heart"
+                },
+                {
+                    "type": "VfxDefinitionComponent",
+                    "name": "entity_vfx_blood_heart_VfxDefinition",
+                    "filename": "data/hd/vfx/particles/season2/boss_bw_censer_blood.particles",
+                    "hardKillOnDestroy": true
+                }
+            ]
+        },
+        {
+            "type": "Entity",
+            "name": "entity_vfx_censer_left",
+            "id": 3194205812,
+            "components": [
+                {
+                    "type": "TransformDefinitionComponent",
+                    "name": "entity_vfx_censer_left_Transform",
+                    "position": {
+                        "x": 0,
+                        "y": 0,
+                        "z": 0.13
+                    },
+                    "orientation": {
+                        "x": 0,
+                        "y": 0,
+                        "z": 0,
+                        "w": 1
+                    },
+                    "scale": {
+                        "x": 0.55,
+                        "y": 0.55,
+                        "z": 0.55
+                    },
+                    "inheritOnlyPosition": false
+                },
+                {
+                    "type": "EntityAttachmentDefinitionComponent",
+                    "name": "entity_vfx_censer_left_Attach",
+                    "targetbone": "censer_l"
+                },
+                {
+                    "type": "VfxDefinitionComponent",
+                    "name": "entity_vfx_censer_left_VfxDefinition",
+                    "filename": "data/hd/vfx/particles/season2/boss_bw_censer_blood.particles",
+                    "hardKillOnDestroy": true
+                }
+            ]
+        },
+        {
+            "type": "Entity",
+            "name": "entity_vfx_censer_right",
+            "id": 3194205813,
+            "components": [
+                {
+                    "type": "TransformDefinitionComponent",
+                    "name": "entity_vfx_censer_right_Transform",
+                    "position": {
+                        "x": 0,
+                        "y": 0,
+                        "z": 0.13
+                    },
+                    "orientation": {
+                        "x": 0,
+                        "y": 0,
+                        "z": 0,
+                        "w": 1
+                    },
+                    "scale": {
+                        "x": 0.55,
+                        "y": 0.55,
+                        "z": 0.55
+                    },
+                    "inheritOnlyPosition": false
+                },
+                {
+                    "type": "EntityAttachmentDefinitionComponent",
+                    "name": "entity_vfx_censer_right_Attach",
+                    "targetbone": "censer_r"
+                },
+                {
+                    "type": "VfxDefinitionComponent",
+                    "name": "entity_vfx_censer_right_VfxDefinition",
+                    "filename": "data/hd/vfx/particles/season2/boss_bw_censer_blood.particles",
+                    "hardKillOnDestroy": true
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,153 @@
+{
+    "dependencies": {
+        "particles": [
+            {
+                "path": "data/hd/vfx/particles/missiles/charge_quake/vfx_charge_quake_t0_r3.particles"
+            },
+            {
+                "path": "data/hd/vfx/particles/character/hit_react/vfx_attacksuccess_point_dust.particles"
+            }
+        ],
+        "models": [],
+        "skeletons": [],
+        "animations": [],
+        "textures": [
+            {
+                "path": "data/hd/vfx/textures/charge_quake/t_fx_charge_quake_t0_alb.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/charge_quake/t_fx_charge_quake_t0_nrm.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/decal/T_FX_charcoal01_decal_ORM.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/volumetric/T_FX_Vol_Puffy_Cloud_Tile_Mono.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/volumetric/T_FX_Vol_Misty_Coud_Tile.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/default/White.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/energy/T_FX_warcrywave_mono_02.texture"
+            },
+            {
+                "path": "data/hd/vfx/Library/PopcornFXCore/Materials/DefaultTextures/Distort.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/default/Black.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/distortion/T_FX_gaussian_distortion.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/noise/T_FX_Noise_01.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/volumetric/T_FX_Vol_ChunkyCloud_Atlas_2x2.texture"
+            }
+        ],
+        "physics": [],
+        "json": [],
+        "variantdata": [],
+        "objecteffects": [],
+        "other": []
+    },
+    "type": "UnitDefinition",
+    "name": "charge_quake_t0_r3",
+    "entities": [
+        {
+            "type": "Entity",
+            "name": "entity_root",
+            "id": 808871814,
+            "components": [
+                {
+                    "type": "UnitRootComponent",
+                    "name": "component_root",
+                    "state_machine_filename": "",
+                    "doNotInheritRotation": false,
+                    "rotationOverride": {
+                        "x": 0.0,
+                        "y": 0.3826834,
+                        "z": 0.0,
+                        "w": 0.9238795
+                    },
+                    "doNotUseHDHeight": false,
+                    "hideAllMeshWhenInOpenedMode": false,
+                    "onCreateEventName": "",
+                    "animations": []
+                }
+            ]
+        },
+        {
+            "type": "Entity",
+            "name": "entity_decal",
+            "id": 744443834,
+            "components": [
+                {
+                    "type": "TransformDefinitionComponent",
+                    "name": "component_transform_decal",
+                    "position": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.0
+                    },
+                    "orientation": {
+                        "x": 0.0,
+                        "y": 0.8788171,
+                        "z": 0.0,
+                        "w": 0.4771588
+                    },
+                    "scale": {
+                        "x": 1.0,
+                        "y": 1.0,
+                        "z": 1.0
+                    },
+                    "inheritOnlyPosition": false
+                },
+                {
+                    "type": "VfxDefinitionComponent",
+                    "name": "component_vfx_decal",
+                    "filename": "data/hd/vfx/particles/missiles/charge_quake/vfx_charge_quake_t0_r3.particles",
+                    "hardKillOnDestroy": false
+                }
+            ]
+        },
+        {
+            "type": "Entity",
+            "name": "entity_burst0",
+            "id": 484864478,
+            "components": [
+                {
+                    "type": "TransformDefinitionComponent",
+                    "name": "component_transform_burst0",
+                    "position": {
+                        "x": 0.0,
+                        "y": 0.3,
+                        "z": 0.0
+                    },
+                    "orientation": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.0,
+                        "w": 1.0
+                    },
+                    "scale": {
+                        "x": 1.0,
+                        "y": 1.0,
+                        "z": 1.0
+                    },
+                    "inheritOnlyPosition": false
+                },
+                {
+                    "type": "VfxDefinitionComponent",
+                    "name": "component_vfx_burst0",
+                    "filename": "data/hd/vfx/particles/character/hit_react/vfx_attacksuccess_point_dust.particles",
+                    "hardKillOnDestroy": false
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,128 @@
+{
+  "dependencies": {
+    "particles": [
+      {
+        "path": "data/hd/vfx/particles/overlays/common/healing/fx_healing.particles"
+      }
+    ],
+    "models": [],
+    "skeletons": [],
+    "animations": [],
+    "textures": [
+      {
+        "path": "data/hd/vfx/textures/default/White.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/mask/T_FX_ray_ring_mask_01_sharp.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/noise/T_FX_Noise_stringy_liquid_Tile_Mono.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/noise/T_FX_noise_goopy_mono.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/mask/T_FX_CloudyGradient_Mask_03.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/distortion/T_FX_goopy_distortion_02.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/gradient/T_FX_AlphaRemapLinear.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/mask/T_FX_soft_glowcard.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/volumetric/T_FX_Vol_Puffy_Cloud_Tile_Mono.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/mask/T_FX_radialGradient_Mask_soft_01.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/mask/T_FX_burst_mask.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/volumetric/T_FX_Vol_Misty_Cloud_Tile.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/mask/T_FX_Blurry_Smoke_Mask_01.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/mask/vfx_thin_smoke_mask_01.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/default/Black.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/distortion/T_FX_gaussian_distortion.texture"
+      }
+    ],
+    "physics": [],
+    "json": [],
+    "variantdata": [],
+    "objecteffects": [],
+    "other": []
+  },
+  "type": "UnitDefinition",
+  "name": "warden_art_catacombs_snuffed",
+  "entities": [
+    {
+      "type": "Entity",
+      "name": "entity_root",
+      "id": 2138907000,
+      "components": [
+        {
+          "type": "UnitRootComponent",
+          "name": "component_root",
+          "state_machine_filename": "",
+          "doNotInheritRotation": false,
+          "rotationOverride": {
+            "x": 0.0,
+            "y": 0.3826834,
+            "z": 0.0,
+            "w": 0.9238795
+          },
+          "doNotUseHDHeight": false,
+          "hideAllMeshWhenInOpenedMode": false,
+          "onCreateEventName": "",
+          "animations": []
+        }
+      ]
+    },
+    {
+      "type": "Entity",
+      "name": "entity_vfx1",
+      "id": 2138907010,
+      "components": [
+        {
+          "type": "VfxDefinitionComponent",
+          "name": "component_vfx1",
+          "filename": "data/hd/vfx/particles/overlays/common/healing/fx_healing.particles",
+          "hardKillOnDestroy": false
+        },
+        {
+          "type": "TransformDefinitionComponent",
+          "name": "component_transform1",
+          "position": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "orientation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          },
+          "scale": {
+            "x": 1.0,
+            "y": 1.0,
+            "z": 1.0
+          },
+          "inheritOnlyPosition": false
+        }
+      ]
+    }
+  ]
+}

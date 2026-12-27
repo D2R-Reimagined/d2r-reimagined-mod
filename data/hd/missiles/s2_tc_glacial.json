@@ -1,0 +1,144 @@
+{
+    "dependencies": {
+        "particles": [
+            {
+                "path": "data/hd/vfx/particles/season2/boss_tc_glacial.particles"
+            }
+        ],
+        "models": [
+            {
+                "path": "data/hd/vfx/meshes/fx_mesh_cylinder_smoke02.model"
+            },
+            {
+                "path": "data/hd/vfx/meshes/lit_mesh/icebolt/fx_mesh_icebolt.model"
+            }
+        ],
+        "skeletons": [],
+        "animations": [],
+        "textures": [
+            {
+                "path": "data/hd/vfx/textures/mask/T_FX_soft_glowcard.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/default/White.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/season2/boss_tc_cold_grad.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/noise/T_FX_cloud_noise_03.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/noise/T_FX_cloudnoise_generic.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/gradient/T_FX_towngradient.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/noise/T_FX_gaussian_noise_01.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/gradient/T_FX_AlphaRemapLinear_HoriMirror.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/gradient/T_FX_AlphaRemapLinear.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/geo/T_FX_IceBolt.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/volumetric/T_FX_puffy_smoke_plate.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/noise/T_FX_Noise_01.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/mask/T_FX_FlatBottomGradientWide.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/distortion/T_FX_gaussian_distortion.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/default/Black.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/gradient/T_FX_AlphaRemap_WD.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/default/Default_AlphaMap.texture"
+            },
+            {
+                "path": "data/hd/vfx/textures/debris/T_FX_debris_basic.texture"
+            },
+            {
+                "path": "data/hd/vfx/Library/PopcornFXCore/Materials/DefaultTextures/Distort.texture"
+            }
+        ],
+        "physics": [],
+        "json": [],
+        "variantdata": [],
+        "objecteffects": [],
+        "other": []
+    },
+    "type": "UnitDefinition",
+    "name": "s2_tc_glacial",
+    "entities": [
+        {
+            "type": "Entity",
+            "name": "entity_root",
+            "id": 2706572247,
+            "components": [
+                {
+                    "type": "UnitRootComponent",
+                    "name": "component_root",
+                    "state_machine_filename": "",
+                    "doNotInheritRotation": false,
+                    "rotationOverride": {
+                        "x": 0.0,
+                        "y": 0.3826834,
+                        "z": 0.0,
+                        "w": 0.9238795
+                    },
+                    "doNotUseHDHeight": false,
+                    "hideAllMeshWhenInOpenedMode": false,
+                    "onCreateEventName": "",
+                    "animations": []
+                }
+            ]
+        },
+        {
+            "type": "Entity",
+            "name": "entity_vfx1",
+            "id": 584425094,
+            "components": [
+                {
+                    "type": "TransformDefinitionComponent",
+                    "name": "component_transform1",
+                    "position": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.0
+                    },
+                    "orientation": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.0,
+                        "w": 1.0
+                    },
+                    "scale": {
+                        "x": 1.15,
+                        "y": 1.15,
+                        "z": 1.15
+                    },
+                    "inheritOnlyPosition": false
+                },
+                {
+                    "type": "VfxDefinitionComponent",
+                    "name": "entity_vfx1_VfxDefinition",
+                    "filename": "data/hd/vfx/particles/season2/boss_tc_glacial.particles",
+                    "hardKillOnDestroy": false
+                }
+            ]
+        }
+    ]
+}

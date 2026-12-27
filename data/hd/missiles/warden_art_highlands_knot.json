@@ -1,0 +1,237 @@
+{
+  "dependencies": {
+    "particles": [
+      {
+        "path": "data/hd/vfx/particles/missiles/spider_goo_disappear/vfx_spider_goo_lay_decal.particles"
+      },
+      {
+        "path": "data/hd/vfx/particles/wardens/art_highlands_knot_1.particles"
+      }
+    ],
+    "models": [
+      {
+        "path": "data/hd/vfx/meshes/missiles/spidergoo_disappear/fx_spider_goo_web.model"
+      },
+      {
+        "path": "data/hd/vfx/meshes/fx_mesh_polar_disk_subdiv_vertalpharim.model"
+      }
+    ],
+    "skeletons": [],
+    "animations": [],
+    "textures": [
+      {
+        "path": "data/hd/vfx/textures/animal/FX_T_spiderweb.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/mask/T_FX_Willowisp1_Dead_Mask.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/default/White.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/mask/T_FX_Generic_Smoke_Mask_01.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/noise/T_FX_gaussian_noise_gray.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/distortion/T_FX_goopy_distortion_01.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/gradient/T_FX_AlphaRemapCurve.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/animal/FX_T_spiderweb_NRM.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/noise/T_FX_Noise_Generic_Magic_Outlines_Tile_Mono.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/noise/T_FX_cloud_noise_03.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/noise/T_FX_Noise_Dots_2.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/volumetric/T_FX_Vol_ChunkyCloud_Atlas_2x2.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/distortion/T_FX_gaussian_distortion_02.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/noise/T_FX_cloudnoise_generic.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/gradient/T_FX_Bluelightning_Gradient.texture"
+      },
+      {
+        "path": "data/hd/vfx/Library/PopcornFXCore/Materials/DefaultTextures/Distort.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/light/T_FX_light_flare_09.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/noise/T_FX_Noise_Plasma_Caustic_mono.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/gradient/T_FX_BaaltentacleGrad_02.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/gradient/T_FX_Linear_Gradient_Mirrored_Horizontal_Imbalanced_02.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/distortion/T_FX_gaussian_distortion.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/default/Black.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/wardens/art_highlands_knot_1_0.texture"
+      }
+    ],
+    "physics": [],
+    "json": [],
+    "variantdata": [],
+    "objecteffects": [],
+    "other": []
+  },
+  "type": "UnitDefinition",
+  "name": "warden_art_highlands_knot",
+  "entities": [
+    {
+      "type": "Entity",
+      "name": "entity_root",
+      "id": 2138302000,
+      "components": [
+        {
+          "type": "UnitRootComponent",
+          "name": "component_root",
+          "state_machine_filename": "",
+          "doNotInheritRotation": false,
+          "rotationOverride": {
+            "x": 0.0,
+            "y": 0.3826834,
+            "z": 0.0,
+            "w": 0.9238795
+          },
+          "doNotUseHDHeight": false,
+          "hideAllMeshWhenInOpenedMode": false,
+          "onCreateEventName": "",
+          "animations": []
+        }
+      ]
+    },
+    {
+      "type": "Entity",
+      "name": "entity_vfx1",
+      "id": 2138302010,
+      "components": [
+        {
+          "type": "VfxDefinitionComponent",
+          "name": "component_vfx1",
+          "filename": "data/hd/vfx/particles/missiles/spider_goo_disappear/vfx_spider_goo_lay_decal.particles",
+          "hardKillOnDestroy": false
+        },
+        {
+          "type": "TransformDefinitionComponent",
+          "name": "component_transform1",
+          "position": {
+            "x": 0.0,
+            "y": 0.1,
+            "z": 0.0
+          },
+          "orientation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          },
+          "scale": {
+            "x": 1.6,
+            "y": 1.6,
+            "z": 1.6
+          },
+          "inheritOnlyPosition": false
+        }
+      ]
+    },
+    {
+      "type": "Entity",
+      "name": "entity_vfx2",
+      "id": 2138302011,
+      "components": [
+        {
+          "type": "VfxDefinitionComponent",
+          "name": "component_vfx2",
+          "filename": "data/hd/vfx/particles/wardens/art_highlands_knot_1.particles",
+          "hardKillOnDestroy": false
+        },
+        {
+          "type": "TransformDefinitionComponent",
+          "name": "component_transform2",
+          "position": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "orientation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          },
+          "scale": {
+            "x": 1.3,
+            "y": 1.3,
+            "z": 1.3
+          },
+          "inheritOnlyPosition": false
+        }
+      ]
+    },
+    {
+      "type": "Entity",
+      "name": "entity_warden_light",
+      "id": 2138302050,
+      "components": [
+        {
+          "type": "TransformDefinitionComponent",
+          "name": "entity_light_crimson_Transform",
+          "position": {
+            "x": 0.0,
+            "y": 3.5,
+            "z": 0.0
+          },
+          "orientation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          },
+          "scale": {
+            "x": 1.0,
+            "y": 1.0,
+            "z": 1.0
+          },
+          "inheritOnlyPosition": false
+        },
+        {
+          "type": "PointLightDefinitionComponent",
+          "name": "entity_light_crimson_Light",
+          "color": {
+            "x": 1.0,
+            "y": 0.8,
+            "z": 0.4
+          },
+          "power": 5000.0,
+          "radius": 10.0,
+          "attenuation": 16.0,
+          "lightMask": 19,
+          "isLocalLight": true,
+          "diffuseContribution": 1.0,
+          "specularContribution": 0.42
+        }
+      ]
+    }
+  ]
+}

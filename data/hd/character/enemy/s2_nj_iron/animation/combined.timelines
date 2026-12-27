@@ -1,0 +1,805 @@
+{
+  "dependencies": {
+    "particles": [
+      {
+        "path": "data/hd/vfx/particles/character/hit_react/vfx_attacksuccess_point_dust.particles"
+      },
+      {
+        "path": "data/hd/vfx/particles/character/hit_react/vfx_attacksuccess_slash_dust.particles"
+      },
+      {
+        "path": "data/hd/vfx/particles/character/enemy/boneprison1/boneprison_skill1_debris.particles"
+      },
+      {
+        "path": "data/hd/vfx/particles/character/hit_react/vfx_attacksuccess_point_bone.particles"
+      }
+    ],
+    "models": [
+      {
+        "path": "data/hd/vfx/meshes/vfx_lava_rock_small.model"
+      },
+      {
+        "path": "data/hd/vfx/meshes/FX_Mesh_boneFrag01.model"
+      },
+      {
+        "path": "data/hd/vfx/meshes/FX_Mesh_boneFrag04.model"
+      },
+      {
+        "path": "data/hd/vfx/meshes/FX_Mesh_boneFrag03.model"
+      }
+    ],
+    "skeletons": [],
+    "animations": [],
+    "textures": [
+      {
+        "path": "data/hd/vfx/textures/volumetric/T_FX_Vol_Puffy_Cloud_Tile_Mono.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/volumetric/T_FX_Vol_Misty_Coud_Tile.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/default/White.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/energy/T_FX_warcrywave_mono_02.texture"
+      },
+      {
+        "path": "data/hd/vfx/Library/PopcornFXCore/Materials/DefaultTextures/Distort.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/default/Black.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/distortion/T_FX_gaussian_distortion.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/noise/T_FX_Noise_01.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/volumetric/T_FX_Vol_ChunkyCloud_Atlas_2x2.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/volumetric/T_FX_Vol_Misty_Cloud_Tile.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/mask/T_FX_radialGradient_Mask_soft_01.texture"
+      },
+      {
+        "path": "data/hd/env/texture/terrain/act4/lava/act4_lava_stone01_ALB.texture"
+      },
+      {
+        "path": "data/hd/vfx/meshes/character/enemy/clayGolem/enemy_claygolem_rock_NRM.texture"
+      },
+      {
+        "path": "data/hd/vfx/meshes/character/enemy/clayGolem/enemy_claygolem_rock_ORM.texture"
+      },
+      {
+        "path": "data/hd/vfx/Library/PopcornFXCore/Materials/DefaultTextures/White.texture"
+      },
+      {
+        "path": "data/hd/env/texture/terrain/act4/lava/act4_lava_stone01_NRM.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/default/default_NRM.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/common/FX_T_bone_ORM.texture"
+      }
+    ],
+    "physics": [],
+    "json": [],
+    "variantdata": [],
+    "objecteffects": [],
+    "other": []
+  },
+  "type": "AnimationTimelines",
+  "name": "AnimationTimelines",
+  "timelines": {
+    "emerge": {
+      "type": "AnimationTimeline",
+      "name": "emerge",
+      "duration": 1.2,
+      "timeStep": 0.04,
+      "animationEvents": [
+        {
+          "type": "SpawnVFX",
+          "name": "SpawnVFX_Item000",
+          "eventTimestamp": 0.08,
+          "duration": 0.0,
+          "isCritical": false,
+          "eventParams": [
+            {
+              "type": "VFXSourceAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_filename000",
+              "parameterName": "filename",
+              "value": "data/hd/vfx/particles/character/hit_react/vfx_attacksuccess_point_dust.particles"
+            },
+            {
+              "type": "AttachToEntityAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_attachToEntity000",
+              "parameterName": "attachToEntity",
+              "value": true
+            },
+            {
+              "type": "BoneNameAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_boneName000",
+              "parameterName": "boneName",
+              "value": "root"
+            },
+            {
+              "type": "OrientationBoneNameAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_orientationBoneName000",
+              "parameterName": "orientationBoneName",
+              "value": ""
+            },
+            {
+              "type": "TranslationOffsetAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_translationOffset000",
+              "parameterName": "translationOffset",
+              "value": {
+                "x": 1.54,
+                "y": 0,
+                "z": 1.2
+              }
+            },
+            {
+              "type": "RotationOffsetAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_rotationOffset000",
+              "parameterName": "rotationOffset",
+              "value": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              }
+            },
+            {
+              "type": "HardKillVFXAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_hardKillOnTimeout000",
+              "parameterName": "hardKillOnTimeout",
+              "value": false
+            }
+          ]
+        },
+        {
+          "type": "SpawnVFX",
+          "name": "SpawnVFX_Item001",
+          "eventTimestamp": 0.28,
+          "duration": 0.0,
+          "isCritical": false,
+          "eventParams": [
+            {
+              "type": "VFXSourceAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_filename001",
+              "parameterName": "filename",
+              "value": "data/hd/vfx/particles/character/hit_react/vfx_attacksuccess_slash_dust.particles"
+            },
+            {
+              "type": "AttachToEntityAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_attachToEntity001",
+              "parameterName": "attachToEntity",
+              "value": true
+            },
+            {
+              "type": "BoneNameAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_boneName001",
+              "parameterName": "boneName",
+              "value": "l0p"
+            },
+            {
+              "type": "OrientationBoneNameAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_orientationBoneName001",
+              "parameterName": "orientationBoneName",
+              "value": ""
+            },
+            {
+              "type": "TranslationOffsetAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_translationOffset001",
+              "parameterName": "translationOffset",
+              "value": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              }
+            },
+            {
+              "type": "RotationOffsetAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_rotationOffset001",
+              "parameterName": "rotationOffset",
+              "value": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              }
+            },
+            {
+              "type": "HardKillVFXAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_hardKillOnTimeout001",
+              "parameterName": "hardKillOnTimeout",
+              "value": false
+            }
+          ]
+        },
+        {
+          "type": "PlaySoundById",
+          "name": "PlaySoundById_Item002",
+          "eventTimestamp": 0.28,
+          "duration": 0.0,
+          "isCritical": false,
+          "eventParams": [
+            {
+              "type": "SoundIdAnimationEventParameter",
+              "name": "PlaySoundById_Track_eventParams_id002",
+              "parameterName": "id",
+              "value": "light_walk_dirt_hd1"
+            },
+            {
+              "type": "UseEntityHUnitAnimationEventParameter",
+              "name": "PlaySoundById_Track_eventParams_useEntityHUnit002",
+              "parameterName": "useEntityHUnit",
+              "value": true
+            },
+            {
+              "type": "VolumeAnimationEventParameter",
+              "name": "PlaySoundById_Track_eventParams_volume002",
+              "parameterName": "volume",
+              "value": -1
+            }
+          ]
+        },
+        {
+          "type": "SpawnVFX",
+          "name": "SpawnVFX_Item003",
+          "eventTimestamp": 0.44,
+          "duration": 0.0,
+          "isCritical": false,
+          "eventParams": [
+            {
+              "type": "VFXSourceAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_filename003",
+              "parameterName": "filename",
+              "value": "data/hd/vfx/particles/character/hit_react/vfx_attacksuccess_slash_dust.particles"
+            },
+            {
+              "type": "AttachToEntityAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_attachToEntity003",
+              "parameterName": "attachToEntity",
+              "value": true
+            },
+            {
+              "type": "BoneNameAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_boneName003",
+              "parameterName": "boneName",
+              "value": "r0p"
+            },
+            {
+              "type": "OrientationBoneNameAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_orientationBoneName003",
+              "parameterName": "orientationBoneName",
+              "value": ""
+            },
+            {
+              "type": "TranslationOffsetAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_translationOffset003",
+              "parameterName": "translationOffset",
+              "value": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              }
+            },
+            {
+              "type": "RotationOffsetAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_rotationOffset003",
+              "parameterName": "rotationOffset",
+              "value": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              }
+            },
+            {
+              "type": "HardKillVFXAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_hardKillOnTimeout003",
+              "parameterName": "hardKillOnTimeout",
+              "value": false
+            }
+          ]
+        },
+        {
+          "type": "SpawnVFX",
+          "name": "SpawnVFX_Item004",
+          "eventTimestamp": 0.68,
+          "duration": 0.0,
+          "isCritical": false,
+          "eventParams": [
+            {
+              "type": "VFXSourceAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_filename004",
+              "parameterName": "filename",
+              "value": "data/hd/vfx/particles/character/enemy/boneprison1/boneprison_skill1_debris.particles"
+            },
+            {
+              "type": "AttachToEntityAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_attachToEntity004",
+              "parameterName": "attachToEntity",
+              "value": true
+            },
+            {
+              "type": "BoneNameAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_boneName004",
+              "parameterName": "boneName",
+              "value": "root"
+            },
+            {
+              "type": "OrientationBoneNameAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_orientationBoneName004",
+              "parameterName": "orientationBoneName",
+              "value": ""
+            },
+            {
+              "type": "TranslationOffsetAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_translationOffset004",
+              "parameterName": "translationOffset",
+              "value": {
+                "x": 0,
+                "y": 0,
+                "z": 0.55
+              }
+            },
+            {
+              "type": "RotationOffsetAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_rotationOffset004",
+              "parameterName": "rotationOffset",
+              "value": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              }
+            },
+            {
+              "type": "HardKillVFXAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_hardKillOnTimeout004",
+              "parameterName": "hardKillOnTimeout",
+              "value": false
+            }
+          ]
+        },
+        {
+          "type": "SpawnVFX",
+          "name": "SpawnVFX_Item005",
+          "eventTimestamp": 0.92,
+          "duration": 0.0,
+          "isCritical": false,
+          "eventParams": [
+            {
+              "type": "VFXSourceAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_filename005",
+              "parameterName": "filename",
+              "value": "data/hd/vfx/particles/character/hit_react/vfx_attacksuccess_point_bone.particles"
+            },
+            {
+              "type": "AttachToEntityAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_attachToEntity005",
+              "parameterName": "attachToEntity",
+              "value": true
+            },
+            {
+              "type": "BoneNameAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_boneName005",
+              "parameterName": "boneName",
+              "value": "jaw"
+            },
+            {
+              "type": "OrientationBoneNameAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_orientationBoneName005",
+              "parameterName": "orientationBoneName",
+              "value": ""
+            },
+            {
+              "type": "TranslationOffsetAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_translationOffset005",
+              "parameterName": "translationOffset",
+              "value": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              }
+            },
+            {
+              "type": "RotationOffsetAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_rotationOffset005",
+              "parameterName": "rotationOffset",
+              "value": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              }
+            },
+            {
+              "type": "HardKillVFXAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_hardKillOnTimeout005",
+              "parameterName": "hardKillOnTimeout",
+              "value": false
+            }
+          ]
+        }
+      ]
+    },
+    "neutral": {
+      "type": "AnimationTimeline",
+      "name": "neutral",
+      "duration": 1.68,
+      "timeStep": 0.04,
+      "animationEvents": []
+    },
+    "walk": {
+      "type": "AnimationTimeline",
+      "name": "walk",
+      "duration": 0.8,
+      "timeStep": 0.04,
+      "animationEvents": []
+    },
+    "run": {
+      "type": "AnimationTimeline",
+      "name": "run",
+      "duration": 0.56,
+      "timeStep": 0.04,
+      "animationEvents": []
+    },
+    "gethit": {
+      "type": "AnimationTimeline",
+      "name": "gethit",
+      "duration": 0.28,
+      "timeStep": 0.04,
+      "animationEvents": []
+    },
+    "attack1": {
+      "type": "AnimationTimeline",
+      "name": "attack1",
+      "duration": 0.4,
+      "timeStep": 0.04,
+      "animationEvents": [
+        {
+          "type": "PlaySoundById",
+          "name": "PlaySoundById_Item000",
+          "eventTimestamp": 0.16,
+          "duration": 0.0,
+          "isCritical": false,
+          "eventParams": [
+            {
+              "type": "SoundIdAnimationEventParameter",
+              "name": "PlaySoundById_Track_eventParams_id000",
+              "parameterName": "id",
+              "value": "weapon_onehandswingsmall_hd_1"
+            },
+            {
+              "type": "UseEntityHUnitAnimationEventParameter",
+              "name": "PlaySoundById_Track_eventParams_useEntityHUnit000",
+              "parameterName": "useEntityHUnit",
+              "value": true
+            },
+            {
+              "type": "VolumeAnimationEventParameter",
+              "name": "PlaySoundById_Track_eventParams_volume000",
+              "parameterName": "volume",
+              "value": -1
+            }
+          ]
+        },
+        {
+          "type": "SpawnVFX",
+          "name": "SpawnVFX_Item001",
+          "eventTimestamp": 0.28,
+          "duration": 0.0,
+          "isCritical": false,
+          "eventParams": [
+            {
+              "type": "VFXSourceAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_filename001",
+              "parameterName": "filename",
+              "value": "data/hd/vfx/particles/character/hit_react/vfx_attacksuccess_slash_dust.particles"
+            },
+            {
+              "type": "AttachToEntityAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_attachToEntity001",
+              "parameterName": "attachToEntity",
+              "value": true
+            },
+            {
+              "type": "BoneNameAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_boneName001",
+              "parameterName": "boneName",
+              "value": "l0p"
+            },
+            {
+              "type": "OrientationBoneNameAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_orientationBoneName001",
+              "parameterName": "orientationBoneName",
+              "value": ""
+            },
+            {
+              "type": "TranslationOffsetAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_translationOffset001",
+              "parameterName": "translationOffset",
+              "value": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              }
+            },
+            {
+              "type": "RotationOffsetAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_rotationOffset001",
+              "parameterName": "rotationOffset",
+              "value": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              }
+            },
+            {
+              "type": "HardKillVFXAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_hardKillOnTimeout001",
+              "parameterName": "hardKillOnTimeout",
+              "value": false
+            }
+          ]
+        }
+      ]
+    },
+    "attack2": {
+      "type": "AnimationTimeline",
+      "name": "attack2",
+      "duration": 0.6,
+      "timeStep": 0.04,
+      "animationEvents": [
+        {
+          "type": "SpawnVFX",
+          "name": "SpawnVFX_Item000",
+          "eventTimestamp": 0.16,
+          "duration": 0.0,
+          "isCritical": false,
+          "eventParams": [
+            {
+              "type": "VFXSourceAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_filename000",
+              "parameterName": "filename",
+              "value": "data/hd/vfx/particles/character/hit_react/vfx_attacksuccess_point_bone.particles"
+            },
+            {
+              "type": "AttachToEntityAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_attachToEntity000",
+              "parameterName": "attachToEntity",
+              "value": true
+            },
+            {
+              "type": "BoneNameAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_boneName000",
+              "parameterName": "boneName",
+              "value": "l0n1"
+            },
+            {
+              "type": "OrientationBoneNameAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_orientationBoneName000",
+              "parameterName": "orientationBoneName",
+              "value": ""
+            },
+            {
+              "type": "TranslationOffsetAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_translationOffset000",
+              "parameterName": "translationOffset",
+              "value": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              }
+            },
+            {
+              "type": "RotationOffsetAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_rotationOffset000",
+              "parameterName": "rotationOffset",
+              "value": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              }
+            },
+            {
+              "type": "HardKillVFXAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_hardKillOnTimeout000",
+              "parameterName": "hardKillOnTimeout",
+              "value": false
+            }
+          ]
+        },
+        {
+          "type": "PlaySoundById",
+          "name": "PlaySoundById_Item001",
+          "eventTimestamp": 0.32,
+          "duration": 0.0,
+          "isCritical": false,
+          "eventParams": [
+            {
+              "type": "SoundIdAnimationEventParameter",
+              "name": "PlaySoundById_Track_eventParams_id001",
+              "parameterName": "id",
+              "value": "weapon_twohandthrust_hd_1"
+            },
+            {
+              "type": "UseEntityHUnitAnimationEventParameter",
+              "name": "PlaySoundById_Track_eventParams_useEntityHUnit001",
+              "parameterName": "useEntityHUnit",
+              "value": true
+            },
+            {
+              "type": "VolumeAnimationEventParameter",
+              "name": "PlaySoundById_Track_eventParams_volume001",
+              "parameterName": "volume",
+              "value": -1
+            }
+          ]
+        },
+        {
+          "type": "SpawnVFX",
+          "name": "SpawnVFX_Item002",
+          "eventTimestamp": 0.32,
+          "duration": 0.0,
+          "isCritical": false,
+          "eventParams": [
+            {
+              "type": "VFXSourceAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_filename002",
+              "parameterName": "filename",
+              "value": "data/hd/vfx/particles/character/hit_react/vfx_attacksuccess_slash_dust.particles"
+            },
+            {
+              "type": "AttachToEntityAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_attachToEntity002",
+              "parameterName": "attachToEntity",
+              "value": true
+            },
+            {
+              "type": "BoneNameAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_boneName002",
+              "parameterName": "boneName",
+              "value": "r0p"
+            },
+            {
+              "type": "OrientationBoneNameAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_orientationBoneName002",
+              "parameterName": "orientationBoneName",
+              "value": ""
+            },
+            {
+              "type": "TranslationOffsetAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_translationOffset002",
+              "parameterName": "translationOffset",
+              "value": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              }
+            },
+            {
+              "type": "RotationOffsetAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_rotationOffset002",
+              "parameterName": "rotationOffset",
+              "value": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              }
+            },
+            {
+              "type": "HardKillVFXAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_hardKillOnTimeout002",
+              "parameterName": "hardKillOnTimeout",
+              "value": false
+            }
+          ]
+        }
+      ]
+    },
+    "death": {
+      "type": "AnimationTimeline",
+      "name": "death",
+      "duration": 0.8,
+      "timeStep": 0.04,
+      "animationEvents": [
+        {
+          "type": "SpawnVFX",
+          "name": "SpawnVFX_Item000",
+          "eventTimestamp": 0.48,
+          "duration": 0.0,
+          "isCritical": false,
+          "eventParams": [
+            {
+              "type": "VFXSourceAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_filename000",
+              "parameterName": "filename",
+              "value": "data/hd/vfx/particles/character/hit_react/vfx_attacksuccess_point_dust.particles"
+            },
+            {
+              "type": "AttachToEntityAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_attachToEntity000",
+              "parameterName": "attachToEntity",
+              "value": true
+            },
+            {
+              "type": "BoneNameAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_boneName000",
+              "parameterName": "boneName",
+              "value": "root"
+            },
+            {
+              "type": "OrientationBoneNameAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_orientationBoneName000",
+              "parameterName": "orientationBoneName",
+              "value": ""
+            },
+            {
+              "type": "TranslationOffsetAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_translationOffset000",
+              "parameterName": "translationOffset",
+              "value": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              }
+            },
+            {
+              "type": "RotationOffsetAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_rotationOffset000",
+              "parameterName": "rotationOffset",
+              "value": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              }
+            },
+            {
+              "type": "HardKillVFXAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_hardKillOnTimeout000",
+              "parameterName": "hardKillOnTimeout",
+              "value": false
+            }
+          ]
+        },
+        {
+          "type": "PlaySoundById",
+          "name": "PlaySoundById_Item001",
+          "eventTimestamp": 0.52,
+          "duration": 0.0,
+          "isCritical": false,
+          "eventParams": [
+            {
+              "type": "SoundIdAnimationEventParameter",
+              "name": "PlaySoundById_Track_eventParams_id001",
+              "parameterName": "id",
+              "value": "bodyfall_light_short_hd1"
+            },
+            {
+              "type": "UseEntityHUnitAnimationEventParameter",
+              "name": "PlaySoundById_Track_eventParams_useEntityHUnit001",
+              "parameterName": "useEntityHUnit",
+              "value": true
+            },
+            {
+              "type": "VolumeAnimationEventParameter",
+              "name": "PlaySoundById_Track_eventParams_volume001",
+              "parameterName": "volume",
+              "value": -1
+            }
+          ]
+        }
+      ]
+    },
+    "dead": {
+      "type": "AnimationTimeline",
+      "name": "dead",
+      "duration": 0.16,
+      "timeStep": 0.04,
+      "animationEvents": []
+    }
+  }
+}

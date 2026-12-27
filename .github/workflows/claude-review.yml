@@ -1,0 +1,33 @@
+name: Claude PR Review
+
+on:
+  pull_request:
+    types: [opened, synchronize, ready_for_review, reopened]
+  pull_request_target:
+    types: [labeled]
+
+concurrency:
+  group: claude-review-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+  pull-requests: write
+  issues: write
+  id-token: write
+
+jobs:
+  claude-review:
+    if: >-
+      (github.event_name == 'pull_request' &&
+        !github.event.pull_request.draft &&
+        github.event.pull_request.head.repo.full_name == github.repository) ||
+      (github.event_name == 'pull_request_target' &&
+        github.event.label.name == 'ai-review')
+    uses: D2R-Reimagined/devx/.github/workflows/claude-review.yml@main
+    with:
+      repo_focus: |
+        - Correctness of Python scripts, lint/build tooling, and mod configuration logic
+        - Broken references, malformed columns, or unintended regressions in changed game-data files
+        - For large data/TSV/JSON diffs, focus on the changed hunks from `gh pr diff` instead of reading entire data tables
+    secrets: inherit

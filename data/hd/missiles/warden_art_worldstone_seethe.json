@@ -1,0 +1,153 @@
+{
+  "dependencies": {
+    "particles": [
+      {
+        "path": "data/hd/vfx/particles/wardens/art_worldstone_seethe_0.particles"
+      }
+    ],
+    "models": [
+      {
+        "path": "data/hd/vfx/meshes/fx_mesh_cylinder_light.model"
+      },
+      {
+        "path": "data/hd/vfx/meshes/fx_mesh_cylinder_light4.model"
+      },
+      {
+        "path": "data/hd/vfx/meshes/fx_mesh_cylinder.model"
+      }
+    ],
+    "skeletons": [],
+    "animations": [],
+    "textures": [
+      {
+        "path": "data/hd/vfx/textures/noise/T_FX_Noise_Cells_Conviction_glow_02.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/noise/holybolt_T_FX_noise_swirl_01.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/gradient/T_FX_Linear_Gradient_Mirrored_Horizontal_Imbalanced.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/default/White.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/default/Black.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/noise/T_FX_speckles.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/pyro/T_FX_fire_plate_med_02_B.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/gradient/T_FX_linearGradient_SharFallOff_exponent_notinvert_tight.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/decal/T_FX_firewall_scorch_ALB.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/noise/T_FX_Noise_01.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/mask/T_FX_Hemisphere_Exponential.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/distortion/T_FX_cloudy_distortion.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/gradient/T_FX_AlphaRemapLinear_Hard.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/wardens/art_worldstone_seethe_0_0.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/gradient/T_FX_ExpoGrad_BtmTop02.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/mask/T_FX_radialGradient_Mask_soft_02.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/wardens/art_worldstone_seethe_0_1.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/debris/T_FX_debris_basic.texture"
+      },
+      {
+        "path": "data/hd/vfx/Library/PopcornFXCore/Materials/DefaultTextures/Distort.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/gradient/T_FX_LinearGradient_Inset_portal_carpet.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/gradient/T_FX_FresnelGrad_02.texture"
+      }
+    ],
+    "physics": [],
+    "json": [],
+    "variantdata": [],
+    "objecteffects": [],
+    "other": []
+  },
+  "type": "UnitDefinition",
+  "name": "warden_art_worldstone_seethe",
+  "entities": [
+    {
+      "type": "Entity",
+      "name": "entity_root",
+      "id": 2138103000,
+      "components": [
+        {
+          "type": "UnitRootComponent",
+          "name": "component_root",
+          "state_machine_filename": "",
+          "doNotInheritRotation": false,
+          "rotationOverride": {
+            "x": 0.0,
+            "y": 0.3826834,
+            "z": 0.0,
+            "w": 0.9238795
+          },
+          "doNotUseHDHeight": false,
+          "hideAllMeshWhenInOpenedMode": false,
+          "onCreateEventName": "",
+          "animations": []
+        }
+      ]
+    },
+    {
+      "type": "Entity",
+      "name": "entity_vfx1",
+      "id": 2138103010,
+      "components": [
+        {
+          "type": "VfxDefinitionComponent",
+          "name": "component_vfx1",
+          "filename": "data/hd/vfx/particles/wardens/art_worldstone_seethe_0.particles",
+          "hardKillOnDestroy": false
+        },
+        {
+          "type": "TransformDefinitionComponent",
+          "name": "component_transform1",
+          "position": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "orientation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          },
+          "scale": {
+            "x": 1.5,
+            "y": 1.5,
+            "z": 1.5
+          },
+          "inheritOnlyPosition": false
+        }
+      ]
+    }
+  ]
+}

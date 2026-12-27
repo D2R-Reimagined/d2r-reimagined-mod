@@ -1,0 +1,799 @@
+{
+  /* Upon filename change UPDATE all "PanelManager", "GameplayOptionsPanel", "SettingsPanel" entries to filename without the "hd" ending */
+  "type": "GameplayOptionsPanel",
+  "name": "modinfo_itemenchantments",
+  "fields": {
+    "priority": 9003,
+    "rect": { "x": -865, "y": 400, "width": "$OptionsPanelWidth", "height": 1520 },
+    "anchor": {
+      "x": 0.5
+    },
+    "applySettingsImmediately": false
+  },
+  "children": [
+    {
+                // Native OptionsPanel seeds the first focusable descendant of this accepted row.
+                "type": "TableWidget", "name": "OptionsTable",
+                "fields": {
+                    "rect": { "width": "$OptionsPanelWidth", "height": 1520 },
+                    "columns": [
+                        { "width": "$OptionsPanelWidth", "alignment": { "h": "left", "v": "top" } }
+                    ],
+                    "rowHeight": 1520,
+                    "cellPadding": { "left": 0, "top": 0, "right": 0, "bottom": 0 }
+                },
+                "children": [
+                    {
+                        "type": "TableRowWidget", "name": "ModInformationControlsRow",
+                        "children": [
+                            {
+                                "type": "Widget", "name": "ModInformationControls",
+                                "fields": {
+                                    "rect": { "width": "$OptionsPanelWidth", "height": 1520 }
+                                },
+                                "children": [
+                                    {
+                                      "type": "ImageWidget",
+                                      "name": "ScrollBarBackground",
+                                      "fields": {
+                                        "rect": "$OptionsScrollBarBackgroundRect",
+                                        "anchor": {
+                                          "x": 1.0
+                                        },
+                                        "filename": "PauseMenu\\VerticalScroll"
+                                      },
+                                      "children": [
+                                        {
+                                          "type": "ScrollControllerWidget",
+                                          "name": "ScrollController",
+                                          "fields": {
+                                            "rect": "$OptionsScrollBarRect",
+                                            "anchor": {
+                                              "x": 1.0
+                                            },
+                                            "upArrowFilepath": "FrontEnd\\HD\\Final\\FrontEnd_ScrollUpBtn",
+                                            "downArrowFilepath": "FrontEnd\\HD\\Final\\FrontEnd_ScrollDownBtn",
+                                            "barFilepath": "PauseMenu\\VerticalIndicator",
+                                            "viewName": "ScrollView",
+                                            "wheelScrollSound": "cursor_scroll_hd",
+                                            "buttonScrollSound": "cursor_scroll_hd",
+                                                            "buttonScrollAmount": 90,
+                                                            "focusIndicatorVisible": true,
+                                                            "navigation": {
+                                                                "left": { "name": "ColorBlindCalibration" },
+                                                                "down": { "name": "ColorBlindCalibration" }
+                                                            }
+                                          }
+                                        }
+                                      ]
+                                    },
+                                    {
+                                        // Keep the actual Close button fixed below the information viewport.
+                                        "type": "TableWidget", "name": "CloseTable",
+                                        "fields": {
+                                            "anchor": { "x": 0.5, "y": 0 },
+                                            "rect": { "x": -250, "y": 1400 },
+                                            "columns": [
+                                                { "width": 500, "alignment": { "h": "center", "v": "center" } }
+                                            ],
+                                            "rowHeight": 120,
+                                            "cellPadding": { "left": 0, "right": 0 }
+                                        },
+                                        "children": [
+                                            {
+                                                "type": "TableRowWidget", "name": "ModInformationCloseRow",
+                                                "children": [
+                                                    {
+                                                        // This registered name admits the enclosing controls row; the scrollbar comes first for focus.
+                                                        "type": "ButtonWidget", "name": "ColorBlindCalibration",
+                                                        "fields": {
+                                                            "filename": "FrontEnd\\HD\\Final\\FrontEnd_ButtonMed",
+                                                            "onClickMessage": "PanelManager:ClosePanel:modinfo_aa",
+                                                            "textString": "@strClose",
+                                                            "hoveredFrame": 3,
+                                                            "text/style": "$StyleFEButtonText",
+                                                            "pointSize": "$MediumLargeFontSize",
+                                                            "textColor": "$LightButtonTextColor",
+                                                            "disabledFrame": 2,
+                                                            "tooltipString": "@strClose",
+                                                            "sound": "cursor_close_window_hd",
+                                                            "acceptsEscKeyEverywhere": true,
+                                                            "focusIndicatorFilename": "Controller/HoverImages/FrontEndButtonMed",
+                                                            "navigation": {
+                                                                "up": { "name": "ScrollController" }
+                                                            }
+                                                        }
+                                                    }
+                                                ]
+                                            }
+                                        ]
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            },
+    {
+      "type": "ScrollViewWidget",
+      "name": "ScrollView",
+      "fields": {
+        "rect": { "width": "$OptionsPanelWidth", "height": "$OptionsPanelHeight" },
+        "scrollControllerName": "ScrollController"
+      },
+      "children": [
+        {
+          "type": "TableWidget",
+          "name": "InformationTable",
+          "fields": {
+            "columns": [
+              "$OptionsTableColumn1",
+              "$OptionsTableColumn2"
+            ],
+            "rowHeight": "$OptionsTableRowHeight"
+          },
+          "children": [
+            {
+              "type": "TableRowWidget",
+              "name": "ItemEnchantmentsTitleRow",
+              "children": [
+                {
+                  "type": "TextBoxWidget",
+                  "name": "ItemEnchantmentsTitleText",
+                  "fields": {
+                    "text": "Item Enchantments Info",
+                    "style": "$StyleSettingsTitle"
+                  },
+                  "children": [
+                    {
+                      "type": "ImageWidget",
+                      "name": "Divider",
+                      "fields": {
+                        "rect": "$OptionsDividerRect",
+                        "filename": "PauseMenu\\Divider"
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "TableRowWidget",
+              "name": "ItemEnchantmentsIntroRow",
+              "fields": {
+                "rect": {
+                  "height": 150
+                }
+              },
+              "children": [
+                {
+                  "type": "TextBoxWidget",
+                  "name": "ItemEnchantmentsIntroText",
+                  "fields": {
+                    "text": "One enchant per item. Category names are base items; listed ingredients include exact jewel rarity and distinct Infusion/Conversion Orbs.",
+                    "style": "$StyleSettingsText"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "TableRowWidget",
+              "name": "ItemEnchantmentsMaxRow",
+              "fields": {
+                "rect": {
+                  "height": 120
+                }
+              },
+              "children": [
+                {
+                  "type": "TextBoxWidget",
+                  "name": "ItemEnchantmentsMaxText",
+                  "fields": {
+                    "text": "Enchant limit: 1 enchantment per item, any item type.\n",
+                    "style": {
+                      "pointSize": 28,
+                      "spacing": {
+                        "leading": 0.95,
+                        "kerning": 0.95
+                      },
+                      "alignment": {
+                        "h": "left",
+                        "v": "center"
+                      },
+                      "options": {
+                        "lineWrap": true,
+                        "newlineHandling": "standard",
+                        "pipeCharacterBehavior": "handle"
+                      }
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "type": "TableRowWidget",
+              "name": "ItemEnchantmentsWarningRow",
+              "fields": {
+                "rect": {
+                  "height": 300
+                }
+              },
+              "children": [
+                {
+                  "type": "TextBoxWidget",
+                  "name": "ItemEnchantmentsWarningText",
+                  "fields": {
+                    "text": "Set Items Bug:\nWhen enchanting set items you must remove all other items from that set from your character first.\n\n1. Put related set items in shared stash. Save and Exit the game, join a new game, and then enchant your intended set item.\n2. Rinse and repeat for any other set pieces.\n3. Failing to do so will apply the enchant to the set bonus and will only be effective when set bonuses are active.\n",
+                    "style": {
+                      "pointSize": 28,
+                      "spacing": {
+                        "leading": 0.95,
+                        "kerning": 0.95
+                      },
+                      "alignment": {
+                        "h": "left",
+                        "v": "center"
+                      },
+                      "options": {
+                        "lineWrap": true,
+                        "newlineHandling": "standard",
+                        "pipeCharacterBehavior": "handle"
+                      }
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "type": "TableRowWidget",
+              "name": "EarlyGameRecipesTitleRow",
+              "children": [
+                {
+                  "type": "TextBoxWidget",
+                  "name": "EarlyGameRecipesTitleText",
+                  "fields": {
+                    "text": "Useful Early Game Recipes",
+                    "style": "$StyleSettingsTitle"
+                  },
+                  "children": [
+                    {
+                      "type": "ImageWidget",
+                      "name": "Divider",
+                      "fields": {
+                        "rect": "$OptionsDividerRect",
+                        "filename": "PauseMenu\\Divider"
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "TableRowWidget",
+              "name": "AmuletTitleRow",
+              "children": [
+                {
+                  "type": "TextBoxWidget",
+                  "name": "AmuletTitleText",
+                  "fields": {
+                    "text": "Amulets",
+                    "style": "$StyleSettingsTitle"
+                  },
+                  "children": [
+                    {
+                      "type": "ImageWidget",
+                      "name": "Divider",
+                      "fields": {
+                        "rect": "$OptionsDividerRect",
+                        "filename": "PauseMenu\\Divider"
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "TableRowWidget",
+              "name": "AmuletContentRow",
+              "fields": {
+                "rect": {
+                  "height": 2610
+                }
+              },
+              "children": [
+                {
+                  "type": "TextBoxWidget",
+                  "name": "AmuletContentText",
+                  "fields": {
+                    "text": "Gems (no jewel):\nTopaz = +10% Magic Find & +20% Gold Find\nRuby = +20 Life & +2 Life per Kill\nSapphire = +20 Mana & +2 Mana per Kill\nEmerald = +5 Dexterity & +5 Vitality\nSkull = +5 Energy & +5 Vitality\nAmethyst = +5 Strength & +5 Vitality\n\nTir Rune:\nRuby + Tir = +15 Fire Resistance\nSapphire + Tir = +15 Cold Resistance\nTopaz + Tir = +15 Lightning Resistance\nEmerald + Tir = +15 Poison Resistance\nDiamond + Magic Jewel + Tir = +5 All Resistances\n\nMagic Jewel skills:\nTopaz + Magic Jewel = +2 to a random Assassin skill\nRuby + Magic Jewel = +2 to a random Barbarian skill\nSapphire + Magic Jewel = +2 to a random Sorceress skill\nEmerald + Magic Jewel = +2 to a random Druid skill\nSkull + Magic Jewel = +2 to a random Necromancer skill\nAmethyst + Magic Jewel = +2 to a random Amazon skill\nDiamond + Magic Jewel = +2 to a random Paladin skill\nChaos Onyx + Magic Jewel = +2 to a random Warlock skill\n\nMagic Jewel + Shael/Dol:\nEmerald + Shael + Magic Jewel = +10% Attack Speed\nSapphire + Dol + Magic Jewel = +10% Faster Cast Rate\n\nInfusion Orb + Rare Jewel:\nTopaz = +25% Magic Find & +50% Gold Find\nRuby = +40 Life & +4 Life per Kill\nSapphire = +40 Mana & +4 Mana per Kill\nDiamond + Um = +15 All Resistances\n\nInfusion Orb + Magic Jewel + Fal:\nEmerald = +15 Dexterity & +15 Vitality\nAmethyst = +15 Strength & +15 Vitality\nSapphire = +15 Energy & +15 Vitality\n\nInfusion Orb + Unique Jewel (class-locked):\nAmazon = +1 to Amazon skills\nAssassin = +1 to Assassin skills\nBarbarian = +1 to Barbarian skills\nDruid = +1 to Druid skills\nNecromancer = +1 to Necromancer skills\nPaladin = +1 to Paladin skills\nSorceress = +1 to Sorceress skills\nWarlock = +1 to Warlock skills\n\nConversion Orb + Unique Jewel:\nZod = +1 All Skills\nBrak = +1 All Skills & -5% Enemy Physical Resistance\nZeph = +1 All Skills & +5% All Elemental Damage\nMyr = +1 All Skills & -5% Enemy Magic Resistance\nGrit = +1 All Skills & -5% Enemy Elemental Resistance\nHev = +50% Enhanced Damage & -5% Enemy Physical Resistance\n",
+                    "style": {
+                      "pointSize": 28,
+                      "spacing": {
+                        "leading": 0.95,
+                        "kerning": 0.95
+                      },
+                      "alignment": {
+                        "h": "left",
+                        "v": "top"
+                      },
+                      "options": {
+                        "lineWrap": true,
+                        "newlineHandling": "standard",
+                        "pipeCharacterBehavior": "handle"
+                      }
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "type": "TableRowWidget",
+              "name": "RingTitleRow",
+              "children": [
+                {
+                  "type": "TextBoxWidget",
+                  "name": "RingTitleText",
+                  "fields": {
+                    "text": "Rings",
+                    "style": "$StyleSettingsTitle"
+                  },
+                  "children": [
+                    {
+                      "type": "ImageWidget",
+                      "name": "Divider",
+                      "fields": {
+                        "rect": "$OptionsDividerRect",
+                        "filename": "PauseMenu\\Divider"
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "TableRowWidget",
+              "name": "RingContentRow",
+              "fields": {
+                "rect": {
+                  "height": 1350
+                }
+              },
+              "children": [
+                {
+                  "type": "TextBoxWidget",
+                  "name": "RingContentText",
+                  "fields": {
+                    "text": "Gems (no jewel):\nTopaz = +10% Magic Find & +20% Gold Find\nRuby = +20 Life & +2 Life per Kill\nSapphire = +20 Mana & +2 Mana per Kill\n\nTir Rune:\nRuby + Tir = +15 Fire Resistance\nSapphire + Tir = +15 Cold Resistance\nTopaz + Tir = +15 Lightning Resistance\nEmerald + Tir = +15 Poison Resistance\n\nMagic Jewel + Shael/Dol:\nEmerald + Shael + Magic Jewel = +10% Attack Speed\nSapphire + Dol + Magic Jewel = +10% Faster Cast Rate\n\nInfusion Orb + Magic Jewel + Amn:\nSkull = +5% Life Steal\nSapphire = +5% Mana Steal\n\nInfusion Orb + Rare Jewel:\nRuby = +40 Life & +4 Life per Kill\nSapphire = +40 Mana & +4 Mana per Kill\nDiamond + Um = +15 All Resistances\nTopaz + Ist = +20% Magic Find & +30% Gold Find\nSapphire + Sur = +5% Maximum Mana & +80% Mana Regeneration\nRuby + Jah = +5% Maximum Life\n\nConversion Orb + Unique Jewel:\nBrak = -3% Enemy Physical Resistance\nZeph = +3% All Elemental Damage\nMyr = -3% Enemy Magic Resistance\nGrit = -3% Enemy Elemental Resistance\nHev = +15% Enhanced Damage & -3% Enemy Physical Resistance\n",
+                    "style": {
+                      "pointSize": 28,
+                      "spacing": {
+                        "leading": 0.95,
+                        "kerning": 0.95
+                      },
+                      "alignment": {
+                        "h": "left",
+                        "v": "top"
+                      },
+                      "options": {
+                        "lineWrap": true,
+                        "newlineHandling": "standard",
+                        "pipeCharacterBehavior": "handle"
+                      }
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "type": "TableRowWidget",
+              "name": "BeltTitleRow",
+              "children": [
+                {
+                  "type": "TextBoxWidget",
+                  "name": "BeltTitleText",
+                  "fields": {
+                    "text": "Belts",
+                    "style": "$StyleSettingsTitle"
+                  },
+                  "children": [
+                    {
+                      "type": "ImageWidget",
+                      "name": "Divider",
+                      "fields": {
+                        "rect": "$OptionsDividerRect",
+                        "filename": "PauseMenu\\Divider"
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "TableRowWidget",
+              "name": "BeltContentRow",
+              "fields": {
+                "rect": {
+                  "height": 1660
+                }
+              },
+              "children": [
+                {
+                  "type": "TextBoxWidget",
+                  "name": "BeltContentText",
+                  "fields": {
+                    "text": "Magic Jewel:\nTopaz = +10% Magic Find & +20% Gold Find\nRuby = +20 Life & +2 Life per Kill\nSapphire = +20 Mana & +2 Mana per Kill\nEmerald = +5 Dexterity & +5 Vitality\nAmethyst = +5 Strength & +5 Vitality\nSkull = +5 Energy & +5 Vitality\n\nOther Magic Jewel recipes:\nDiamond + Magic Jewel + Tir = +5 All Resistances\nEth + Magic Jewel = +20% Mana Regeneration\n\nInfusion Orb + Magic Jewel:\nEmerald + Shael = +15% Faster Hit Recovery\nSkull + Lum = +40% Mana Regeneration & +10 Energy\nEmerald + Fal = +15 Dexterity & +15 Vitality\nAmethyst + Fal = +15 Strength & +15 Vitality\nSapphire + Fal = +15 Energy & +15 Vitality\n\nInfusion Orb + Rare Jewel:\nRuby = +40 Life & +4 Life per Kill\nSapphire = +40 Mana & +4 Mana per Kill\nDiamond + Um = +15 All Resistances\nTopaz + Ist = +20% Magic Find & +30% Gold Find\nSapphire + Sur = +5% Maximum Mana & +80% Mana Regeneration\nAmethyst + Ber = +5% Damage Reduction\nRuby + Jah = +5% Maximum Life\n\nInfusion Orb + Unique Jewel:\nTopaz + Cham = +20% Magic Find & +40% Gold Find\nAmethyst + Cham = +50 Life & +50 Mana & +50% Enhanced Defense\n\nConversion Orb + Zod + Dem + Unique Jewel (class-locked):\nAmazon = +1 to Amazon skills & +5% Damage Reduction\nAssassin = +1 to Assassin skills & +5% Damage Reduction\nBarbarian = +1 to Barbarian skills & +5% Damage Reduction\nDruid = +1 to Druid skills & +5% Damage Reduction\nNecromancer = +1 to Necromancer skills & +5% Damage Reduction\nPaladin = +1 to Paladin skills & +5% Damage Reduction\nSorceress = +1 to Sorceress skills & +5% Damage Reduction\nWarlock = +1 to Warlock skills & +5% Damage Reduction\n",
+                    "style": {
+                      "pointSize": 28,
+                      "spacing": {
+                        "leading": 0.95,
+                        "kerning": 0.95
+                      },
+                      "alignment": {
+                        "h": "left",
+                        "v": "top"
+                      },
+                      "options": {
+                        "lineWrap": true,
+                        "newlineHandling": "standard",
+                        "pipeCharacterBehavior": "handle"
+                      }
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "type": "TableRowWidget",
+              "name": "BootsTitleRow",
+              "children": [
+                {
+                  "type": "TextBoxWidget",
+                  "name": "BootsTitleText",
+                  "fields": {
+                    "text": "Boots",
+                    "style": "$StyleSettingsTitle"
+                  },
+                  "children": [
+                    {
+                      "type": "ImageWidget",
+                      "name": "Divider",
+                      "fields": {
+                        "rect": "$OptionsDividerRect",
+                        "filename": "PauseMenu\\Divider"
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "TableRowWidget",
+              "name": "BootsContentRow",
+              "fields": {
+                "rect": {
+                  "height": 1780
+                }
+              },
+              "children": [
+                {
+                  "type": "TextBoxWidget",
+                  "name": "BootsContentText",
+                  "fields": {
+                    "text": "Nef Rune (no jewel) = +10% Faster Run/Walk\n\nMagic Jewel:\nTopaz = +10% Magic Find & +20% Gold Find\nRuby = +20 Life & +2 Life per Kill\nSapphire = +20 Mana & +2 Mana per Kill\nEmerald = +5 Dexterity & +5 Vitality\nAmethyst = +5 Strength & +5 Vitality\nSkull = +5 Energy & +5 Vitality\n\nOther Magic Jewel recipes:\nDiamond + Magic Jewel + Tir = +5 All Resistances\nEth + Magic Jewel = +20% Mana Regeneration\n\nInfusion Orb + Magic Jewel:\nEmerald + Shael = +20% Faster Run/Walk\nAmethyst + Shael = +20% Faster Hit Recovery\nSkull + Lum = +40% Mana Regeneration & +10 Energy\nEmerald + Fal = +15 Dexterity & +15 Vitality\nAmethyst + Fal = +15 Strength & +15 Vitality\nSapphire + Fal = +15 Energy & +15 Vitality\n\nInfusion Orb + Rare Jewel:\nRuby = +40 Life & +4 Life per Kill\nSapphire = +40 Mana & +4 Mana per Kill\nDiamond + Um = +15 All Resistances\nTopaz + Ist = +20% Magic Find & +30% Gold Find\nSapphire + Sur = +5% Maximum Mana & +80% Mana Regeneration\nRuby + Jah = +5% Maximum Life\n\nInfusion Orb + Unique Jewel:\nTopaz + Cham = +25% Faster Run/Walk\n  & +25% Magic Find & +50% Gold Find\nAmethyst + Zod = +10% Maximum Mana & +10% Maximum Life\n\nConversion Orb + Zod + Dem + Unique Jewel (class-locked):\nAmazon = +1 to Amazon skills & +5% Damage Reduction\nAssassin = +1 to Assassin skills & +5% Damage Reduction\nBarbarian = +1 to Barbarian skills & +5% Damage Reduction\nDruid = +1 to Druid skills & +5% Damage Reduction\nNecromancer = +1 to Necromancer skills & +5% Damage Reduction\nPaladin = +1 to Paladin skills & +5% Damage Reduction\nSorceress = +1 to Sorceress skills & +5% Damage Reduction\nWarlock = +1 to Warlock skills & +5% Damage Reduction\n",
+                    "style": {
+                      "pointSize": 28,
+                      "spacing": {
+                        "leading": 0.95,
+                        "kerning": 0.95
+                      },
+                      "alignment": {
+                        "h": "left",
+                        "v": "top"
+                      },
+                      "options": {
+                        "lineWrap": true,
+                        "newlineHandling": "standard",
+                        "pipeCharacterBehavior": "handle"
+                      }
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "type": "TableRowWidget",
+              "name": "GlovesTitleRow",
+              "children": [
+                {
+                  "type": "TextBoxWidget",
+                  "name": "GlovesTitleText",
+                  "fields": {
+                    "text": "Gloves",
+                    "style": "$StyleSettingsTitle"
+                  },
+                  "children": [
+                    {
+                      "type": "ImageWidget",
+                      "name": "Divider",
+                      "fields": {
+                        "rect": "$OptionsDividerRect",
+                        "filename": "PauseMenu\\Divider"
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "TableRowWidget",
+              "name": "GlovesContentRow",
+              "fields": {
+                "rect": {
+                  "height": 1630
+                }
+              },
+              "children": [
+                {
+                  "type": "TextBoxWidget",
+                  "name": "GlovesContentText",
+                  "fields": {
+                    "text": "Magic Jewel:\nTopaz = +10% Magic Find & +20% Gold Find\nRuby = +20 Life & +2 Life per Kill\nSapphire = +20 Mana & +2 Mana per Kill\nEmerald = +5 Dexterity & +5 Vitality\nAmethyst = +5 Strength & +5 Vitality\nSkull = +5 Energy & +5 Vitality\n\nOther Magic Jewel recipes:\nDiamond + Magic Jewel + Tir = +5 All Resistances\nEth + Magic Jewel = +20% Mana Regeneration\nEmerald + Magic Jewel + Shael = +10% Attack Speed\nSapphire + Magic Jewel + Dol = +10% Faster Cast Rate\n\nInfusion Orb + Magic Jewel:\nSkull + Lum = +40% Mana Regeneration & +10 Energy\nEmerald + Fal = +15 Dexterity & +15 Vitality\nAmethyst + Fal = +15 Strength & +15 Vitality\nSapphire + Fal = +15 Energy & +15 Vitality\n\nInfusion Orb + Rare Jewel:\nDiamond + Um = +15 All Resistances\nTopaz + Ist = +20% Magic Find & +30% Gold Find\nSapphire + Sur = +5% Maximum Mana & +80% Mana Regeneration\nRuby + Jah = +5% Maximum Life\n\nInfusion Orb + Unique Jewel + Cham:\nSapphire = +15% Deadly Strike\nEmerald = +15% Open Wounds\nDiamond = +15% Pierce\n\nConversion Orb + Zod + Dem + Unique Jewel (class-locked):\nAmazon = +1 to Amazon skills & Indestructible\nAssassin = +1 to Assassin skills & Indestructible\nBarbarian = +1 to Barbarian skills & Indestructible\nDruid = +1 to Druid skills & Indestructible\nNecromancer = +1 to Necromancer skills & Indestructible\nPaladin = +1 to Paladin skills & Indestructible\nSorceress = +1 to Sorceress skills & Indestructible\nWarlock = +1 to Warlock skills & Indestructible\n",
+                    "style": {
+                      "pointSize": 28,
+                      "spacing": {
+                        "leading": 0.95,
+                        "kerning": 0.95
+                      },
+                      "alignment": {
+                        "h": "left",
+                        "v": "top"
+                      },
+                      "options": {
+                        "lineWrap": true,
+                        "newlineHandling": "standard",
+                        "pipeCharacterBehavior": "handle"
+                      }
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "type": "TableRowWidget",
+              "name": "HelmsTitleRow",
+              "children": [
+                {
+                  "type": "TextBoxWidget",
+                  "name": "HelmsTitleText",
+                  "fields": {
+                    "text": "Helms",
+                    "style": "$StyleSettingsTitle"
+                  },
+                  "children": [
+                    {
+                      "type": "ImageWidget",
+                      "name": "Divider",
+                      "fields": {
+                        "rect": "$OptionsDividerRect",
+                        "filename": "PauseMenu\\Divider"
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "TableRowWidget",
+              "name": "HelmsContentRow",
+              "fields": {
+                "rect": {
+                  "height": 2060
+                }
+              },
+              "children": [
+                {
+                  "type": "TextBoxWidget",
+                  "name": "HelmsContentText",
+                  "fields": {
+                    "text": "Magic Jewel:\nTopaz = +10% Magic Find & +20% Gold Find\nRuby = +20 Life & +2 Life per Kill\nSapphire = +20 Mana & +2 Mana per Kill\nEmerald = +5 Dexterity & +5 Vitality\nAmethyst = +5 Strength & +5 Vitality\nSkull = +5 Energy & +5 Vitality\n\nOther Magic Jewel recipes:\nDiamond + Magic Jewel + Tir = +5 All Resistances\nEth + Magic Jewel = +20% Mana Regeneration\n\nInfusion Orb + Magic Jewel:\nAmethyst + Shael = +20% Faster Hit Recovery\nSkull + Lum = +40% Mana Regeneration & +10 Energy\nEmerald + Fal = +15 Dexterity & +15 Vitality\nAmethyst + Fal = +15 Strength & +15 Vitality\nSapphire + Fal = +15 Energy & +15 Vitality\n\nInfusion Orb + Rare Jewel:\nDiamond + Um = +15 All Resistances\nTopaz + Ist = +20% Magic Find & +30% Gold Find\nSapphire + Sur = +5% Maximum Mana & +80% Mana Regeneration\nAmethyst + Ber = +5% Damage Reduction\nRuby + Jah = +5% Maximum Life\nEmerald + Jah = Ignore Target's Defense\n\nInfusion Orb + Orb of Renewal + Rare Jewel:\nGul = +30 Dexterity & +30 Vitality\nVex = +30 Energy & +30 Vitality\nOhm = +30 Strength & +30 Vitality\n\nInfusion Orb + Conversion Orb + Unique Jewel + Cham:\nRuby = +2 Fire Skills\nSapphire = +2 Cold Skills\nTopaz = +2 Lightning Skills\nEmerald = +2 Poison Skills\nDiamond = +2 Magic Skills\n\nInfusion Orb + Conversion Orb + Unique Jewel:\nSkull + Zod = +1 All Skills\n\nConversion Orb + Zod + Dem + Unique Jewel (class-locked):\nAmazon = +2 to Amazon skills & Indestructible\nAssassin = +2 to Assassin skills & Indestructible\nBarbarian = +2 to Barbarian skills & Indestructible\nDruid = +2 to Druid skills & Indestructible\nNecromancer = +2 to Necromancer skills & Indestructible\nPaladin = +2 to Paladin skills & Indestructible\nSorceress = +2 to Sorceress skills & Indestructible\nWarlock = +2 to Warlock skills & Indestructible\n",
+                    "style": {
+                      "pointSize": 28,
+                      "spacing": {
+                        "leading": 0.95,
+                        "kerning": 0.95
+                      },
+                      "alignment": {
+                        "h": "left",
+                        "v": "top"
+                      },
+                      "options": {
+                        "lineWrap": true,
+                        "newlineHandling": "standard",
+                        "pipeCharacterBehavior": "handle"
+                      }
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "type": "TableRowWidget",
+              "name": "ShieldsTitleRow",
+              "children": [
+                {
+                  "type": "TextBoxWidget",
+                  "name": "ShieldsTitleText",
+                  "fields": {
+                    "text": "Shields",
+                    "style": "$StyleSettingsTitle"
+                  },
+                  "children": [
+                    {
+                      "type": "ImageWidget",
+                      "name": "Divider",
+                      "fields": {
+                        "rect": "$OptionsDividerRect",
+                        "filename": "PauseMenu\\Divider"
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "TableRowWidget",
+              "name": "ShieldsContentRow",
+              "fields": {
+                "rect": {
+                  "height": 1590
+                }
+              },
+              "children": [
+                {
+                  "type": "TextBoxWidget",
+                  "name": "ShieldsContentText",
+                  "fields": {
+                    "text": "Magic Jewel:\nTopaz = +10% Magic Find & +20% Gold Find\nEmerald = +5 Dexterity & +5 Vitality\nAmethyst = +5 Strength & +5 Vitality\nSkull = +5 Energy & +5 Vitality\n\nTir Rune:\nRuby = +15 Fire Resistance\nSapphire = +15 Cold Resistance\nTopaz = +15 Lightning Resistance\nEmerald = +15 Poison Resistance\nDiamond + Magic Jewel + Tir = +5 All Resistances\n\nOther rune recipes:\nEth + Magic Jewel = +20% Mana Regeneration\nIth + Magic Jewel = +10% Damage Goes to Mana\nSol + Amethyst + Magic Jewel = 5 Physical Damage Reduced\nSol + Chaos Onyx + Magic Jewel = 5 Magic Damage Reduced\n\nInfusion Orb + Magic Jewel:\nSkull + Amn = +100 Thorns\nRuby + Shael = +15% Faster Block Rate\nEmerald + Shael = +20% Faster Hit Recovery\nSkull + Lum = +40% Mana Regeneration & +10 Energy\nEmerald + Fal = +15 Dexterity & +15 Vitality\nAmethyst + Fal = +15 Strength & +15 Vitality\nSapphire + Fal = +15 Energy & +15 Vitality\n\nInfusion Orb + Rare Jewel:\nDiamond + Um = +15 All Resistances\nChaos Onyx + Mal = 10 Magic Damage Reduced\nAmethyst + Mal = 10 Physical Damage Reduced\nTopaz + Ist = +30% Magic Find & +50% Gold Find\n\nInfusion Orb + Unique Jewel:\nDiamond + Zod = +10% Block Chance & +15 All Resistances\n\nConversion Orb + Grit + Zod + Unique Jewel:\n+15% Block Chance, +15% Faster Block Rate & Indestructible\n",
+                    "style": {
+                      "pointSize": 28,
+                      "spacing": {
+                        "leading": 0.95,
+                        "kerning": 0.95
+                      },
+                      "alignment": {
+                        "h": "left",
+                        "v": "top"
+                      },
+                      "options": {
+                        "lineWrap": true,
+                        "newlineHandling": "standard",
+                        "pipeCharacterBehavior": "handle"
+                      }
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "type": "TableRowWidget",
+              "name": "ChestTitleRow",
+              "children": [
+                {
+                  "type": "TextBoxWidget",
+                  "name": "ChestTitleText",
+                  "fields": {
+                    "text": "Chest",
+                    "style": "$StyleSettingsTitle"
+                  },
+                  "children": [
+                    {
+                      "type": "ImageWidget",
+                      "name": "Divider",
+                      "fields": {
+                        "rect": "$OptionsDividerRect",
+                        "filename": "PauseMenu\\Divider"
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "TableRowWidget",
+              "name": "ChestContentRow",
+              "fields": {
+                "rect": {
+                  "height": 1900
+                }
+              },
+              "children": [
+                {
+                  "type": "TextBoxWidget",
+                  "name": "ChestContentText",
+                  "fields": {
+                    "text": "Magic Jewel:\nTopaz = +10% Magic Find & +20% Gold Find\nEmerald = +5 Dexterity & +5 Vitality\nAmethyst = +5 Strength & +5 Vitality\nSkull = +5 Energy & +5 Vitality\n\nTir Rune:\nRuby = +15 Fire Resistance\nSapphire = +15 Cold Resistance\nTopaz = +15 Lightning Resistance\nEmerald = +15 Poison Resistance\nDiamond + Magic Jewel + Tir = +5 All Resistances\n\nOther rune recipes:\nEth + Magic Jewel = +20% Mana Regeneration\nIth + Magic Jewel = +10% Damage Goes to Mana\nSol + Amethyst + Magic Jewel = 5 Physical Damage Reduced\nSol + Chaos Onyx + Magic Jewel = 5 Magic Damage Reduced\n\nInfusion Orb + Magic Jewel:\nEmerald + Shael = +20% Faster Hit Recovery\nSkull + Lum = +40% Mana Regeneration & +10 Energy\nEmerald + Fal = +15 Dexterity & +15 Vitality\nAmethyst + Fal = +15 Strength & +15 Vitality\nSapphire + Fal = +15 Energy & +15 Vitality\n\nInfusion Orb + Rare Jewel:\nDiamond + Um = +15 All Resistances\nChaos Onyx + Mal = 10 Magic Damage Reduced\nAmethyst + Mal = 10 Physical Damage Reduced\nTopaz + Ist = +30% Magic Find & +50% Gold Find\n\nInfusion Orb + Orb of Renewal + Rare Jewel:\nGul = +30 Dexterity & +30 Vitality\nVex = +30 Energy & +30 Vitality\nOhm = +30 Strength & +30 Vitality\n\nInfusion Orb + Conversion Orb + Rare Jewel:\nSapphire + Sur = +10% Maximum Mana & +80% Mana Regeneration\nDiamond + Ber = +10% Damage Reduction\nRuby + Jah = +10% Maximum Life\n\nInfusion Orb + Unique Jewel:\nAmethyst + Zod = +100% Enhanced Defense & Indestructible\n\nConversion Orb + Grit + Zod + Unique Jewel:\n+1 All Skills, +5% All Attributes & Indestructible\n",
+                    "style": {
+                      "pointSize": 28,
+                      "spacing": {
+                        "leading": 0.95,
+                        "kerning": 0.95
+                      },
+                      "alignment": {
+                        "h": "left",
+                        "v": "top"
+                      },
+                      "options": {
+                        "lineWrap": true,
+                        "newlineHandling": "standard",
+                        "pipeCharacterBehavior": "handle"
+                      }
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "type": "TableRowWidget",
+              "name": "WeaponsTitleRow",
+              "children": [
+                {
+                  "type": "TextBoxWidget",
+                  "name": "WeaponsTitleText",
+                  "fields": {
+                    "text": "Weapons",
+                    "style": "$StyleSettingsTitle"
+                  },
+                  "children": [
+                    {
+                      "type": "ImageWidget",
+                      "name": "Divider",
+                      "fields": {
+                        "rect": "$OptionsDividerRect",
+                        "filename": "PauseMenu\\Divider"
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "TableRowWidget",
+              "name": "WeaponsContentRow",
+              "fields": {
+                "rect": {
+                  "height": 2650
+                }
+              },
+              "children": [
+                {
+                  "type": "TextBoxWidget",
+                  "name": "WeaponsContentText",
+                  "fields": {
+                    "text": "Magic Jewel:\nTopaz = +15% Magic Find & +30% Gold Find\nAmethyst = +100 Attack Rating\nSapphire = +15% Faster Cast Rate\nEmerald = +15% Increased Attack Speed\nSkull = +4% Mana Steal & +4% Life Steal\nRuby = +4 Life per Kill\nDiamond = +4 Mana per Kill\nSol + Magic Jewel = +15 Minimum & +25 Maximum Damage\n\nInfusion Orb + Magic Jewel:\nAmethyst + Lem = +200 Attack Rating\nAmethyst + Fal = +25% Enhanced Damage & +100 Attack Rating\n\nInfusion Orb + Rare Jewel:\nSapphire + Mal = +25% Faster Cast Rate\nAmethyst + Mal = +25% Increased Attack Speed\nTopaz + Ist = +30% Magic Find & +50% Gold Find\nSkull + Vex = +8% Mana Steal & +8% Life Steal\nEmerald + Ohm = +30 Minimum & +50 Maximum Damage\nDiamond + Lo = +20-200 Elemental Damage\nAmethyst + Cham = +50% Enhanced Damage\n  & +200 Attack Rating\nAmethyst + Cham + Nef = +50% Enhanced Damage,\n  +200 Attack Rating & Knockback\n\nInfusion Orb + Conversion Orb + Zod Rune + Unique Jewel:\nAmethyst = +1 All Skills\nRuby = +5% Fire Skill Damage\n  & -5% Enemy Fire Resistance\nSapphire = +5% Cold Skill Damage\n  & -5% Enemy Cold Resistance\nTopaz = +5% Lightning Skill Damage\n  & -5% Enemy Lightning Resistance\nEmerald = +5% Poison Skill Damage\n  & -5% Enemy Poison Resistance\nChaos Onyx = +5% Magic Skill Damage\n  & -5% Enemy Magic Resistance\nSkull = +50% Enhanced Damage\n  & -5% Enemy Physical Resistance\n  & +200 Attack Rating\n\nShadow Orb + Conversion Orb + Unique Jewel:\nBrak + Dem = +100% Enhanced Damage\n  & -10% Enemy Physical Resistance\n  & +300 Attack Rating\nZeph + Grit = +10% All Elemental Damage\n  & -10% Enemy Elemental Resistance\nMyr + Hev = +10% Magic Damage\n  & -10% Enemy Magic Resistance\n\nArrows/Bolts + Magic Jewel:\nSkull = +4% Mana Steal & +4% Life Steal\nAmethyst = +50 Attack Rating\nEmerald = +10% Increased Attack Speed\nDiamond = +10% Open Wounds\nTopaz = +10% Magic Find & +20% Gold Find\n\nArrows/Bolts + Infusion Orb + Rare Jewel:\nDiamond + Um = +20% Open Wounds & +100 Attack Rating\nTopaz + Ist = +30% Magic Find & +50% Gold Find\nSkull + Vex = +8% Mana Steal & +8% Life Steal\nEmerald + Ohm = +20% Increased Attack Speed\n  & +150 Attack Rating\nAmethyst + Lo = +15% Deadly Strike & +150 Attack Rating\n",
+                    "style": {
+                      "pointSize": 28,
+                      "spacing": {
+                        "leading": 0.95,
+                        "kerning": 0.95
+                      },
+                      "alignment": {
+                        "h": "left",
+                        "v": "top"
+                      },
+                      "options": {
+                        "lineWrap": true,
+                        "newlineHandling": "standard",
+                        "pipeCharacterBehavior": "handle"
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+
+  ]
+}
