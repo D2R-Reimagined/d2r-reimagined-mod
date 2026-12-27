@@ -399,7 +399,15 @@ THEMES += [
          body_rooms=(18, 18, 18), body_rooms_per_tier=0, body_merge=1000,
          body_room_size=(16, 16),
          body_level_overrides={"Intensity": "0", "Red": "0", "Green": "0", "Blue": "0",
-                               "Layer": "57", "SoundEnv": "25"},
+                               "Layer": "57", "SoundEnv": "25",
+                               # Travincal's (83) critters, object groups and level
+                               # group; template 101 carries the indoor Durance ones.
+                               "cmon1": "snake", "cmon2": "parrot", "cpct2": "30",
+                               "ObjGrp0": "31", "ObjGrp2": "40", "ObjGrp3": "42",
+                               "ObjGrp4": "69", "ObjGrp5": "62",
+                               "ObjPrb0": "33", "ObjPrb2": "50", "ObjPrb3": "33",
+                               "ObjPrb4": "33", "ObjPrb5": "35",
+                               "LevelGroup": "Act 3 - Travincal"},
          # Hidden NoInteract lvlwarp 50 on slot 6 + RED_PORTAL_LANDING (main 33)
          # gives a clean open-plaza arrival with zero phantom self-teleport click box.
          body_entry=(6, 50), body_exits=[(0, 64)],

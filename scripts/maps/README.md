@@ -88,27 +88,33 @@ into the arena or leaving a clickable warp with no destination. In game D2R
 lands on the special room whose preset the maze routine assigned first (not
 the first in the room list, which was wrong twice for the leaf tilesets), so
 the entry slot per tileset is that room: the Prev room for
-Baal Temple, Catacombs, Flayer Dungeon and Ice Caves, the Next room for the
-Maggot Lair. Stock, the Lair's Next room is a trapdoor down, so players
-arrived at a way down and reached the Warden through stairs up. Sandswept
-therefore sets `body_presets`: the plugin's preset-construction hook builds
-each body's Next room from the Prev DS1 (stairs up, slot 0, the entry) and its
-Prev room from the Next DS1 (trapdoor, slot 1, into the arena). The pairs are
-validated as identical apart from their files; campaign Lair levels are
-untouched. Without the hook the body still works, arriving by the trapdoor.
-Baal Temple and Catacombs make Prev the origin room at the level centre, a
-real distance from the leaf that holds the arena stairs; the other three give
-two random leaves. Corrupted Durance also gets `body_rooms` because the
-four-room Flayer Dungeon template could not put any distance between the two.
+Baal Temple, Catacombs, Act 2 Tomb, Durance of Hate and Ice Caves. Baal
+Temple, Catacombs and Tomb make Prev the origin room at the level centre.
+
+Stock code places the Tomb and Durance stairs down only on certain campaign
+level IDs, so the plugin supplies them: Sandswept Tomb (template 56) runs
+special-room placement under level ID 56, and Corrupted Durance (template 101)
+has one Next room locked after placement. A Durance stairs room uses one of
+two slots depending on its orientation (`exclusive_exits`, `body_entries`).
+
+Frozen Depths sets `body_presets`: the plugin's preset-construction hook
+builds the Ice Caves' unlinked Next stairs (1022-1025), which cannot be used,
+from the warp-free Theme rooms (1030-1033). The pairs are validated as
+identical apart from their files, and campaign levels are untouched.
 The self-linked entry stairs are expected to do nothing when clicked.
 
 Outdoor bodies have no maze routine. Their portal lands in the warp piece whose
-grid cell is materialized last. Highlands only had the Warden exit, so players
-arrived at the Sanctum door. `entry_preset` names a stock piece, built from the
-theme's private copy, whose warps all lead back to the body: Highlands uses the
-cave mound 51, and Steppes uses the mesa entrance 811. The plugin places that
-piece first, then puts the exit several cells away on an earlier cell. The
-generator refuses an entry piece with a warp that leads anywhere else.
+grid cell is materialized last. `entry_preset` names a stock piece, built from
+the theme's private copy, whose warps all lead back to the body, such as the
+mesa entrance 811 in Steppes. The plugin places that piece first, then puts the
+exit several cells away on an earlier cell. The generator refuses an entry
+piece with a warp that leads anywhere else.
+
+Highlands has no arrival warp. Its body uses `Position` 1, and
+`entry_landing_tile` stamps a hidden red-portal landing tile on the open grass
+clearing 51, so the generator requires that piece to carry no warps. The Warden
+exit is the wilderness's own cliff cave (`stock_exit_presets`): the north wall
+piece 24 or the west wall piece 25, never both.
 
 ### Custom arenas
 
@@ -238,12 +244,12 @@ slot-2 red portal (encoded as the old Mephisto-chamber arena did, a hidden
 orientation 11 warp tile) in the south corner, and `arenas.LEVEL` gives it
 Travincal's outdoor ambience (SoundEnv 25).
 
-The way in is the Council building's own stairs (TravN, slot 0, lvlwarp 64).
-That warp is NoInteract: only an OpenWarp object over it makes it usable, and
-stripping campaign objects had removed the stock one, MephistoDoor, so the body
-had no entrance (2026-10-12). `exterior.TRAVINCAL_STAIRS` keeps that object in
-place as UnfoldingStairRight (objects.txt 195), which uses the same art and is
-clickable without the Compelling Orb. Kurast's temple stairs work the same way
+The way in is a set of Council stairs (slot 0, lvlwarp 64) in the exit rooms
+that `travincal_rooms.py` builds. That warp is NoInteract: only an OpenWarp
+object over it makes it usable, and without one the body had no entrance
+(2026-10-12). Each exit room therefore places UnfoldingStairRight (objects.txt
+195), which uses the stock MephistoDoor art and is clickable without the
+Compelling Orb. Kurast's temple stairs work the same way
 on lvlwarp 61. Click once to unfold the stairs and again to go down.
 
 Sunscar Dunes' sun-scorched ruin (`DUNES`) is an open-air courtyard of the

@@ -512,7 +512,7 @@ def _dress_entry(room: arenas.Room, scene: arenas.Scene, mask: int,
     self-linked slot-6 warp at (9, 9) and RED_PORTAL_LANDING (main 33) at (10, 10)."""
     wx, wy = ENTRY_WARP_TILE
     lx, ly = ENTRY_LANDING_TILE
-    # Hidden slot-6 self-linked warp (Vis6=180, Warp6=83) + RED_PORTAL_LANDING (main 33).
+    # Hidden slot-6 self-linked warp (Vis6=180, Warp6=50) + RED_PORTAL_LANDING (main 33).
     room.set_wall(wx, wy, ORIENT_WARP_L, 0x80000081 | (6 << 20))
     room.set_wall(lx, ly, ORIENT_WARP_L, 0x80000081 | (exterior.RED_PORTAL_LANDING << 20))
 
