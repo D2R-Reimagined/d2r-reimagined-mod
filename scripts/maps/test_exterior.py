@@ -495,6 +495,8 @@ class ExteriorContract(unittest.TestCase):
                 self.assertEqual(row[presets.col('Name')],f'RMAP Exterior highlands {src}')
                 self.assertEqual(row[presets.col('Scan')],'1')
                 self.assertEqual(row[presets.col('Dt1Mask')],mask)
+            # No warp here for WarpDist to guard, so the landing pad itself must not spawn monsters.
+            self.assertEqual(presets.find(presets.col('Def'),'1255')[presets.col('Populate')],'0')
             stub=presets.find(presets.col('Def'),'1256')
             self.assertEqual(stub[presets.col('Name')],'RMAP reserved highlands exit')
             self.assertEqual((stub[presets.col('LevelId')],stub[presets.col('Files')]),('0','0'))

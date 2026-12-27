@@ -56,6 +56,7 @@ CLOSED_PRESETS = {
 #   keeping Files=2 to match stock 51) carrying only a hidden RED_PORTAL_LANDING
 #   (main 33, 0x82100081) special tile at open center (4, 4) for Position=1
 #   landing — zero cave mound, zero clickable dummy entrance, zero warps.
+#   Populate=0 keeps monsters off the pad: WarpDist only guards warps.
 PRESET_FILE_OVERRIDES = {
     ('dunes', 377): {'dt1_mask': '523', 'files': {2: 378}, 'populate': '1'},
     ('dunes', 378): {'populate': '1'},
@@ -63,7 +64,7 @@ PRESET_FILE_OVERRIDES = {
     ('dunes', 381): {'populate': '1'},
     ('dunes', 382): {'populate': '1'},
     ('dunes', 388): {'dt1_mask': '263169', 'sources': [(404, 2), (404, 3), (404, 2), (404, 3)], 'marker': (4, 4, 0)},
-    ('highlands', 51): {'dt1_mask': '278529', 'files': {1: 29, 2: 29}, 'marker': (4, 4, RED_PORTAL_LANDING)},
+    ('highlands', 51): {'dt1_mask': '278529', 'files': {1: 29, 2: 29}, 'marker': (4, 4, RED_PORTAL_LANDING), 'populate': '0'},
     ('infernal', 839): {'sources': [2]},
     ('infernal', 841): {'sources': [2]},
     ('infernal', 842): {'sources': [2]},
