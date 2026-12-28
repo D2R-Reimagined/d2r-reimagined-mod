@@ -407,7 +407,9 @@ THEMES += [
                                "ObjGrp4": "69", "ObjGrp5": "62",
                                "ObjPrb0": "33", "ObjPrb2": "50", "ObjPrb3": "33",
                                "ObjPrb4": "33", "ObjPrb5": "35",
-                               "LevelGroup": "Act 3 - Travincal"},
+                               "LevelGroup": "Act 3 - Travincal",
+                               # Also Travincal's: 101 has the indoor 3700 and 1.
+                               "WarpDist": "2025", "LOSDraw": "0"},
          # Hidden NoInteract lvlwarp 50 on slot 6 + RED_PORTAL_LANDING (main 33)
          # gives a clean open-plaza arrival with zero phantom self-teleport click box.
          body_entry=(6, 50), body_exits=[(0, 64)],

@@ -544,9 +544,9 @@ class ExteriorContract(unittest.TestCase):
             for col,want in (('Intensity','0'),('Red','0'),('Green','0'),('Blue','0'),
                              ('Layer','57'),('SoundEnv','25'),('DrawEdges','0')):
                 self.assertEqual(body[levels.col(col)],want,col)
-            # Critters, object groups and level group are Travincal's, not template 101's.
+            # Critters, object groups, level group, WarpDist and LOSDraw are Travincal's, not template 101's.
             travincal=levels.find(levels.col('Id'),'83')
-            for col in ('cmon1','cmon2','cpct1','cpct2','LevelGroup',
+            for col in ('cmon1','cmon2','cpct1','cpct2','LevelGroup','WarpDist','LOSDraw',
                         *(f'{c}{i}' for c in ('ObjGrp','ObjPrb') for i in range(8))):
                 self.assertEqual(body[levels.col(col)],travincal[levels.col(col)],col)
             mrow=maze.find(maze.col('Level'),'180')
