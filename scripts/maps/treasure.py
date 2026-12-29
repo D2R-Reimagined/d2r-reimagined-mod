@@ -14,7 +14,7 @@ def generate(api, monsters, props, stats2, runtime):
         row = list(source)
         marker = list(stats2.find(stats2.col('Id'), source[monsters.col('MonStatsEx')]))
         api.set_cells(marker, stats2, {
-            'Id': name, 'automapCel': '305', 'corpseSel': '0', 'revive': '0',
+            'Id': name, 'automapCel': '', 'corpseSel': '0', 'revive': '0',
             'ResurrectMode': '', 'ResurrectSkill': '', 'SpawnUniqueMod': '',
             'Utrans': str(spec['palette']), 'Utrans(N)': str(spec['palette']),
             'Utrans(H)': str(spec['palette']),

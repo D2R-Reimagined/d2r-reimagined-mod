@@ -159,12 +159,6 @@ def _stock(rel):
     return cached
 
 
-# automap.txt cell drawn for a Warden. D2R draws any monster whose MonStats2
-# row carries an automapCel (the Act 5 barricade tower is the stock example),
-# so this is the only data needed for a boss marker. 305 is the Compelling Orb
-# icon: a plain dot until dedicated skull art is added to the automap sprite.
-BOSS_AUTOMAP_CEL = "305"
-
 # Cast by the Warden in death mode (Sk<n>mode = DT), so its corpse opens a town
 # portal. This is the stock scroll skill (srvdofunc 113); a monster caster has
 # no player portal list, so this must be confirmed live before it is relied on.
@@ -270,7 +264,10 @@ def generate_segment(api, themes, levels, presets, monsters, places, stats2, uni
         body = cfg.MAP_MONSTERS[key].index(cfg.warden_body(key))
         boss = list(monsters.find(monsters.col("Id"), f"rmap_{key}_{body}"))
         marker = list(stats2.find(stats2.col("Id"), boss[monsters.col("MonStatsEx")]))
-        api.set_cells(marker, stats2, {"Id": f"rmap_{key}_boss", "automapCel": BOSS_AUTOMAP_CEL})
+        # No automapCel: D2R adds it to the explored automap at every spot the unit
+        # is drawn, so a Warden that moves leaves a trail of icons. It only suits
+        # monsters that never move (stock uses it for the barricade tower alone).
+        api.set_cells(marker, stats2, {"Id": f"rmap_{key}_boss", "automapCel": ""})
         stats2.append(marker)
         api.set_cells(boss, monsters, {
             "Id": f"rmap_{key}_boss", "*hcIdx": str(api.next_monster_index(monsters)),

@@ -97,7 +97,7 @@ def generate(api, themes, monsters, props, stats2, uniques, runtime):
     hoarder = monster(
         'rmap_event_hoarder', 'fallen5', 'RMapEventHoarder', '',
         5.5 * cfg.TIERS[0]['scale'],
-        stats2_extra={'automapCel': '305', 'Utrans': '11', 'Utrans(N)': '11', 'Utrans(H)': '11'},
+        stats2_extra={'Utrans': '11', 'Utrans(N)': '11', 'Utrans(H)': '11'},
         row_extra={'Velocity': '14', 'Run': '17'},
     )
     merchant = monster('rmap_event_merchant', 'gheed', 'RMapEventMerchant')
