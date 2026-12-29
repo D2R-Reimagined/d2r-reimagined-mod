@@ -27,7 +27,7 @@ def table(name):
         return list(csv.DictReader(f, delimiter='\t'))
 
 
-def sequence_state(machine, skill_id, clip):
+def sequence_state(machine, skill_id, clip, name=None):
     """Add one skill-specific state, preserving existing transition timings."""
     states = machine['states']
     groups = machine['transitions']
@@ -37,7 +37,7 @@ def sequence_state(machine, skill_id, clip):
     if any(s['modeId'] == 14 and s['skillIndex'] == skill_id for s in states):
         raise ValueError(f'{machine["name"]}: skill {skill_id} already has a state')
     new = len(states)
-    name = 'Warden' + clip.title()
+    name = name or 'Warden' + clip.title()
     states.append(dict(states[{'signature': 8, 'attack2': 5}.get(clip, 7)], name='State_' + name, _name=name,
                        stateId=new, modeId=14, skillIndex=skill_id, stepIndex=0, loopCount=1))
     for group in groups:

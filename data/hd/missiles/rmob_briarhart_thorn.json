@@ -1,0 +1,99 @@
+{
+  "dependencies": {
+    "particles": [
+      {
+        "path": "data/hd/vfx/particles/rmob/briarhart_thorn.particles"
+      }
+    ],
+    "models": [
+      {
+        "path": "data/hd/vfx/meshes/rmob/briarhart_thorn.model"
+      }
+    ],
+    "skeletons": [],
+    "animations": [],
+    "textures": [
+      {
+        "path": "data/hd/vfx/textures/rmob/briarhart_thorn_a.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/rmob/briarhart_thorn_b.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/rmob/briarhart_thorn_c.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/rmob/briarhart_thorn_d.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/default/White.texture"
+      }
+    ],
+    "physics": [],
+    "json": [],
+    "variantdata": [],
+    "objecteffects": [],
+    "other": []
+  },
+  "type": "UnitDefinition",
+  "name": "rmob_briarhart_thorn",
+  "entities": [
+    {
+      "type": "Entity",
+      "name": "entity_root",
+      "id": 3320586427,
+      "components": [
+        {
+          "type": "UnitRootComponent",
+          "name": "component_root",
+          "state_machine_filename": "",
+          "doNotInheritRotation": false,
+          "rotationOverride": {
+            "x": 0.0,
+            "y": 0.3826834,
+            "z": 0.0,
+            "w": 0.9238795
+          },
+          "doNotUseHDHeight": false,
+          "hideAllMeshWhenInOpenedMode": false,
+          "onCreateEventName": "",
+          "animations": []
+        }
+      ]
+    },
+    {
+      "type": "Entity",
+      "name": "entity_vfx",
+      "id": 3869741384,
+      "components": [
+        {
+          "type": "VfxDefinitionComponent",
+          "name": "entity_vfx_VfxDefinition",
+          "filename": "data/hd/vfx/particles/rmob/briarhart_thorn.particles",
+          "hardKillOnDestroy": false
+        },
+        {
+          "type": "TransformDefinitionComponent",
+          "name": "entity_vfx_TransformDefinition",
+          "position": {
+            "x": 0.0,
+            "y": 0.2,
+            "z": 0.0
+          },
+          "orientation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          },
+          "scale": {
+            "x": 1.0,
+            "y": 1.0,
+            "z": 1.0
+          },
+          "inheritOnlyPosition": false
+        }
+      ]
+    }
+  ]
+}

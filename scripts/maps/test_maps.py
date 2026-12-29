@@ -5,17 +5,19 @@ import re
 import generate_maps as gen
 import maps_config as cfg
 import boss_rooms
+import mobs
 import warden_kits
 
 
 def profile_row_name(plan, population, slot):
     """Option B: one base monster set per theme plus 3 expansion replacements on
-    the last slot; rewards are handled dynamically by ServerGame V16."""
+    the last slot; rewards are handled dynamically by ServerGame V16. A custom
+    monster sits in the slot before the last."""
     key = plan['theme']['key']
-    last = len(cfg.MAP_MONSTERS[key]) - 1
-    if population and slot == last:
+    names = mobs.population_names(key)
+    if population and slot == len(names) - 1:
         return f"rmap_v2_{key}_{population}"
-    return f"rmap_{key}_{slot}"
+    return names[slot]
 
 
 def scripted(key, slots):
@@ -183,7 +185,7 @@ class MappingContract(unittest.TestCase):
             self.assertNotIn(codes[-1], cfg.EXPANSION_POPULATIONS, key)
         for p in self.plans:
             row = self.levels.find(self.levels.col('Id'), str(p['body_id']))
-            self.assertEqual(int(row[self.levels.col('NumMon')]), len(cfg.MAP_MONSTERS[p['theme']['key']]))
+            self.assertEqual(int(row[self.levels.col('NumMon')]), len(mobs.population_names(p['theme']['key'])))
         self.assertIn('sandmaggot5', cfg.MAP_MONSTERS['desert'])
         maggot = self.monsters.find(self.monsters.col('Id'), 'rmap_desert_2')
         self.assertEqual(maggot[self.monsters.col('spawn')], 'maggotegg5')
@@ -199,11 +201,16 @@ class MappingContract(unittest.TestCase):
         for key, codes in cfg.MAP_MONSTERS.items():
             packs = elites = bodies = 0
             immune = dict.fromkeys(('Dm', 'Ma', 'Fi', 'Li', 'Co', 'Po'), 0)
-            for i, code in enumerate(codes):
-                row, role = lookup[f'rmap_{key}_{i}'], cfg.map_role(code)
+            members = [(f'rmap_{key}_{i}', code, cfg.map_role(code)) for i, code in enumerate(codes)]
+            creature = mobs.creature_of(key)
+            if creature:
+                members.append((creature.id, creature.BASE, creature.ROLE))
+            for name, code, role in members:
+                row = lookup[name]
                 rarity, low, high = (int(row[col(c)]) for c in ('Rarity', 'MinGrp', 'MaxGrp'))
-                self.assertEqual((rarity, low, high), cfg.MAP_ROLES[role], f'{key} {code}')
-                if int(lookup[code][col('MinHP(H)')]) >= 330:
+                spawn = creature.spawn if creature and name == creature.id else cfg.MAP_ROLES[role]
+                self.assertEqual((rarity, low, high), spawn, f'{key} {code}')
+                if int(row[col('MinHP(H)')]) >= round(330 * cfg.TIERS[0]['scale'] * 1.5):
                     self.assertEqual(role, 'elite', f'{key} {code}')
                 packs += rarity
                 bodies += rarity * (low + high) / 2
@@ -217,7 +224,8 @@ class MappingContract(unittest.TestCase):
                 self.assertLess(count / bodies, 0.5, f'{key}: {res} immunity')
             for ai in ('Vampire', 'BloodLord'):
                 theme_lords = [c for c in codes if lookup[c][col('AI')] == ai]
-                self.assertLessEqual(len(theme_lords), 1, key)
+                creature_lords = [name for name, *_ in members[len(codes):] if lookup[name][col('AI')] == ai]
+                self.assertLessEqual(len(theme_lords + creature_lords), 1, key)
                 lords += theme_lords
             for n, source in enumerate(cfg.EXPANSION_POPULATIONS):
                 if source:
@@ -447,14 +455,14 @@ class MappingContract(unittest.TestCase):
         self.assertEqual(offset, len(data))
         themes = {'catacombs', 'infernal', 'frozen', 'kurast', 'travincal', 'desert', 'worldstone', 'dunes', 'highlands', 'steppes'}
         self.assertEqual(len(themes), len(warden_kits.KITS))
-        for theme_key in themes:
-            row = monsters.find(monsters.col('Id'), f'rmap_{theme_key}_boss')
+        for name in [f'rmap_{key}_boss' for key in themes] + [c.id for c in mobs.creatures()]:
+            row = monsters.find(monsters.col('Id'), name)
             token = row[monsters.col('Code')].upper()
             weapon = stats2.find(stats2.col('Id'), row[monsters.col('MonStatsEx')])[stats2.col('BaseW')].upper()
             # Sequences (seq_*) are the body's own stock animation chains.
             modes = {row[monsters.col(f'Sk{i}mode')] for i in range(1, 9) if row[monsters.col(f'Skill{i}')]}
             modes = {m for m in modes if m != 'DT' and not m.startswith('seq_')}
-            if row[monsters.col('AI')] != 'Summoner':
+            if row[monsters.col('AI')] not in mobs.NO_MELEE:
                 modes.add('A1')
             for mode in modes:
                 self.assertTrue(frames.get(f'{token}{mode}{weapon}'), f'{token}{mode}{weapon} has no action frame')
@@ -498,20 +506,20 @@ class MappingContract(unittest.TestCase):
         # The client draws the skill's cltmissile columns. The Highlands
         # volley kept its source's coldarrow there and fired fire damage that
         # looked like an ice multishot (2026-10-12). A kit skill whose damage
-        # rides a map-owned missile must draw map-owned missiles too.
+        # rides a map-owned missile must draw map-owned missiles too. The same
+        # goes for the custom monsters' skills.
         skills = gen.Table(gen.EXCEL / 'skills.txt')
         col = skills.col
         server = ('srvmissile', 'srvmissilea', 'srvmissileb', 'srvmissilec')
         client = ('cltmissile', 'cltmissilea', 'cltmissileb', 'cltmissilec', 'cltmissiled')
         for row in skills.rows:
-            if not row[col('skill')].startswith('rmap_'):
-                continue
-            if not any(row[col(c)].startswith('rmap_') for c in server):
+            tag = next((t for t in ('rmap_', mobs.TAG) if row[col('skill')].startswith(t)), None)
+            if tag is None or not any(row[col(c)].startswith(tag) for c in server):
                 continue
             drawn = [row[col(c)] for c in client if row[col(c)]]
             self.assertTrue(drawn, row[0])
             for name in drawn:
-                self.assertTrue(name.startswith('rmap_'), f'{row[0]} draws stock {name}')
+                self.assertTrue(name.startswith(tag), f'{row[0]} draws stock {name}')
 
     def test_every_warden_has_at_least_two_active_skills(self):
         # A one-spell Warden read as "normal attacks" in game (2026-10-12).
@@ -900,7 +908,7 @@ class MappingContract(unittest.TestCase):
         for bank in (gen.EXCEL, gen.EXCEL / 'base'):
             missiles = gen.Table(bank / 'missiles.txt')
             for row in missiles.rows:
-                if row[missiles.col('Missile')].startswith('rmap_'):
+                if row[missiles.col('Missile')].startswith(('rmap_', mobs.TAG)):
                     self.assertIn(row[missiles.col('CollideFriend')], ('', '0'), row[missiles.col('Missile')])
 
     def test_warden_haste_is_a_self_aura_on_monster_speed_stats(self):
@@ -918,7 +926,7 @@ class MappingContract(unittest.TestCase):
         # D2R draws a missile only through hd/missiles/missiles.json.
         bindings = json.loads((gen.REPO / 'data/hd/missiles/missiles.json').read_text(encoding='utf-8-sig'))
         missiles = gen.Table(gen.EXCEL / 'missiles.txt')
-        generated = [r[missiles.col('Missile')] for r in missiles.rows if r[missiles.col('Missile')].startswith('rmap_')]
+        generated = [r[missiles.col('Missile')] for r in missiles.rows if r[missiles.col('Missile')].startswith(('rmap_', mobs.TAG))]
         self.assertTrue(generated)
         for name in generated:
             self.assertIn(name, bindings)
@@ -931,7 +939,8 @@ class MappingContract(unittest.TestCase):
             names = [row[0] for row in table.rows if row[0].lower() != 'expansion']
             self.assertEqual(len(table.rows) - len(names), 1)
             count = int(re.search(r'TreasureMonsterTableCount = (\d+)', header)[1])
-            self.assertEqual(count, len(names))
+            # Counted before the custom monsters, which follow every other row.
+            self.assertEqual(count, sum(not n.startswith(mobs.TAG) for n in names))
             wardens = list(map(int, re.search(r'ThemeWardenMonsterIds\[[^\]]*\] = \{([^}]+)', header)[1].split(',')))
             self.assertEqual([names[i] for i in wardens], [f"rmap_{p['theme']['key']}_boss" for p in self.plans])
             ids = list(map(int, re.search(r'TreasureMonsterIds\[[^\]]*\] = \{([^}]+)', header)[1].split(',')))
@@ -943,7 +952,7 @@ class MappingContract(unittest.TestCase):
             for plan in self.plans:
                 for population in range(len(cfg.EXPANSION_POPULATIONS)):
                     expected.append([profile_row_name(plan, population, slot)
-                        for slot in range(len(cfg.MAP_MONSTERS[plan['theme']['key']]))])
+                        for slot in range(len(mobs.population_names(plan['theme']['key'])))])
             self.assertEqual([[names[int(i)] for i in group.split(',')] for group in groups], expected)
 
     def test_treasure_monsters_are_isolated_single_carriers(self):
@@ -1148,7 +1157,7 @@ class MappingContract(unittest.TestCase):
         models = json.loads((gen.REPO / 'data/hd/character/monsters.json').read_text(encoding='utf-8-sig'))
         for row in self.monsters.rows:
             name = row[self.monsters.col('Id')]
-            if name.startswith('rmap_'):
+            if name.startswith(('rmap_', mobs.TAG)):
                 self.assertIn(name, models)
                 self.assertTrue(models[name])
         for p in self.plans:
@@ -1262,9 +1271,10 @@ class MappingContract(unittest.TestCase):
             level = self.levels.find(self.levels.col("Id"), str(p["body_id"]))
             self.assertEqual(level[self.levels.col("SaveMonsters")], "1")
             self.assertEqual(int(level[self.levels.col("MonLvlEx(H)")]), cfg.MAP_AREA_LEVEL)
+            creature = mobs.creature_of(p['theme']['key'])
             for i in range(1, int(level[self.levels.col("NumMon")]) + 1):
                 name = level[self.levels.col(f"nmon{i}")]
-                self.assertTrue(name.startswith(f"rmap_{p['theme']['key']}_"))
+                self.assertTrue(name.startswith(f"rmap_{p['theme']['key']}_") or creature and name == creature.id)
                 mon = self.monsters.find(self.monsters.col("Id"), name)
                 self.assertEqual(mon[self.monsters.col("MonProp")], "")
                 self.assertEqual(mon[self.monsters.col("TreasureClass(H)")], "RMap T1 Normal")
@@ -1378,9 +1388,9 @@ class MappingContract(unittest.TestCase):
             native = cfg.MAP_MONSTERS[p['theme']['key']]
             for population, replacement in enumerate(cfg.EXPANSION_POPULATIONS):
                 for slot, source in enumerate(native):
+                    name = f"rmap_{p['theme']['key']}_{slot}"
                     if replacement and slot == len(native) - 1:
-                        source = replacement
-                    name = profile_row_name(p, population, slot)
+                        source, name = replacement, f"rmap_v2_{p['theme']['key']}_{population}"
                     row = lookup[name]
                     self.assertEqual(models[name], models[source])
                     self.assertEqual(row[monsters.col('AI')], lookup[source][monsters.col('AI')])

@@ -8,7 +8,7 @@ import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'season2'))
 try:
-    from underwrought_fx import burst as _burst, _harvest_particle_deps
+    from underwrought_fx import burst as _burst, sound as _sound, _harvest_particle_deps
     import build_bloodwright_vfx as particles
 finally:
     sys.path.pop(0)

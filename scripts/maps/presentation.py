@@ -9,7 +9,7 @@ def generate(api, themes, items, monsters, runtime=None):
     path = api.REPO / 'data/hd/character/monsters.json'
     models = json.loads(path.read_text(encoding='utf-8-sig'))
     models = {key: value for key, value in models.items()
-              if not key.startswith('rmap_') and key not in normal_shamans.REPLACEMENTS.values()}
+              if not key.startswith(('rmap_', 'rmob_')) and key not in normal_shamans.REPLACEMENTS.values()}
     sources = {}
     for tp in themes:
         key = tp['theme']['key']
