@@ -1322,9 +1322,11 @@ def main() -> int:
         stale = [str(p) for p, data in expected.items() if current(p) != data]
         stale += [str(STRINGS / n) for n, d in strings.items() if not strings_current(n, d)]
         if studio() is not None:
+            import ladder_pliers
             import soft_mod
             from studio_tables import dumps
             stale += [str(p) for p in soft_mod.write(studio(), REPO, dumps, generated_string_keys(items), check=True)]
+            stale += [str(p) for p in ladder_pliers.write(studio(), REPO, dumps, check=True)]
         header = gen_plugin_header(themes, items, args.plugin_header, runtime, write=False)
         if not args.plugin_header.exists() or args.plugin_header.read_text(encoding="utf-8") != header:
             stale.append(str(args.plugin_header))
@@ -1346,10 +1348,13 @@ def main() -> int:
         changed = studio().flush()
         print(f"Mod Studio: {len(changed)} source file(s) changed"
               + "".join(f"\n  {p.relative_to(REPO)}" for p in changed))
+        import ladder_pliers
         import soft_mod
         from studio_tables import dumps
         rules = soft_mod.write(studio(), REPO, dumps, generated_string_keys(items))
         print(f"soft-mod build (rules and empty maps strings): {len(rules)} file(s) changed")
+        rules = ladder_pliers.write(studio(), REPO, dumps)
+        print(f"ladder build (map pliers): {len(rules)} file(s) changed")
     for path, data in assets.items():
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_bytes(data)
