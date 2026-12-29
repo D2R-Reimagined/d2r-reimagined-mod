@@ -17,9 +17,9 @@ def score(burst):
 
     return dict(
         attack1=[
-            burst(3, spark, 'rdigit1', x=-.065, y=.496, z=.149),
-            seal(5, 'r', flame),
-            seal(7, 'r', ash),
+            burst(6, spark, 'rdigit1', x=-.065, y=.496, z=.149),
+            seal(8, 'r', flame),
+            seal(11, 'r', ash),
         ],
         attack2=[
             coal(5, 'l'),
@@ -38,11 +38,11 @@ def score(burst):
             # stationary fork and flashes through them at full aperture.
             burst(1, spark, 'upper', x=-.4, z=.446),
             burst(1, spark, 'lower', x=.4, z=.446),
-            burst(2, spark, 'upper', x=.4, z=.446),
-            burst(2, spark, 'lower', x=-.4, z=.446),
-            burst(3, flash, 'yoke', y=1.56, z=.43),
+            burst(3, spark, 'upper', x=.4, z=.446),
+            burst(3, spark, 'lower', x=-.4, z=.446),
+            burst(4, flash, 'yoke', y=1.56, z=.43),
             # Follow the staggered arm recoil into the two palm seals.
-            seal(4, 'l', flame), seal(5, 'r', flame),
-            coal(7, 'l'), coal(8, 'r'),
+            seal(5, 'l', flame), seal(6, 'r', flame),
+            coal(9, 'l'), coal(11, 'r'),
         ],
     )

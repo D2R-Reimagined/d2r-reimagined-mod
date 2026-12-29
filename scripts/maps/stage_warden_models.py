@@ -157,7 +157,7 @@ def bindings():
             clip, frames = 'signature', SEQUENCES[key]
             length, event, contact = SIGNATURE_TICKS, None, 23
             check_sequence(key, w, tracks, sequence, clip, frames, length, event, contact)
-        elif ticks != w['contacts']['signature']['frames'] or state['animationBindings'][w['weapon']] != ['signature']:
+        elif ticks != warden_fx.native_ticks(w['contacts']['signature'], 'frames') or state['animationBindings'][w['weapon']] != ['signature']:
             raise ValueError('S1 mismatch for ' + key)
         frames = CASTS[key][1] if key in CASTS else SEQUENCES[key]
         overrides[folder / 'animation/combined.timelines'] = warden_fx.render(key, JOB / 'data' / folder, w)

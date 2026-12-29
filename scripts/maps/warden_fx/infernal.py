@@ -13,9 +13,9 @@ def score(burst):
 
     return dict(
         attack1=[
-            burst(6, dust, 'Rhoof', y=-.29),
-            shoe(10, heat),
-            shoe(11, dust),
+            burst(12, dust, 'Rhoof', y=-.29),
+            shoe(16, heat),
+            shoe(17, dust),
         ],
         attack2=[
             burst(7, dust, 'Lhoof', y=-.29),

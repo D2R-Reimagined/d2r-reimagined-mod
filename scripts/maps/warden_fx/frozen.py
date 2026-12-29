@@ -19,9 +19,10 @@ def score(burst):
 
     return dict(
         attack1=[
-            burst(3, frost, 'lpalm', x=-.021, y=-.059, z=.278),
-            nail(5, 'l', thread),
-            burst(6, frost, 'lthumb', x=.103, y=-.18, z=.36),
+            # Frost gathers in the raised palm while she holds it.
+            burst(8, frost, 'lpalm', x=-.021, y=-.059, z=.278),
+            nail(13, 'l', thread),
+            burst(14, frost, 'lthumb', x=.103, y=-.18, z=.36),
         ],
         attack2=[
             right(5),
@@ -30,10 +31,14 @@ def score(burst):
             burst(15, thread, 'rthumb', x=-.103, y=-.18, z=.36),
             burst(17, frost, 'rpalm', x=.021, y=-.059, z=.278),
         ],
-        # Blink shares the spread. Keep the center clear for the departure.
         cast=[
             burst(7, frost, 'veil'),
             left(12), right(13),
+        ],
+        # The same spread in the 16 ticks of S2. Keep the center clear for the departure.
+        blink=[
+            burst(5, frost, 'veil'),
+            left(9), right(10),
         ],
         signature=[
             left(9), right(10),
