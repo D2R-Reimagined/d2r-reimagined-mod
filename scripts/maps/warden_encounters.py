@@ -157,7 +157,7 @@ def generate(api, kit, themes, monsters, runtime):
         for art, phase, frames in zip(pair, ('warn', 'strike'), (8, 7)):
             forge.marker(kit, f'rwarden_{element}_{phase}', art, frames)
     blink, arena_pose, mend, runtime['warden_arts'] = warden_art.rows(kit)
-    runtime['warden_last_skill'] = len(kit.skills.rows) - 1
+    runtime['warden_last_skill'] = max(i for i,row in enumerate(kit.skills.rows) if row[0].startswith('rwart_'))
     ai = _ai_names(api, api.EXCEL)
     base_ai = _ai_names(api, api.EXCEL / 'base')
     skills = {row[0]: i for i, row in enumerate(kit.skills.rows)}

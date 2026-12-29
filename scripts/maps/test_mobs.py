@@ -79,8 +79,14 @@ class Generator(unittest.TestCase):
         for built, count in ((self.one, 1), (self.all, 10)):
             for name in _checks.ORDERED + ('monseq',):
                 before, after = self.none.tables[name].rows, built.tables[name].rows
-                self.assertEqual(after[:len(before)], before, name)
-                self.assertTrue(all(_checks.is_mob(r[0]) for r in after[len(before):]), name)
+                # Rows authored after the shipped block must stay after it,
+                # even when a test substitutes a different number of creatures.
+                shipped = gen.Table(gen.EXCEL / (name + '.txt')).rows
+                start = next((i for i,r in enumerate(shipped) if _checks.is_mob(r[0])), len(before))
+                end = start + len(after) - len(before)
+                self.assertEqual(after[:start], before[:start], name)
+                self.assertTrue(all(_checks.is_mob(r[0]) for r in after[start:end]), name)
+                self.assertEqual(after[end:], before[start:], name)
             self.assertEqual(len(built.tables['monstats'].rows) - len(self.none.tables['monstats'].rows), count)
 
     def test_only_the_population_lines_of_the_header_change(self):
@@ -116,7 +122,8 @@ class Generator(unittest.TestCase):
             late[0] = 'added_by_hand'
             written[table.path] = table.to_bytes() + ('\t'.join(late) + '\r\n').encode()
             rows = [r[0] for r in Built(self.creature).tables['skills'].rows]
-            self.assertEqual(rows[-2:], ['rmob_example_stamp', 'added_by_hand'])
+            self.assertEqual(rows, [r[0] for r in table.rows] + ['added_by_hand'])
+            self.assertIn('rmob_example_stamp', rows[:-1])
         finally:
             gen.native_bytes = original
 
@@ -161,7 +168,10 @@ class Generator(unittest.TestCase):
         self.assertIn('draws the stock missile storm_pulse', problems)
         self.assertIn('takes its damage from the stock skill Storm Pulse', problems)
         states, skills = built.tables['states'], built.tables['skills']
-        self.assertEqual(states.rows[-1][:2], ['rmob_example_surge', str(len(states.rows) - 1)])
+        # Campaign tint states follow the generated block. Verify the actual
+        # insertion point and that the whole bank still has contiguous IDs.
+        self.assertEqual(states.last[:2], ['rmob_example_surge', str(states.next_index - 1)])
+        self.assertEqual([r[1] for r in states.rows], [str(i) for i in range(len(states.rows))])
         source, clone = (skills.find(0, n) for n in ('SerpentCharge', 'rmob_example_stamp'))
         for column in ('anim', 'seqtrans', 'monanim', 'seqnum', 'range'):
             self.assertEqual(clone[skills.col(column)], source[skills.col(column)])
