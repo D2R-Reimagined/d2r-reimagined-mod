@@ -620,12 +620,16 @@ TEST_RECIPES = False
 # first entry is the Warden's archetype, the Warden escort must be listed, and
 # the last entry is the one population affixes replace. Picks come from each
 # theme's source areas in levels.txt, preferring types no other theme uses.
+# At most one Vampire and one BloodLord type per theme, and neither twice across
+# themes: five of ten maps used to roll "Blood Lords" or Death Lords (#1453).
+# Mix the variants' immunities too: no element should be useless on half a map.
+# Replace a type in its own slot; adding or removing one shifts later row ids.
 MAP_MONSTERS = {
     # Tal Rasha's tombs, Claw Viper Temple and the Maggot Lair.
-    "desert": ["clawviper5", "unraveler5", "sandmaggot5", "swarm4", "scarab5",
+    "desert": ["clawviper5", "unraveler5", "sandmaggot5", "swarm4", "sandleaper3",
                "mummy4", "skmage_pois5", "batdemon5", "wraith5"],
     # Durance of Hate, Flayer Dungeon and the Kurast sewers.
-    "kurast": ["councilmember3", "vampire4", "blunderbore4", "bonefetish5",
+    "kurast": ["councilmember3", "batdemon3", "blunderbore4", "bonefetish5",
                "fetishshaman5", "frogdemon3", "thornhulk4", "zealot3"],
     # The greater mummy leads so the Warden gets its body, whose SC cast has an
     # action frame; catacombs.py then runs it on the Summoner AI. The Mummy AI
@@ -633,20 +637,67 @@ MAP_MONSTERS = {
     "catacombs": ["unraveler5", "mummy5", "sk_archer5", "vampire5", "bighead4",
                   "skmage_fire4", "zombie5", "arach4", "corruptrogue4"],
     "frozen": ["frozenhorror5", "succubus5", "snowyeti4", "skmage_cold5",
-               "succubuswitch6", "bloodlord3", "wraith6", "cr_lancer7", "willowisp3"],
-    "worldstone": ["hellbovine", "willowisp3", "minion11", "bloodlord5", "vampire7",
+               "succubuswitch6", "bloodlord1", "wraith6", "cr_lancer7", "goatman6"],
+    "worldstone": ["hellbovine", "willowisp3", "minion11", "bloodlord5", "imp7",
                    "dkmag2", "skmage_ltng6", "cr_lancer8", "wraith8"],
-    "dunes": ["scarab5", "sandleaper5", "vulture4", "pantherwoman5", "slinger5",
+    "dunes": ["scarab5", "sandleaper2", "vulture4", "pantherwoman5", "slinger5",
               "sandmaggot4", "brute4", "sandraider5"],
-    "highlands": ["goatman5", "corruptrogue5", "cr_archer5", "cr_lancer5", "fallen5",
+    "highlands": ["goatman5", "corruptrogue5", "cr_archer5", "cr_lancer4", "fallen5",
                   "fallenshaman5", "skmage_fire6", "brute5", "quillrat5"],
-    "travincal": ["councilmember3", "zealot3", "cantor3", "baboon5", "fetish5",
-                  "fetishblow5", "arach5", "mosquito3", "vampire4"],
+    "travincal": ["councilmember3", "zealot3", "cantor3", "baboon5", "fetish3",
+                  "fetishblow5", "arach5", "mosquito3", "vulture5"],
     "steppes": ["megademon1", "vilemother1", "fingermage1", "doomknight1", "doomknight2",
-                "bighead5", "batdemon4", "regurgitator1"],
+                "goatman8", "batdemon4", "regurgitator1"],
     "infernal": ["minion1", "succubus4", "overseer1", "megademon4", "blunderbore6",
-                 "vampire6", "bonefetish6", "skmage_ltng5", "imp5"],
+                 "fingermage3", "bonefetish6", "skmage_ltng5", "imp5"],
 }
+# How often a type is picked and how many come in a pack (#1453). The native
+# region picks a type per pack with odds Rarity / total Rarity. Every map row
+# used to take packs of 3-5 and its source's Rarity (1, or 2 for some trash and
+# for Crushers), so Council Members and Blood Lords (2-4 at source) came in the
+# same numbers as trash (6-10 at source), and Balrogs, Maulers, Overseers and
+# vampires made up 40% of the Infernal Rift.
+#
+#   trash   weak or slow bodies that fill the packs
+#   line    everything not listed below
+#   elite   very high health, or a dangerous caster, summoner or reviver
+#
+# Average pack size stays near the old 4, so map density and loot do not move.
+MAP_ROLES = {                   # (Rarity, MinGrp, MaxGrp)
+    "trash": (3, 4, 6),
+    "line": (3, 3, 5),
+    "elite": (2, 2, 3),
+}
+MAP_TRASH = {
+    "swarm4", "scarab5", "mummy4", "mummy5", "zombie5", "sandleaper2", "sandleaper3",
+    "bonefetish5", "bonefetish6", "fetish3", "pantherwoman5", "mosquito3", "vulture5",
+    "corruptrogue4", "corruptrogue5", "cr_lancer4", "fallen5", "quillrat5",
+    "minion1", "minion11", "goatman6",
+}
+MAP_ELITES = {
+    # Health: 330+ in Hell before map scaling.
+    "blunderbore4", "blunderbore6", "brute4", "brute5", "hellbovine", "bloodlord5",
+    "megademon4", "overseer1", "vilemother1", "regurgitator1", "unraveler5",
+    # Dangerous casters and leaders with less health.
+    "councilmember3", "cantor3", "vampire5", "dkmag2", "willowisp3", "megademon1",
+    "bloodlord1", "fetishshaman5", "fallenshaman5",
+}
+
+
+def map_role(code):
+    return "trash" if code in MAP_TRASH else "elite" if code in MAP_ELITES else "line"
+
+
+def spawn_cells(role):
+    """monstats cells that decide how often a map monster appears, and in what numbers."""
+    rarity, low, high = MAP_ROLES[role]
+    return {"Rarity": str(rarity), "MinGrp": str(low), "MaxGrp": str(high)}
+
+
+# Population affixes promise their monster, so the substitute row always
+# spawns as "line" whatever its source would be in a normal population.
+EXPANSION_ROLE = "line"
+
 # Sand maggots lay eggs that hatch into larvae; that is the Maggot Lair. Their
 # native spawn column is kept (eggs/larvae are stock rows with no map loot).
 # Every other map row clears spawn so no new offspring mechanic appears.

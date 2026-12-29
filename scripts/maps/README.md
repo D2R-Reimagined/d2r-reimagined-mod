@@ -77,6 +77,17 @@ layouts now take the body's levels.txt offset (4-aligned, like the stock fixed
 outdoor levels), and `test_exterior.py` compares the two. The plugin logs the
 level's actual position on every "exterior generated" line.
 
+### Monster populations
+
+`MAP_MONSTERS` lists each theme's types and `MAP_ROLES` sets how often a type is
+picked (`Rarity`) and its pack size: trash 3 / 4-6, line 3 / 3-5, elite 2 / 2-3.
+List very tanky or dangerous types in `MAP_ELITES` and weak fillers in
+`MAP_TRASH`. Until #1453 every type came in packs of 3-5, so elites made up as
+much as half of a map. A test caps elites at 25% of a theme's monsters, keeps
+any one immunity under 50%, and allows one Vampire and one BloodLord type per
+theme. Swap a type in its own slot: changing a list's length shifts row ids and
+the plugin header.
+
 ### Where the portal lands
 
 The red portal drops the player in a room that owns a warp tile whose Vis

@@ -74,7 +74,7 @@ def _populate_themes(api, themes, levels, props, monsters, skills, warden_prop_i
                 "Id": name, "*hcIdx": str(api.next_monster_index(monsters)), "NextInClass": "",
                 "MonProp": "", "noAura": "0",
                 "noRatio": "0", "boss": "0", "primeevil": "0",
-                "MinGrp": "3", "MaxGrp": "5", "enabled": "1",
+                **cfg.spawn_cells(cfg.map_role(code)), "enabled": "1",
                 "spawn": source[monsters.col("spawn")] if code in cfg.MAP_KEEP_SPAWN else "",
                 "minion1": "", "minion2": "",
                 "TCQuestId": "", "TCQuestCP": "",

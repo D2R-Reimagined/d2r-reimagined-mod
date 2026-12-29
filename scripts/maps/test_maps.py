@@ -67,6 +67,44 @@ class MappingContract(unittest.TestCase):
         maggot = self.monsters.find(self.monsters.col('Id'), 'rmap_desert_2')
         self.assertEqual(maggot[self.monsters.col('spawn')], 'maggotegg5')
 
+    def test_map_populations_are_not_skewed_to_elites(self):
+        # #1453: some themes were filled with Blood Lords and Death Lords.
+        col = self.monsters.col
+        lookup = {r[col('Id')]: r for r in self.monsters.rows}
+        used = {c for codes in cfg.MAP_MONSTERS.values() for c in codes}
+        self.assertFalse(cfg.MAP_TRASH & cfg.MAP_ELITES)
+        self.assertLessEqual(cfg.MAP_TRASH | cfg.MAP_ELITES, used)
+        lords = []
+        for key, codes in cfg.MAP_MONSTERS.items():
+            packs = elites = bodies = 0
+            immune = dict.fromkeys(('Dm', 'Ma', 'Fi', 'Li', 'Co', 'Po'), 0)
+            for i, code in enumerate(codes):
+                row, role = lookup[f'rmap_{key}_{i}'], cfg.map_role(code)
+                rarity, low, high = (int(row[col(c)]) for c in ('Rarity', 'MinGrp', 'MaxGrp'))
+                self.assertEqual((rarity, low, high), cfg.MAP_ROLES[role], f'{key} {code}')
+                if int(lookup[code][col('MinHP(H)')]) >= 330:
+                    self.assertEqual(role, 'elite', f'{key} {code}')
+                packs += rarity
+                bodies += rarity * (low + high) / 2
+                elites += rarity * (low + high) / 2 * (role == 'elite')
+                for res in immune:
+                    if int(row[col(f'Res{res}(H)')] or 0) >= 95:
+                        immune[res] += rarity * (low + high) / 2
+            self.assertLessEqual(elites / bodies, 0.25, key)
+            self.assertTrue(3.5 <= bodies / packs <= 4.6, f'{key}: average pack {bodies / packs:.2f}')
+            for res, count in immune.items():
+                self.assertLess(count / bodies, 0.5, f'{key}: {res} immunity')
+            for ai in ('Vampire', 'BloodLord'):
+                theme_lords = [c for c in codes if lookup[c][col('AI')] == ai]
+                self.assertLessEqual(len(theme_lords), 1, key)
+                lords += theme_lords
+            for n, source in enumerate(cfg.EXPANSION_POPULATIONS):
+                if source:
+                    row = lookup[f'rmap_v2_{key}_{n}']
+                    self.assertEqual(tuple(int(row[col(c)]) for c in ('Rarity', 'MinGrp', 'MaxGrp')),
+                                     cfg.MAP_ROLES[cfg.EXPANSION_ROLE])
+        self.assertEqual(len(lords), len(set(lords)))
+
     def test_map_layers_fit_native_automap_directory(self):
         # Live hang: native RVA 0xd5fe0 reads a fixed 0x190-byte directory,
         # then indexes it by Layer. Catacombs T1 layer 112 read stack garbage.
