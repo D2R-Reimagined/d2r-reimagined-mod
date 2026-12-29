@@ -8,6 +8,7 @@ any per-map Elite TC copies.
 from __future__ import annotations
 
 import maps_config as cfg
+import mobs
 import update_map_boss_quality
 
 
@@ -26,6 +27,41 @@ def apply_ai_profile(api, monsters, row):
     for col, floor in zip(("Velocity", "Run"), profile["speed"]):
         cells[col] = str(max(int(row[monsters.col(col)] or 0), floor))
     api.set_cells(row, monsters, cells)
+
+
+SCALED = ("MinHP", "MaxHP", "AC", "Exp", "A1MinD", "A1MaxD", "A1TH", "A2MinD", "A2MaxD", "A2TH",
+          "S1MinD", "S1MaxD", "S1TH", "El1MinD", "El1MaxD", "El2MinD", "El2MaxD", "El3MinD", "El3MaxD")
+
+
+def population_row(api, monsters, source, name, role, spawn=""):
+    """A map population row built from `source`: its Hell stats at tier 1 scale on
+    every difficulty, map loot, and none of its campaign ties. The AI is the caller's."""
+    row = list(source)
+    api.set_cells(row, monsters, {
+        "Id": name, "*hcIdx": str(api.next_monster_index(monsters)), "NextInClass": "",
+        "MonProp": "", "noAura": "0",
+        "noRatio": "0", "boss": "0", "primeevil": "0",
+        **cfg.spawn_cells(role), "enabled": "1",
+        "spawn": spawn, "minion1": "", "minion2": "",
+        "TCQuestId": "", "TCQuestCP": "",
+    })
+    for diff in ("", "(N)", "(H)"):
+        row[monsters.col("Level" + diff)] = str(cfg.tier_area_level(1))
+        for stem in SCALED:
+            target = stem + diff
+            if target not in monsters.header:
+                target = target[0].lower() + target[1:]
+            value = int(source[monsters.col(stem + "(H)")] or 0)
+            factor = 1.0 if stem in ("Exp", "AC", "A1TH", "A2TH", "S1TH") else cfg.TIERS[0]["scale"]
+            if stem in ("MinHP", "MaxHP"):
+                factor *= 1.5
+            row[monsters.col(target)] = str(round(value * factor))
+        for resistance in ("ResDm", "ResMa", "ResFi", "ResLi", "ResCo", "ResPo"):
+            row[monsters.col(resistance + diff)] = source[monsters.col(resistance + "(H)")]
+        for kind in ("", "Champ", "Unique", "Quest", "Desecrated",
+                     "DesecratedChamp", "DesecratedUnique", "Herald"):
+            row[monsters.col("TreasureClass" + kind + diff)] = monster_class(1, bool(kind))
+    return row
 
 
 def _populate_themes(api, themes, levels, props, monsters, skills, warden_prop_indices):
@@ -55,7 +91,6 @@ def _populate_themes(api, themes, levels, props, monsters, skills, warden_prop_i
                 })
         return row
 
-    base_spec = cfg.TIERS[0]
     alvl = str(cfg.tier_area_level(1))
     for tp in themes:
         key = tp["theme"]["key"]
@@ -68,44 +103,19 @@ def _populate_themes(api, themes, levels, props, monsters, skills, warden_prop_i
 
         for i, code in enumerate(codes):
             source = monsters.find(monsters.col("Id"), code)
-            row = list(source)
-            name = f"rmap_{key}_{i}"
-            api.set_cells(row, monsters, {
-                "Id": name, "*hcIdx": str(api.next_monster_index(monsters)), "NextInClass": "",
-                "MonProp": "", "noAura": "0",
-                "noRatio": "0", "boss": "0", "primeevil": "0",
-                **cfg.spawn_cells(cfg.map_role(code)), "enabled": "1",
-                "spawn": source[monsters.col("spawn")] if code in cfg.MAP_KEEP_SPAWN else "",
-                "minion1": "", "minion2": "",
-                "TCQuestId": "", "TCQuestCP": "",
-            })
-            for diff in ("", "(N)", "(H)"):
-                row[monsters.col("Level" + diff)] = alvl
-                for stem in ("MinHP", "MaxHP", "AC", "Exp", "A1MinD", "A1MaxD",
-                             "A1TH", "A2MinD", "A2MaxD", "A2TH", "S1MinD", "S1MaxD",
-                             "S1TH", "El1MinD", "El1MaxD", "El2MinD", "El2MaxD",
-                             "El3MinD", "El3MaxD"):
-                    target = stem + diff
-                    if target not in monsters.header:
-                        target = target[0].lower() + target[1:]
-                    value = int(source[monsters.col(stem + "(H)")] or 0)
-                    factor = 1.0 if stem in ("Exp", "AC", "A1TH", "A2TH", "S1TH") else base_spec["scale"]
-                    if stem in ("MinHP", "MaxHP"):
-                        factor *= 1.5
-                    row[monsters.col(target)] = str(round(value * factor))
-                for resistance in ("ResDm", "ResMa", "ResFi", "ResLi", "ResCo", "ResPo"):
-                    row[monsters.col(resistance + diff)] = source[monsters.col(resistance + "(H)")]
-                for kind in ("", "Champ", "Unique", "Quest", "Desecrated",
-                             "DesecratedChamp", "DesecratedUnique", "Herald"):
-                    row[monsters.col("TreasureClass" + kind + diff)] = monster_class(1, bool(kind))
+            row = population_row(api, monsters, source, f"rmap_{key}_{i}", cfg.map_role(code),
+                                 source[monsters.col("spawn")] if code in cfg.MAP_KEEP_SPAWN else "")
             apply_ai_profile(api, monsters, row)
             monsters.append(row)
 
         body = levels.find(levels.col("Id"), str(tp["body_id"]))
+        names = mobs.population_names(key)
+        if len(names) > cfg.MAP_MONSTER_LIMIT:
+            raise ValueError(f"{key}: {len(names)} monster types, the limit is {cfg.MAP_MONSTER_LIMIT}")
         for group in ("mon", "nmon", "umon"):
             for i in range(1, 26):
-                body[levels.col(f"{group}{i}")] = f"rmap_{key}_{i-1}" if i <= len(codes) else ""
-        body[levels.col("NumMon")] = str(len(codes))
+                body[levels.col(f"{group}{i}")] = names[i-1] if i <= len(names) else ""
+        body[levels.col("NumMon")] = str(len(names))
         for lid in (tp["body_id"], tp["boss_id"]):
             level = levels.find(levels.col("Id"), str(lid))
             for col in ("MonLvl", "MonLvl(N)", "MonLvl(H)", "MonLvlEx", "MonLvlEx(N)", "MonLvlEx(H)"):

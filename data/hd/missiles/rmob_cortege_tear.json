@@ -1,0 +1,187 @@
+{
+  "dependencies": {
+    "particles": [
+      {
+        "path": "data/hd/vfx/particles/rmob/cortege_rent.particles"
+      },
+      {
+        "path": "data/hd/vfx/particles/rmob/cortege_puff.particles"
+      }
+    ],
+    "models": [
+      {
+        "path": "data/hd/vfx/meshes/FX_Mesh_Bless.model"
+      },
+      {
+        "path": "data/hd/vfx/meshes/rmob/cortege_rent.model"
+      }
+    ],
+    "skeletons": [],
+    "animations": [],
+    "textures": [
+      {
+        "path": "data/hd/vfx/textures/noise/T_FX_Noise_Cells_Conviction_glow.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/noise/T_FX_noise_goopy_mono.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/gradient/T_FX_LinearGradient_Inset.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/default/White.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/gradient/T_FX_AlphaRemapLinear_invert_02.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/gradient/T_FX_purpleblue_gradient_02_desaturated.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/noise/T_FX_smokey_02.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/gradient/T_FX_Mirror_Gradient_02.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/rmob/cortege_rent_a.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/rmob/cortege_rent_b.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/rmob/cortege_rent_c.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/rmob/cortege_rent_d.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/volumetric/T_FX_Vol_Puffy_Cloud_Tile_Mono.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/mask/vfx_thin_smoke_mask_01.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/mask/T_FX_Generic_Smoke_Mask_01.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/default/Black.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/distortion/T_FX_goopy_distortion_02.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/mask/T_FX_soft_glowcard.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/light/T_FX_glow_flare_01.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/light/T_FX_light_basic_glow.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/rmob/cortege_wake_a.texture"
+      }
+    ],
+    "physics": [],
+    "json": [],
+    "variantdata": [],
+    "objecteffects": [],
+    "other": []
+  },
+  "type": "UnitDefinition",
+  "name": "rmob_cortege_tear",
+  "entities": [
+    {
+      "type": "Entity",
+      "name": "entity_root",
+      "id": 3320586427,
+      "components": [
+        {
+          "type": "UnitRootComponent",
+          "name": "component_root",
+          "state_machine_filename": "",
+          "doNotInheritRotation": false,
+          "rotationOverride": {
+            "x": 0.0,
+            "y": 0.3826834,
+            "z": 0.0,
+            "w": 0.9238795
+          },
+          "doNotUseHDHeight": false,
+          "hideAllMeshWhenInOpenedMode": false,
+          "onCreateEventName": "",
+          "animations": []
+        }
+      ]
+    },
+    {
+      "type": "Entity",
+      "name": "entity_vfx",
+      "id": 3869741384,
+      "components": [
+        {
+          "type": "VfxDefinitionComponent",
+          "name": "entity_vfx_VfxDefinition",
+          "filename": "data/hd/vfx/particles/rmob/cortege_rent.particles",
+          "hardKillOnDestroy": false
+        },
+        {
+          "type": "TransformDefinitionComponent",
+          "name": "entity_vfx_TransformDefinition",
+          "position": {
+            "x": 0.0,
+            "y": 4.0,
+            "z": 0.0
+          },
+          "orientation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          },
+          "scale": {
+            "x": 1.0,
+            "y": 1.0,
+            "z": 1.0
+          },
+          "inheritOnlyPosition": false
+        }
+      ]
+    },
+    {
+      "type": "Entity",
+      "name": "entity_vfx_1",
+      "id": 1998182347,
+      "components": [
+        {
+          "type": "VfxDefinitionComponent",
+          "name": "entity_vfx_VfxDefinition_1",
+          "filename": "data/hd/vfx/particles/rmob/cortege_puff.particles",
+          "hardKillOnDestroy": false
+        },
+        {
+          "type": "TransformDefinitionComponent",
+          "name": "entity_vfx_TransformDefinition_1",
+          "position": {
+            "x": 0.0,
+            "y": 4.0,
+            "z": 0.0
+          },
+          "orientation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          },
+          "scale": {
+            "x": 1.0,
+            "y": 1.0,
+            "z": 1.0
+          },
+          "inheritOnlyPosition": false
+        }
+      ]
+    }
+  ]
+}

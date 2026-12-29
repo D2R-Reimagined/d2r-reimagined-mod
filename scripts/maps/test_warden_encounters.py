@@ -165,7 +165,9 @@ class WardenEncounters(unittest.TestCase):
                                    ('MatronBlinkSkill', 'MonTeleport'), ('HierarchBlinkSkill', 'rwart_blink'), ('AbbotBoltSkill', 'rmap_blight_bolt')]:
                 self.assertEqual(skills.rows[int(action_ids[constant])][0], name)
             self.assertTrue(skills.rows[int(action_ids['WardenLastSkill'])][0].startswith('rwart_'))
-            self.assertEqual(int(action_ids['WardenLastSkill']), len(skills.rows) - 1)
+            # Only the custom monsters' skills follow, at the end of the table.
+            self.assertEqual(int(action_ids['WardenLastSkill']),
+                             max(i for i, r in enumerate(skills.rows) if r[0].startswith('rwart_')))
             self.assertEqual(skills.rows[int(action_ids['MatronMendSkill'])][skills.col('ItemEffect')], '1')
             for kind, impact in {(r[3], r[10]) for r in self.bindings}:
                 skill = dict(zip(skills.header, skills.rows[impact]))

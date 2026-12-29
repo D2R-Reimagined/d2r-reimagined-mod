@@ -1,0 +1,670 @@
+{
+  "dependencies": {
+    "particles": [
+      {
+        "path": "data/hd/vfx/particles/rmob/shroudray_floor.particles"
+      },
+      {
+        "path": "data/hd/vfx/particles/rmob/shroudray_air.particles"
+      },
+      {
+        "path": "data/hd/vfx/particles/rmob/shroudray_lamp.particles"
+      },
+      {
+        "path": "data/hd/vfx/particles/rmob/shroudray_halo.particles"
+      },
+      {
+        "path": "data/hd/vfx/particles/rmob/shroudray_shreds.particles"
+      },
+      {
+        "path": "data/hd/vfx/particles/character/enemy/maggotegg1/vfx_maggotegg1_spawn.particles"
+      }
+    ],
+    "models": [
+      {
+        "path": "data/hd/vfx/meshes/FX_Mesh_Bless.model"
+      },
+      {
+        "path": "data/hd/vfx/meshes/rmob/shroudray_floor.model"
+      },
+      {
+        "path": "data/hd/vfx/meshes/rmob/shroudray_air.model"
+      }
+    ],
+    "skeletons": [],
+    "animations": [],
+    "textures": [
+      {
+        "path": "data/hd/vfx/textures/noise/T_FX_Noise_Cells_Conviction_glow.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/noise/T_FX_noise_goopy_mono.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/gradient/T_FX_LinearGradient_Inset.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/default/White.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/gradient/T_FX_AlphaRemapLinear_invert_02.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/gradient/T_FX_purpleblue_gradient_02_desaturated.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/noise/T_FX_smokey_02.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/gradient/T_FX_Mirror_Gradient_02.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/rmob/shroudray_floor_a.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/rmob/shroudray_floor_b.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/rmob/shroudray_floor_c.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/rmob/shroudray_floor_d.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/rmob/shroudray_air_a.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/rmob/shroudray_air_b.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/rmob/shroudray_air_c.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/rmob/shroudray_air_d.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/mask/TriangleMask_FX_T_NovaMask_01.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/rmob/shroudray_scrap_d.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/rmob/shroudray_scrap_c.texture"
+      },
+      {
+        "path": "data/hd/vfx/Library/PopcornFXCore/Materials/DefaultTextures/Distort.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/debris/T_FX_debris_basic.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/noise/T_FX_Dirt_01.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/mask/T_FX_smoke_mask_2x2_realistic.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/distortion/T_FX_gaussian_distortion.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/noise/T_FX_gaussian_noise_01.texture"
+      }
+    ],
+    "physics": [],
+    "json": [],
+    "variantdata": [],
+    "objecteffects": [],
+    "other": []
+  },
+  "type": "AnimationTimelines",
+  "name": "AnimationTimelines",
+  "timelines": {
+    "neutral": {
+      "type": "AnimationTimeline",
+      "name": "neutral",
+      "duration": 2.0,
+      "timeStep": 0.04,
+      "animationEvents": []
+    },
+    "walk": {
+      "type": "AnimationTimeline",
+      "name": "walk",
+      "duration": 1.12,
+      "timeStep": 0.04,
+      "animationEvents": []
+    },
+    "run": {
+      "type": "AnimationTimeline",
+      "name": "run",
+      "duration": 0.72,
+      "timeStep": 0.04,
+      "animationEvents": []
+    },
+    "attack1": {
+      "type": "AnimationTimeline",
+      "name": "attack1",
+      "duration": 0.4,
+      "timeStep": 0.04,
+      "animationEvents": [
+        {
+          "type": "AnimationReleasePoint",
+          "name": "AnimationReleasePoint_Item000",
+          "eventTimestamp": 0.16,
+          "duration": 0.0,
+          "isCritical": false,
+          "eventParams": [
+            {
+              "type": "AnimationReleasePointBoneParameter",
+              "name": "AnimationReleasePoint_Track_eventParams_boneName000",
+              "value": "barb",
+              "parameterName": "boneName"
+            },
+            {
+              "type": "AnimationReleasePointOffsetParameter",
+              "name": "AnimationReleasePoint_Track_eventParams_offset000",
+              "value": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "parameterName": "offset"
+            },
+            {
+              "type": "AnimationReleasePointUseCurrentPositionParameter",
+              "name": "AnimationReleasePoint_Track_eventParams_useCurrentPosition000",
+              "value": false,
+              "parameterName": "useCurrentPosition"
+            }
+          ]
+        }
+      ]
+    },
+    "attack2": {
+      "type": "AnimationTimeline",
+      "name": "attack2",
+      "duration": 0.56,
+      "timeStep": 0.04,
+      "animationEvents": []
+    },
+    "cast": {
+      "type": "AnimationTimeline",
+      "name": "cast",
+      "duration": 0.96,
+      "timeStep": 0.04,
+      "animationEvents": []
+    },
+    "signature": {
+      "type": "AnimationTimeline",
+      "name": "signature",
+      "duration": 1.52,
+      "timeStep": 0.04,
+      "animationEvents": [
+        {
+          "type": "SpawnVFX",
+          "name": "SpawnVFX_Item000",
+          "eventTimestamp": 0.04,
+          "duration": 1.48,
+          "isCritical": false,
+          "eventParams": [
+            {
+              "type": "VFXSourceAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_filename000",
+              "parameterName": "filename",
+              "value": "data/hd/vfx/particles/rmob/shroudray_floor.particles"
+            },
+            {
+              "type": "AttachToEntityAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_attachToEntity000",
+              "parameterName": "attachToEntity",
+              "value": true
+            },
+            {
+              "type": "BoneNameAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_boneName000",
+              "parameterName": "boneName",
+              "value": "root"
+            },
+            {
+              "type": "OrientationBoneNameAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_orientationBoneName000",
+              "parameterName": "orientationBoneName",
+              "value": ""
+            },
+            {
+              "type": "TranslationOffsetAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_translationOffset000",
+              "parameterName": "translationOffset",
+              "value": {
+                "x": 0.0,
+                "y": 0.3,
+                "z": 0.0
+              }
+            },
+            {
+              "type": "RotationOffsetAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_rotationOffset000",
+              "parameterName": "rotationOffset",
+              "value": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              }
+            },
+            {
+              "type": "HardKillVFXAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_hardKillOnTimeout000",
+              "parameterName": "hardKillOnTimeout",
+              "value": true
+            },
+            {
+              "type": "AttachToDeadBodyEventParameter",
+              "name": "SpawnVFX_Track_eventParams_attachToDeadBody000",
+              "value": false,
+              "parameterName": "attachToDeadBody"
+            }
+          ]
+        },
+        {
+          "type": "SpawnVFX",
+          "name": "SpawnVFX_Item001",
+          "eventTimestamp": 0.16,
+          "duration": 0.92,
+          "isCritical": false,
+          "eventParams": [
+            {
+              "type": "VFXSourceAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_filename001",
+              "parameterName": "filename",
+              "value": "data/hd/vfx/particles/rmob/shroudray_air.particles"
+            },
+            {
+              "type": "AttachToEntityAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_attachToEntity001",
+              "parameterName": "attachToEntity",
+              "value": true
+            },
+            {
+              "type": "BoneNameAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_boneName001",
+              "parameterName": "boneName",
+              "value": "root"
+            },
+            {
+              "type": "OrientationBoneNameAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_orientationBoneName001",
+              "parameterName": "orientationBoneName",
+              "value": ""
+            },
+            {
+              "type": "TranslationOffsetAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_translationOffset001",
+              "parameterName": "translationOffset",
+              "value": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              }
+            },
+            {
+              "type": "RotationOffsetAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_rotationOffset001",
+              "parameterName": "rotationOffset",
+              "value": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              }
+            },
+            {
+              "type": "HardKillVFXAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_hardKillOnTimeout001",
+              "parameterName": "hardKillOnTimeout",
+              "value": true
+            },
+            {
+              "type": "AttachToDeadBodyEventParameter",
+              "name": "SpawnVFX_Track_eventParams_attachToDeadBody001",
+              "value": false,
+              "parameterName": "attachToDeadBody"
+            }
+          ]
+        },
+        {
+          "type": "SpawnVFX",
+          "name": "SpawnVFX_Item002",
+          "eventTimestamp": 0.28,
+          "duration": 0.92,
+          "isCritical": false,
+          "eventParams": [
+            {
+              "type": "VFXSourceAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_filename002",
+              "parameterName": "filename",
+              "value": "data/hd/vfx/particles/rmob/shroudray_lamp.particles"
+            },
+            {
+              "type": "AttachToEntityAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_attachToEntity002",
+              "parameterName": "attachToEntity",
+              "value": true
+            },
+            {
+              "type": "BoneNameAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_boneName002",
+              "parameterName": "boneName",
+              "value": "jar"
+            },
+            {
+              "type": "OrientationBoneNameAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_orientationBoneName002",
+              "parameterName": "orientationBoneName",
+              "value": ""
+            },
+            {
+              "type": "TranslationOffsetAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_translationOffset002",
+              "parameterName": "translationOffset",
+              "value": {
+                "x": 0.0,
+                "y": -0.7124999999999999,
+                "z": 0.7124999999999999
+              }
+            },
+            {
+              "type": "RotationOffsetAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_rotationOffset002",
+              "parameterName": "rotationOffset",
+              "value": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              }
+            },
+            {
+              "type": "HardKillVFXAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_hardKillOnTimeout002",
+              "parameterName": "hardKillOnTimeout",
+              "value": true
+            },
+            {
+              "type": "AttachToDeadBodyEventParameter",
+              "name": "SpawnVFX_Track_eventParams_attachToDeadBody002",
+              "value": false,
+              "parameterName": "attachToDeadBody"
+            }
+          ]
+        },
+        {
+          "type": "SpawnVFX",
+          "name": "SpawnVFX_Item003",
+          "eventTimestamp": 0.28,
+          "duration": 0.92,
+          "isCritical": false,
+          "eventParams": [
+            {
+              "type": "VFXSourceAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_filename003",
+              "parameterName": "filename",
+              "value": "data/hd/vfx/particles/rmob/shroudray_halo.particles"
+            },
+            {
+              "type": "AttachToEntityAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_attachToEntity003",
+              "parameterName": "attachToEntity",
+              "value": true
+            },
+            {
+              "type": "BoneNameAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_boneName003",
+              "parameterName": "boneName",
+              "value": "jar"
+            },
+            {
+              "type": "OrientationBoneNameAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_orientationBoneName003",
+              "parameterName": "orientationBoneName",
+              "value": ""
+            },
+            {
+              "type": "TranslationOffsetAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_translationOffset003",
+              "parameterName": "translationOffset",
+              "value": {
+                "x": 0.0,
+                "y": -0.7124999999999999,
+                "z": 0.7124999999999999
+              }
+            },
+            {
+              "type": "RotationOffsetAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_rotationOffset003",
+              "parameterName": "rotationOffset",
+              "value": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              }
+            },
+            {
+              "type": "HardKillVFXAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_hardKillOnTimeout003",
+              "parameterName": "hardKillOnTimeout",
+              "value": true
+            },
+            {
+              "type": "AttachToDeadBodyEventParameter",
+              "name": "SpawnVFX_Track_eventParams_attachToDeadBody003",
+              "value": false,
+              "parameterName": "attachToDeadBody"
+            }
+          ]
+        },
+        {
+          "type": "PlaySoundById",
+          "name": "PlaySoundById_Item004",
+          "eventTimestamp": 0.76,
+          "duration": 0.0,
+          "isCritical": false,
+          "eventParams": [
+            {
+              "type": "SoundIdAnimationEventParameter",
+              "name": "PlaySoundById_Track_eventParams_id004",
+              "parameterName": "id",
+              "value": "overseer_whipcrack_1"
+            },
+            {
+              "type": "UseEntityHUnitAnimationEventParameter",
+              "name": "PlaySoundById_Track_eventParams_useEntityHUnit004",
+              "parameterName": "useEntityHUnit",
+              "value": true
+            },
+            {
+              "type": "VolumeAnimationEventParameter",
+              "name": "PlaySoundById_Track_eventParams_volume004",
+              "parameterName": "volume",
+              "value": -1
+            }
+          ]
+        },
+        {
+          "type": "SpawnVFX",
+          "name": "SpawnVFX_Item005",
+          "eventTimestamp": 0.8,
+          "duration": 0.0,
+          "isCritical": false,
+          "eventParams": [
+            {
+              "type": "VFXSourceAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_filename005",
+              "parameterName": "filename",
+              "value": "data/hd/vfx/particles/rmob/shroudray_shreds.particles"
+            },
+            {
+              "type": "AttachToEntityAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_attachToEntity005",
+              "parameterName": "attachToEntity",
+              "value": false
+            },
+            {
+              "type": "BoneNameAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_boneName005",
+              "parameterName": "boneName",
+              "value": "root"
+            },
+            {
+              "type": "OrientationBoneNameAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_orientationBoneName005",
+              "parameterName": "orientationBoneName",
+              "value": ""
+            },
+            {
+              "type": "TranslationOffsetAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_translationOffset005",
+              "parameterName": "translationOffset",
+              "value": {
+                "x": 0.0,
+                "y": 7.6,
+                "z": 5.2
+              }
+            },
+            {
+              "type": "RotationOffsetAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_rotationOffset005",
+              "parameterName": "rotationOffset",
+              "value": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              }
+            },
+            {
+              "type": "HardKillVFXAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_hardKillOnTimeout005",
+              "parameterName": "hardKillOnTimeout",
+              "value": false
+            },
+            {
+              "type": "AttachToDeadBodyEventParameter",
+              "name": "SpawnVFX_Track_eventParams_attachToDeadBody005",
+              "value": false,
+              "parameterName": "attachToDeadBody"
+            }
+          ]
+        },
+        {
+          "type": "PlaySoundById",
+          "name": "PlaySoundById_Item006",
+          "eventTimestamp": 1.12,
+          "duration": 0.0,
+          "isCritical": false,
+          "eventParams": [
+            {
+              "type": "SoundIdAnimationEventParameter",
+              "name": "PlaySoundById_Track_eventParams_id006",
+              "parameterName": "id",
+              "value": "sandmaggot_emerge"
+            },
+            {
+              "type": "UseEntityHUnitAnimationEventParameter",
+              "name": "PlaySoundById_Track_eventParams_useEntityHUnit006",
+              "parameterName": "useEntityHUnit",
+              "value": true
+            },
+            {
+              "type": "VolumeAnimationEventParameter",
+              "name": "PlaySoundById_Track_eventParams_volume006",
+              "parameterName": "volume",
+              "value": -1
+            }
+          ]
+        },
+        {
+          "type": "SpawnVFX",
+          "name": "SpawnVFX_Item007",
+          "eventTimestamp": 1.16,
+          "duration": 0.0,
+          "isCritical": false,
+          "eventParams": [
+            {
+              "type": "VFXSourceAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_filename007",
+              "parameterName": "filename",
+              "value": "data/hd/vfx/particles/character/enemy/maggotegg1/vfx_maggotegg1_spawn.particles"
+            },
+            {
+              "type": "AttachToEntityAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_attachToEntity007",
+              "parameterName": "attachToEntity",
+              "value": false
+            },
+            {
+              "type": "BoneNameAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_boneName007",
+              "parameterName": "boneName",
+              "value": "root"
+            },
+            {
+              "type": "OrientationBoneNameAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_orientationBoneName007",
+              "parameterName": "orientationBoneName",
+              "value": ""
+            },
+            {
+              "type": "TranslationOffsetAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_translationOffset007",
+              "parameterName": "translationOffset",
+              "value": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 11.8125
+              }
+            },
+            {
+              "type": "RotationOffsetAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_rotationOffset007",
+              "parameterName": "rotationOffset",
+              "value": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              }
+            },
+            {
+              "type": "HardKillVFXAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_hardKillOnTimeout007",
+              "parameterName": "hardKillOnTimeout",
+              "value": false
+            },
+            {
+              "type": "AttachToDeadBodyEventParameter",
+              "name": "SpawnVFX_Track_eventParams_attachToDeadBody007",
+              "value": false,
+              "parameterName": "attachToDeadBody"
+            }
+          ]
+        }
+      ]
+    },
+    "gethit": {
+      "type": "AnimationTimeline",
+      "name": "gethit",
+      "duration": 0.36,
+      "timeStep": 0.04,
+      "animationEvents": []
+    },
+    "death": {
+      "type": "AnimationTimeline",
+      "name": "death",
+      "duration": 1.36,
+      "timeStep": 0.04,
+      "animationEvents": []
+    },
+    "dead": {
+      "type": "AnimationTimeline",
+      "name": "dead",
+      "duration": 0.08,
+      "timeStep": 0.04,
+      "animationEvents": []
+    }
+  }
+}

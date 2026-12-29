@@ -1,0 +1,680 @@
+{
+  "dependencies": {
+    "particles": [
+      {
+        "path": "data/hd/vfx/particles/rmob/slagveil_heat.particles"
+      },
+      {
+        "path": "data/hd/vfx/particles/rmob/slagveil_pulse.particles"
+      },
+      {
+        "path": "data/hd/vfx/particles/rmob/slagveil_tip.particles"
+      },
+      {
+        "path": "data/hd/vfx/particles/rmob/slagveil_drip.particles"
+      }
+    ],
+    "models": [],
+    "skeletons": [],
+    "animations": [],
+    "textures": [
+      {
+        "path": "data/hd/vfx/textures/default/White.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/mask/TriangleMask_FX_T_NovaMask_01.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/noise/T_FX_cloudnoise_generic.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/pyro/T_FX_fire_plate_med_04.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/mask/T_FX_softFlame_mask_.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/noise/T_FX_Noise_Plasma_Caustic_mono.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/distortion/T_FX_gaussian_distortion_strong.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/gradient/T_FX_AlphaRemapCurve_blinkfix.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/gradient/T_FX_flame_gradient_07.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/debug/white.texture"
+      }
+    ],
+    "physics": [],
+    "json": [],
+    "variantdata": [],
+    "objecteffects": [],
+    "other": []
+  },
+  "type": "AnimationTimelines",
+  "name": "AnimationTimelines",
+  "timelines": {
+    "neutral": {
+      "type": "AnimationTimeline",
+      "name": "neutral",
+      "duration": 2.0,
+      "timeStep": 0.04,
+      "animationEvents": []
+    },
+    "walk": {
+      "type": "AnimationTimeline",
+      "name": "walk",
+      "duration": 1.28,
+      "timeStep": 0.04,
+      "animationEvents": []
+    },
+    "run": {
+      "type": "AnimationTimeline",
+      "name": "run",
+      "duration": 0.88,
+      "timeStep": 0.04,
+      "animationEvents": []
+    },
+    "attack1": {
+      "type": "AnimationTimeline",
+      "name": "attack1",
+      "duration": 0.84,
+      "timeStep": 0.04,
+      "animationEvents": []
+    },
+    "attack2": {
+      "type": "AnimationTimeline",
+      "name": "attack2",
+      "duration": 1.04,
+      "timeStep": 0.04,
+      "animationEvents": []
+    },
+    "cast": {
+      "type": "AnimationTimeline",
+      "name": "cast",
+      "duration": 1.04,
+      "timeStep": 0.04,
+      "animationEvents": []
+    },
+    "signature": {
+      "type": "AnimationTimeline",
+      "name": "signature",
+      "duration": 1.2,
+      "timeStep": 0.04,
+      "animationEvents": [
+        {
+          "type": "SpawnVFX",
+          "name": "SpawnVFX_Item000",
+          "eventTimestamp": 0.08,
+          "duration": 0.48,
+          "isCritical": false,
+          "eventParams": [
+            {
+              "type": "VFXSourceAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_filename000",
+              "parameterName": "filename",
+              "value": "data/hd/vfx/particles/rmob/slagveil_heat.particles"
+            },
+            {
+              "type": "AttachToEntityAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_attachToEntity000",
+              "parameterName": "attachToEntity",
+              "value": true
+            },
+            {
+              "type": "BoneNameAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_boneName000",
+              "parameterName": "boneName",
+              "value": "clinker"
+            },
+            {
+              "type": "OrientationBoneNameAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_orientationBoneName000",
+              "parameterName": "orientationBoneName",
+              "value": ""
+            },
+            {
+              "type": "TranslationOffsetAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_translationOffset000",
+              "parameterName": "translationOffset",
+              "value": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              }
+            },
+            {
+              "type": "RotationOffsetAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_rotationOffset000",
+              "parameterName": "rotationOffset",
+              "value": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              }
+            },
+            {
+              "type": "HardKillVFXAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_hardKillOnTimeout000",
+              "parameterName": "hardKillOnTimeout",
+              "value": true
+            },
+            {
+              "type": "AttachToDeadBodyEventParameter",
+              "name": "SpawnVFX_Track_eventParams_attachToDeadBody000",
+              "value": false,
+              "parameterName": "attachToDeadBody"
+            }
+          ]
+        },
+        {
+          "type": "SpawnVFX",
+          "name": "SpawnVFX_Item001",
+          "eventTimestamp": 0.12,
+          "duration": 0.96,
+          "isCritical": false,
+          "eventParams": [
+            {
+              "type": "VFXSourceAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_filename001",
+              "parameterName": "filename",
+              "value": "data/hd/vfx/particles/rmob/slagveil_pulse.particles"
+            },
+            {
+              "type": "AttachToEntityAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_attachToEntity001",
+              "parameterName": "attachToEntity",
+              "value": true
+            },
+            {
+              "type": "BoneNameAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_boneName001",
+              "parameterName": "boneName",
+              "value": "clinker"
+            },
+            {
+              "type": "OrientationBoneNameAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_orientationBoneName001",
+              "parameterName": "orientationBoneName",
+              "value": ""
+            },
+            {
+              "type": "TranslationOffsetAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_translationOffset001",
+              "parameterName": "translationOffset",
+              "value": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              }
+            },
+            {
+              "type": "RotationOffsetAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_rotationOffset001",
+              "parameterName": "rotationOffset",
+              "value": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              }
+            },
+            {
+              "type": "HardKillVFXAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_hardKillOnTimeout001",
+              "parameterName": "hardKillOnTimeout",
+              "value": true
+            },
+            {
+              "type": "AttachToDeadBodyEventParameter",
+              "name": "SpawnVFX_Track_eventParams_attachToDeadBody001",
+              "value": false,
+              "parameterName": "attachToDeadBody"
+            }
+          ]
+        },
+        {
+          "type": "SpawnVFX",
+          "name": "SpawnVFX_Item002",
+          "eventTimestamp": 0.44,
+          "duration": 0.0,
+          "isCritical": false,
+          "eventParams": [
+            {
+              "type": "VFXSourceAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_filename002",
+              "parameterName": "filename",
+              "value": "data/hd/vfx/particles/rmob/slagveil_tip.particles"
+            },
+            {
+              "type": "AttachToEntityAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_attachToEntity002",
+              "parameterName": "attachToEntity",
+              "value": true
+            },
+            {
+              "type": "BoneNameAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_boneName002",
+              "parameterName": "boneName",
+              "value": "tipA"
+            },
+            {
+              "type": "OrientationBoneNameAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_orientationBoneName002",
+              "parameterName": "orientationBoneName",
+              "value": ""
+            },
+            {
+              "type": "TranslationOffsetAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_translationOffset002",
+              "parameterName": "translationOffset",
+              "value": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              }
+            },
+            {
+              "type": "RotationOffsetAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_rotationOffset002",
+              "parameterName": "rotationOffset",
+              "value": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              }
+            },
+            {
+              "type": "HardKillVFXAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_hardKillOnTimeout002",
+              "parameterName": "hardKillOnTimeout",
+              "value": false
+            },
+            {
+              "type": "AttachToDeadBodyEventParameter",
+              "name": "SpawnVFX_Track_eventParams_attachToDeadBody002",
+              "value": false,
+              "parameterName": "attachToDeadBody"
+            }
+          ]
+        },
+        {
+          "type": "SpawnVFX",
+          "name": "SpawnVFX_Item003",
+          "eventTimestamp": 0.44,
+          "duration": 0.0,
+          "isCritical": false,
+          "eventParams": [
+            {
+              "type": "VFXSourceAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_filename003",
+              "parameterName": "filename",
+              "value": "data/hd/vfx/particles/rmob/slagveil_tip.particles"
+            },
+            {
+              "type": "AttachToEntityAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_attachToEntity003",
+              "parameterName": "attachToEntity",
+              "value": true
+            },
+            {
+              "type": "BoneNameAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_boneName003",
+              "parameterName": "boneName",
+              "value": "tipB"
+            },
+            {
+              "type": "OrientationBoneNameAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_orientationBoneName003",
+              "parameterName": "orientationBoneName",
+              "value": ""
+            },
+            {
+              "type": "TranslationOffsetAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_translationOffset003",
+              "parameterName": "translationOffset",
+              "value": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              }
+            },
+            {
+              "type": "RotationOffsetAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_rotationOffset003",
+              "parameterName": "rotationOffset",
+              "value": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              }
+            },
+            {
+              "type": "HardKillVFXAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_hardKillOnTimeout003",
+              "parameterName": "hardKillOnTimeout",
+              "value": false
+            },
+            {
+              "type": "AttachToDeadBodyEventParameter",
+              "name": "SpawnVFX_Track_eventParams_attachToDeadBody003",
+              "value": false,
+              "parameterName": "attachToDeadBody"
+            }
+          ]
+        },
+        {
+          "type": "SpawnVFX",
+          "name": "SpawnVFX_Item004",
+          "eventTimestamp": 0.48,
+          "duration": 0.0,
+          "isCritical": false,
+          "eventParams": [
+            {
+              "type": "VFXSourceAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_filename004",
+              "parameterName": "filename",
+              "value": "data/hd/vfx/particles/rmob/slagveil_tip.particles"
+            },
+            {
+              "type": "AttachToEntityAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_attachToEntity004",
+              "parameterName": "attachToEntity",
+              "value": true
+            },
+            {
+              "type": "BoneNameAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_boneName004",
+              "parameterName": "boneName",
+              "value": "tipC"
+            },
+            {
+              "type": "OrientationBoneNameAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_orientationBoneName004",
+              "parameterName": "orientationBoneName",
+              "value": ""
+            },
+            {
+              "type": "TranslationOffsetAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_translationOffset004",
+              "parameterName": "translationOffset",
+              "value": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              }
+            },
+            {
+              "type": "RotationOffsetAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_rotationOffset004",
+              "parameterName": "rotationOffset",
+              "value": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              }
+            },
+            {
+              "type": "HardKillVFXAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_hardKillOnTimeout004",
+              "parameterName": "hardKillOnTimeout",
+              "value": false
+            },
+            {
+              "type": "AttachToDeadBodyEventParameter",
+              "name": "SpawnVFX_Track_eventParams_attachToDeadBody004",
+              "value": false,
+              "parameterName": "attachToDeadBody"
+            }
+          ]
+        },
+        {
+          "type": "SpawnVFX",
+          "name": "SpawnVFX_Item005",
+          "eventTimestamp": 0.48,
+          "duration": 0.0,
+          "isCritical": false,
+          "eventParams": [
+            {
+              "type": "VFXSourceAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_filename005",
+              "parameterName": "filename",
+              "value": "data/hd/vfx/particles/rmob/slagveil_tip.particles"
+            },
+            {
+              "type": "AttachToEntityAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_attachToEntity005",
+              "parameterName": "attachToEntity",
+              "value": true
+            },
+            {
+              "type": "BoneNameAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_boneName005",
+              "parameterName": "boneName",
+              "value": "tipD"
+            },
+            {
+              "type": "OrientationBoneNameAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_orientationBoneName005",
+              "parameterName": "orientationBoneName",
+              "value": ""
+            },
+            {
+              "type": "TranslationOffsetAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_translationOffset005",
+              "parameterName": "translationOffset",
+              "value": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              }
+            },
+            {
+              "type": "RotationOffsetAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_rotationOffset005",
+              "parameterName": "rotationOffset",
+              "value": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              }
+            },
+            {
+              "type": "HardKillVFXAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_hardKillOnTimeout005",
+              "parameterName": "hardKillOnTimeout",
+              "value": false
+            },
+            {
+              "type": "AttachToDeadBodyEventParameter",
+              "name": "SpawnVFX_Track_eventParams_attachToDeadBody005",
+              "value": false,
+              "parameterName": "attachToDeadBody"
+            }
+          ]
+        },
+        {
+          "type": "PlaySoundById",
+          "name": "PlaySoundById_Item006",
+          "eventTimestamp": 0.48,
+          "duration": 0.0,
+          "isCritical": false,
+          "eventParams": [
+            {
+              "type": "SoundIdAnimationEventParameter",
+              "name": "PlaySoundById_Track_eventParams_id006",
+              "parameterName": "id",
+              "value": "impact_fire_1"
+            },
+            {
+              "type": "UseEntityHUnitAnimationEventParameter",
+              "name": "PlaySoundById_Track_eventParams_useEntityHUnit006",
+              "parameterName": "useEntityHUnit",
+              "value": true
+            },
+            {
+              "type": "VolumeAnimationEventParameter",
+              "name": "PlaySoundById_Track_eventParams_volume006",
+              "parameterName": "volume",
+              "value": -1
+            }
+          ]
+        },
+        {
+          "type": "SpawnVFX",
+          "name": "SpawnVFX_Item007",
+          "eventTimestamp": 0.52,
+          "duration": 0.0,
+          "isCritical": false,
+          "eventParams": [
+            {
+              "type": "VFXSourceAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_filename007",
+              "parameterName": "filename",
+              "value": "data/hd/vfx/particles/rmob/slagveil_drip.particles"
+            },
+            {
+              "type": "AttachToEntityAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_attachToEntity007",
+              "parameterName": "attachToEntity",
+              "value": true
+            },
+            {
+              "type": "BoneNameAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_boneName007",
+              "parameterName": "boneName",
+              "value": "tipA"
+            },
+            {
+              "type": "OrientationBoneNameAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_orientationBoneName007",
+              "parameterName": "orientationBoneName",
+              "value": ""
+            },
+            {
+              "type": "TranslationOffsetAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_translationOffset007",
+              "parameterName": "translationOffset",
+              "value": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              }
+            },
+            {
+              "type": "RotationOffsetAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_rotationOffset007",
+              "parameterName": "rotationOffset",
+              "value": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              }
+            },
+            {
+              "type": "HardKillVFXAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_hardKillOnTimeout007",
+              "parameterName": "hardKillOnTimeout",
+              "value": false
+            },
+            {
+              "type": "AttachToDeadBodyEventParameter",
+              "name": "SpawnVFX_Track_eventParams_attachToDeadBody007",
+              "value": false,
+              "parameterName": "attachToDeadBody"
+            }
+          ]
+        },
+        {
+          "type": "SpawnVFX",
+          "name": "SpawnVFX_Item008",
+          "eventTimestamp": 0.52,
+          "duration": 0.0,
+          "isCritical": false,
+          "eventParams": [
+            {
+              "type": "VFXSourceAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_filename008",
+              "parameterName": "filename",
+              "value": "data/hd/vfx/particles/rmob/slagveil_drip.particles"
+            },
+            {
+              "type": "AttachToEntityAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_attachToEntity008",
+              "parameterName": "attachToEntity",
+              "value": true
+            },
+            {
+              "type": "BoneNameAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_boneName008",
+              "parameterName": "boneName",
+              "value": "tipD"
+            },
+            {
+              "type": "OrientationBoneNameAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_orientationBoneName008",
+              "parameterName": "orientationBoneName",
+              "value": ""
+            },
+            {
+              "type": "TranslationOffsetAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_translationOffset008",
+              "parameterName": "translationOffset",
+              "value": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              }
+            },
+            {
+              "type": "RotationOffsetAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_rotationOffset008",
+              "parameterName": "rotationOffset",
+              "value": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              }
+            },
+            {
+              "type": "HardKillVFXAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_hardKillOnTimeout008",
+              "parameterName": "hardKillOnTimeout",
+              "value": false
+            },
+            {
+              "type": "AttachToDeadBodyEventParameter",
+              "name": "SpawnVFX_Track_eventParams_attachToDeadBody008",
+              "value": false,
+              "parameterName": "attachToDeadBody"
+            }
+          ]
+        }
+      ]
+    },
+    "gethit": {
+      "type": "AnimationTimeline",
+      "name": "gethit",
+      "duration": 0.36,
+      "timeStep": 0.04,
+      "animationEvents": []
+    },
+    "death": {
+      "type": "AnimationTimeline",
+      "name": "death",
+      "duration": 1.44,
+      "timeStep": 0.04,
+      "animationEvents": []
+    },
+    "dead": {
+      "type": "AnimationTimeline",
+      "name": "dead",
+      "duration": 0.08,
+      "timeStep": 0.04,
+      "animationEvents": []
+    }
+  }
+}

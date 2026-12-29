@@ -7,9 +7,6 @@ def generate(api, themes, monsters, props, runtime):
     population_profiles = runtime.setdefault('population_profiles', [])
     sources = runtime.setdefault('expansion_models', {})
     compiled_ids = api.monster_indices(monsters)
-    next_id = api.next_monster_index(monsters)
-    base_spec = cfg.TIERS[0]
-    alvl = str(cfg.tier_area_level(1))
     import endgame
     for tp in themes:
         key = tp['theme']['key']
@@ -21,36 +18,9 @@ def generate(api, themes, monsters, props, runtime):
             if not source:
                 continue
             original = monsters.find(monsters.col('Id'), source)
-            row = list(original)
-            for diff in ('', '(N)', '(H)'):
-                row[monsters.col('Level' + diff)] = alvl
-                for stem in ('MinHP', 'MaxHP', 'AC', 'Exp', 'A1MinD', 'A1MaxD',
-                             'A1TH', 'A2MinD', 'A2MaxD', 'A2TH', 'S1MinD', 'S1MaxD',
-                             'S1TH', 'El1MinD', 'El1MaxD', 'El2MinD', 'El2MaxD', 'El3MinD', 'El3MaxD'):
-                    target = stem + diff
-                    if target not in monsters.header:
-                        target = target[0].lower() + target[1:]
-                    factor = 1.0 if stem in ('Exp', 'AC', 'A1TH', 'A2TH', 'S1TH') else base_spec['scale']
-                    if stem in ('MinHP', 'MaxHP'):
-                        factor *= 1.5
-                    row[monsters.col(target)] = str(round(int(original[monsters.col(stem + '(H)')] or 0) * factor))
-                for res in ('Dm', 'Ma', 'Fi', 'Li', 'Co', 'Po'):
-                    row[monsters.col('Res' + res + diff)] = original[monsters.col('Res' + res + '(H)')]
             name = f'rmap_v2_{key}_{population}'
-            index = next_id
-            next_id += 1
-            api.set_cells(row, monsters, {
-                'Id': name, '*hcIdx': str(index), 'NextInClass': '',
-                'MonProp': '', 'noAura': '0',
-                'noRatio': '0', 'boss': '0', 'primeevil': '0',
-                **cfg.spawn_cells(cfg.EXPANSION_ROLE), 'enabled': '1',
-                'spawn': '', 'minion1': '', 'minion2': '',
-                'TCQuestId': '', 'TCQuestCP': '',
-            })
-            for diff in ('', '(N)', '(H)'):
-                for kind in ('', 'Champ', 'Unique', 'Quest', 'Desecrated',
-                             'DesecratedChamp', 'DesecratedUnique', 'Herald'):
-                    row[monsters.col('TreasureClass' + kind + diff)] = endgame.monster_class(1, bool(kind))
+            index = api.next_monster_index(monsters)
+            row = endgame.population_row(api, monsters, original, name, cfg.EXPANSION_ROLE)
             endgame.apply_ai_profile(api, monsters, row)
             monsters.append(row)
             sources[name] = source

@@ -125,26 +125,29 @@ def hd_key(missile):
     return re.sub(r'(?<=[a-z])(\d+)$', r'_\1', missile.lower().replace(' ', '_'))
 
 
-def hd_missiles(api, sources):
-    """Bind authored Warden projectiles and preserve the other clone sources."""
+def hd_missiles(api, sources, mob_sources=None, mob_units=None):
+    """Bind authored Warden projectiles and preserve the other clone sources. Mob
+    missiles come after them, on the unit in `mob_units` or their source's."""
     from warden_fx.missiles import FLIGHTS
     import warden_art
     custom = {'rmap_' + flight.missile: 'warden_' + key for key, flight in FLIGHTS.items()}
     custom.update(warden_art.bindings())
     if custom.keys() - sources.keys():
         raise ValueError(f'Missing Warden projectiles: {custom.keys() - sources.keys()}')
+    sources = {**sources, **(mob_sources or {})}
+    custom.update(mob_units or {})
     path = api.REPO / 'data/hd/missiles/missiles.json'
     text = path.read_bytes().decode('utf-8')
     bindings = json.loads(text.lstrip('﻿'))
     # Keep the file's own line endings: it is stored with LF, but older CRLF checkouts still exist.
     newline = '\r\n' if '\r\n' in text else '\n'
-    lines = [l for l in text.split(newline) if not l.strip().startswith(('"rmap_', '"rforge_', '"rwarden_', '"rwart_'))]
+    lines = [l for l in text.split(newline) if not l.strip().startswith(('"rmap_', '"rforge_', '"rwarden_', '"rwart_', '"rmob_'))]
     added = []
     for name, source in sources.items():
         key = hd_key(source)
-        if key not in bindings:
+        if key not in bindings and name not in custom:
             raise ValueError(f'{name}: source missile {source!r} has no HD binding {key!r}')
-        unit = custom.get(name, bindings[key])
+        unit = custom.get(name) or bindings[key]
         added.append(f'    {json.dumps(name)}: {json.dumps(unit)},')
     anchor = next(i for i, l in enumerate(lines) if l.strip().startswith('"poisonnova":'))
     lines[anchor + 1:anchor + 1] = added
@@ -152,8 +155,9 @@ def hd_missiles(api, sources):
 
 
 def generate(api, themes, combat, runtime):
-    """Build every kit. Returns the regenerated missiles table, HD missiles.json
-    asset, and per-theme kit metadata (proc skill IDs etc.) for map_tables.gen.h."""
+    """Build every kit. Returns the regenerated missiles table, the stock source of
+    each cloned missile (for hd_missiles), and per-theme kit metadata (proc skill
+    IDs etc.) for map_tables.gen.h."""
     skills, props, monsters = combat[0], combat[2], combat[-1]
     missiles = api.Table(api.EXCEL / 'missiles.txt')
     missiles.drop_tagged(missiles.col('Missile'), 'rmap_')
@@ -166,4 +170,4 @@ def generate(api, themes, combat, runtime):
     for tp in themes:
         key = tp['theme']['key']
         pace(api, monsters, monsters.find(monsters.col('Id'), f'rmap_{key}_boss'))
-    return missiles, hd_missiles(api, kit.sources), kit.procs
+    return missiles, kit.sources, kit.procs

@@ -21,6 +21,7 @@ from __future__ import annotations
 import argparse
 import copy
 import json
+import os
 import struct
 import sys
 from pathlib import Path
@@ -29,7 +30,7 @@ from typing import Any, Dict, List, Sequence, Tuple
 SCRIPT_DIR = Path(__file__).resolve().parent
 MOD_ROOT = SCRIPT_DIR.parents[1]
 MOD_DATA = MOD_ROOT / "data"
-BASE_DATA = MOD_ROOT.parent / "base-files" / "data" / "data"
+BASE_DATA = Path(os.environ.get("D2R_STOCK_DATA") or MOD_ROOT.parent / "base-files" / "data" / "data")
 
 RGBA_TEX_MAGIC = 0x2845443C
 RGBA_TEX_FORMAT = 0x0102001F

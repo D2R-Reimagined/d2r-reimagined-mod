@@ -22,6 +22,7 @@ import maps_config as cfg  # noqa: E402
 import endgame
 import boss_rooms
 import expansion
+import mobs
 
 REPO = Path(__file__).resolve().parents[2]
 EXCEL = REPO / "data" / "global" / "excel"
@@ -71,7 +72,15 @@ def native_bytes(path: Path) -> bytes:
 # the same cell count as the header or D2R drops the table.
 # ---------------------------------------------------------------------------
 
+# Rows of the custom map monsters (scripts/maps/mobs): one block at the end of each table.
+MOB_TAGS = ("rmob_", "seq_rmob_")
+
+
 class Table:
+    # Set while build() runs. Row counts and "last row" ids go into the plugin
+    # header, so a run must not see the mob block the previous run appended.
+    generating = False
+
     def __init__(self, path: Path):
         self.path = path
         raw = native_bytes(path)
@@ -91,6 +100,25 @@ class Table:
             if len(r) != self.width:
                 raise SystemExit(
                     f"{path.name}: line {i} has {len(r)} cells, header has {self.width}")
+        self.mob_count = 0
+        self.mob_next: list[str] | None = None
+        if Table.generating:
+            self._strip_mobs()
+
+    def _strip_mobs(self) -> None:
+        """Drop the mob block and remember the row that follows it."""
+        block = [i for i, r in enumerate(self.rows) if r[0].startswith(MOB_TAGS)]
+        if block:
+            self.mob_count = len(block)
+            self.mob_next = next(iter(self.rows[block[-1] + 1:]), None)
+            self.rows = [r for r in self.rows if not r[0].startswith(MOB_TAGS)]
+
+    def mob_tail(self) -> None:
+        """Append from here on where the mob block belongs: at the end of the
+        table, or where it was if rows have been added after it by hand."""
+        self.insert_at = None
+        if self.mob_next is not None:
+            self.insert_at = next(i for i, r in enumerate(self.rows) if r is self.mob_next)
 
     def col(self, name: str, nth: int = 0) -> int:
         found = [i for i, h in enumerate(self.header) if h == name]
@@ -874,7 +902,7 @@ def generated_string(name: str, key: str, item_keys: set[str]) -> bool:
     if name == "item-names.json":
         return key in item_keys
     if name == "monsters.json":
-        return key.startswith(("RMapEvent", "RMapBoss", "RMapTreasure"))
+        return key.startswith(("RMapEvent", "RMapBoss", "RMapTreasure", "RMapMob"))
     return False
 
 
@@ -993,6 +1021,11 @@ def gen_strings(themes: list[dict], items: list[dict]) -> dict[str, list[dict]]:
     for key, text in starter_events.NAMES.items():
         next_id = _alloc(mon_taken, next_id)
         mon_gen.append(string_entry(next_id, key, text))
+        next_id += 1
+    # After every older generated name, so none of their ids move.
+    for creature in mobs.creatures():
+        next_id = _alloc(mon_taken, next_id)
+        mon_gen.append(string_entry(next_id, creature.name_key, creature.name))
         next_id += 1
     taken = set(mon_taken)
     for name, entries in string_catalogs().items():
@@ -1237,16 +1270,16 @@ def gen_plugin_header(themes: list[dict], items: list[dict], path: Path, runtime
     return f"wrote {path} ({len(calib)} calibration samples)"
 
 
-def main() -> int:
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--check", action="store_true",
-                    help="validate and report without writing files")
-    ap.add_argument("--plugin-header", type=Path, default=DEFAULT_PLUGIN_HEADER,
-                    help="where to emit the generated C++ table for the plugin")
-    args = ap.parse_args()
+def build(themes: list[dict], items: list[dict]) -> tuple[list[Table], dict, dict, dict]:
+    """Every generated table, string catalog, asset and the header data, in memory."""
+    Table.generating = True
+    try:
+        return _build(themes, items)
+    finally:
+        Table.generating = False
 
-    themes = theme_plans()
-    items = item_plans()
+
+def _build(themes: list[dict], items: list[dict]) -> tuple[list[Table], dict, dict, dict]:
     tables = [
         gen_levels(themes),
         gen_lvlmaze(themes),
@@ -1289,8 +1322,9 @@ def main() -> int:
     runtime["warden_ids"] = [native_monsters[f"rmap_{tp['theme']['key']}_boss"] for tp in themes]
 
     import warden_kits
-    kit_missiles, hd_missiles, kit_procs = warden_kits.generate(sys.modules[__name__], themes, combat, runtime)
-    assets.update([hd_missiles])
+    kit_missiles, missile_sources, kit_procs = warden_kits.generate(sys.modules[__name__], themes, combat, runtime)
+    import warden_encounters
+    sequences = warden_encounters.sequences(sys.modules[__name__], rooms[1], themes)
 
     # Build per-theme Warden kit metadata (aura skill ID + base/step, proc skill ID + base/max/step, escort).
     skills_tbl = combat[0]
@@ -1320,6 +1354,11 @@ def main() -> int:
         })
     runtime["warden_kit_meta"] = w_meta
 
+    # Last of all rows: nothing generated above can move behind the mob block.
+    mob_sources, mob_units = mobs.generate(
+        sys.modules[__name__], themes, combat, rooms[1], kit_missiles, sequences, runtime)
+    assets.update([warden_kits.hd_missiles(sys.modules[__name__], missile_sources, mob_sources, mob_units)])
+
     import presentation
     assets.update(presentation.generate(sys.modules[__name__], themes, items, combat[-1], runtime))
     check_world_layout(levels, themes)
@@ -1333,11 +1372,23 @@ def main() -> int:
     tables.extend(combat)
     tables.extend(rooms)
     tables.append(kit_missiles)
-    import warden_encounters
-    tables.append(warden_encounters.sequences(sys.modules[__name__], rooms[1], themes))
+    tables.append(sequences)
     for path in (EXCEL / "treasureclassex.txt", EXCEL / "base" / "treasureclassex.txt"):
         tables.append(endgame.treasure_classes(sys.modules[__name__], items, path, runtime))
-    strings = gen_strings(themes, items)
+    return tables, gen_strings(themes, items), assets, runtime
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--check", action="store_true",
+                    help="validate and report without writing files")
+    ap.add_argument("--plugin-header", type=Path, default=DEFAULT_PLUGIN_HEADER,
+                    help="where to emit the generated C++ table for the plugin")
+    args = ap.parse_args()
+
+    themes = theme_plans()
+    items = item_plans()
+    tables, strings, assets, runtime = build(themes, items)
 
     print(f"themes      {len(themes)} (active levels {themes[0]['body_id']}-{themes[-1]['boss_id']}, "
           f"reserved {cfg.RESERVED_LEVEL_FIRST}-{cfg.RESERVED_LEVEL_FIRST + cfg.RESERVED_LEVEL_COUNT - 1})")

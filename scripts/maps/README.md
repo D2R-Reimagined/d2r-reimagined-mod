@@ -88,6 +88,13 @@ any one immunity under 50%, and allows one Vampire and one BloodLord type per
 theme. Swap a type in its own slot: changing a list's length shifts row ids and
 the plugin header.
 
+A theme can also hold one custom monster with its own model and skill. Those live
+in `scripts/maps/mobs`, one module each, and `mobs/README.md` documents them. Their
+`rmob_` rows go at the end of every table, so they move no other id. The generator
+puts them second to last in the theme's population, because population affixes
+replace the last type. Run `stage_mobs.py` after the generator to rebind their
+animations.
+
 ### Where the portal lands
 
 The red portal drops the player in a room that owns a warp tile whose Vis
