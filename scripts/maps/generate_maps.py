@@ -251,16 +251,39 @@ def gen_levels(themes: list[dict]) -> Table:
         siblings = [r for r in t.rows
                     if r[c_type] == body_tpl[c_type] and r[c_drlg] == "1"
                     and not r[c_name].startswith(cfg.ROW_TAG)]
-        if len(theme["body_exits"]) != 1:
+        exclusive_exits = bool(theme.get("exclusive_exits", False))
+        exit_slots = [slot for slot, _ in theme["body_exits"]]
+        if not theme["body_exits"] or (len(theme["body_exits"]) != 1 and not exclusive_exits):
             raise SystemExit(
-                f"theme {theme['key']}: body_exits must be exactly one warp; the "
-                f"arena has one return, so another way in crashes the client")
-        entry_slot, entry_warp = theme["body_entry"]
-        if entry_slot in {slot for slot, _ in theme["body_exits"]}:
+                f"theme {theme['key']}: body_exits must be exactly one warp "
+                f"(or set exclusive_exits=True for mutually exclusive orientation slots); "
+                f"the arena has one return, so another way in crashes the client")
+        if len(exit_slots) != len(set(exit_slots)):
             raise SystemExit(
-                f"theme {theme['key']}: body_entry slot {entry_slot} is also an "
-                f"arena exit; the entry room must be a different warp piece")
-        for slot, warp_id in ([] if exterior else [*theme["body_exits"], (entry_slot, entry_warp)]):
+                f"theme {theme['key']}: duplicate Vis slot in body_exits")
+        body_entry = theme.get("body_entry")
+        if body_entry is None:
+            if theme.get("body_position") != 1 or not theme.get("entry_landing_tile"):
+                raise SystemExit(
+                    f"theme {theme['key']}: body_entry=None requires body_position=1 and entry_landing_tile")
+            entries = theme.get("body_entries", [])
+            if entries:
+                raise SystemExit(
+                    f"theme {theme['key']}: body_entries must be empty when body_entry is None")
+            entry_slots = []
+        else:
+            entry_slot, entry_warp = body_entry
+            entries = theme.get("body_entries", [(entry_slot, entry_warp)])
+            entry_slots = [slot for slot, _ in entries]
+            if (entry_slot, entry_warp) not in entries or len(entry_slots) != len(set(entry_slots)):
+                raise SystemExit(
+                    f"theme {theme['key']}: body_entries must contain unique slots including body_entry")
+        overlap = set(entry_slots) & set(exit_slots)
+        if overlap:
+            raise SystemExit(
+                f"theme {theme['key']}: body_entry slot(s) {sorted(overlap)} also in "
+                f"body_exits; the entry room must be a different warp piece")
+        for slot, warp_id in ([] if (exterior or theme.get("custom_maze_rooms")) else [*theme["body_exits"], *entries]):
             if not any(r[warp[slot]] == str(warp_id) and r[vis[slot]] != "0"
                        for r in siblings):
                 raise SystemExit(
@@ -286,7 +309,7 @@ def gen_levels(themes: list[dict]) -> Table:
             for col in ("MonLvl", "MonLvl(N)", "MonLvl(H)",
                         "MonLvlEx", "MonLvlEx(N)", "MonLvlEx(H)"):
                 row[t.col(col)] = mlvl
-            den = "0" if is_boss else str(spec["density"])
+            den = "0" if is_boss else str(theme.get("body_density", spec["density"]))
             for col in ("MonDen", "MonDen(N)", "MonDen(H)"):
                 row[t.col(col)] = den
             umin = "0" if is_boss else str(spec["umin"])
@@ -320,11 +343,17 @@ def gen_levels(themes: list[dict]) -> Table:
         for slot, warp_id in theme["body_exits"]:
             body[vis[slot]] = str(tp["boss_id"])
             body[warp[slot]] = str(warp_id)
-        for slot, warp_id in theme.get("body_entries", [(entry_slot, entry_warp)]):
+        for slot, warp_id in entries:
             body[vis[slot]] = str(tp["body_id"])
             body[warp[slot]] = str(warp_id)
+        if theme.get("body_position") is not None:
+            body[t.col("Position")] = str(theme["body_position"])
         if theme.get("body_level_type"):
             body[c_type] = str(theme["body_level_type"])
+        if theme.get("body_level_overrides"):
+            set_cells(body, t, theme["body_level_overrides"])
+            if not 0 <= int(body[t.col("Layer")]) < cfg.AUTOMAP_LAYER_COUNT:
+                raise ValueError(f"Map override has an unsafe automap Layer: {body[t.col('Layer')]}")
         if exterior:
             width, height = theme["body_size"]
             set_cells(body, t, {"Depend": "0", "SubWaypoint": "-1", "SubShrine": "-1"})
@@ -444,6 +473,11 @@ def gen_lvlmaze(themes: list[dict]) -> Table:
         for i, col in enumerate(("Rooms", "Rooms(N)", "Rooms(H)")):
             base = base_rooms[i] if base_rooms else int(tpl[t.col(col)] or 0)
             row[t.col(col)] = str(base + cfg.BALANCED_ROOM_TIER_OFFSET * per_tier)
+        if tp["theme"].get("body_merge") is not None:
+            row[t.col("Merge")] = str(tp["theme"]["body_merge"])
+        if tp["theme"].get("body_room_size") is not None:
+            sx, sy = tp["theme"]["body_room_size"]
+            set_cells(row, t, {"SizeX": str(sx), "SizeY": str(sy)})
         t.append(row)
     return t
 
@@ -1165,8 +1199,8 @@ def gen_plugin_header(themes: list[dict], items: list[dict], path: Path, runtime
     out.append("inline constexpr MapWarpLink MapWarpLinks[ThemeCount] = {")
     for tp in themes:
         th = tp["theme"]
-        e_slot, e_warp = th["body_entry"]
-        (x_slot, x_warp), = th["body_exits"]
+        e_slot, e_warp = th["body_entry"] if th.get("body_entry") is not None else (0, -1)
+        x_slot, x_warp = th["body_exits"][0]
         r_slot, r_warp = th["arena_return"]
         out.append(
             f"\t{{ {tp['body_id']}, {tp['boss_id']}, {e_slot}, {x_slot}, {r_slot}, "
@@ -1238,6 +1272,11 @@ def main() -> int:
 
     import exterior
     assets.update(exterior.generate(sys.modules[__name__], themes, tables[2], runtime, tables[0], obj_presets))
+    import travincal_rooms
+    trav_assets, trav_swaps = travincal_rooms.generate(
+        sys.modules[__name__], themes, tables[2], tables[0], obj_presets)
+    assets.update(trav_assets)
+    runtime["maze_presets"].extend(trav_swaps)
     tables.append(event_objects)
     tables.extend(runtime.get("extra_tables", []))
 

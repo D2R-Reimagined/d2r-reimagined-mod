@@ -46,7 +46,7 @@ RESERVED_PREST_COUNT = 50
 RESERVED_MONPRESET_COUNT = 50
 
 # Balanced room count offset for shared theme bodies in lvlmaze.txt
-# (base + BALANCED_ROOM_TIER_OFFSET * per_tier -> Lair 92 rooms, Infernal 26).
+# (base + BALANCED_ROOM_TIER_OFFSET * per_tier -> Worldstone 48 rooms, Infernal 26).
 BALANCED_ROOM_TIER_OFFSET = 4
 
 # Shared Warden kit tier configuration (T5 unlocks full theme spell kits while
@@ -135,24 +135,25 @@ MONLVL_FLAT_XP = True
 #
 #   body_template   maze level (DrlgType 1) whose layout and tileset the body
 #                   reuses. lvlmaze.txt must carry a row for it.
-#   body_exits      (Vis slot, lvlwarp id) pair that becomes the stairs down
-#                   into the arena. Exactly one: the arena has a single return
-#                   warp, and a second way in has no room on the arena side,
-#                   which asserts hDungeonRoomOther in the client on mouse-over
-#                   (Frozen Depths, 2026-10-06). Maze DRLG only places a warp
-#                   piece when the
-#                   tileset ships one for that slot, so these are taken from a
-#                   stock level with the same transition, not invented.
+#   body_exits      (Vis slot, lvlwarp id) pair(s) that become the stairs down
+#                   into the arena. Normally exactly one: the arena has a single
+#                   return warp, and a second simultaneous way in has no room on
+#                   the arena side, which asserts hDungeonRoomOther in the
+#                   client on mouse-over (Frozen Depths, 2026-10-06). Set
+#                   exclusive_exits=True only for orientation-exclusive tilesets
+#                   or stock pieces where at most one exit ever spawns per map
+#                   (Durance of Hate LevelType 22: E/N slot 0 vs W/S slot 1;
+#                   Highlands cliff caves: N wall 24 slot 4 vs W wall 25 slot 3).
+#                   Maze DRLG only places a warp piece when the tileset ships
+#                   one for that slot, so these mirror stock transitions.
 #
-#                   The tileset must also place its stairs-down room for ANY
-#                   level id. Several maze routines hardcode that by level id:
-#                   Act 2 Tomb only for ids 55-58, Durance of Hate only for
-#                   ids 100-101, Act 2/3 Sewers only for their stock ids.
-#                   A body cloned from those
-#                   generates with no way into the arena, whatever Vis/Warp
-#                   says. Unconditional: Act 1 Catacombs, Act 2 Maggot Lair,
-#                   Act 3 Flayer Dungeon/Swampy Pit, Act 5 Ice Caves, Act 5
-#                   Baal Temple.
+#                   Stock maze routines hardcode stairs-down placement for some
+#                   tilesets by level id (Act 2 Tomb only for ids 55-58, Durance
+#                   of Hate only for ids 100-101, Act 2/3 Sewers only for stock
+#                   ids). Sandswept Tomb (LevelType 17) works via plugin id-56
+#                   swapping during special-room placement; Corrupted Durance
+#                   (LevelType 22) works via plugin Next-room locking in
+#                   special-room POST.
 #   arena_template  preset level (DrlgType 2) whose levels.txt/lvlprest.txt
 #                   rows supply LevelType, palette, size, Dt1Mask and flags.
 #   arena_ds1       the room to clone. A repo path under data/global/tiles/,
@@ -176,7 +177,8 @@ MONLVL_FLAT_XP = True
 #                   room whose preset the maze routine ASSIGNED first, not the
 #                   first in the room list, so the entry slot is that room
 #                   per maze routine:
-#                     Baal Temple / Catacombs  Prev, the origin room at the
+#                     Baal Temple / Catacombs / Tomb
+#                                              Prev, the origin room at the
 #                                              level centre; Next is a leaf.
 #                     Maggot Lair              Next (trapdoor), then Prev.
 #                     Flayer Dungeon           Prev, then Next.
@@ -205,28 +207,27 @@ THEMES = [
     {
         "key": "desert",
         "name": "Sandswept Tomb",
-        # Maggot Lair, LevelType 18. The Tomb tileset (Tal Rasha's Tomb, 66)
-        # only places its stairs down for stock ids 55-58, so it left the
-        # arena unreachable; the Lair places them for every level.
-        "body_template": 62,     # Maggot Lair 1, LevelType 18 maze
-        # Lair assigns its Next room first, so that is where the portal
-        # lands. Stock, that room holds the trapdoor down and the arena hung
-        # off the Prev room's stairs up: players arrived at a way down and
-        # left through a way up. body_presets swaps the two rooms' DS1s at
-        # construction (both are 10x10 with the same door side and flags),
-        # so the first room now carries the stairs up (slot 0) and the other
-        # carries the trapdoor (slot 1) down into the arena.
-        "body_exits": [(1, 49)], # Act 2 Lair Down: the trapdoor, as Lair 1 -> 2
-        "body_entry": (0, 48),   # Act 2 Lair Up: stairs, in the first-assigned room
-        # lvlprest Def swaps, Prev W/E/S/N <-> Next W/E/S/N, applied only to
-        # this theme's bodies by the plugin's preset-construction hook.
-        "body_presets": {497: 501, 498: 502, 499: 503, 500: 504,
-                         501: 497, 502: 498, 503: 499, 504: 500},
-        # Lair rooms are 10x10 against 16x16 for the Act 5 tilesets, so the
-        # stock 18 rooms made a T1 body a third of a Frozen Depths. 68 rooms
-        # (+6 per tier across T1-T11) is ~6,800 tiles at T1 and ~12,800 at T11.
-        "body_rooms": (68, 68, 68),
-        "body_rooms_per_tier": 6,
+        # Act 2 Tomb tileset (LevelType 17, Halls of the Dead 1) instead of
+        # Maggot Lair (LevelType 18). Stock Tomb only places its stairs-down
+        # room (Next, 448-451) for ids 55-58; the plugin shapes a royal-
+        # processional spine (15-20 room walk) in PRE/POST maze hooks and
+        # temporarily swaps body 166's level id to 56 so native special-room
+        # placement drops the Tomb stairs down onto the tip.
+        "body_template": 56,     # Halls of the Dead 1, LevelType 17 Tomb maze
+        # Tomb makes the origin room the Prev room (444-447, slot 0, lvlwarp
+        # 45), so the portal always arrives on stairs up without DS1 swaps.
+        # Next (448-451, slot 4, lvlwarp 46) carries the stairs down into
+        # the Warden's sanctum.
+        "body_exits": [(4, 46)], # Act 2 Tomb Down: slot 4, as Halls 1 -> 2
+        "body_entry": (0, 45),   # Act 2 Tomb Up: slot 0, origin Prev room
+        # 24 rooms (16x16 tiles each, ~58k walkable subtiles): the plugin's
+        # PRE-stage shaped builder builds 24 rooms before BuildBasicMaze runs
+        # (which returns immediately once nRooms >= Rooms), while keeping a
+        # playable 24-room fallback if the plugin ever aborts before attaching.
+        "body_rooms": (24, 24, 24),
+        "body_rooms_per_tier": 0,
+        # Merge 1000 is required for exact ring closing in the plugin builder.
+        "body_merge": 1000,
         # The Warden's sanctum is purpose-built (arenas.py): a 26x26 tomb hall
         # in the Tomb tileset. Level 138 only supplies the row: LevelType 17,
         # Dt1Mask 639 and the slot-2 red portal (lvlwarp 83) the room keeps.
@@ -237,16 +238,23 @@ THEMES = [
     {
         "key": "kurast",
         "name": "Corrupted Durance",
-        # Flayer Dungeon, LevelType 24. Durance of Hate (100) only places its
-        # stairs down for stock ids 100-101, same problem as the Tomb.
-        "body_template": 88,     # Flayer Dungeon 1, LevelType 24 maze
-        # Dungeon assigns its Prev room first, so the portal lands there and
-        # the arena keeps the Next trapdoor.
-        "body_exits": [(0, 56)], # Act 3 Dungeon Down, slot 0 (as Flayer 1 -> 2)
-        "body_entry": (1, 55),   # Act 3 Dungeon Up: the Prev room's stairs
-        # Flayer Dungeon 1 is a four-room maze; the Warden was never more than
-        # a doorway away. Match the Labyrinth-derived bodies instead.
-        "body_rooms": (12, 18, 24),
+        # Durance of Hate, LevelType 22 (12x12 rooms, 8-tile doorways). Stock
+        # PlaceAct3MephistoStuff only places Next stairs for ids 100-101, so
+        # the maps plugin locks one Durance Next room (788-791) in special-room
+        # POST alongside its Necklace maze builder. Only one Prev room and one
+        # Next room ever spawn per map; each orientation uses one of two
+        # mutually exclusive wall slots (matching stock levels 100-101):
+        #   Next (788-791): E/N -> slot 0 (lvlwarp 67), W/S -> slot 1 (lvlwarp 68)
+        #   Prev (784-787): E/N -> slot 2 (lvlwarp 65), W/S -> slot 3 (lvlwarp 66)
+        "body_template": 101,    # Durance of Hate 2, LevelType 22 maze
+        "body_exits": [(0, 67), (1, 68)],  # Act 3 Mephisto Down L / Down R (exclusive)
+        "exclusive_exits": True,
+        "body_entry": (2, 65),   # Act 3 Mephisto Up L (primary entry)
+        "body_entries": [(2, 65), (3, 66)], # Act 3 Mephisto Up L / Up R (Prev rooms)
+        # 20 + BALANCED_ROOM_TIER_OFFSET(4) * per_tier(2) = 28 rooms of 12x12
+        # (~2,450 walkable tiles, supporting a 15-20 room Necklace walk).
+        "body_rooms": (20, 20, 20),
+        "body_merge": 1000,
         # The Warden's council chamber is purpose-built (arenas.py), 20x20 in
         # the Durance of Hate's tiles. Durance of Hate 3 (102) supplies the
         # row: LevelType 22, Dt1Mask 53256 and slot 2 = Mephisto Up (lvlwarp
@@ -259,6 +267,7 @@ THEMES = [
         "key": "catacombs",
         "name": "Forsaken Catacombs",
         "body_template": 157,    # Forsaken Labyrinth 19, LevelType 10 maze
+        "body_merge": 1000,
         "body_exits": [(1, 18)], # Act 1 Catacombs Down
         # Catacombs makes the origin room the Prev room: level centre.
         "body_entry": (0, 17),   # Act 1 Catacombs Up (as Catacombs 2 -> 1)
@@ -277,13 +286,17 @@ THEMES = [
         "body_template": 159,    # Forsaken Labyrinth 21, LevelType 33 maze
         # Pinned so Labyrinth floor tuning doesn't resize this map.
         "body_rooms": (12, 18, 36),
+        # Merge 1000 guarantees rung links for the plugin Glacier Run builder
+        # (tightening the walk to 15-19 rooms, mean 17.21).
+        "body_merge": 1000,
         # Ice assigns Prev, then Next, then Down, so the portal lands in the
-        # Prev room and the arena keeps the Down floor warp. Next stays dead:
-        # its stairs look like a way down but cannot be clicked. Linking them
-        # into the arena too (2026-09-30) crashed the client on hover with
-        # BC_ASSERT hDungeonRoomOther (DrlgRoom.cpp:765, 2026-10-06): the
-        # arena has one return warp, so the second way in had no room on the
-        # other side. Every exit needs its own return in the destination.
+        # Prev room and the arena keeps the Down floor warp. Next's stock stairs
+        # look like a way down but cannot be clicked (linking them into the arena
+        # crashed on hover with BC_ASSERT hDungeonRoomOther). Swap Next (1022-1025)
+        # with the stock warp-free Ice Theme rooms (1030-1033) at construction:
+        # same size, door side and flags, turning the fake stairs into a treasure room.
+        "body_presets": {1022: 1030, 1023: 1031, 1024: 1032, 1025: 1033,
+                         1030: 1022, 1031: 1023, 1032: 1024, 1033: 1025},
         "body_exits": [(2, 75)], # Act 5 Ice Caves Down Floor
         "body_entry": (0, 73),   # Act 5 Ice Caves Up: the Prev room's stairs
         # The Warden's glacier hall is purpose-built (arenas.py), 20x20 in the
@@ -298,8 +311,9 @@ THEMES = [
         "key": "worldstone",
         "name": "Worldstone Keep",
         "body_template": 164,    # Forsaken Labyrinth 24, LevelType 34 maze
-        # Pinned so Labyrinth floor tuning doesn't resize this map.
-        "body_rooms": (12, 18, 48),
+        # Pinned so Labyrinth floor tuning doesn't resize this map (40 + 8 = 48 in Hell).
+        "body_rooms": (12, 18, 40),
+        "body_merge": 1000,
         "body_exits": [(1, 82)], # Act 5 Baal Temple Down
         # Baal Temple makes the origin room the Prev room: level centre.
         "body_entry": (0, 81),   # Act 5 Baal Temple Up
@@ -339,38 +353,75 @@ THEME_CODE_LETTERS = {
 # Append only: the first thirty maps retain their IDs, codes and roll themes.
 THEMES += [
     dict(key="dunes", name="Sunscar Dunes", body_template=42, exterior=True,
-         body_size=(80,80), body_entries=[(0,33),(1,34),(2,35),(3,36)], body_entry=(0,33),
+         # Arrival uses a plain walkable desert cell (dunes_388_1..4 cloned from
+         # 404 Desert2/3) with a hidden bit-31 slot-0 marker on NoInteract
+         # lvlwarp 50 so the red portal lands in open desert with zero entrance
+         # mound and zero self-teleport click box. Slots 1-3 also use lvlwarp 50
+         # so cloned Act 2 desert presets 389/412 remain linked and inert.
+         # 80x64 (10x8 cells, -20% area vs 80x80) is built by the plugin's
+         # Layouts::Dunes::Build (bypassing stock 42's hardcoded 10x10 cliffs);
+         # WarpDist=400 (20 subtiles = 4-tile radius vs template 42's 2025/9-tile
+         # dead zone) keeps monsters spawning around the Warden exit while the
+         # arrival cell remains safe via Populate=0 (DRLGROOMFLAG_POPULATION_ZERO).
+         body_size=(80,64), body_level_overrides={"WarpDist": "400"},
+         body_entries=[(0,50),(1,50),(2,50),(3,50)], body_entry=(0,50),
          # TombEnt1.ds1 only: the other three mounds' warp tiles use lvlwarps
          # 34-36 (other click boxes and exit walks), not slot 7's 33.
-         body_exits=[(7,33)], exit_preset=388, exit_files=1, initializer=0x3fbd10,
+         body_exits=[(7,33)], exit_preset=388, exit_files=1, entry_preset=388, initializer=0x3fbd10,
          arena_template=138, arena_ds1="custom:dunes", arena_return=(2,83)),
     dict(key="highlands", name="Forsaken Highlands", body_template=7, exterior=True,
-         body_size=(80,80), body_entries=[(3,0),(4,1),(5,2),(6,3)], body_entry=(3,0),
-         # The Warden exit is spawned in the open field, so it must be a
-         # freestanding piece: the DOE mound (52), as Blood Moor places it.
-         # The Wild Cliff Caves (24/25) are cliff-border segments whose HD
-         # plateau ends at the cell edge without neighbouring cliffs (seen
-         # 2026-10-01). DenEnt.ds1 only: its warp tile is Floor L (lvlwarp 2).
-         body_exits=[(7,2)], exit_preset=52, exit_files=1, initializer=0x3fac10,
-         # Outdoor red portals land in the first live-warp room of the room
-         # list, and the exit was the only one. The plugin places this cave
-         # mound (CaveDr, slots 5/6, self-linked by body_entries) as the
-         # arrival, then the exit cells away from it (see entry_preset).
+         body_size=(80,80), body_position=1, body_entries=[], body_entry=None,
+         entry_landing_tile=(4,4),
+         # Template 7's wilderness initializer always places exactly one cliff
+         # cave on the north (24, slot 4, lvlwarp 1) or west (25, slot 3,
+         # lvlwarp 0) cliff wall, never both. Both link to the Warden arena;
+         # red-portal arrival uses Position=1 with a hidden RED_PORTAL_LANDING
+         # (main 33, 0x82100081) tile stamped onto open Act 1 grass clearing
+         # Circle.ds1 (Def 1255, preset 51) — zero cave mound, zero clickable
+         # dummy entrance, zero self-linked Vis/Warp slots. Keep a disabled stub
+         # row where the retired cloned 52 exit sat (Def 1256) so later exterior
+         # presets and Azmodan (1311)..Season 2 arenas (1316) stay frozen.
+         body_exits=[(3,0),(4,1)], exclusive_exits=True,
+         stock_exit_presets=(24,25), reserved_exit_stub=True, initializer=0x3fac10,
          entry_preset=51,
          # Purpose-built Fallen war camp in the wilderness (arenas.py). Level
          # 158 only supplies the row and its slot-2 red portal; arenas.LEVEL
          # switches it to the Act 1 wilderness tiles.
          arena_template=158, arena_ds1="custom:highlands", arena_return=(2,83)),
-    dict(key="travincal", name="Fallen Travincal", body_template=83, exterior=True,
-         body_size=(64,64), body_entry=(6,83), body_exits=[(0,64)], initializer=0x3fcbe0,
+    dict(key="travincal", name="Fallen Travincal", body_template=101,
+         # Custom modular 16x16 sunlit Zakarum temple courtyards (travincal_rooms.py):
+         # 38 private lvlprest rows allocated inside reserved slots 1115..1152
+         # (ordinary x2 + blood-altar shrine themes + entry plazas + Council exit
+         # sanctums), paired with a plugin-shaped winding temple procession.
+         # Keeps 6 disabled reserved stubs at Def 1257..1262 where the retired
+         # outdoor Travincal copies sat so 1263..1316 stay frozen.
+         custom_maze_rooms="travincal", retired_exterior_presets=6,
+         body_rooms=(18, 18, 18), body_rooms_per_tier=0, body_merge=1000,
+         body_room_size=(16, 16),
+         body_level_overrides={"Intensity": "0", "Red": "0", "Green": "0", "Blue": "0",
+                               "Layer": "57", "SoundEnv": "25",
+                               # Travincal's (83) critters, object groups and level
+                               # group; template 101 carries the indoor Durance ones.
+                               "cmon1": "snake", "cmon2": "parrot", "cpct2": "30",
+                               "ObjGrp0": "31", "ObjGrp2": "40", "ObjGrp3": "42",
+                               "ObjGrp4": "69", "ObjGrp5": "62",
+                               "ObjPrb0": "33", "ObjPrb2": "50", "ObjPrb3": "33",
+                               "ObjPrb4": "33", "ObjPrb5": "35",
+                               "LevelGroup": "Act 3 - Travincal",
+                               # Also Travincal's: 101 has the indoor 3700 and 1.
+                               "WarpDist": "2025", "LOSDraw": "0"},
+         # Hidden NoInteract lvlwarp 50 on slot 6 + RED_PORTAL_LANDING (main 33)
+         # gives a clean open-plaza arrival with zero phantom self-teleport click box.
+         body_entry=(6, 50), body_exits=[(0, 64)],
          # Purpose-built High Council courtyard walled by Travincal's stone
          # terraces (arenas.py). Level 148 supplies the row and its slot-2 red
          # portal; arenas.PRESET adds Kurast's terraces to its Dt1Mask.
          arena_template=148, arena_ds1="custom:travincal", arena_return=(2,83)),
     dict(key="steppes", name="Ashen Steppes", body_template=104, exterior=True,
          # Outer Steppes has no stock dungeon entrance: entry_preset adds a
-         # mesa entrance as the arrival.
-         body_size=(80,64), body_entry=(1,69), body_exits=[(7,69)], exit_preset=811, entry_preset=811,
+         # mesa entrance as the arrival. 88x64 (11x8 cells, within MAP_BODY_CELL
+         # 220) keeps walkable area (~2,883 tiles) for Field::Serpent's 3-lane S-route.
+         body_size=(88,64), body_entry=(1,69), body_exits=[(7,69)], exit_preset=811, entry_preset=811,
          # Purpose-built ruined bastion on the mesa (arenas.py). Level 165 only
          # supplies the row and its slot-0 red portal; arenas.LEVEL switches it
          # to the Mesa tileset.
@@ -386,6 +437,7 @@ THEMES += [
     # as the maze allows. Both are real DT1 warps, visible and clickable.
     dict(key="infernal", name="Infernal Rift", body_template=125, exterior=True,
          body_level_type=28, body_size=(200,200), body_rooms=(22,22,22), body_rooms_per_tier=1,
+         body_merge=1000,
          body_entry=(6,70), body_exits=[(7,70)], stairs_preset=852, initializer=0,
          # Purpose-built hellforge in the Infernal Pit's fortress style
          # (arenas.py). Level 165 supplies the row: Act 4 Lava tiles and its

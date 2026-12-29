@@ -31,10 +31,11 @@ def scripted(key, slots):
 
 
 class MappingContract(unittest.TestCase):
-    def test_sandswept_arrives_on_stairs_up_and_leaves_by_trapdoor(self):
-        # The Lair assigns its Next room first and the portal lands there. The
-        # plugin builds that room from the Prev DS1 (stairs up, slot 0) and the
-        # Prev room from the Next DS1 (trapdoor, slot 1) into the arena.
+    def test_sandswept_uses_tomb_tileset_and_maze_preset_swaps(self):
+        # Sandswept Tomb uses the Act 2 Tomb tileset (LevelType 17, template 56):
+        # Prev (444-447, slot 0, lvlwarp 45) is the origin room, so arrival is
+        # always on stairs up with no MazePresetSwaps, and Next (448-451, slot 4,
+        # lvlwarp 46) carries the stairs down into the Warden's sanctum.
         import exterior
         header = gen.DEFAULT_PLUGIN_HEADER.read_text(encoding='utf-8')
         body = header.split('MazePresetSwaps[] {', 1)[1].split('};', 1)[0]
@@ -42,18 +43,138 @@ class MappingContract(unittest.TestCase):
         presets = gen.Table(gen.EXCEL / 'lvlprest.txt')
         for p in self.plans:
             row = self.levels.find(self.levels.col('Id'), str(p['body_id']))
-            if p['theme']['key'] != 'desert':
+            if p['theme']['key'] == 'desert':
+                self.assertEqual(row[self.levels.col('LevelType')], '17')
+                self.assertLess(int(row[self.levels.col('Layer')]), cfg.AUTOMAP_LAYER_COUNT)
+                for col in ('SizeX', 'SizeY', 'SizeX(N)', 'SizeY(N)', 'SizeX(H)', 'SizeY(H)'):
+                    self.assertEqual(row[self.levels.col(col)], '200', col)
+                self.assertEqual((row[self.levels.col('Vis0')], row[self.levels.col('Warp0')]), (str(p['body_id']), '45'))
+                self.assertEqual((row[self.levels.col('Vis4')], row[self.levels.col('Warp4')]), (str(p['boss_id']), '46'))
                 self.assertFalse(any(s[0] == p['body_id'] for s in swaps))
-                continue
-            self.assertEqual((row[self.levels.col('Vis0')], row[self.levels.col('Warp0')]), (str(p['body_id']), '48'))
-            self.assertEqual((row[self.levels.col('Vis1')], row[self.levels.col('Warp1')]), (str(p['boss_id']), '49'))
-            for side, (prev, nxt) in zip('WESN', ((497, 501), (498, 502), (499, 503), (500, 504))):
-                self.assertIn((p['body_id'], 18, nxt, prev), swaps)
-                self.assertIn((p['body_id'], 18, prev, nxt), swaps)
-                for def_id, slot in ((prev, 0), (nxt, 1)):
-                    rel = presets.find(presets.col('Def'), str(def_id))[presets.col('File1')]
+                for prev, nxt in ((444, 448), (445, 449), (446, 450), (447, 451)):
+                    for def_id, slot in ((prev, 0), (nxt, 4)):
+                        rel = presets.find(presets.col('Def'), str(def_id))[presets.col('File1')]
+                        data = boss_rooms._stock(gen.Path('global/tiles') / rel).read_bytes()
+                        self.assertEqual({s for _, _, s in exterior.warp_markers(data)}, {slot}, rel)
+            elif p['theme']['key'] == 'frozen':
+                # Frozen swaps its unlinked Next stairs (1022-1025) with warp-free Theme rooms (1030-1033).
+                for nxt, theme_def in ((1022, 1030), (1023, 1031), (1024, 1032), (1025, 1033)):
+                    self.assertIn((p['body_id'], 33, nxt, theme_def), swaps)
+                    self.assertIn((p['body_id'], 33, theme_def, nxt), swaps)
+                    rel = presets.find(presets.col('Def'), str(theme_def))[presets.col('File1')]
                     data = boss_rooms._stock(gen.Path('global/tiles') / rel).read_bytes()
-                    self.assertEqual({s for _, _, s in exterior.warp_markers(data)}, {slot}, rel)
+                    self.assertEqual(list(exterior.warp_markers(data)), [], rel)
+            elif p['theme']['key'] == 'travincal':
+                import travincal_rooms as tr
+                trav_swaps = [s for s in swaps if s[0] == p['body_id']]
+                self.assertEqual(len(trav_swaps), tr.PRESET_COUNT)
+                for offset in range(tr.PRESET_COUNT):
+                    self.assertIn((p['body_id'], 22, tr.STOCK_ORDINARY_FIRST + offset,
+                                   cfg.RESERVED_PREST_FIRST + offset), swaps)
+            else:
+                self.assertFalse(any(s[0] == p['body_id'] for s in swaps))
+
+    def test_maze_merge_and_room_tuning(self):
+        maze = gen.Table(gen.EXCEL / 'lvlmaze.txt')
+        expected_merge = {
+            'desert': '1000',
+            'kurast': '1000',
+            'catacombs': '1000',
+            'frozen': '1000',
+            'worldstone': '1000',
+            'travincal': '1000',
+            'infernal': '1000',
+        }
+        for p in self.plans:
+            key = p['theme']['key']
+            if key not in expected_merge:
+                continue
+            row = maze.find(maze.col('Level'), str(p['body_id']))
+            self.assertEqual(row[maze.col('Merge')], expected_merge[key], key)
+            if key == 'desert':
+                for col in ('Rooms', 'Rooms(N)', 'Rooms(H)'):
+                    self.assertEqual(row[maze.col(col)], '24', col)
+                self.assertEqual((row[maze.col('SizeX')], row[maze.col('SizeY')]), ('16', '16'))
+            if key == 'travincal':
+                for col in ('Rooms', 'Rooms(N)', 'Rooms(H)'):
+                    self.assertEqual(row[maze.col(col)], '18', col)
+                self.assertEqual((row[maze.col('SizeX')], row[maze.col('SizeY')]), ('16', '16'))
+            if key == 'kurast':
+                self.assertEqual(row[maze.col('Rooms(H)')], '28')
+                self.assertEqual((row[maze.col('SizeX')], row[maze.col('SizeY')]), ('12', '12'))
+            if key == 'worldstone':
+                self.assertEqual(row[maze.col('Rooms(H)')], '48')
+
+    def test_kurast_uses_durance_tileset_and_exclusive_warps(self):
+        import copy
+        import exterior
+        from unittest.mock import patch
+        tp = next(p for p in self.plans if p['theme']['key'] == 'kurast')
+        body_id, boss_id = str(tp['body_id']), str(tp['boss_id'])
+        presets = gen.Table(gen.EXCEL / 'lvlprest.txt')
+
+        expected_presets = {
+            784: (3, body_id, '66'),  # Prev W -> self, Mephisto Up R
+            785: (2, body_id, '65'),  # Prev E -> self, Mephisto Up L
+            786: (3, body_id, '66'),  # Prev S -> self, Mephisto Up R
+            787: (2, body_id, '65'),  # Prev N -> self, Mephisto Up L
+            788: (1, boss_id, '68'),  # Next W -> arena, Mephisto Down R
+            789: (0, boss_id, '67'),  # Next E -> arena, Mephisto Down L
+            790: (1, boss_id, '68'),  # Next S -> arena, Mephisto Down R
+            791: (0, boss_id, '67'),  # Next N -> arena, Mephisto Down L
+        }
+        for def_id, (expected_slot, _, _) in expected_presets.items():
+            rel = presets.find(presets.col('Def'), str(def_id))[presets.col('File1')]
+            data = boss_rooms._stock(gen.Path('global/tiles') / rel).read_bytes()
+            self.assertEqual({s for _, _, s in exterior.warp_markers(data)}, {expected_slot},
+                             f'lvlprest {def_id} ({rel})')
+
+        for bank in (gen.EXCEL, gen.EXCEL / 'base'):
+            levels = gen.Table(bank / 'levels.txt')
+            maze = gen.Table(bank / 'lvlmaze.txt')
+            body = levels.find(levels.col('Id'), body_id)
+            boss = levels.find(levels.col('Id'), boss_id)
+            stock100 = levels.find(levels.col('Id'), '100')
+            stock101 = levels.find(levels.col('Id'), '101')
+
+            self.assertEqual(body[levels.col('LevelType')], '22', bank)
+            self.assertEqual(body[levels.col('DrlgType')], '1', bank)
+            layer = int(body[levels.col('Layer')])
+            self.assertGreaterEqual(layer, 0, bank)
+            self.assertLess(layer, cfg.AUTOMAP_LAYER_COUNT, bank)
+            self.assertEqual(layer, int(stock101[levels.col('Layer')]), bank)
+            self.assertEqual(body[levels.col('Waypoint')], '255', bank)
+            self.assertEqual((body[levels.col('QuestFlag')], body[levels.col('QuestFlagEx')]), ('', ''), bank)
+
+            for def_id, (slot, dest_id, warp_id) in expected_presets.items():
+                self.assertEqual(body[levels.col(f'Vis{slot}')], dest_id, f'{bank} def {def_id} Vis{slot}')
+                self.assertEqual(body[levels.col(f'Warp{slot}')], warp_id, f'{bank} def {def_id} Warp{slot}')
+                self.assertEqual(stock100[levels.col(f'Warp{slot}')], warp_id, f'stock 100 Warp{slot}')
+                self.assertEqual(stock101[levels.col(f'Warp{slot}')], warp_id, f'stock 101 Warp{slot}')
+            for slot in range(4, 8):
+                self.assertEqual((body[levels.col(f'Vis{slot}')], body[levels.col(f'Warp{slot}')]), ('0', '-1'))
+            self.assertEqual((boss[levels.col('Vis2')], boss[levels.col('Warp2')]), (body_id, '65'))
+
+            mrow = maze.find(maze.col('Level'), body_id)
+            for col in ('Rooms', 'Rooms(N)', 'Rooms(H)'):
+                self.assertEqual(mrow[maze.col(col)], '28', f'{bank} {col}')
+            self.assertEqual((mrow[maze.col('SizeX')], mrow[maze.col('SizeY')]), ('12', '12'), bank)
+            self.assertEqual(mrow[maze.col('Merge')], '1000', bank)
+
+        header = gen.DEFAULT_PLUGIN_HEADER.read_text(encoding='utf-8')
+        self.assertIn(f'{{ {body_id}, {boss_id}, 2, 0, 2, 65, 67, 65 }}', header)
+        layers_line = re.search(r'MapBaseAutomapLayers\[ThemeCount\]\[2\] = \{([^;]+)\};', header)[1]
+        layers = re.findall(r'\{(\d+),(\d+)\}', layers_line)
+        self.assertEqual(layers[tp['theme_index']], ('75', '76'))
+
+        # Guard: accidental multiple body_exits without exclusive_exits must still fail.
+        bad_plans = copy.deepcopy(self.plans)
+        bad_kurast = next(p for p in bad_plans if p['theme']['key'] == 'kurast')
+        bad_kurast['theme']['exclusive_exits'] = False
+        templates = gen.Table(gen.EXCEL / 'levels.txt')
+        with patch.object(gen, 'Table', return_value=templates):
+            with self.assertRaises(SystemExit):
+                gen.gen_levels(bad_plans)
 
     def test_map_populations_are_varied_and_fit_the_native_region(self):
         for key, codes in cfg.MAP_MONSTERS.items():
@@ -119,6 +240,8 @@ class MappingContract(unittest.TestCase):
                     self.assertGreaterEqual(layer,0)
                     self.assertLess(layer,100)
                     expected=template[levels.col('Layer')]
+                    if role=='body' and p['theme'].get('body_level_overrides'):
+                        expected=p['theme']['body_level_overrides'].get('Layer', expected)
                     spec=boss_rooms.arena_spec(p['theme'], p['tier'])
                     if role=='boss' and spec.startswith('custom:'):
                         import arenas
@@ -1402,14 +1525,22 @@ class MappingContract(unittest.TestCase):
             self.assertEqual(boss[self.levels.col('Act')], '4')
             exits = {(i, int(body[warp[i]])) for i in range(8) if body[vis[i]] == str(p['boss_id'])}
             self.assertEqual(exits, set(theme['body_exits']))
-            # One way in per return warp: a second exit into the one-return
-            # arena crashed the client on hover (Frozen Depths, 2026-10-06).
-            self.assertEqual(len(exits), 1)
+            # One way in per return warp: a second simultaneous exit into the
+            # one-return arena crashed the client on hover (Frozen Depths,
+            # 2026-10-06). Orientation-exclusive tilesets (exclusive_exits=True)
+            # link multiple Vis slots that never spawn simultaneously.
+            if theme.get('exclusive_exits'):
+                self.assertGreaterEqual(len(exits), 1)
+            else:
+                self.assertEqual(len(exits), 1)
             # The entry stairs are a live warp that points at the body itself:
             # that is what makes the portal land there instead of at the
             # arena stairs. Nothing else may link out of the body.
             entries = {(i, int(body[warp[i]])) for i in range(8) if body[vis[i]] == str(p['body_id'])}
-            self.assertEqual(entries, set(theme.get('body_entries', [tuple(theme['body_entry'])])))
+            expected_entries = set(theme.get('body_entries', [tuple(theme['body_entry'])] if theme.get('body_entry') is not None else []))
+            self.assertEqual(entries, expected_entries)
+            if not expected_entries:
+                self.assertEqual(body[self.levels.col('Position')], '1')
             self.assertFalse(any(body[vis[i]] not in ('0', str(p['boss_id']), str(p['body_id']))
                                  for i in range(8)))
             self.assertTrue(all(body[warp[i]] == '-1' for i in range(8) if body[vis[i]] == '0'))
@@ -1418,9 +1549,17 @@ class MappingContract(unittest.TestCase):
             self.assertEqual(boss[vis[theme['arena_return'][0]]], str(p['body_id']))
 
     def test_themes_use_distinct_tilesets(self):
+        # Corrupted Durance (stock 12x12 indoor Durance maze) and Fallen Travincal
+        # (custom 16x16 sunlit Zakarum courtyard kit) both live in (DrlgType 1,
+        # LevelType 22), distinguished by custom_maze_rooms so no two themes share
+        # the same stock room pool.
         c_id = self.levels.col('Id')
-        types = [str(t.get('body_level_type') or
-                     self.levels.find(c_id, str(t['body_template']))[self.levels.col('LevelType')])
+        c_drlg = self.levels.col('DrlgType')
+        c_type = self.levels.col('LevelType')
+        types = [(self.levels.find(c_id, str(t['body_template']))[c_drlg],
+                  str(t.get('body_level_type') or
+                      self.levels.find(c_id, str(t['body_template']))[c_type]),
+                  t.get('custom_maze_rooms', ''))
                  for t in cfg.THEMES]
         self.assertEqual(len(set(types)), len(types))
 
