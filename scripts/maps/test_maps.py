@@ -982,7 +982,7 @@ class MappingContract(unittest.TestCase):
                     self.assertEqual(row[monsters.col(field)], '0')
                 for field in ('corpseSel', 'revive'):
                     self.assertEqual(marker[stats2.col(field)], '0')
-                self.assertEqual(marker[stats2.col('automapCel')], '305')
+                self.assertEqual(marker[stats2.col('automapCel')], '')
                 for diff in ('', '(N)', '(H)'):
                     self.assertEqual(int(row[monsters.col('Level' + diff)]), cfg.MAP_AREA_LEVEL)
                     for res in ('Dm', 'Ma', 'Fi', 'Li', 'Co', 'Po'):
@@ -1693,7 +1693,15 @@ class MappingContract(unittest.TestCase):
                         self.assertTrue((boss_rooms.STOCK_CACHE / comp['prefab'][len('data/'):]).exists(),
                                         comp['prefab'])
 
-    def test_every_warden_has_its_own_marker_row_and_death_portal(self):
+    def test_no_map_monster_leaves_an_automap_trail(self):
+        # D2R stamps an automapCel at every spot the unit is drawn.
+        for bank in (gen.EXCEL, gen.EXCEL / 'base'):
+            stats2 = gen.Table(bank / 'monstats2.txt')
+            marked = [r[stats2.col('Id')] for r in stats2.rows
+                      if r[stats2.col('Id')].startswith('rmap_') and r[stats2.col('automapCel')]]
+            self.assertEqual(marked, [])
+
+    def test_every_warden_has_its_own_stats_row_and_death_portal(self):
         stats2 = gen.Table(gen.EXCEL / 'monstats2.txt')
         skills = gen.Table(gen.EXCEL / 'skills.txt')
         skills.find(skills.col('skill'), boss_rooms.BOSS_DEATH_SKILL)
@@ -1703,7 +1711,8 @@ class MappingContract(unittest.TestCase):
             mon = self.monsters.find(self.monsters.col('Id'), name)
             self.assertEqual(mon[self.monsters.col('MonStatsEx')], name)
             marker = stats2.find(stats2.col('Id'), name)
-            self.assertEqual(marker[stats2.col('automapCel')], boss_rooms.BOSS_AUTOMAP_CEL)
+            # An automapCel is stamped wherever the unit goes: a moving Warden leaves a trail.
+            self.assertEqual(marker[stats2.col('automapCel')], '')
             death = [(mon[self.monsters.col(f'Sk{i}mode')], mon[self.monsters.col(f'Sk{i}lvl')])
                      for i in range(1, 9) if mon[self.monsters.col(f'Skill{i}')] == boss_rooms.BOSS_DEATH_SKILL]
             self.assertEqual(death, [('DT', '1')], name)
