@@ -548,9 +548,14 @@ class Kit:
         """Clone a missile row. It is drawn as the source's HD unit, or as `unit`, the
         name of a file in data/hd/missiles."""
         column = self.missiles.col('*ID')
-        top = max(int(r[column]) for r in self.missiles.rows if r[column].isdigit())
+        # Hand-authored missiles can follow the generated block. Keep existing
+        # map IDs stable and skip any occupied IDs when the block grows.
+        next_id = 1 + max(int(r[column]) for r in self.missiles.head() if r[column].isdigit())
+        taken = {int(r[column]) for r in self.missiles.rows[self.missiles.next_index:] if r[column].isdigit()}
+        while next_id in taken:
+            next_id += 1
         _, full = self._clone(self.missiles, 'Missile', source, name,
-                              {'*ID': top + 1, 'CollideFriend': '0', **values})
+                              {'*ID': next_id, 'CollideFriend': '0', **values})
         self.sources[full] = source
         if unit:
             self.units[full] = unit
