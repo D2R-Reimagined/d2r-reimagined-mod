@@ -5,7 +5,7 @@ import struct
 import unittest
 
 from stage_warden_models import JOB, STUDIO, bindings, table
-from warden_encounters import CASTS, ENCOUNTERS, KITS
+from warden_encounters import CASTS, ENCOUNTERS, KITS, MODES
 import warden_fx
 from warden_fx import particles
 from warden_fx.missiles import FLIGHTS
@@ -77,6 +77,33 @@ class Scores(unittest.TestCase):
                 self.assertTrue((REPO / path).is_file())
                 textures = [t['path'] for t in unit['dependencies']['textures'] if '/wardens/' in t['path']]
                 self.assertTrue(textures and all((REPO / p).is_file() for p in textures))
+
+    def test_native_modes_play_clips_of_their_own_length(self):
+        # A skill in a native mode is cut off, or lands beside its pose, if the clip was made for another length.
+        from generate_maps import EXCEL, REPO, Table
+        data, native, at = (REPO / 'data/global/animdata.d2').read_bytes(), {}, 0
+        for _ in range(256):
+            count, = struct.unpack_from('<I', data, at)
+            at += 4
+            for _ in range(count):
+                name, frames, speed, flags = struct.unpack_from('<8sII144s', data, at)
+                native[name.split(b'\0')[0].decode().upper()] = (frames, speed, [i for i, f in enumerate(flags[:frames]) if f])
+                at += 160
+        monsters, stats2 = Table(EXCEL / 'monstats.txt'), Table(EXCEL / 'monstats2.txt')
+        for key in ENCOUNTERS:
+            actor = REPO / 'data' / folder(key)
+            boss = monsters.find(0, f'rmap_{key}_boss')
+            weapon = stats2.find(0, boss[monsters.col('MonStatsEx')])[stats2.col('BaseW')].lower()
+            states = json.loads((actor / f'warden_{key}_state_machine.json').read_bytes())['states'][:15]
+            tracks = json.loads((actor / 'animation/combined.timelines').read_bytes())['timelines']
+            modes = {boss[monsters.col(f'Sk{i}mode')] for i in range(1, 9) if boss[monsters.col(f'Skill{i}')]}
+            for mode in {'A1'} | {m for m in modes if m != 'DT' and not m.startswith('seq_')}:
+                clip, = next(s for s in states if s['modeId'] == MODES.index(mode))['animationBindings'][weapon]
+                frames, speed, hits = native[(boss[monsters.col('Code')] + mode + weapon).upper()]
+                ticks = [round(25 * e['eventTimestamp']) for e in tracks[clip]['animationEvents']]
+                with self.subTest(warden=key, mode=mode, clip=clip):
+                    self.assertEqual(round(25 * tracks[clip]['duration']), round(frames * 256 / speed))
+                    self.assertIn(round(hits[0] * 256 / speed), ticks)
 
     def test_roster(self):
         self.assertEqual(set(FLIGHTS), set(ENCOUNTERS))

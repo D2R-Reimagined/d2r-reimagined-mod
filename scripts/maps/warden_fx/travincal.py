@@ -15,9 +15,9 @@ def score(burst):
 
     return dict(
         attack1=[
-            burst(3, gilt, 'westHand', y=1.34),
-            burst(5, spark, 'westHand', y=2.634),
-            burst(5, scuff, 'westHand', x=-.326, y=2.139, z=.564),
+            burst(5, gilt, 'westHand', y=1.34),
+            burst(8, spark, 'westHand', y=2.634),
+            burst(8, scuff, 'westHand', x=-.326, y=2.139, z=.564),
         ],
         attack2=[
             # Catch the light on opposing flanges through the lateral sweep.
@@ -36,13 +36,13 @@ def score(burst):
         signature=[
             pan(0, gilt, 'light'),
             pan(1, gilt, 'heavy'),
-            burst(2, spark, 'yoke', y=-.461, z=.153),
-            burst(3, seal, 'beam', z=.066),
-            pan(3, spark, 'heavy'),
-            burst(3, gilt, 'westHand', y=1.34),
-            burst(5, spark, 'westHand', y=2.634),
+            burst(3, spark, 'yoke', y=-.461, z=.153),
+            burst(4, seal, 'beam', z=.066),
+            pan(4, spark, 'heavy'),
+            burst(4, gilt, 'westHand', y=1.34),
+            burst(6, spark, 'westHand', y=2.634),
             # Even at its lowest point the flange clears the ground by
             # one unit. Let its charge die on the edge, off the court.
-            burst(8, gilt, 'westHand', x=-.326, y=2.139, z=.564),
+            burst(9, gilt, 'westHand', x=-.326, y=2.139, z=.564),
         ],
     )

@@ -158,13 +158,13 @@
     "attack1": {
       "type": "AnimationTimeline",
       "name": "attack1",
-      "duration": 0.32,
+      "duration": 0.84,
       "timeStep": 0.04,
       "animationEvents": [
         {
           "type": "SpawnVFX",
           "name": "SpawnVFX_Item000",
-          "eventTimestamp": 0.12,
+          "eventTimestamp": 0.32,
           "duration": 0.0,
           "isCritical": false,
           "eventParams": [
@@ -223,7 +223,7 @@
         {
           "type": "SpawnVFX",
           "name": "SpawnVFX_Item001",
-          "eventTimestamp": 0.2,
+          "eventTimestamp": 0.52,
           "duration": 0.0,
           "isCritical": false,
           "eventParams": [
@@ -282,7 +282,7 @@
         {
           "type": "SpawnVFX",
           "name": "SpawnVFX_Item002",
-          "eventTimestamp": 0.24,
+          "eventTimestamp": 0.56,
           "duration": 0.0,
           "isCritical": false,
           "eventParams": [
@@ -1446,6 +1446,191 @@
       "duration": 0.08,
       "timeStep": 0.04,
       "animationEvents": []
+    },
+    "blink": {
+      "type": "AnimationTimeline",
+      "name": "blink",
+      "duration": 0.64,
+      "timeStep": 0.04,
+      "animationEvents": [
+        {
+          "type": "SpawnVFX",
+          "name": "SpawnVFX_Item000",
+          "eventTimestamp": 0.2,
+          "duration": 0.0,
+          "isCritical": false,
+          "eventParams": [
+            {
+              "type": "VFXSourceAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_filename000",
+              "parameterName": "filename",
+              "value": "data/hd/vfx/particles/overlays/monster/sricehit/fx_sr_icehit.particles"
+            },
+            {
+              "type": "AttachToEntityAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_attachToEntity000",
+              "parameterName": "attachToEntity",
+              "value": true
+            },
+            {
+              "type": "BoneNameAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_boneName000",
+              "parameterName": "boneName",
+              "value": "veil"
+            },
+            {
+              "type": "OrientationBoneNameAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_orientationBoneName000",
+              "parameterName": "orientationBoneName",
+              "value": ""
+            },
+            {
+              "type": "TranslationOffsetAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_translationOffset000",
+              "parameterName": "translationOffset",
+              "value": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              }
+            },
+            {
+              "type": "RotationOffsetAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_rotationOffset000",
+              "parameterName": "rotationOffset",
+              "value": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              }
+            },
+            {
+              "type": "HardKillVFXAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_hardKillOnTimeout000",
+              "parameterName": "hardKillOnTimeout",
+              "value": false
+            }
+          ]
+        },
+        {
+          "type": "SpawnVFX",
+          "name": "SpawnVFX_Item001",
+          "eventTimestamp": 0.36,
+          "duration": 0.0,
+          "isCritical": false,
+          "eventParams": [
+            {
+              "type": "VFXSourceAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_filename001",
+              "parameterName": "filename",
+              "value": "data/hd/vfx/particles/overlays/monster/sricehit/fx_sr_icehit.particles"
+            },
+            {
+              "type": "AttachToEntityAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_attachToEntity001",
+              "parameterName": "attachToEntity",
+              "value": true
+            },
+            {
+              "type": "BoneNameAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_boneName001",
+              "parameterName": "boneName",
+              "value": "lrib2"
+            },
+            {
+              "type": "OrientationBoneNameAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_orientationBoneName001",
+              "parameterName": "orientationBoneName",
+              "value": ""
+            },
+            {
+              "type": "TranslationOffsetAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_translationOffset001",
+              "parameterName": "translationOffset",
+              "value": {
+                "x": -3.062,
+                "y": 1.207,
+                "z": -1.133
+              }
+            },
+            {
+              "type": "RotationOffsetAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_rotationOffset001",
+              "parameterName": "rotationOffset",
+              "value": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              }
+            },
+            {
+              "type": "HardKillVFXAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_hardKillOnTimeout001",
+              "parameterName": "hardKillOnTimeout",
+              "value": false
+            }
+          ]
+        },
+        {
+          "type": "SpawnVFX",
+          "name": "SpawnVFX_Item002",
+          "eventTimestamp": 0.4,
+          "duration": 0.0,
+          "isCritical": false,
+          "eventParams": [
+            {
+              "type": "VFXSourceAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_filename002",
+              "parameterName": "filename",
+              "value": "data/hd/vfx/particles/overlays/monster/sricehit/fx_sr_icehit.particles"
+            },
+            {
+              "type": "AttachToEntityAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_attachToEntity002",
+              "parameterName": "attachToEntity",
+              "value": true
+            },
+            {
+              "type": "BoneNameAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_boneName002",
+              "parameterName": "boneName",
+              "value": "rrib2"
+            },
+            {
+              "type": "OrientationBoneNameAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_orientationBoneName002",
+              "parameterName": "orientationBoneName",
+              "value": ""
+            },
+            {
+              "type": "TranslationOffsetAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_translationOffset002",
+              "parameterName": "translationOffset",
+              "value": {
+                "x": 2.955,
+                "y": 1.725,
+                "z": -1.185
+              }
+            },
+            {
+              "type": "RotationOffsetAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_rotationOffset002",
+              "parameterName": "rotationOffset",
+              "value": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              }
+            },
+            {
+              "type": "HardKillVFXAnimationEventParameter",
+              "name": "SpawnVFX_Track_eventParams_hardKillOnTimeout002",
+              "parameterName": "hardKillOnTimeout",
+              "value": false
+            }
+          ]
+        }
+      ]
     }
   }
 }

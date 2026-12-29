@@ -27,20 +27,26 @@ def encode(doc):
     return (json.dumps(doc, indent=2, ensure_ascii=False) + '\n').encode()
 
 
+def native_ticks(contact, field):
+    """Length or hit of a native attack in 25 Hz ticks. AnimData counts frames of 256/speed ticks."""
+    return round(contact[field] * 256 / contact['speed_fp8'])
+
+
 def render(key, folder, warden):
     """Rebuild only combat events against the exported contact samples."""
     timeline = json.loads((folder / 'animation/combined.timelines').read_bytes())
     skeleton = (folder / 'skeleton' / (folder.name + '.skeleton')).read_bytes()
     scores = import_module('.' + key, __name__).score(burst)
-    if set(scores) != {'attack1', 'attack2', 'cast', 'signature'}:
-        raise ValueError(f'{key}: expected four combat scores')
+    if set(scores) != set(warden['combatCues']) or not {'attack1', 'attack2', 'cast', 'signature'} <= set(scores):
+        raise ValueError(f'{key}: expected one score for each combat clip')
     for clip, events in scores.items():
         track = timeline['timelines'][clip]
         ticks = round(track['duration'] * 25)
         if track['animationEvents'] or abs(track['timeStep'] - .04) > 1e-6:
             raise ValueError(f'{key}/{clip}: unexpected source events or tick rate')
         beats = sorted(map(int, warden['combatCues'][clip]))
-        contact = warden['contacts'].get(clip, {}).get('hit', beats[1])
+        native = warden['contacts'].get(clip)
+        contact = native_ticks(native, 'hit') if native else beats[1]
         counts = Counter(round(e['eventTimestamp'] * 25) for e in events)
         lo, hi = (4, 10) if clip == 'signature' else (2, 5)
         if (not lo <= len(events) <= hi or max(counts.values()) > 3 or contact != beats[1]
