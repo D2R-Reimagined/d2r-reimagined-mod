@@ -421,6 +421,20 @@ class Creatures(unittest.TestCase):
                     self.assertEqual(_checks.name_problems(creature, names), [])
                     self.assertEqual(_checks.effect_problems(creature), [])
 
+    def test_only_a_buff_ring_touches_its_own_side(self):
+        """Dirgedrum's ring shipped with CollideFriend 0 once: it flew through every ally and buffed none."""
+        table = gen.Table(gen.EXCEL / 'missiles.txt')
+        friend, hit = table.col('CollideFriend'), table.col('pSrvHitFunc')
+        for key, name, value, problem in (('dirgedrum', 'surge', '0', 'never touches it'),
+                                          ('shroudray', 'crescent', '1', 'would hit its own side')):
+            row = table.find(0, f'rmob_{key}_{name}')
+            self.assertEqual(row[hit] == _checks.BUFFS, value == '0')
+            row[friend] = value
+            creature = next(c for c in self.creatures if c.key == key)
+            found = _checks.row_problems(creature, {**self.tables, 'missiles': table}, self.hd)
+            self.assertEqual([p for p in found if problem not in p], [])
+            self.assertEqual(len(found), 1)
+
     def test_the_header_names_the_compiled_ids(self):
         header = gen.DEFAULT_PLUGIN_HEADER.read_text(encoding='utf-8')
         body = header.split('PopulationProfiles[ThemeCount]')[1].split('= {', 1)[1].split('};', 1)[0]

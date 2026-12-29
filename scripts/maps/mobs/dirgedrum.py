@@ -223,8 +223,10 @@ SOUNDS = {'signature': {BEATS[0]: ('siege_beast_stomp_hd1', 110), BEATS[1]: ('si
 def build(kit):
     # The state everyone near it gets, the drum too. One state, so that two drums refresh it and never add up.
     kit.state('bloodlust', 'tattoo', {'curse': ''})
-    # The ring that carries it: 64 missiles that touch friends only and cannot be seen. The wave shows where it is.
-    kit.missile('shout', 'surge', {'Vel': VEL, 'MaxVel': VEL, 'Accel': '', 'Range': RUNS, 'TravelSound': '', 'InitSteps': ''})
+    # The ring that carries it: 64 missiles that cannot be seen. The wave shows where it is. It has to touch friends,
+    # or it buffs nobody.
+    kit.missile('shout', 'surge', {'Vel': VEL, 'MaxVel': VEL, 'Accel': '', 'Range': RUNS, 'TravelSound': '', 'InitSteps': '',
+                                   'CollideFriend': 1})
     kit.skill('Shout', 'war_tattoo', {
         'srvmissilea': '@surge', 'cltmissilea': '@surge', 'cltdofunc': '', 'aurastate': '@tattoo', 'auratargetstate': '@tattoo',
         'auralencalc': SURGE, 'aurastat1': 'velocitypercent', 'aurastatcalc1': 35, 'aurastat2': 'attackrate',

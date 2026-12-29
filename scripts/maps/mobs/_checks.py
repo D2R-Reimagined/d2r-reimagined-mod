@@ -15,6 +15,7 @@ ORDERED = ('monstats', 'monstats2', 'skills', 'missiles', 'states')
 SERVER = ('srvmissile', 'srvmissilea', 'srvmissileb', 'srvmissilec')
 LOD_INDEX = 'data/hd/model_lod_desc'  # .bin decides what is drawn, .json lists the same models
 CLIENT = ('cltmissile', 'cltmissilea', 'cltmissileb', 'cltmissilec', 'cltmissiled')
+BUFFS = '18'  # pSrvHitFunc of Shout's ring: it gives the skill's aura to allies, and harms nobody
 
 
 def cells(table, name):
@@ -94,7 +95,10 @@ def row_problems(creature, tables, hd):
     for name, missile in missiles.items():
         if not name.startswith(creature.id + '_'):
             continue
-        if missile['CollideFriend'] not in ('', '0'):
+        friends = missile['CollideFriend'] not in ('', '0')
+        if missile['pSrvHitFunc'] == BUFFS and not friends:
+            out.append(f'{name} buffs its own side but never touches it. Set CollideFriend to 1')
+        elif friends and missile['pSrvHitFunc'] != BUFFS:
             out.append(f'{name} would hit its own side')
         if missile['Skill'] and not is_mob(missile['Skill']):
             out.append(f'{name} takes its damage from the stock skill {missile["Skill"]}. Set its Skill column')

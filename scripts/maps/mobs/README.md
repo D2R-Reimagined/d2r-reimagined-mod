@@ -104,7 +104,7 @@ def effects(burst):
 - **Plain modes** (`A1 A2 SC S1` to `S4`) work only if the fallback body has a hit frame for them.
 - **One event per sequence.** A charge or leap needs several, so it declares them: `Sequence({2: 1, 4: 1, 6: 1, 19: 1}, movement=True)`. Its skill keeps the source row's own animation columns. Any other list of events needs `reason='...'`. Three fields cover the odd cases, and `Sequence` explains them: `lead` for a charge that loops one clip until it arrives, `frames` for the angles of a fan, and `later` when the danger comes some ticks after the event.
 - **Windup.** Release no earlier than tick 12 if players should dodge. The dry run mentions an earlier one but allows it.
-- **Missiles.** Point the `clt` columns of a skill at your own missiles, or it draws its source's. Set a cloned missile's `Skill` column, or it deals its source's damage. `CollideFriend` is 0.
+- **Missiles.** Point the `clt` columns of a skill at your own missiles, or it draws its source's. Set a cloned missile's `Skill` column, or it deals its source's damage. `CollideFriend` is 0, unless the missile buffs allies (`pSrvHitFunc` 18, like Shout's ring): that one needs 1.
 - **Elites.** 330 Hell life or more means `elite`. A theme may hold 25% elites, which rules them out in Worldstone and Steppes.
 - **States.** `kit.state(source, name, values)` adds one. Prefer a stock state. The loader's state calls stop at id 511.
 - **Events.** At most 8 per clip, 10 with a good reason, including release points and sounds, and at most 3 on one tick. Lamp levels are (tick since spawn, intensity) pairs from tick 0 through lasts. An effect with steps is one event: `Count` holds a circle and all its marks. The dry run mentions a clip with more than 8.

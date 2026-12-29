@@ -6,6 +6,7 @@ import generate_maps as gen
 import maps_config as cfg
 import boss_rooms
 import mobs
+from mobs import _checks as mob_checks
 import warden_kits
 
 
@@ -904,12 +905,14 @@ class MappingContract(unittest.TestCase):
 
     def test_kit_missiles_never_hit_their_own_side(self):
         # CollideFriend = 1 lets a missile hit the caster and its allies (D2R
-        # data guide); the stock catapult charged bolts set it.
+        # data guide); the stock catapult charged bolts set it. A ring that buffs
+        # allies, like Shout's, needs it.
         for bank in (gen.EXCEL, gen.EXCEL / 'base'):
             missiles = gen.Table(bank / 'missiles.txt')
             for row in missiles.rows:
                 if row[missiles.col('Missile')].startswith(('rmap_', mobs.TAG)):
-                    self.assertIn(row[missiles.col('CollideFriend')], ('', '0'), row[missiles.col('Missile')])
+                    buffs = row[missiles.col('pSrvHitFunc')] == mob_checks.BUFFS
+                    self.assertIn(row[missiles.col('CollideFriend')], ('1',) if buffs else ('', '0'), row[missiles.col('Missile')])
 
     def test_warden_haste_is_a_self_aura_on_monster_speed_stats(self):
         skills = gen.Table(gen.EXCEL / 'skills.txt')
