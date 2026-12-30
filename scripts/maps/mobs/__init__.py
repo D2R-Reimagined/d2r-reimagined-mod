@@ -527,6 +527,8 @@ class Kit:
         if any(r[table.col(column)] == full for r in table.rows):
             raise SystemExit(f'{self.creature.key}: {full} is defined twice')
         row = list(table.find(table.col(column), source))
+        if table is self.skills and row[table.col('charclass')]:
+            row[table.col('maxlvl')] = cfg.MONSTER_SKILL_MAXLVL
         self.api.set_cells(row, table, {column: full, **{k: str(self.creature.own(v)) for k, v in values.items()}})
         table.append(row)
         return row, full

@@ -35,6 +35,8 @@ class Kit:
         """Clone `source` as `name`; returns the clone's skill ID."""
         skills = self.skills
         row = list(skills.find(skills.col('skill'), source))
+        if row[skills.col('charclass')]:
+            row[skills.col('maxlvl')] = cfg.MONSTER_SKILL_MAXLVL
         # The skill ID is the row index. The *Id column is only a comment and
         # hand rows (slord_*) carry stale ones, so max(*Id) + 1 pointed every
         # kit proc past the end of the table.

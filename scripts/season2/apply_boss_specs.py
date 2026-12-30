@@ -215,6 +215,9 @@ def apply_specs(check_only: bool = False) -> int:
                 errors.append(f"{sp.name}: skill {name!r} clone_from {clone_from!r} not found in skills.txt")
                 continue
             new_row = list(s_rows[s_index[clone_from]])
+            # Preserve the boss cap on player-skill clones unless the spec overrides it.
+            if new_row[s_col["charclass"]]:
+                new_row[s_col["maxlvl"]] = "25"
             new_row[s_col["skill"]] = name
             if name in s_index:
                 row_idx = s_index[name]

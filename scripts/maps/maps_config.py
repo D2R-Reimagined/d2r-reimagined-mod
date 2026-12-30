@@ -624,6 +624,9 @@ AFFIX_SUFFIXES = [
     },
 ]
 
+# Monster copies of player skills keep their own cap when the player cap changes.
+MONSTER_SKILL_MAXLVL = "25"
+
 # Stock Conviction, Might and Fanaticism use one state as both aurastate and
 # auratargetstate, and a unit holds one stat list per state. A player's own
 # copy of the aura (Infinity, a paladin, a merc) therefore replaces the map
