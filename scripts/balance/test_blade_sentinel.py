@@ -28,8 +28,8 @@ class BladeTests(unittest.TestCase):
         expected = {1: 8.5, 8: 29.5, 16: 61.5, 22: 91.5, 28: 145.5, 29: 162.5, 40: 349.5}
         for level, value in expected.items():
             self.assertEqual(mean_flat(blade, level), value)
-        self.assertEqual(contact(blade, 25, 50, 37.5), 748.5)
-        self.assertEqual(contact(fury, 25, 50, 37.5), 469.125)
+        self.assertEqual(contact(blade, 20, 40, 37.5), 445)
+        self.assertEqual(contact(fury, 20, 40, 37.5), 285.625)
         self.assertEqual(mana(blade, 25), 6)
         self.assertEqual(mana(fury, 25), 11)
         bolt = single(skills, "skill", "Lightning Sentry")

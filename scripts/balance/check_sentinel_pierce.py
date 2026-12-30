@@ -367,8 +367,8 @@ def player_routes():
 def cases():
     for resist in (0, 50, 75):
         for hard, soft, gear, expected in (
-            (0, 0, 0, 0), (25, 0, 0, 25), (0, 0, 10, 10),
-            (25, 0, 10, 35), (25, 15, 0, 30), (25, 30, 10, 45),
+            (0, 0, 0, 0), (20, 0, 0, 20), (0, 0, 10, 10),
+            (20, 0, 10, 30), (20, 15, 0, 25), (20, 30, 10, 40),
         ):
             v = gear + hard * int(mastery["Param7"]) + min(
                 soft // int(mastery["Param8"]), int(mastery["Param9"])

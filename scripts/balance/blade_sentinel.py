@@ -42,7 +42,8 @@ def compare(name, row, data, label):
             if old.get(k, "") != row.get(k, "")}
     expected = {}
     if label == "3.1.1" and name == "skills":
-        expected = {"passivestat13": ("", "passive_dmg_pierce"),
+        expected = {"maxlvl": ("25", "20"),
+                    "passivestat13": ("", "passive_dmg_pierce"),
                     "passivecalc13": ("", "stat('passive_dmg_pierce'.accr)")}
     if diff != expected:
         raise ValueError(f"{label} {name} changed (prior, source): {diff}")
@@ -161,23 +162,24 @@ def main():
     print("S/F/Shield hard | bonus | weapon | S | F | S:F | Fury damage bought by 1/2/4 hits in Sentinel hits")
     for s, f, sh, bonus, w in [(1, 0, 0, 0, weapon("ktr")), (10, 1, 0, 0, weapon("btl")),
                                 (1, 10, 0, 0, weapon("btl")), (15, 15, 5, 0, weapon("9cs")),
-                                (25, 25, 25, 0, weapon("7lw")), (25, 25, 25, 15, rolls[0]),
-                                (25, 25, 25, 15, rolls[1])]:
+                                (20, 20, 20, 0, weapon("7lw")), (20, 20, 20, 15, rolls[0]),
+                                (20, 20, 20, 15, rolls[1])]:
         a = contact(sentinel, s + bonus, f + sh, w)
         b = contact(fury, f + bonus, s + sh, w) if f else 0
         print((s, f, sh), bonus, w, a, b, round(a / b, 3) if b else "-",
               [round(k * b / a, 3) for k in (1, 2, 4)] if b else "-")
         if bonus and w == rolls[1]:
             for label, pool in pools.items():
-                for pierce in (0, 25, 30):
+                for pierce in (0, 20, 25):
                     wins = sum(a * (100 - r) >= b * (100 - r + pierce) for r in pool)
                     print(label, "S no pierce vs Fury", pierce, "one-hit wins/ties", wins, "/", len(pool))
     lightning = single(tables["skills"], "skill", "Lightning Sentry")
-    shots = int(lightning["Param1"]) + 25 // int(lightning["Param6"])
-    bolt = mean_flat(lightning, 25, elemental=True) * (1 + 2 * int(lightning["Param8"]) / 100)
-    blade = contact(sentinel, 25, 25, weapon("7lw"))
-    print("Hybrid: blade, bolt, shots, successful blade hits needed for 5/10 bolt hits",
-          blade, bolt, shots, [ceil(k * bolt / blade) for k in (5, 10)])
+    rank = int(lightning["maxlvl"])
+    shots = int(lightning["Param1"]) + rank // int(lightning["Param6"])
+    bolt = mean_flat(lightning, rank, elemental=True) * (1 + 2 * int(lightning["Param8"]) / 100)
+    blade = contact(sentinel, int(sentinel["maxlvl"]), int(fury["maxlvl"]), weapon("7lw"))
+    print(f"Hybrid: blade, bolt, shots, successful blade hits needed for 5/{shots} bolt hits",
+          blade, bolt, shots, [ceil(k * bolt / blade) for k in (5, shots)])
     print("75-frame window. Baseline one-way frames | eligible contact frames by speed")
     for gap in (delay, delay + 1):
         print("Minimum spacing", gap)

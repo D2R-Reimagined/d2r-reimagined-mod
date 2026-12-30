@@ -8,6 +8,8 @@ Snapshot on 29 December 2026 · [D2RR Season 2](https://github.com/orgs/D2R-Reim
 
 The board has 84 items, including 61 drafts. Its statuses are 16 Testing, 6 Pending Revision, 2 Confirmed, 59 Ideas and 1 On Hold. It has no priority field. The order below is a recommendation based on board readiness, what players will notice on a fresh character, and whether we can undo each change independently. All trial numbers are starting hypotheses. No in-game results are assumed.
 
+**Skill cap update.** The trials below use 20 hard points per skill. Bonus ranks can still raise effective levels above 20. When comparing builds, record where the five points saved per maxed skill go. For example, Ice Blast with Glacial Spike and Blizzard maxed now costs 60 points across the three skills, down from 75. Its synergy bonus falls from +400% to +320%, and it still fires five missiles.
+
 ## Pickup order
 
 | Order | Work and board status | Deliverable and dependency |
@@ -30,7 +32,7 @@ All six Pending Revision issues are closed in the repository. Start from what me
 | --- | --- |
 | [War Cry #1447](https://github.com/D2R-Reimagined/d2r-reimagined-mod/issues/1447) | [#1445](https://github.com/D2R-Reimagined/d2r-reimagined-mod/pull/1445) adjusted Cloaker Beast and Deus et Diabolus. Compare starter and geared Singer clear times in the open and against a wall. Separate a wall-echo outlier from baseline damage before cutting Battle Cry synergy. |
 | [Prayer #1450](https://github.com/D2R-Reimagined/d2r-reimagined-mod/issues/1450) | [#1449](https://github.com/D2R-Reimagined/d2r-reimagined-mod/pull/1449) kept dual Prayer. With only item Prayer, adding Meditation and Cleansing should give zero extra healing per pulse. Repeat on a Paladin with one invested Prayer point and verify the extra heal returns. |
-| [Claw Mastery #1448](https://github.com/D2R-Reimagined/d2r-reimagined-mod/issues/1448) | Check equivalent claw and non-claw setups at 1 and 25 hard points. Verify actual Blade Sentinel hits against physical resistance separately from the player’s physical pierce display. |
+| [Claw Mastery #1448](https://github.com/D2R-Reimagined/d2r-reimagined-mod/issues/1448) | Check equivalent claw and non-claw setups at 1 and 20 hard points. Verify actual Blade Sentinel hits against physical resistance separately from the player’s physical pierce display. |
 | [Skeletons #1451](https://github.com/D2R-Reimagined/d2r-reimagined-mod/issues/1451) | Fresh Normal character, first five Mastery ranks. Check warrior survival and hits to kill, then confirm the flat damage bonus stops growing at +5. |
 | [Max resistances #1456](https://github.com/D2R-Reimagined/d2r-reimagined-mod/issues/1456) | Verify reduced item rolls and the intended 90% player and mercenary ceiling separately. Include active and passive Resist auras. |
 | [Map variety #1453](https://github.com/D2R-Reimagined/d2r-reimagined-mod/issues/1453) | Smoke-test dangerous packs and record map, density and modifiers. Use a fixed campaign encounter for primary comparisons so a different spawn mix cannot masquerade as a skill buff. |
@@ -49,7 +51,7 @@ At level 6 the player should be able to throw a blade down a lane, move, and see
 
 The draft and feedback agree on a single damaging Leap. The immediate complaint is time spent helpless in the air. Separate those decisions.
 
-- **Timing trial.** Change only the minimum airborne frames (`Param5`) on Leap **8 → 6** and Leap Attack **12 → 8**. Measure input to landing and input to first accepted move or attack at short, medium and maximum valid distance. Check 1 and 25 hard points in Leap, blocked landings, stairs, repeated jumps and a remote client. If long jumps still float, test speed separately. The two skills currently gain 5 and 1 speed points per hard Leap rank respectively.
+- **Timing trial.** Change only the minimum airborne frames (`Param5`) on Leap **8 → 6** and Leap Attack **12 → 8**. Measure input to landing and input to first accepted move or attack at short, medium and maximum valid distance. Check 1 and 20 hard points in Leap, blocked landings, stairs, repeated jumps and a remote client. If long jumps still float, test speed separately. The two skills currently gain 5 and 1 speed points per hard Leap rank respectively.
 - **Take it if** short jumps return control at least two simulation frames sooner on each changed skill, with no missed hits, extra landing damage, rubber-banding or repeatable knockback lock. If animation recovery dominates, stop reducing the airborne floor.
 - **Merger follow-up.** Try one physical landing pulse on Leap in isolation. Avoid pushing enemies out before it connects. Measure it against [Tectonic Slam and Carnage][slam]. Before retiring ID 143, migrate Whirlwind’s prerequisite and 5% per-point damage synergy, Leap Attack’s reciprocal scaling, Dragoon’s Shank and Grimleaper. Cover old saves, refunds, hotkeys, monster variants and tree layout. Preserve IDs and row order. [PR #1273](https://github.com/D2R-Reimagined/d2r-reimagined-mod/pull/1273) conflicts with `next` and describes a Taunt variant. Use it for comparison only.
 
@@ -71,9 +73,9 @@ Keep Ice Blast useful alone from level 6. At level 18, Glacial Spike freezes a g
 | --- | ---: | ---: | ---: | ---: |
 | 1 / 0 | 1 | 11.34 | 22.55 | −16.1% |
 | 8 / 0 | 8 | 83.23 | 109.35 | +1.4% |
-| 25 / 0 | 25 | 1,027.50 | 974.75 | +14.9% |
-| 25 / 25 | 25 | 1,712.50 | 1,671.00 | +16.3% |
-| 25 / 25 | 40 | 4,063.75 | 3,664.50 | +12.6% |
+| 20 / 0 | 20 | 602.55 | 617.25 | +15.9% |
+| 20 / 20 | 20 | 973.35 | 1,028.75 | +13.9% |
+| 20 / 20 | 35 | 2,715.30 | 2,460.00 | +12.8% |
 
 These are average damage estimates for one connecting hit per cast, before engine rounding, mastery, resistances and other bonuses. Use the [skill table](../source/tables/skills.json) min/max increments through levels 8, 16, 22 and 28, average and halve for HitShift 7, then apply 8% per synergy point to Blast and 10% to Spike. The last column is `(Spike + 1.35 × Blast) / (2 × max(Spike, Blast)) − 1`.
 
@@ -110,7 +112,7 @@ The [Charge draft][charge] discourages offensive-aura damage synergies outside V
 | Draft | First comparison | Hold for later |
 | --- | --- | --- |
 | [Might / Concentration / Fanaticism][offense] | Trade some Might enhanced damage for capped flat damage from invested Strength if base investment can be isolated. Test Concentration as attack reliability, scaling its current 20% interruption protection with hard points. Keep Fanaticism focused on speed and accuracy, trying bounded on-hit attack rating with Blessed Aim. Compare self-cast, item and mercenary sources. | Avoid universal cast speed or guaranteed interruption protection in the first trial. Retaliation nova, interruption absorb and Thorns conversion are competing designs. Check Blessed Hammer’s existing Concentration contribution and Prayer synergy before replacing either. |
-| [Defensive incentives][defense] | Compare one versus 10 and 25 hard points. Test one link at a time, starting with Prayer and Sacrifice, then Meditation and Condemn. Try a capped Cleansing cure on a successful melee hit only after testing poison and curse uptime. | Defiance physical reduction needs a mitigation audit. Keep passive cure and damage thresholds separate so getting hit cannot clear packs while walking. |
+| [Defensive incentives][defense] | Compare one versus 10 and 20 hard points. Test one link at a time, starting with Prayer and Sacrifice, then Meditation and Condemn. Try a capped Cleansing cure on a successful melee hit only after testing poison and curse uptime. | Defiance physical reduction needs a mitigation audit. Keep passive cure and damage thresholds separate so getting hit cannot clear packs while walking. |
 | [Replace elemental Resist auras][resists] | First try retaining all three and using hard points to specialize Vengeance’s **existing** fire, cold and lightning impacts. Compare single-element and split allocations. Exclude Salvation. Check [#1341](https://github.com/D2R-Reimagined/d2r-reimagined-mod/pull/1341) conversion, proc counts and max resistance together. | Before deleting auras, audit Holy Fire, Holy Freeze, Holy Shock, item grants and Tainted. Summon Tainted already calls the separate Tainted Resist Fire skill (420), which shares the resist-fire description and state. Verify these references before changing the summon. |
 
 ## Release and test record

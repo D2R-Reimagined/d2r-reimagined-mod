@@ -4,7 +4,7 @@
 
 [Issue #1413](https://github.com/D2R-Reimagined/d2r-reimagined-mod/issues/1413) is Confirmed on [D2RR Season 2](https://github.com/orgs/D2R-Reimagined/projects/2/views/1?pane=issue&itemId=307461250). It asks for speed and a reason to keep blades active. It contains no timings, builds or hit counts. [Prodigy’s Blade Fury build](https://github.com/D2R-Reimagined/wiki-content/blob/f2a9a955fa0a189f65d254ff4da17f738607e4a8/en/builds/assassin/prodigybladefurysin.md) invests 25 points but describes Sentinel as a synergy and omits it from the rotation. That is one example of the concern. Skill allocations alone cannot tell us how often anyone casts it.
 
-**Evidence boundary** — 29 December 2026, [next at ab879aa5](https://github.com/D2R-Reimagined/d2r-reimagined-mod/tree/ab879aa579d41d6633f47f5ec0a0a4d2b3764af2). The ladder profile built locally. Both exported table banks matched the four Sentinel source rows. Apart from the new passive slot 13 and its formula, these rows match [3.1.1](https://github.com/D2R-Reimagined/d2r-reimagined-mod/tree/3.1.1) on named non-comment fields. The build produced 18 unrelated unresolved item references. The comparisons below use file data and explicit models. There are no measured casts, player usage rates or in-game DPS samples here.
+**Evidence boundary** — 29 December 2026, [next at ab879aa5](https://github.com/D2R-Reimagined/d2r-reimagined-mod/tree/ab879aa579d41d6633f47f5ec0a0a4d2b3764af2). The ladder profile built locally. Both exported table banks matched the four Sentinel source rows. Apart from the new passive slot 13 and its formula, these rows match [3.1.1](https://github.com/D2R-Reimagined/d2r-reimagined-mod/tree/3.1.1) on named non-comment fields. The build produced 18 unrelated unresolved item references. The 20-point update changes only `maxlvl` in the Sentinel row. The comparisons below use file data and explicit models. There are no measured casts, player usage rates or in-game DPS samples here.
 
 ## What has already changed
 
@@ -25,6 +25,7 @@ The [wiki’s 50% move speed increase](https://github.com/D2R-Reimagined/wiki-co
 | ---: | ---: | ---: | ---: | ---: | ---: |
 | 1 | 8.5 | 7.5 | 4.00 s | 3 / 5 | 2 |
 | 16 | 61.5 | 37.5 | 11.20 s | 4.875 / 8.75 | 2 |
+| 20 | 81.5 | 51.5 | 13.12 s | 5.375 / 9.75 | 2 |
 | 25 | 118.5 | 73.5 | 15.52 s | 6 / 11 | 3 |
 | 40 | 349.5 | 160.5 | 22.72 s | 7.875 / 14.75 | 5 |
 | 50 | 519.5 | 220.5 | 27.52 s | 9.125 / 17.25 | 6 |
@@ -39,18 +40,18 @@ For a normalized physical comparison, take the mean base damage from the five le
 | 10 / 1 / 0 | 0 | Blade Talons 12 | 53.25 | 24.00 | 1 / 2 |
 | 1 / 10 / 0 | 0 | Blade Talons 12 | 29.00 | 37.05 | 3 / 6 |
 | 15 / 15 / 5 | 0 | Hand Scythe 26.5 | 199.00 | 126.38 | 2 / 3 |
-| 25 / 25 / 25 | 0 | Feral Claws 37.5 | 748.50 | 469.13 | 2 / 3 |
-| 25 / 25 / 25 | 15 | Full Suffering 143.5 | 2,240.50 | 1,070.63 | 1 / 2 |
+| 20 / 20 / 20 | 0 | Feral Claws 37.5 | 445.00 | 285.63 | 2 / 3 |
+| 20 / 20 / 20 | 15 | Full Suffering 143.5 | 1,466.00 | 760.13 | 2 / 3 |
 
-The last row uses the top physical rolls on [Full Suffering](../source/tables/uniqueitems.json) and +15 **total** bonus ranks. Low rolls give 2,192 vs 1,034.25. The other bases are plain weapons for reproducibility. Equal time is the important comparison. If a placement costs 1.5 Fury attacks and each attack lands four primary-equivalent hits, the rank-25 example needs four Sentinel hits to win. If placed during otherwise idle time, even one hit helps.
+The last row uses the top physical rolls on [Full Suffering](../source/tables/uniqueitems.json) and +15 **total** bonus ranks. Low rolls give 1,417.50 vs 723.75. The other bases are plain weapons for reproducibility. Equal time is the important comparison. If a placement costs 1.5 Fury attacks and each attack lands four primary-equivalent hits, the rank-20 example needs four Sentinel hits to win. If placed during otherwise idle time, even one hit helps.
 
-**Trap slot test.** Sentinel shares `assassintrap` with the other traps, capped at five plus equipment. Use a feasible hybrid with 25 each in Sentinel, Fury and Lightning Sentry, one each in Shock Field and Charged Bolt Sentry, no Blade Shield or soft ranks, and Feral Claws. A Sentinel hit scores 452.25 versus 186.55 per lightning bolt. On a Hell bovine with 50% physical and lightning resistance, three Sentinel hits cover five successful bolt hits and five cover all ten. This assumes one target, no pierce or added bonuses. Compare five sentries against four plus one blade in the same fight, counting actual bolts lost before the pack dies. A dedicated blade build with spare slots pays no displacement cost.
+**Trap slot test.** Sentinel shares `assassintrap` with the other traps, capped at five plus equipment. Use a feasible hybrid with 20 each in Sentinel, Fury and Lightning Sentry, one each in Shock Field and Charged Bolt Sentry, no Blade Shield or soft ranks, and Feral Claws. A Sentinel hit scores 282 versus 130.65 per lightning bolt. On a Hell bovine with 50% physical and lightning resistance, three Sentinel hits cover five successful bolt hits and five cover all nine. This assumes one target, no pierce or added bonuses. Compare five sentries against four plus one blade in the same fight, counting actual bolts lost before the pack dies. A dedicated blade build with spare slots pays no displacement cost.
 
 ## Two ways a bigger number could miss the problem
 
 ### Physical resistance and accuracy
 
-**Before the change**, the 3.4.95032 engine trace and offline test showed that Blade Sentinel did not inherit the Assassin’s physical resistance pierce through the normal cast and hit path. [Claw Mastery #1452](https://github.com/D2R-Reimagined/d2r-reimagined-mod/pull/1452) grants 25 points at 25 hard ranks and 30 with 15 additional ranks. The engine uses the blade’s own stats when applying resistance. A live test is still needed to check for any additional effects in a running ladder bundle.
+**Before the change**, the 3.4.95032 engine trace and offline test showed that Blade Sentinel did not inherit the Assassin’s physical resistance pierce through the normal cast and hit path. [Claw Mastery #1452](https://github.com/D2R-Reimagined/d2r-reimagined-mod/pull/1452) now grants 20 points at 20 hard ranks and 25 with 15 additional ranks. The engine uses the blade’s own stats when applying resistance. A live test is still needed to check for any additional effects in a running ladder bundle.
 
 #### Why ownership matters
 
@@ -65,14 +66,14 @@ Fixed 1,000 physical damage before mitigation, successful hit, ordinary monster,
 | Physical resistance | Mastery pierce | Gear pierce | Baseline | New Sentinel | Direct player |
 | ---: | ---: | ---: | ---: | ---: | ---: |
 | 50% | 0 | 0 | 500 | 500 | 500 |
-| 50% | 25 | 0 | 500 | 750 | 750 |
+| 50% | 20 | 0 | 500 | 700 | 700 |
 | 50% | 0 | 10 | 500 | 600 | 600 |
-| 50% | 25 | 10 | 500 | 850 | 850 |
-| 50% | 30 | 0 | 500 | 800 | 800 |
-| 50% | 35 | 10 | 500 | 950 | 950 |
-| 75% | 25 | 10 | 250 | 600 | 600 |
+| 50% | 20 | 10 | 500 | 800 | 800 |
+| 50% | 25 | 0 | 500 | 750 | 750 |
+| 50% | 30 | 10 | 500 | 900 | 900 |
+| 75% | 20 | 10 | 250 | 550 | 550 |
 
-The [offline check](../scripts/balance/check_sentinel_pierce.py) passed 54 cases for each installed bank across three resistances, six loadouts and three attacker or transfer conditions. It uses a hash-pinned local image captured on 9 November 2026, the exported ladder rows, and the loader mapping in `core_gameplay_loop.cpp` (slot 1128) checked against Loader `e78f051`. It executes isolated portions of the native passive loop, AI, owner reassignment, owner resolution, damage dispatch and resistance math under Unicorn. The test supplies synthetic units and stat lists, substitutes formula results, missile allocation, ancillary game services and callbacks, and starts the impact check after collision. It does not run a live game, simulate every plugin or verify actual Claw Mastery activation on the player.
+The [offline check](../scripts/balance/check_sentinel_pierce.py) passed 54 cases for each exported ladder bank across three resistances, six loadouts and three attacker or transfer conditions. It uses a hash-pinned local image captured on 9 November 2026, the exported ladder rows, and the loader mapping in `core_gameplay_loop.cpp` (slot 1128) checked against Loader `e78f051`. It executes isolated portions of the native passive loop, AI, owner reassignment, owner resolution, damage dispatch and resistance math under Unicorn. The test supplies synthetic units and stat lists, substitutes formula results, missile allocation, ancillary game services and callbacks, and starts the impact check after collision. It does not run a live game, simulate every plugin or verify actual Claw Mastery activation on the player.
 
 Run from the repository root with a ladder build and the matching local capture. The checker uses no game process and writes no gameplay files.
 
@@ -80,9 +81,9 @@ Run from the repository root with a ladder build and the matching local capture.
 uv run --no-project --with unicorn==2.1.4 python scripts/balance/check_sentinel_pierce.py 'C:\dev\d2r\runtime-baselines\loader-1.3.1-beta-game-3.4.95032\image.bin'
 ```
 
-**Balance decision.** Adding 25 points of pierce raises a physical hit by 50% against 50% resistance and doubles it against 75%. With 10 more from gear, those gains reach 70% and 140%. Remeasure placement value with the fix before considering more damage or speed.
+**Balance decision.** Adding 20 points of pierce raises a physical hit by 40% against 50% resistance and 80% against 75%. With 10 more from gear, those gains reach 60% and 120%. Remeasure placement value with the fix before considering more damage or speed.
 
-**Live confirmation.** Use a claw and a Hell bovine with 50% physical resistance. Turn off mercenaries, other traps, curses and procs. Try zero and 25 hard Mastery ranks without bonus ranks, each with zero and 10 gear pierce. Recast after each change. Stallion Hooves grants 10 pierce and also changes damage and deadly strike. Compare the physical damage retained on ordinary hits, since raw damage can change across loadouts. Log player and blade stat 366, missile owner, attacker, defender stat 36 and physical damage before and after mitigation. Expect 50%, 60%, 75% and 85% retained at 0, 10, 25 and 35 total pierce. Repeat without a claw to check gear alone. Test equipment swaps on an existing blade separately.
+**Live confirmation.** Use a claw and a Hell bovine with 50% physical resistance. Turn off mercenaries, other traps, curses and procs. Try zero and 20 hard Mastery ranks without bonus ranks, each with zero and 10 gear pierce. Recast after each change. Stallion Hooves grants 10 pierce and also changes damage and deadly strike. Compare the physical damage retained on ordinary hits, since raw damage can change across loadouts. Log player and blade stat 366, missile owner, attacker, defender stat 36 and physical damage before and after mitigation. Expect 50%, 60%, 70% and 80% retained at 0, 10, 20 and 30 total pierce. Repeat without a claw to check gear alone. Test equipment swaps on an existing blade separately.
 
 #### Blade Fury and Blade Shield
 
@@ -95,18 +96,18 @@ Both skills use the Assassin as the attacker when applying physical resistance. 
 
 The [missile table](../source/tables/missiles.json) lists Blade Fury in the Skill column for 552. This does not assign the attacker. Hit function 20 takes the parent's resolved owner into the new missile's creation record. The test checks the owner passed into creation, executes the native owner assignment, then verifies both the attacker and the unit consulted for stat 366 during mitigation.
 
-Append `--player-blades` to the offline command above. The 72 cases per bank cover four damaging projectiles, three resistances and the same six loadouts. All passed in both ladder exports and both installed banks. At 50% resistance the four projectiles each retained 500, 600, 750 and 850 of 1,000 physical damage with zero, gear only (10), Mastery only (25) and both (35). Each projectile is normalized independently. These values cannot be added to estimate a cast.
+Append `--player-blades` to the offline command above. The 72 cases per bank cover four damaging projectiles, three resistances and the same six loadouts. All passed in both ladder exports. At 50% resistance the four projectiles each retained 500, 600, 700 and 800 of 1,000 physical damage with zero, gear only (10), Mastery only (20) and both (30). Each projectile is normalized independently. These values cannot be added to estimate a cast.
 
 The probe begins Fury at cast and Shield at an active state tick. It substitutes spatial selection, formula values and allocation, and supplies fixed physical damage after collision and skill-specific damage processing. The remaining in-game check is to confirm the Assassin's actual stat with a claw equipped, a gear swap and a non-claw control. Isolate Shield from Fury and compare retained fractions on ordinary hits, including a secondary Fury target.
 
 #### Roster sensitivity
 
-| [Hell roster](../source/tables/levels.json) | Unique IDs | Median physical resistance | At least 50% | Rank-40 Sentinel hit loses to one Fury hit if only Fury gets 30 pierce |
+| [Hell roster](../source/tables/levels.json) | Unique IDs | Median physical resistance | At least 50% | Rank-35 Sentinel hit loses to one Fury hit if only Fury gets 25 pierce |
 | --- | ---: | ---: | ---: | ---: |
 | Campaign level IDs 1–132 | 343 | 33% | 97 | 29 |
 | RMAP rows | 97 | 35% | 34 | 7 |
 
-Each distinct `nmon*` ID counts once using [monstats](../source/tables/monstats.json) `ResDm(H)`, blank as zero. These are roster counts, not spawn frequencies. At 50% resistance, a 30-point difference changes the rank-40 ratio from 2.09 to **1.31**. At 75%, it falls to **0.95**. Matching a missing 30 points at 50% resistance with raw damage would require +60% and would grossly overpay on easier monsters. Compare low and high resistance with identical gear, controlling for Mastery’s damage and attack rating. Record contacts separately from landed hits. Use a controlled local variant isolating only the pierce term if changing hard points would confound the result.
+Each distinct `nmon*` ID counts once using [monstats](../source/tables/monstats.json) `ResDm(H)`, blank as zero. These are roster counts, not spawn frequencies. At 50% resistance, a 25-point difference changes the rank-35 ratio from 1.93 to **1.29**. At 75%, it falls to **0.96**. Matching a missing 25 points at 50% resistance with raw damage would require +50% and would grossly overpay on easier monsters. Compare low and high resistance with identical gear, controlling for Mastery’s damage and attack rating. Record contacts separately from landed hits. Use a controlled local variant isolating only the pierce term if changing hard points would confound the result.
 
 ### Earlier contact can cost return hits
 
@@ -130,7 +131,7 @@ These timings are sensitivity checks. Actual turn pauses, collision width, movin
 ## Test order and decision rules
 
 1. **Baseline mechanics.** Capture tooltip, input, release, first overlap, first life loss, turn and next damage frame. Test 1, 2 and 5 blades on a stationary target, then add extra trap gear. Confirm actual spacing and whether different casts interfere. Keep Blade Shield, mercenary, shadows and procs off for isolation. Check a controller placement and a joined client for targeting or position errors.
-2. **Cost of placement.** At unlock compare with ordinary attacks. At ranks 15, 25 and 40 compare A, uninterrupted Fury, with B, one Sentinel then Fury. Same skill allocation, attack speed, gear, player count and encounter. Start the clock on first input. Run a moving campaign pack, a stationary elite and a dense map lane. Repeat the hybrid comparison above. Restore normal gear and Shield for the final comparison. Keep pre-casting separate.
+2. **Cost of placement.** At unlock compare with ordinary attacks. At effective ranks 15, 20 and 35 compare A, uninterrupted Fury, with B, one Sentinel then Fury. Same skill allocation, attack speed, gear, player count and encounter. Start the clock on first input. Run a moving campaign pack, a stationary elite and a dense map lane. Repeat the hybrid comparison above. Restore normal gear and Shield for the final comparison. Keep pre-casting separate.
 3. **Diagnose the loss.** Record each missed blade as late arrival, wrong path, overlap without damage, or early replacement when observable. Keep unknowns separate. If the target dies before contact, record zero hits and a late arrival. Never discard those runs. If blades land and make a useful difference on elites or lanes, keep the niche even if Fury wins short fights.
 4. **Only if arrival is the recurring failure**, test one isolated local change to Velocity and Run together, first 15 → 16, then 18 only if necessary. Check that transit actually changes. Freeze damage, delay, cap, targeting and AI. Check the 16- and 24-frame routes above, a two-handed weapon (`Half2HSrc`), extra traps and Swarming Blades’ 15% level-50 on-striking proc.
 5. **Ship or hold.** Proposed thresholds below are engineering decisions for this trial. They are not measured outcomes.
@@ -149,8 +150,8 @@ From the worktree root with Python 3 and the historical tags available, run the 
 ```powershell
 python scripts/balance/blade_sentinel.py --release --verify-build
 python -m unittest discover -s scripts/balance -v
-python scripts/balance/blade_trials.py .studio/lane-25-clear.csv --create 20
-python scripts/balance/blade_trials.py .studio/lane-25-clear.csv --better lower
+python scripts/balance/blade_trials.py .studio/lane-20-clear.csv --create 20
+python scripts/balance/blade_trials.py .studio/lane-20-clear.csv --better lower
 ```
 
 Fill the CSV before the last command. Use one file per endpoint and setup. A is control and B is trial, even when run in BA order. Record seconds for clear time, frames for timings or counts for hits. Use `--better higher` for hits or damage. Keep late arrivals as a separate binary endpoint. In notes capture build, rank, weapon, target, distance, party size, input device and clip reference. Use matched fresh packs, alternate order and avoid repeatedly treating one recording as independent evidence.
