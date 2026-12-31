@@ -2,6 +2,28 @@
     "rules": [
         {
             "table": "treasureclassex-base",
+            "record": "row-01627",
+            "reason": "Soft-mod build (no Reimagined Loader): set labdiablo child rolls to 4 so Rune + Jewel + 4 T5 fits plain D2R's 6-item cap without clipping",
+            "changes": {
+                "Picks": {
+                    "expect": "6",
+                    "value": "4"
+                }
+            }
+        },
+        {
+            "table": "treasureclassex-base",
+            "record": "gen-3618551a",
+            "reason": "Soft-mod build (no Reimagined Loader): set labdiabloloot child rolls to 5 so Relic + 5 T5 fits plain D2R's 6-item cap without clipping",
+            "changes": {
+                "Picks": {
+                    "expect": "6",
+                    "value": "5"
+                }
+            }
+        },
+        {
+            "table": "treasureclassex-base",
             "record": "row-01630",
             "reason": "Soft-mod build (no Reimagined Loader): keep Lab Boss Diablo split across labdiablo and labdiabloloot under plain D2R's 6-item cap",
             "changes": {
