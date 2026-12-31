@@ -1489,6 +1489,8 @@ class MappingContract(unittest.TestCase):
                 clone = skills.find(skills.col('skill'), key)
                 self.assertEqual(clone[skills.col('*Id')], str(skills.rows.index(clone)))
                 self.assertEqual(clone[skills.col('charclass')], '')
+                self.assertEqual(source[skills.col('maxlvl')], '20')
+                self.assertEqual(clone[skills.col('maxlvl')], '25')
                 for col in ('aurastate', 'auratargetstate'):
                     self.assertTrue(clone[skills.col(col)].startswith(key))
                     self.assertEqual(state_names.count(clone[skills.col(col)]), 1)
@@ -1499,7 +1501,7 @@ class MappingContract(unittest.TestCase):
                             self.assertEqual(copied[c], original[c], f'{key} {col} {heading}')
                 for c, heading in enumerate(skills.header):
                     if heading not in ('skill', '*Id', 'charclass', 'reqskill1', 'reqskill2',
-                                       'reqskill3', 'aurastate', 'auratargetstate'):
+                                       'reqskill3', 'aurastate', 'auratargetstate', 'maxlvl'):
                         self.assertEqual(clone[c], source[c], f'{key} {heading}')
         for affix, skill in zip(cfg.all_affixes(), affix_skills):
             if affix['kind'] == 'aura':

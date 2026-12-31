@@ -323,7 +323,7 @@ def player_routes():
         0x2141A0: 1000, 0x34A0E0: 3, 0x34B440: 0x210000, 0x2F0750: 0,
         0x34A1E0: 0x220000, 0x48B890: 0, 0x48B720: 0, 0x367110: 0,
         0x33A870: 1, 0x38DFB0: 0x210000, 0x364B10: 0, 0x325370: 1,
-        0x3BB470: 25, 0x432C40: 0,
+        0x432C40: 0,
     })
     put(player + 0x38, 0x230000, "Q")
     put(missile + 0x38, 0x230000, "Q")
@@ -342,14 +342,24 @@ def player_routes():
             put(skillrow + 0x68 + i * 2, int(missiles[s["srvmissile" + suffix]]["*ID"]), "h")
         put(skillrow + 0xA0, int(state["*ID"]), "h")
         put(skillrow + 0x1C4, int(s["Param4"]))
-        # Synthetic formula handles for a rank-25 cast (count and radius).
+        # Simulate a fully invested cast with no bonus ranks.
+        rank = int(s["maxlvl"])
+        fixed[0x3BB470] = rank
+        if key == 8:
+            assert s["calc1"] == "max(ln12/par4, par5)"
+            total = int(s["Param1"]) + (rank - 1) * int(s["Param2"])
+            count = max(total // int(s["Param4"]), int(s["Param5"]))
+        else:
+            assert s["calc1"] == "par5+blvl/par6"
+            count = int(s["Param5"]) + rank // int(s["Param6"])
+        assert (rank, count) == (20, 2 if key == 8 else 5)
         put(skillrow + 0x190, 10001)
         put(skillrow + 0x84, 10002)
-        values[player, 10001] = 3 if key == 8 else 6
+        values[player, 10001] = count
         values[player, 10002] = int(s["Param3"])
         fixed[0x3BC450] = sid
         fixed[0x3351B0] = int(key == 146)  # active Shield state
-        run(start, 0x5371A0, game, player, sid, 25)
+        run(start, 0x5371A0, game, player, sid, rank)
         fixed[0x3351B0] = 0
         row = missiles[s["srvmissilea"]]
         spawn(row)
@@ -367,8 +377,8 @@ def player_routes():
 def cases():
     for resist in (0, 50, 75):
         for hard, soft, gear, expected in (
-            (0, 0, 0, 0), (25, 0, 0, 25), (0, 0, 10, 10),
-            (25, 0, 10, 35), (25, 15, 0, 30), (25, 30, 10, 45),
+            (0, 0, 0, 0), (20, 0, 0, 20), (0, 0, 10, 10),
+            (20, 0, 10, 30), (20, 15, 0, 25), (20, 30, 10, 40),
         ):
             v = gear + hard * int(mastery["Param7"]) + min(
                 soft // int(mastery["Param8"]), int(mastery["Param9"])

@@ -192,7 +192,7 @@ def generate(api, themes, levels):
             row[skills.col(col)] = renamed[original]
         set_cells(row, skills, {"skill": key, "*Id": str(skills.next_index),
                                 "charclass": "", "reqskill1": "", "reqskill2": "",
-                                "reqskill3": ""})
+                                "reqskill3": "", "maxlvl": cfg.MONSTER_SKILL_MAXLVL})
         skills.append(row)
 
     # Warden haste aura (must stay at skill ID 550 for azmodan_prop1..3 par3!).
