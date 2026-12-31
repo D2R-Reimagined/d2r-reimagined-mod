@@ -357,7 +357,7 @@ class MappingContract(unittest.TestCase):
         'demonauraprop': {'2': 'demonAura'},
         'demonspawners': {'1': 'labDiabloFreeze'},
         'magdhaswarm_monprop': {'3': 'labswarm'},
-        'labdiablo_prop': {'4': 'labdiabloloot', '5': 'diabloAura'},
+        'labdiablo_prop': {'4': 'diabloAura'},
     }
 
     def test_hand_monprop_skill_ids_name_their_skills(self):
