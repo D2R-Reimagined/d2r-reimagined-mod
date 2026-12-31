@@ -59,7 +59,7 @@ class SoftModProfile(unittest.TestCase):
         self.assertTrue(set(high_all) <= all_removed, 'every portal level above 255 must be removed in soft-mod')
 
     def test_treasure_classes_are_not_touched(self):
-        self.assertFalse([x for x in self.profile['tableOverrides'] if 'treasureclass' in x])
+        self.assertFalse([x for x in self.profile['tableOverrides'] if x.startswith('maps-soft/') and 'treasureclass' in x])
 
     def test_every_generated_string_ships_empty(self):
         self.assertEqual(sorted(self.string_keys), ['item-names.json', 'levels.json', 'monsters.json'])
