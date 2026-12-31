@@ -1,0 +1,246 @@
+{
+  "dependencies": {
+    "particles": [
+      {
+        "path": "data/hd/vfx/particles/wardens/art_desert_burst_0.particles"
+      },
+      {
+        "path": "data/hd/vfx/particles/character/enemy/claygolem/spawn/vfx_claygolem_spawn_dirtspray.particles"
+      }
+    ],
+    "models": [
+      {
+        "path": "data/hd/vfx/meshes/vfx_lava_rock_small.model"
+      },
+      {
+        "path": "data/hd/vfx/meshes/character/enemy/clayGolem/vfx_mesh_claygolem_dirtpile.model"
+      }
+    ],
+    "skeletons": [],
+    "animations": [],
+    "textures": [
+      {
+        "path": "data/hd/vfx/textures/noise/T_FX_cloudnoise_generic.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/noise/T_FX_billowy_cloud_noise.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/mask/T_FX_whitegrey_Ring.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/distortion/T_FX_cloudy_distortion.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/wardens/art_desert_burst_0_0.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/volumetric/T_FX_puffy_smoke_plate.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/default/White.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/volumetric/T_FX_Vol_ChunkyCloud_Atlas_2x2.texture"
+      },
+      {
+        "path": "data/hd/vfx/Library/PopcornFXCore/Materials/DefaultTextures/Distort.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/geo/T_FX_Ice_Chunk_ALB.texture"
+      },
+      {
+        "path": "data/hd/vfx/meshes/lit_mesh/frozen_orb/FrozenOrb_NRM.texture"
+      },
+      {
+        "path": "data/hd/vfx/meshes/lit_mesh/frozen_orb/FrozenOrb_ORM.texture"
+      },
+      {
+        "path": "data/hd/vfx/Library/PopcornFXCore/Materials/DefaultTextures/White.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/decal/T_FX_decal_clay_golem_dirt_ALB.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/decal/T_FX_decal_vine_beast_dirt_NRM.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/decal/T_FX_decal_vine_beast_dirt_ORM.texture"
+      },
+      {
+        "path": "data/hd/vfx/meshes/character/enemy/clayGolem/enemy_claygolem_rock_ALB.texture"
+      },
+      {
+        "path": "data/hd/vfx/meshes/character/enemy/clayGolem/enemy_claygolem_rock_NRM.texture"
+      },
+      {
+        "path": "data/hd/vfx/meshes/character/enemy/clayGolem/enemy_claygolem_rock_ORM.texture"
+      },
+      {
+        "path": "data/hd/env/texture/terrain/act4/lava/act4_lava_stone01_NRM.texture"
+      },
+      {
+        "path": "data/hd/env/texture/terrain/act1/outdoors/act1_outdoors_dirt03_ALB.texture"
+      },
+      {
+        "path": "data/hd/env/texture/terrain/act1/outdoors/act1_outdoors_dirt03_NRM.texture"
+      },
+      {
+        "path": "data/hd/env/texture/terrain/act1/outdoors/act1_outdoors_dirt03_ORM.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/noise/T_FX_billowy_cloud_noise_blurred.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/noise/T_FX_Noise_01.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/volumetric/T_FX_Vol_Puffy_Cloud_Tile_Mono.texture"
+      }
+    ],
+    "physics": [],
+    "json": [],
+    "variantdata": [],
+    "objecteffects": [],
+    "other": []
+  },
+  "type": "UnitDefinition",
+  "name": "warden_art_desert_burst",
+  "entities": [
+    {
+      "type": "Entity",
+      "name": "entity_root",
+      "id": 2138519000,
+      "components": [
+        {
+          "type": "UnitRootComponent",
+          "name": "component_root",
+          "state_machine_filename": "",
+          "doNotInheritRotation": false,
+          "rotationOverride": {
+            "x": 0.0,
+            "y": 0.3826834,
+            "z": 0.0,
+            "w": 0.9238795
+          },
+          "doNotUseHDHeight": false,
+          "hideAllMeshWhenInOpenedMode": false,
+          "onCreateEventName": "",
+          "animations": []
+        }
+      ]
+    },
+    {
+      "type": "Entity",
+      "name": "entity_vfx1",
+      "id": 2138519010,
+      "components": [
+        {
+          "type": "VfxDefinitionComponent",
+          "name": "component_vfx1",
+          "filename": "data/hd/vfx/particles/wardens/art_desert_burst_0.particles",
+          "hardKillOnDestroy": false
+        },
+        {
+          "type": "TransformDefinitionComponent",
+          "name": "component_transform1",
+          "position": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "orientation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          },
+          "scale": {
+            "x": 1.1,
+            "y": 1.1,
+            "z": 1.1
+          },
+          "inheritOnlyPosition": false
+        }
+      ]
+    },
+    {
+      "type": "Entity",
+      "name": "entity_vfx2",
+      "id": 2138519011,
+      "components": [
+        {
+          "type": "VfxDefinitionComponent",
+          "name": "component_vfx2",
+          "filename": "data/hd/vfx/particles/character/enemy/claygolem/spawn/vfx_claygolem_spawn_dirtspray.particles",
+          "hardKillOnDestroy": false
+        },
+        {
+          "type": "TransformDefinitionComponent",
+          "name": "component_transform2",
+          "position": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "orientation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          },
+          "scale": {
+            "x": 1.6,
+            "y": 1.6,
+            "z": 1.6
+          },
+          "inheritOnlyPosition": false
+        }
+      ]
+    },
+    {
+      "type": "Entity",
+      "name": "entity_warden_light",
+      "id": 2138519050,
+      "components": [
+        {
+          "type": "TransformDefinitionComponent",
+          "name": "entity_light_crimson_Transform",
+          "position": {
+            "x": 0.0,
+            "y": 3.5,
+            "z": 0.0
+          },
+          "orientation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          },
+          "scale": {
+            "x": 1.0,
+            "y": 1.0,
+            "z": 1.0
+          },
+          "inheritOnlyPosition": false
+        },
+        {
+          "type": "PointLightDefinitionComponent",
+          "name": "entity_light_crimson_Light",
+          "color": {
+            "x": 1.0,
+            "y": 0.82,
+            "z": 0.55
+          },
+          "power": 3500.0,
+          "radius": 12.0,
+          "attenuation": 16.0,
+          "lightMask": 19,
+          "isLocalLight": true,
+          "diffuseContribution": 1.0,
+          "specularContribution": 0.42
+        }
+      ]
+    }
+  ]
+}

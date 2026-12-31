@@ -1,0 +1,65 @@
+{
+    "rules": [
+        {
+            "table": "treasureclassex-base",
+            "record": "row-01627",
+            "reason": "Soft-mod build (no Reimagined Loader): set labdiablo child rolls to 4 so Rune + Jewel + 4 T5 fits plain D2R's 6-item cap without clipping",
+            "changes": {
+                "Picks": {
+                    "expect": "6",
+                    "value": "4"
+                }
+            }
+        },
+        {
+            "table": "treasureclassex-base",
+            "record": "gen-3618551a",
+            "reason": "Soft-mod build (no Reimagined Loader): set labdiabloloot child rolls to 5 so Relic + 5 T5 fits plain D2R's 6-item cap without clipping",
+            "changes": {
+                "Picks": {
+                    "expect": "6",
+                    "value": "5"
+                }
+            }
+        },
+        {
+            "table": "treasureclassex-base",
+            "record": "row-01630",
+            "reason": "Soft-mod build (no Reimagined Loader): keep Lab Boss Diablo split across labdiablo and labdiabloloot under plain D2R's 6-item cap",
+            "changes": {
+                "Picks": {
+                    "expect": "-5",
+                    "value": "-3"
+                },
+                "Item1": {
+                    "expect": "Relic of the Ancients",
+                    "value": "Lab Boss Diablo Rune Chance"
+                },
+                "Item2": {
+                    "expect": "Lab Boss Diablo Rune Chance",
+                    "value": "Lab Boss Diablo Jewel"
+                },
+                "Item3": {
+                    "expect": "Lab Boss Diablo Jewel",
+                    "value": "Lab Boss Diablo Item"
+                },
+                "Item4": {
+                    "expect": "Lab Boss Diablo Item",
+                    "value": ""
+                },
+                "Prob4": {
+                    "expect": "1",
+                    "value": ""
+                },
+                "Item5": {
+                    "expect": "Lab Boss Diablo Extra Item",
+                    "value": ""
+                },
+                "Prob5": {
+                    "expect": "1",
+                    "value": ""
+                }
+            }
+        }
+    ]
+}

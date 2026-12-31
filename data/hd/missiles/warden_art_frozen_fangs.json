@@ -1,0 +1,400 @@
+{
+  "dependencies": {
+    "particles": [
+      {
+        "path": "data/hd/vfx/particles/wardens/art_frozen_fangs_0.particles"
+      }
+    ],
+    "models": [
+      {
+        "path": "data/hd/vfx/meshes/lit_mesh/icebolt/fx_mesh_icebolt.model"
+      }
+    ],
+    "skeletons": [],
+    "animations": [],
+    "textures": [
+      {
+        "path": "data/hd/vfx/textures/noise/T_FX_billowy_cloud_noise.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/volumetric/T_FX_puffy_smoke_plate.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/default/White.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/volumetric/T_FX_Vol_ChunkyCloud_Atlas_2x2.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/distortion/T_FX_cloudy_distortion.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/wardens/art_frozen_fangs_0_0.texture"
+      },
+      {
+        "path": "data/hd/vfx/Library/PopcornFXCore/Materials/DefaultTextures/Distort.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/mask/T_FX_ray_ring_mask_01.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/debris/T_FX_debris_basic.texture"
+      },
+      {
+        "path": "data/hd/vfx/meshes/lit_mesh/icebolt/IceShard_A_ALB.texture"
+      },
+      {
+        "path": "data/hd/vfx/meshes/lit_mesh/icebolt/IceShard_A_NRM.texture"
+      },
+      {
+        "path": "data/hd/vfx/meshes/lit_mesh/icebolt/IceShard_A_ORM.texture"
+      }
+    ],
+    "physics": [],
+    "json": [],
+    "variantdata": [],
+    "objecteffects": [],
+    "other": []
+  },
+  "type": "UnitDefinition",
+  "name": "warden_art_frozen_fangs",
+  "entities": [
+    {
+      "type": "Entity",
+      "name": "entity_root",
+      "id": 2138807000,
+      "components": [
+        {
+          "type": "UnitRootComponent",
+          "name": "component_root",
+          "state_machine_filename": "",
+          "doNotInheritRotation": false,
+          "rotationOverride": {
+            "x": 0.0,
+            "y": 0.3826834,
+            "z": 0.0,
+            "w": 0.9238795
+          },
+          "doNotUseHDHeight": false,
+          "hideAllMeshWhenInOpenedMode": false,
+          "onCreateEventName": "",
+          "animations": []
+        }
+      ]
+    },
+    {
+      "type": "Entity",
+      "name": "entity_vfx1",
+      "id": 2138807010,
+      "components": [
+        {
+          "type": "VfxDefinitionComponent",
+          "name": "component_vfx1",
+          "filename": "data/hd/vfx/particles/wardens/art_frozen_fangs_0.particles",
+          "hardKillOnDestroy": false
+        },
+        {
+          "type": "TransformDefinitionComponent",
+          "name": "component_transform1",
+          "position": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "orientation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          },
+          "scale": {
+            "x": 1.3,
+            "y": 1.3,
+            "z": 1.3
+          },
+          "inheritOnlyPosition": false
+        }
+      ]
+    },
+    {
+      "type": "Entity",
+      "name": "fang0",
+      "id": 2138807200,
+      "components": [
+        {
+          "type": "ModelDefinitionComponent",
+          "name": "fang0_ModelDefinition",
+          "filename": "data/hd/vfx/meshes/lit_mesh/icebolt/fx_mesh_icebolt.model",
+          "visibleLayers": 1,
+          "lightMask": 19,
+          "shadowMask": 3,
+          "ghostShadows": false,
+          "floorModel": false,
+          "terrainBlendEnableYUpBlend": false,
+          "terrainBlendMode": 1
+        },
+        {
+          "type": "TransformDefinitionComponent",
+          "name": "fang0_TransformDefinition",
+          "position": {
+            "x": 0.0,
+            "y": -0.96,
+            "z": 0.0
+          },
+          "orientation": {
+            "x": 0.877187679355045,
+            "y": -0.014380608840283946,
+            "z": -0.47920981329195766,
+            "w": -0.026323527912889305
+          },
+          "scale": {
+            "x": 6.171428571428573,
+            "y": 6.25,
+            "z": 6.171428571428573
+          },
+          "inheritOnlyPosition": false
+        }
+      ]
+    },
+    {
+      "type": "Entity",
+      "name": "fang1",
+      "id": 2138807201,
+      "components": [
+        {
+          "type": "ModelDefinitionComponent",
+          "name": "fang1_ModelDefinition",
+          "filename": "data/hd/vfx/meshes/lit_mesh/icebolt/fx_mesh_icebolt.model",
+          "visibleLayers": 1,
+          "lightMask": 19,
+          "shadowMask": 3,
+          "ghostShadows": false,
+          "floorModel": false,
+          "terrainBlendEnableYUpBlend": false,
+          "terrainBlendMode": 1
+        },
+        {
+          "type": "TransformDefinitionComponent",
+          "name": "fang1_TransformDefinition",
+          "position": {
+            "x": 0.0,
+            "y": -0.5952,
+            "z": 3.9662622292367984
+          },
+          "orientation": {
+            "x": 0.9780309147241483,
+            "y": -0.0,
+            "z": -0.0,
+            "w": -0.20845989984609947
+          },
+          "scale": {
+            "x": 4.628571428571429,
+            "y": 3.875,
+            "z": 4.628571428571429
+          },
+          "inheritOnlyPosition": false
+        }
+      ]
+    },
+    {
+      "type": "Entity",
+      "name": "fang2",
+      "id": 2138807202,
+      "components": [
+        {
+          "type": "ModelDefinitionComponent",
+          "name": "fang2_ModelDefinition",
+          "filename": "data/hd/vfx/meshes/lit_mesh/icebolt/fx_mesh_icebolt.model",
+          "visibleLayers": 1,
+          "lightMask": 19,
+          "shadowMask": 3,
+          "ghostShadows": false,
+          "floorModel": false,
+          "terrainBlendEnableYUpBlend": false,
+          "terrainBlendMode": 1
+        },
+        {
+          "type": "TransformDefinitionComponent",
+          "name": "fang2_TransformDefinition",
+          "position": {
+            "x": 2.2907203420002493,
+            "y": -0.7488,
+            "z": 0.5209125912018151
+          },
+          "orientation": {
+            "x": 0.7553128242010982,
+            "y": -0.1603675572944426,
+            "z": -0.6028367336486603,
+            "w": -0.2009294819795958
+          },
+          "scale": {
+            "x": 4.628571428571429,
+            "y": 4.875,
+            "z": 4.628571428571429
+          },
+          "inheritOnlyPosition": false
+        }
+      ]
+    },
+    {
+      "type": "Entity",
+      "name": "fang3",
+      "id": 2138807203,
+      "components": [
+        {
+          "type": "ModelDefinitionComponent",
+          "name": "fang3_ModelDefinition",
+          "filename": "data/hd/vfx/meshes/lit_mesh/icebolt/fx_mesh_icebolt.model",
+          "visibleLayers": 1,
+          "lightMask": 19,
+          "shadowMask": 3,
+          "ghostShadows": false,
+          "floorModel": false,
+          "terrainBlendEnableYUpBlend": false,
+          "terrainBlendMode": 1
+        },
+        {
+          "type": "TransformDefinitionComponent",
+          "name": "fang3_TransformDefinition",
+          "position": {
+            "x": 3.095878174021856,
+            "y": -0.6719999999999999,
+            "z": -1.7874060971498047
+          },
+          "orientation": {
+            "x": 0.48901545736207425,
+            "y": -0.18053156893708192,
+            "z": -0.8469996178376443,
+            "w": -0.10422994992304976
+          },
+          "scale": {
+            "x": 4.628571428571429,
+            "y": 4.374999999999999,
+            "z": 4.628571428571429
+          },
+          "inheritOnlyPosition": false
+        }
+      ]
+    },
+    {
+      "type": "Entity",
+      "name": "fang4",
+      "id": 2138807204,
+      "components": [
+        {
+          "type": "ModelDefinitionComponent",
+          "name": "fang4_ModelDefinition",
+          "filename": "data/hd/vfx/meshes/lit_mesh/icebolt/fx_mesh_icebolt.model",
+          "visibleLayers": 1,
+          "lightMask": 19,
+          "shadowMask": 3,
+          "ghostShadows": false,
+          "floorModel": false,
+          "terrainBlendEnableYUpBlend": false,
+          "terrainBlendMode": 1
+        },
+        {
+          "type": "TransformDefinitionComponent",
+          "name": "fang4_TransformDefinition",
+          "position": {
+            "x": -0.976165826229446,
+            "y": -0.5952,
+            "z": -3.155678739434356
+          },
+          "orientation": {
+            "x": -0.1444155135736239,
+            "y": -0.25419381441079886,
+            "z": -0.955538460386651,
+            "w": 0.03841763757004583
+          },
+          "scale": {
+            "x": 4.628571428571429,
+            "y": 3.875,
+            "z": 4.628571428571429
+          },
+          "inheritOnlyPosition": false
+        }
+      ]
+    },
+    {
+      "type": "Entity",
+      "name": "fang5",
+      "id": 2138807205,
+      "components": [
+        {
+          "type": "ModelDefinitionComponent",
+          "name": "fang5_ModelDefinition",
+          "filename": "data/hd/vfx/meshes/lit_mesh/icebolt/fx_mesh_icebolt.model",
+          "visibleLayers": 1,
+          "lightMask": 19,
+          "shadowMask": 3,
+          "ghostShadows": false,
+          "floorModel": false,
+          "terrainBlendEnableYUpBlend": false,
+          "terrainBlendMode": 1
+        },
+        {
+          "type": "TransformDefinitionComponent",
+          "name": "fang5_TransformDefinition",
+          "position": {
+            "x": -2.756872499453945,
+            "y": -0.7488,
+            "z": -1.591681079681213
+          },
+          "orientation": {
+            "x": -0.4890154573620739,
+            "y": -0.18053156893708194,
+            "z": -0.8469996178376444,
+            "w": 0.1042299499230497
+          },
+          "scale": {
+            "x": 4.628571428571429,
+            "y": 4.875,
+            "z": 4.628571428571429
+          },
+          "inheritOnlyPosition": false
+        }
+      ]
+    },
+    {
+      "type": "Entity",
+      "name": "fang6",
+      "id": 2138807206,
+      "components": [
+        {
+          "type": "ModelDefinitionComponent",
+          "name": "fang6_ModelDefinition",
+          "filename": "data/hd/vfx/meshes/lit_mesh/icebolt/fx_mesh_icebolt.model",
+          "visibleLayers": 1,
+          "lightMask": 19,
+          "shadowMask": 3,
+          "ghostShadows": false,
+          "floorModel": false,
+          "terrainBlendEnableYUpBlend": false,
+          "terrainBlendMode": 1
+        },
+        {
+          "type": "TransformDefinitionComponent",
+          "name": "fang6_TransformDefinition",
+          "position": {
+            "x": -1.920649374774979,
+            "y": -0.6719999999999999,
+            "z": 2.0732947435375952
+          },
+          "orientation": {
+            "x": -0.8997283377747222,
+            "y": -0.09382625711635623,
+            "z": -0.35270172673799066,
+            "w": 0.23934711954964163
+          },
+          "scale": {
+            "x": 4.628571428571429,
+            "y": 4.374999999999999,
+            "z": 4.628571428571429
+          },
+          "inheritOnlyPosition": false
+        }
+      ]
+    }
+  ]
+}

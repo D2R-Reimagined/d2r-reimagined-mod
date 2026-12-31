@@ -1,0 +1,222 @@
+{
+  "dependencies": {
+    "particles": [
+      {
+        "path": "data/hd/vfx/particles/missiles/fire_arrow/fx_fire_projectile_arrow.particles"
+      },
+      {
+        "path": "data/hd/vfx/particles/wardens/art_highlands_flare_0.particles"
+      }
+    ],
+    "models": [
+      {
+        "path": "data/hd/missiles/arrow/arrow.model"
+      },
+      {
+        "path": "data/hd/vfx/meshes/fx_mesh_polarDiscLump.model"
+      },
+      {
+        "path": "data/hd/vfx/meshes/missiles/ground_fire_big/fx_mesh_groundFireCylinder.model"
+      }
+    ],
+    "skeletons": [],
+    "animations": [],
+    "textures": [
+      {
+        "path": "data/hd/missiles/arrow/missiles_arrow_ALB.texture"
+      },
+      {
+        "path": "data/hd/missiles/arrow/missiles_arrow_NRM.texture"
+      },
+      {
+        "path": "data/hd/missiles/arrow/missiles_arrow_ORM.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/debug/white.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/noise/T_FX_Noise_Plasma_Caustic_mono_glow.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/pyro/T_FX_fire_plate_med_04.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/gradient/T_FX_linearGradient_SharFallOff.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/default/White.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/distortion/T_FX_Stringy_Caustic_Distortion_02.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/default/Black.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/gradient/T_FX_AlphaRemapLinear.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/gradient/T_FX_flame_gradient_07.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/noise/T_FX_Noise_stringy_liquid_Tile_Mono.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/gradient/T_FX_linearGradient_SharFallOff_exponent_notinvert.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/mask/T_FX_trailgradient_fromtop_mask_01.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/distortion/T_FX_gaussian_distortion_strong.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/gradient/T_FX_AlphaRemapCurve_blinkfix.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/pyro/T_FX_fire_plate_med_03.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/gradient/T_FX_LinearGradient_Inset_portal.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/noise/T_FX_Noise_Plasma_Ropey_01.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/noise/T_FX_gaussian_noise_01.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/gradient/T_FX_AlphaRemapLinear_inverted.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/gradient/T_FX_flame_gradient_09.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/mask/T_FX_soft_glowcard.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/wardens/art_highlands_flare_0_0.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/wardens/art_highlands_flare_0_1.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/wardens/art_highlands_flare_0_2.texture"
+      }
+    ],
+    "physics": [],
+    "json": [],
+    "variantdata": [],
+    "objecteffects": [],
+    "other": []
+  },
+  "type": "UnitDefinition",
+  "name": "warden_art_highlands_flare",
+  "entities": [
+    {
+      "type": "Entity",
+      "name": "entity_root",
+      "id": 2138305100,
+      "components": [
+        {
+          "type": "UnitRootComponent",
+          "name": "component_root",
+          "state_machine_filename": "",
+          "doNotInheritRotation": false,
+          "rotationOverride": {
+            "x": 0.0,
+            "y": 0.3826834,
+            "z": 0.0,
+            "w": 0.9238795
+          },
+          "doNotUseHDHeight": false,
+          "hideAllMeshWhenInOpenedMode": false,
+          "onCreateEventName": "",
+          "animations": []
+        },
+        {
+          "type": "ModelFadeInDefinitionComponent",
+          "name": "entity_root_ModelFadeInDefinition",
+          "blendInTimeSec": 0.25,
+          "alpha": 0.2,
+          "blendFunction": 1,
+          "isMirroredBladesOnly": true
+        }
+      ]
+    },
+    {
+      "type": "Entity",
+      "name": "entity_model",
+      "id": 2138305101,
+      "components": [
+        {
+          "type": "ModelDefinitionComponent",
+          "name": "entity_model_ModelDefinition",
+          "filename": "data/hd/missiles/arrow/arrow.model",
+          "visibleLayers": 1,
+          "lightMask": 19,
+          "shadowMask": 3,
+          "ghostShadows": false,
+          "floorModel": false,
+          "terrainBlendEnableYUpBlend": false,
+          "terrainBlendMode": 1
+        },
+        {
+          "type": "TransformDefinitionComponent",
+          "name": "entity_model_TransformDefinition",
+          "position": {
+            "x": 0.0,
+            "y": 1.7,
+            "z": 0.0
+          },
+          "orientation": {
+            "x": 0.5878,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.809
+          },
+          "scale": {
+            "x": 2.2,
+            "y": 2.2,
+            "z": 2.2
+          },
+          "inheritOnlyPosition": false
+        }
+      ]
+    },
+    {
+      "type": "Entity",
+      "name": "entity_vfx1",
+      "id": 2138305010,
+      "components": [
+        {
+          "type": "VfxDefinitionComponent",
+          "name": "component_vfx1",
+          "filename": "data/hd/vfx/particles/wardens/art_highlands_flare_0.particles",
+          "hardKillOnDestroy": false
+        },
+        {
+          "type": "TransformDefinitionComponent",
+          "name": "component_transform1",
+          "position": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "orientation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          },
+          "scale": {
+            "x": 1.6,
+            "y": 1.6,
+            "z": 1.6
+          },
+          "inheritOnlyPosition": false
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,159 @@
+{
+  "dependencies": {
+    "particles": [
+      {
+        "path": "data/hd/vfx/particles/wardens/art_frozen_crumble_0.particles"
+      }
+    ],
+    "models": [
+      {
+        "path": "data/hd/vfx/meshes/FX_Mesh_iceshard_b.model"
+      }
+    ],
+    "skeletons": [],
+    "animations": [],
+    "textures": [
+      {
+        "path": "data/hd/vfx/textures/noise/T_FX_Noise_Plasma_Caustic_mono.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/noise/T_FX_Noise_stringy_liquid_Tile_Mono.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/gradient/T_FX_ParaboloidGradient_01.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/mask/T_FX_dissolve_ring_mask.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/gradient/T_FX_Bluelightning_Gradient.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/default/White.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/geo/T_FX_Geo_Ice.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/debris/T_FX_debris_basic.texture"
+      },
+      {
+        "path": "data/hd/vfx/Library/PopcornFXCore/Materials/DefaultTextures/Distort.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/mask/T_FX_SoftTrail_Mask_01.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/noise/T_FX_Noise_Dots.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/gradient/T_FX_AlphaRemapCurve.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/default/Default_AlphaMap.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/noise/T_FX_SparseCloud_Noise.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/volumetric/T_FX_Vol_ChunkyCloud_Mask.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/distortion/T_FX_gaussian_distortion.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/gradient/T_FX_AlphaRemapLinear.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/volumetric/T_FX_puffy_smoke_plate.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/noise/T_FX_cloud_noise_03.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/mask/T_FX_Generic_Smoke_Mask_01.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/gradient/T_FX_ParaboloidGradient_Padded.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/mask/T_FX_RadialWave.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/mask/T_FX_Flash_Center2.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/mask/T_FX_Flash_Center.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/wardens/art_frozen_crumble_0_0.texture"
+      }
+    ],
+    "physics": [],
+    "json": [],
+    "variantdata": [],
+    "objecteffects": [],
+    "other": []
+  },
+  "type": "UnitDefinition",
+  "name": "warden_art_frozen_crumble",
+  "entities": [
+    {
+      "type": "Entity",
+      "name": "entity_root",
+      "id": 2138809000,
+      "components": [
+        {
+          "type": "UnitRootComponent",
+          "name": "component_root",
+          "state_machine_filename": "",
+          "doNotInheritRotation": false,
+          "rotationOverride": {
+            "x": 0.0,
+            "y": 0.3826834,
+            "z": 0.0,
+            "w": 0.9238795
+          },
+          "doNotUseHDHeight": false,
+          "hideAllMeshWhenInOpenedMode": false,
+          "onCreateEventName": "",
+          "animations": []
+        }
+      ]
+    },
+    {
+      "type": "Entity",
+      "name": "entity_vfx1",
+      "id": 2138809010,
+      "components": [
+        {
+          "type": "VfxDefinitionComponent",
+          "name": "component_vfx1",
+          "filename": "data/hd/vfx/particles/wardens/art_frozen_crumble_0.particles",
+          "hardKillOnDestroy": false
+        },
+        {
+          "type": "TransformDefinitionComponent",
+          "name": "component_transform1",
+          "position": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "orientation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          },
+          "scale": {
+            "x": 1.6,
+            "y": 1.6,
+            "z": 1.6
+          },
+          "inheritOnlyPosition": false
+        }
+      ]
+    }
+  ]
+}

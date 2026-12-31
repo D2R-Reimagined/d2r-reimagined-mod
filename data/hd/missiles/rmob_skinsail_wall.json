@@ -1,0 +1,248 @@
+{
+  "dependencies": {
+    "particles": [
+      {
+        "path": "data/hd/vfx/particles/rmob/skinsail_body.particles"
+      },
+      {
+        "path": "data/hd/vfx/particles/rmob/skinsail_drift.particles"
+      },
+      {
+        "path": "data/hd/vfx/particles/rmob/skinsail_boil.particles"
+      }
+    ],
+    "models": [
+      {
+        "path": "data/hd/vfx/meshes/FX_Mesh_Bless.model"
+      },
+      {
+        "path": "data/hd/vfx/meshes/rmob/skinsail_body.model"
+      },
+      {
+        "path": "data/hd/vfx/meshes/rmob/skinsail_drift.model"
+      },
+      {
+        "path": "data/hd/vfx/meshes/character/player/Barbarian/vfx_mesh_barbarian_whirlwind.model"
+      }
+    ],
+    "skeletons": [],
+    "animations": [],
+    "textures": [
+      {
+        "path": "data/hd/vfx/textures/noise/T_FX_Noise_Cells_Conviction_glow.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/noise/T_FX_noise_goopy_mono.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/gradient/T_FX_LinearGradient_Inset.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/default/White.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/gradient/T_FX_AlphaRemapLinear_invert_02.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/gradient/T_FX_purpleblue_gradient_02_desaturated.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/noise/T_FX_smokey_02.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/gradient/T_FX_Mirror_Gradient_02.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/rmob/skinsail_body_a.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/rmob/skinsail_body_b.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/rmob/skinsail_body_c.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/rmob/skinsail_body_d.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/rmob/skinsail_drift_a.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/rmob/skinsail_drift_b.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/rmob/skinsail_drift_c.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/rmob/skinsail_drift_d.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/noise/T_FX_billowy_cloud_noise.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/noise/T_FX_cloud_noise_04.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/gradient/T_FX_LinearGradient_MirroredPowered.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/noise/T_FX_perlin_noise_bigger_02.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/gradient/T_FX_AlphaRemapLinear.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/rmob/skinsail_boil_a.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/volumetric/T_FX_puffy_smoke_plate.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/volumetric/T_FX_Vol_ChunkyCloud_Atlas_2x2.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/distortion/T_FX_cloudy_distortion.texture"
+      },
+      {
+        "path": "data/hd/vfx/Library/PopcornFXCore/Materials/DefaultTextures/Distort.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/default/Black.texture"
+      }
+    ],
+    "physics": [],
+    "json": [],
+    "variantdata": [],
+    "objecteffects": [],
+    "other": []
+  },
+  "type": "UnitDefinition",
+  "name": "rmob_skinsail_wall",
+  "entities": [
+    {
+      "type": "Entity",
+      "name": "entity_root",
+      "id": 367552705,
+      "components": [
+        {
+          "type": "UnitRootComponent",
+          "name": "component_root",
+          "state_machine_filename": "",
+          "doNotInheritRotation": false,
+          "rotationOverride": {
+            "x": 0.0,
+            "y": 0.3826834,
+            "z": 0.0,
+            "w": 0.9238795
+          },
+          "doNotUseHDHeight": false,
+          "hideAllMeshWhenInOpenedMode": false,
+          "onCreateEventName": "",
+          "animations": []
+        }
+      ]
+    },
+    {
+      "type": "Entity",
+      "name": "entity_vfx1",
+      "id": 1239653754,
+      "components": [
+        {
+          "type": "VfxDefinitionComponent",
+          "name": "component_vfx1",
+          "filename": "data/hd/vfx/particles/rmob/skinsail_body.particles",
+          "hardKillOnDestroy": true
+        },
+        {
+          "type": "TransformDefinitionComponent",
+          "name": "component_transform1",
+          "position": {
+            "x": 0.0,
+            "y": 0.1,
+            "z": 0.0
+          },
+          "orientation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          },
+          "scale": {
+            "x": 1.0,
+            "y": 1.0,
+            "z": 1.0
+          },
+          "inheritOnlyPosition": false
+        }
+      ]
+    },
+    {
+      "type": "Entity",
+      "name": "entity_vfx1_1",
+      "id": 791202583,
+      "components": [
+        {
+          "type": "VfxDefinitionComponent",
+          "name": "component_vfx1_1",
+          "filename": "data/hd/vfx/particles/rmob/skinsail_drift.particles",
+          "hardKillOnDestroy": false
+        },
+        {
+          "type": "TransformDefinitionComponent",
+          "name": "component_transform1_1",
+          "position": {
+            "x": 0.0,
+            "y": 0.14,
+            "z": 0.0
+          },
+          "orientation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          },
+          "scale": {
+            "x": 1.0,
+            "y": 1.0,
+            "z": 1.0
+          },
+          "inheritOnlyPosition": false
+        }
+      ]
+    },
+    {
+      "type": "Entity",
+      "name": "entity_vfx1_2",
+      "id": 3055655597,
+      "components": [
+        {
+          "type": "VfxDefinitionComponent",
+          "name": "component_vfx1_2",
+          "filename": "data/hd/vfx/particles/rmob/skinsail_boil.particles",
+          "hardKillOnDestroy": false
+        },
+        {
+          "type": "TransformDefinitionComponent",
+          "name": "component_transform1_2",
+          "position": {
+            "x": 0.0,
+            "y": 0.3,
+            "z": -1.2
+          },
+          "orientation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          },
+          "scale": {
+            "x": 0.8,
+            "y": 0.8,
+            "z": 0.8
+          },
+          "inheritOnlyPosition": false
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,176 @@
+{
+  "dependencies": {
+    "particles": [
+      {
+        "path": "data/hd/vfx/particles/missiles/skull_fire/vfx_skull_fire.particles"
+      },
+      {
+        "path": "data/hd/vfx/particles/wardens/steppes.particles"
+      }
+    ],
+    "models": [
+      {
+        "path": "data/hd/vfx/meshes/lit_mesh/armageddon_rock/fx_mesh_armageddon_rock.model"
+      }
+    ],
+    "skeletons": [],
+    "animations": [],
+    "textures": [
+      {
+        "path": "data/hd/vfx/textures/gradient/T_FX_AlphaRemapLinear.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/mask/T_FX_trailgradient_fromleft_mask_03.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/fluid/T_FX_fluid_blood_tile_04_Mono.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/default/White.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/wardens/steppes_veil.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/fluid/T_FX_fluid_blood_tile_04_NRM.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/fluid/T_FX_fluid_blood_decal_atlas_2x2_mono.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/fluid/T_FX_fluid_blood_tile_03_Mono.texture"
+      },
+      {
+        "path": "data/hd/vfx/Library/PopcornFXCore/Materials/DefaultTextures/Distort.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/mask/T_FX_guitarPick_01.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/volumetric/T_FX_vol_smoke_wispy_atlas_4x4.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/fluid/T_FX_fluid_blood_tile_Mono.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/distortion/T_FX_goopy_distortion_02.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/default/Black.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/fluid/T_FX_fluid_blood_tile_N.texture"
+      }
+    ],
+    "physics": [],
+    "json": [],
+    "variantdata": [],
+    "objecteffects": [],
+    "other": []
+  },
+  "type": "UnitDefinition",
+  "name": "warden_steppes",
+  "entities": [
+    {
+      "type": "Entity",
+      "name": "entity_root",
+      "id": 2137000600,
+      "components": [
+        {
+          "type": "UnitRootComponent",
+          "name": "component_root",
+          "state_machine_filename": "",
+          "doNotInheritRotation": false,
+          "rotationOverride": {
+            "x": 0.0,
+            "y": 0.3826834,
+            "z": 0.0,
+            "w": 0.9238795
+          },
+          "doNotUseHDHeight": false,
+          "hideAllMeshWhenInOpenedMode": false,
+          "onCreateEventName": "",
+          "animations": []
+        }
+      ]
+    },
+    {
+      "type": "Entity",
+      "name": "entity_vfx1",
+      "id": 2137000601,
+      "components": [
+        {
+          "type": "TransformDefinitionComponent",
+          "name": "component_transform1",
+          "position": {
+            "x": 0.0,
+            "y": 4.5,
+            "z": 0.0
+          },
+          "orientation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          },
+          "scale": {
+            "x": 1.0,
+            "y": 1.0,
+            "z": 1.0
+          },
+          "inheritOnlyPosition": false
+        },
+        {
+          "type": "VfxDefinitionComponent",
+          "name": "entity_vfx1_VfxDefinition",
+          "filename": "data/hd/vfx/particles/missiles/skull_fire/vfx_skull_fire.particles",
+          "hardKillOnDestroy": true
+        },
+        {
+          "type": "TrackReleasePointDefinitionComponent",
+          "name": "entity_vfx1_TrackReleasePointDefinition",
+          "transitionTime": 0.5
+        }
+      ]
+    },
+    {
+      "type": "Entity",
+      "name": "entity_warden_trail",
+      "id": 2137000610,
+      "components": [
+        {
+          "type": "VfxDefinitionComponent",
+          "name": "warden_component_vfx1",
+          "filename": "data/hd/vfx/particles/wardens/steppes.particles",
+          "hardKillOnDestroy": true
+        },
+        {
+          "type": "TransformDefinitionComponent",
+          "name": "warden_component_transform1",
+          "position": {
+            "x": 0.0,
+            "y": 4.5,
+            "z": 0.0
+          },
+          "orientation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          },
+          "scale": {
+            "x": 0.54,
+            "y": 0.54,
+            "z": 0.54
+          },
+          "inheritOnlyPosition": false
+        },
+        {
+          "type": "TrackReleasePointDefinitionComponent",
+          "name": "warden_release",
+          "transitionTime": 0.5
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1872 @@
+{
+  "basedOn": "season2-crafting/craftingtablehd.json",
+  "type": "Panel",
+  "name": "season2-crafting/CraftingTable",
+  "fields": {
+    "rect": "$ConsoleLeftPanelRect",
+    "defaultWidget": "OfferSelectHit0"
+  },
+  "children": [
+    {
+      "type": "ClickCatcherWidget",
+      "name": "ClickCatcher",
+      "fields": {
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 1305,
+          "height": 1421
+        },
+        "fitToParent": true
+      }
+    },
+    {
+      "type": "ImageWidget",
+      "name": "Background",
+      "fields": {
+        "filename": "season2/ui/crafting_table_ctrl_bg",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 1305,
+          "height": 1421
+        }
+      }
+    },
+    {
+      "type": "ImageWidget",
+      "name": "HeaderEmblem",
+      "fields": {
+        "visible": false,
+        "rect": {
+          "x": 74,
+          "y": 58,
+          "width": 60,
+          "height": 60
+        }
+      }
+    },
+    {
+      "type": "ImageWidget",
+      "name": "HeaderEmblemBlood",
+      "fields": {
+        "rect": {
+          "x": 74,
+          "y": 58,
+          "width": 60,
+          "height": 60
+        },
+        "filename": "season2/items/s2_craft_blood"
+      }
+    },
+    {
+      "type": "ImageWidget",
+      "name": "HeaderEmblemIron",
+      "fields": {
+        "rect": {
+          "x": 74,
+          "y": 58,
+          "width": 60,
+          "height": 60
+        },
+        "filename": "season2/items/s2_craft_iron",
+        "visible": false
+      }
+    },
+    {
+      "type": "ImageWidget",
+      "name": "HeaderEmblemStorm",
+      "fields": {
+        "rect": {
+          "x": 74,
+          "y": 58,
+          "width": 60,
+          "height": 60
+        },
+        "filename": "season2/items/s2_craft_storm",
+        "visible": false
+      }
+    },
+    {
+      "type": "ImageWidget",
+      "name": "HeaderEmblemQuicksilver",
+      "fields": {
+        "rect": {
+          "x": 74,
+          "y": 58,
+          "width": 60,
+          "height": 60
+        },
+        "filename": "season2/items/s2_craft_quicksilver",
+        "visible": false
+      }
+    },
+    {
+      "type": "ImageWidget",
+      "name": "HeaderEmblemCoven",
+      "fields": {
+        "rect": {
+          "x": 74,
+          "y": 58,
+          "width": 60,
+          "height": 60
+        },
+        "filename": "season2/items/s2_craft_coven",
+        "visible": false
+      }
+    },
+    {
+      "type": "ImageWidget",
+      "name": "HeaderEmblemAether",
+      "fields": {
+        "rect": {
+          "x": 74,
+          "y": 58,
+          "width": 60,
+          "height": 60
+        },
+        "filename": "season2/items/s2_craft_aether",
+        "visible": false
+      }
+    },
+    {
+      "type": "TextBoxWidget",
+      "name": "HeaderTitle",
+      "fields": {
+        "rect": {
+          "x": 150,
+          "y": 50,
+          "width": 990,
+          "height": 42
+        },
+        "style": {
+          "fontColor": "$FontColorGoldYellow",
+          "pointSize": 34,
+          "alignment": {
+            "h": "left",
+            "v": "center"
+          },
+          "dropShadow": "$DefaultDropShadow"
+        }
+      }
+    },
+    {
+      "type": "TextBoxWidget",
+      "name": "FavouredPill",
+      "fields": {
+        "rect": {
+          "x": 150,
+          "y": 94,
+          "width": 990,
+          "height": 34
+        }
+      }
+    },
+    {
+      "type": "ButtonWidget",
+      "name": "CloseBtn",
+      "fields": {
+        "rect": {
+          "x": 1168,
+          "y": 54,
+          "width": 68,
+          "height": 68
+        },
+        "onClickMessage": "PanelManager:ClosePanel:season2-crafting/CraftingTable"
+      }
+    },
+    {
+      "type": "Widget",
+      "name": "SingleTargetGroup",
+      "fields": {
+        "rect": {
+          "x": 54,
+          "y": 140,
+          "width": 1197,
+          "height": 298
+        }
+      },
+      "children": [
+        {
+          "type": "ImageWidget",
+          "name": "TargetSlotFrame",
+          "fields": {
+            "rect": {
+              "x": 20,
+              "y": 12,
+              "width": 143,
+              "height": 256
+            },
+            "filename": "season2/ui/slot_frame"
+          }
+        },
+        {
+          "type": "ButtonWidget",
+          "name": "TargetItemDropCatcher",
+          "fields": {
+            "rect": {
+              "x": 20,
+              "y": 12,
+              "width": 143,
+              "height": 256
+            },
+            "filename": "season2/ui/slot_frame",
+            "pressedFrame": 1,
+            "hoveredFrame": 3,
+            "disabledFrame": 2,
+            "focusIndicatorFilename": "Controller/HoverImages/FrontEndButtonMed",
+            "onClickMessage": "PanelManager:TogglePanel:season2-crafting/ClickTargetSlot",
+            "navigation": {
+              "down": {
+                "name": "OfferSelectHit0"
+              },
+              "right": {
+                "panelBoundary": true
+              }
+            }
+          }
+        },
+        {
+          "type": "ImageWidget",
+          "name": "TargetItemSprite",
+          "fields": {
+            "visible": false,
+            "rect": {
+              "x": 35,
+              "y": 24,
+              "width": 114,
+              "height": 227
+            }
+          }
+        },
+        {
+          "type": "TextBoxWidget",
+          "name": "TargetItemTitle",
+          "fields": {
+            "rect": {
+              "x": 188,
+              "y": 20,
+              "width": 986,
+              "height": 42
+            }
+          }
+        },
+        {
+          "type": "TextBoxWidget",
+          "name": "TargetItemStatus",
+          "fields": {
+            "rect": {
+              "x": 188,
+              "y": 68,
+              "width": 986,
+              "height": 36
+            }
+          }
+        },
+        {
+          "type": "TextBoxWidget",
+          "name": "TargetItemEligibility",
+          "fields": {
+            "rect": {
+              "x": 188,
+              "y": 112,
+              "width": 986,
+              "height": 108
+            }
+          }
+        },
+        {
+          "type": "TextBoxWidget",
+          "name": "TargetItemHint",
+          "fields": {
+            "rect": {
+              "x": 188,
+              "y": 228,
+              "width": 986,
+              "height": 40
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "Widget",
+      "name": "GraftPreviewGroup",
+      "fields": {
+        "visible": false,
+        "rect": {
+          "x": 54,
+          "y": 140,
+          "width": 1197,
+          "height": 298
+        }
+      },
+      "children": [
+        {
+          "type": "ImageWidget",
+          "name": "GraftRareFrame",
+          "fields": {
+            "rect": {
+              "x": 20,
+              "y": 12,
+              "width": 143,
+              "height": 256
+            },
+            "filename": "season2/ui/slot_frame_graft"
+          }
+        },
+        {
+          "type": "ButtonWidget",
+          "name": "GraftRareSlot",
+          "fields": {
+            "rect": {
+              "x": 20,
+              "y": 12,
+              "width": 143,
+              "height": 256
+            },
+            "filename": "season2/ui/slot_frame_graft",
+            "pressedFrame": 1,
+            "hoveredFrame": 3,
+            "disabledFrame": 2,
+            "focusIndicatorFilename": "Controller/HoverImages/FrontEndButtonMed",
+            "onClickMessage": "PanelManager:TogglePanel:season2-crafting/ClickTargetSlot",
+            "navigation": {
+              "down": {
+                "name": "OfferSelectHit0"
+              },
+              "right": {
+                "name": "GraftUniqueSlot"
+              }
+            }
+          }
+        },
+        {
+          "type": "ImageWidget",
+          "name": "GraftRareSprite",
+          "fields": {
+            "visible": false,
+            "rect": {
+              "x": 35,
+              "y": 24,
+              "width": 114,
+              "height": 227
+            }
+          }
+        },
+        {
+          "type": "TextBoxWidget",
+          "name": "GraftRareLabel",
+          "fields": {
+            "rect": {
+              "x": 20,
+              "y": 270,
+              "width": 143,
+              "height": 22
+            }
+          }
+        },
+        {
+          "type": "TextBoxWidget",
+          "name": "GraftArrow",
+          "fields": {
+            "rect": {
+              "x": 166,
+              "y": 118,
+              "width": 28,
+              "height": 40
+            }
+          }
+        },
+        {
+          "type": "ImageWidget",
+          "name": "GraftUniqueFrame",
+          "fields": {
+            "rect": {
+              "x": 196,
+              "y": 12,
+              "width": 143,
+              "height": 256
+            },
+            "filename": "season2/ui/slot_frame_sacrifice"
+          }
+        },
+        {
+          "type": "ButtonWidget",
+          "name": "GraftUniqueSlot",
+          "fields": {
+            "rect": {
+              "x": 196,
+              "y": 12,
+              "width": 143,
+              "height": 256
+            },
+            "filename": "season2/ui/slot_frame_sacrifice",
+            "pressedFrame": 1,
+            "hoveredFrame": 3,
+            "disabledFrame": 2,
+            "focusIndicatorFilename": "Controller/HoverImages/FrontEndButtonMed",
+            "onClickMessage": "PanelManager:TogglePanel:season2-crafting/ClickSacrificeSlot",
+            "navigation": {
+              "down": {
+                "name": "OfferSelectHit0"
+              },
+              "left": {
+                "name": "GraftRareSlot"
+              },
+              "right": {
+                "name": "GraftCandidateBtn0"
+              }
+            }
+          }
+        },
+        {
+          "type": "ImageWidget",
+          "name": "GraftUniqueSprite",
+          "fields": {
+            "visible": false,
+            "rect": {
+              "x": 211,
+              "y": 24,
+              "width": 114,
+              "height": 227
+            }
+          }
+        },
+        {
+          "type": "TextBoxWidget",
+          "name": "GraftUniqueLabel",
+          "fields": {
+            "rect": {
+              "x": 196,
+              "y": 270,
+              "width": 143,
+              "height": 22
+            }
+          }
+        },
+        {
+          "type": "TextBoxWidget",
+          "name": "GraftPreviewHeader",
+          "fields": {
+            "rect": {
+              "x": 358,
+              "y": 10,
+              "width": 816,
+              "height": 30
+            }
+          }
+        },
+        {
+          "type": "ButtonWidget",
+          "name": "GraftCandidateBtn0",
+          "fields": {
+            "rect": {
+              "x": 358,
+              "y": 44,
+              "width": 816,
+              "height": 40
+            },
+            "filename": "season2/ui/btn_wide_row",
+            "pressedFrame": 1,
+            "hoveredFrame": 3,
+            "disabledFrame": 2,
+            "focusIndicatorFilename": "Controller/HoverImages/FrontEndButtonMed",
+            "onClickMessage": "PanelManager:TogglePanel:season2-crafting/PickGraftProp0",
+            "navigation": {
+              "up": {
+                "name": "GraftUniqueSlot"
+              },
+              "down": {
+                "name": "GraftCandidateBtn1"
+              },
+              "left": {
+                "name": "GraftUniqueSlot"
+              },
+              "right": {
+                "panelBoundary": true
+              }
+            }
+          }
+        },
+        {
+          "type": "ButtonWidget",
+          "name": "GraftCandidateBtn1",
+          "fields": {
+            "rect": {
+              "x": 358,
+              "y": 88,
+              "width": 816,
+              "height": 40
+            },
+            "filename": "season2/ui/btn_wide_row",
+            "pressedFrame": 1,
+            "hoveredFrame": 3,
+            "disabledFrame": 2,
+            "focusIndicatorFilename": "Controller/HoverImages/FrontEndButtonMed",
+            "onClickMessage": "PanelManager:TogglePanel:season2-crafting/PickGraftProp1",
+            "navigation": {
+              "up": {
+                "name": "GraftCandidateBtn0"
+              },
+              "down": {
+                "name": "GraftCandidateBtn2"
+              },
+              "left": {
+                "name": "GraftUniqueSlot"
+              },
+              "right": {
+                "panelBoundary": true
+              }
+            }
+          }
+        },
+        {
+          "type": "ButtonWidget",
+          "name": "GraftCandidateBtn2",
+          "fields": {
+            "rect": {
+              "x": 358,
+              "y": 132,
+              "width": 816,
+              "height": 40
+            },
+            "filename": "season2/ui/btn_wide_row",
+            "pressedFrame": 1,
+            "hoveredFrame": 3,
+            "disabledFrame": 2,
+            "focusIndicatorFilename": "Controller/HoverImages/FrontEndButtonMed",
+            "onClickMessage": "PanelManager:TogglePanel:season2-crafting/PickGraftProp2",
+            "navigation": {
+              "up": {
+                "name": "GraftCandidateBtn1"
+              },
+              "down": {
+                "name": "GraftCandidateBtn3"
+              },
+              "left": {
+                "name": "GraftUniqueSlot"
+              },
+              "right": {
+                "panelBoundary": true
+              }
+            }
+          }
+        },
+        {
+          "type": "ButtonWidget",
+          "name": "GraftCandidateBtn3",
+          "fields": {
+            "rect": {
+              "x": 358,
+              "y": 176,
+              "width": 816,
+              "height": 40
+            },
+            "filename": "season2/ui/btn_wide_row",
+            "pressedFrame": 1,
+            "hoveredFrame": 3,
+            "disabledFrame": 2,
+            "focusIndicatorFilename": "Controller/HoverImages/FrontEndButtonMed",
+            "onClickMessage": "PanelManager:TogglePanel:season2-crafting/PickGraftProp3",
+            "navigation": {
+              "up": {
+                "name": "GraftCandidateBtn2"
+              },
+              "down": {
+                "name": "GraftCandidateBtn4"
+              },
+              "left": {
+                "name": "GraftUniqueSlot"
+              },
+              "right": {
+                "panelBoundary": true
+              }
+            }
+          }
+        },
+        {
+          "type": "ButtonWidget",
+          "name": "GraftCandidateBtn4",
+          "fields": {
+            "rect": {
+              "x": 358,
+              "y": 220,
+              "width": 816,
+              "height": 40
+            },
+            "filename": "season2/ui/btn_wide_row",
+            "pressedFrame": 1,
+            "hoveredFrame": 3,
+            "disabledFrame": 2,
+            "focusIndicatorFilename": "Controller/HoverImages/FrontEndButtonMed",
+            "onClickMessage": "PanelManager:TogglePanel:season2-crafting/PickGraftProp4",
+            "navigation": {
+              "up": {
+                "name": "GraftCandidateBtn3"
+              },
+              "down": {
+                "name": "OfferSelectHit0"
+              },
+              "left": {
+                "name": "GraftUniqueSlot"
+              },
+              "right": {
+                "panelBoundary": true
+              }
+            }
+          }
+        },
+        {
+          "type": "TextBoxWidget",
+          "name": "GraftWarningLine",
+          "fields": {
+            "rect": {
+              "x": 358,
+              "y": 266,
+              "width": 816,
+              "height": 24
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "Widget",
+      "name": "ForgeGridHolder",
+      "fields": {
+        "rect": {
+          "x": 89,
+          "y": 164,
+          "width": 114,
+          "height": 228
+        }
+      },
+      "children": [
+        {
+          "type": "InventoryGridWidget",
+          "name": "ForgeGrid",
+          "fields": {
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "width": 196,
+              "height": 392,
+              "scale": 0.58
+            },
+            "cellCount": {
+              "x": 2,
+              "y": 4
+            },
+            "cellSize": "$ItemCellSize",
+            "gemSocketFilename": "PANEL\\gemsocket"
+          }
+        }
+      ]
+    },
+    {
+      "type": "Widget",
+      "name": "SacrificeGridHolder",
+      "fields": {
+        "rect": {
+          "x": 265,
+          "y": 164,
+          "width": 114,
+          "height": 228
+        },
+        "visible": false
+      },
+      "children": [
+        {
+          "type": "InventoryGridWidget",
+          "name": "SacrificeGrid",
+          "fields": {
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "width": 196,
+              "height": 392,
+              "scale": 0.58
+            },
+            "cellCount": {
+              "x": 2,
+              "y": 4
+            },
+            "cellSize": "$ItemCellSize",
+            "gemSocketFilename": "PANEL\\gemsocket"
+          }
+        }
+      ]
+    },
+    {
+      "type": "TextBoxWidget",
+      "name": "OffersHeader",
+      "fields": {
+        "rect": {
+          "x": 240,
+          "y": 444,
+          "width": 825,
+          "height": 44
+        }
+      }
+    },
+    {
+      "type": "Widget",
+      "name": "OffersListGroup",
+      "fields": {
+        "rect": {
+          "x": 64,
+          "y": 504,
+          "width": 1177,
+          "height": 764
+        }
+      },
+      "children": [
+        {
+          "type": "Widget",
+          "name": "OfferCard0",
+          "fields": {
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "width": 1177,
+              "height": 244
+            }
+          },
+          "children": [
+            {
+              "type": "ButtonWidget",
+              "name": "OfferSelectHit0",
+              "fields": {
+                "rect": {
+                  "x": 0,
+                  "y": 0,
+                  "width": 1177,
+                  "height": 244
+                },
+                "filename": "season2/ui/offer_card_ctrl_bg",
+                "pressedFrame": 1,
+                "hoveredFrame": 3,
+                "disabledFrame": 2,
+                "focusIndicatorFilename": "Controller/HoverImages/FrontEndButtonMed",
+                "focusIndicatorOffset": {
+                  "x": 0,
+                  "y": 0
+                },
+                "onClickMessage": "PanelManager:TogglePanel:season2-crafting/SelectOffer0",
+                "navigation": {
+                  "up": {
+                    "name": "TargetItemDropCatcher"
+                  },
+                  "down": {
+                    "name": "OfferSelectHit1"
+                  },
+                  "right": {
+                    "panelBoundary": true
+                  }
+                }
+              }
+            },
+            {
+              "type": "ImageWidget",
+              "name": "OfferIcon0",
+              "fields": {
+                "visible": false,
+                "rect": {
+                  "x": 28,
+                  "y": 76,
+                  "width": 68,
+                  "height": 68
+                }
+              }
+            },
+            {
+              "type": "ImageWidget",
+              "name": "Offer0EmblemBlood",
+              "fields": {
+                "rect": {
+                  "x": 28,
+                  "y": 76,
+                  "width": 68,
+                  "height": 68
+                },
+                "filename": "season2/items/s2_craft_blood"
+              }
+            },
+            {
+              "type": "ImageWidget",
+              "name": "Offer0EmblemIron",
+              "fields": {
+                "rect": {
+                  "x": 28,
+                  "y": 76,
+                  "width": 68,
+                  "height": 68
+                },
+                "filename": "season2/items/s2_craft_iron",
+                "visible": false
+              }
+            },
+            {
+              "type": "ImageWidget",
+              "name": "Offer0EmblemStorm",
+              "fields": {
+                "rect": {
+                  "x": 28,
+                  "y": 76,
+                  "width": 68,
+                  "height": 68
+                },
+                "filename": "season2/items/s2_craft_storm",
+                "visible": false
+              }
+            },
+            {
+              "type": "ImageWidget",
+              "name": "Offer0EmblemQuicksilver",
+              "fields": {
+                "rect": {
+                  "x": 28,
+                  "y": 76,
+                  "width": 68,
+                  "height": 68
+                },
+                "filename": "season2/items/s2_craft_quicksilver",
+                "visible": false
+              }
+            },
+            {
+              "type": "ImageWidget",
+              "name": "Offer0EmblemCoven",
+              "fields": {
+                "rect": {
+                  "x": 28,
+                  "y": 76,
+                  "width": 68,
+                  "height": 68
+                },
+                "filename": "season2/items/s2_craft_coven",
+                "visible": false
+              }
+            },
+            {
+              "type": "ImageWidget",
+              "name": "Offer0EmblemAether",
+              "fields": {
+                "rect": {
+                  "x": 28,
+                  "y": 76,
+                  "width": 68,
+                  "height": 68
+                },
+                "filename": "season2/items/s2_craft_aether",
+                "visible": false
+              }
+            },
+            {
+              "type": "TextBoxWidget",
+              "name": "OfferTitle0",
+              "fields": {
+                "rect": {
+                  "x": 26,
+                  "y": 14,
+                  "width": 860,
+                  "height": 38
+                }
+              }
+            },
+            {
+              "type": "TextBoxWidget",
+              "name": "OfferRarityBadge0",
+              "fields": {
+                "rect": {
+                  "x": 920,
+                  "y": 14,
+                  "width": 230,
+                  "height": 38
+                }
+              }
+            },
+            {
+              "type": "TextBoxWidget",
+              "name": "OfferDesc0",
+              "fields": {
+                "rect": {
+                  "x": 114,
+                  "y": 68,
+                  "width": 1036,
+                  "height": 60
+                }
+              }
+            },
+            {
+              "type": "TextBoxWidget",
+              "name": "OfferFamilyTag0",
+              "fields": {
+                "rect": {
+                  "x": 114,
+                  "y": 132,
+                  "width": 608,
+                  "height": 26
+                }
+              }
+            },
+            {
+              "type": "TextBoxWidget",
+              "name": "OfferUses0",
+              "fields": {
+                "rect": {
+                  "x": 114,
+                  "y": 160,
+                  "width": 608,
+                  "height": 26
+                }
+              }
+            },
+            {
+              "type": "Widget",
+              "name": "VolatileOddsStrip0",
+              "fields": {
+                "visible": false,
+                "rect": {
+                  "x": 114,
+                  "y": 186,
+                  "width": 608,
+                  "height": 4
+                }
+              }
+            },
+            {
+              "type": "TextBoxWidget",
+              "name": "VolatileOddsText0",
+              "fields": {
+                "visible": false,
+                "rect": {
+                  "x": 114,
+                  "y": 190,
+                  "width": 608,
+                  "height": 44
+                }
+              }
+            },
+            {
+              "type": "ButtonWidget",
+              "name": "ApplyBtn0",
+              "fields": {
+                "rect": {
+                  "x": 736,
+                  "y": 170,
+                  "width": 206,
+                  "height": 56
+                },
+                "filename": "season2/ui/btn_forge",
+                "pressedFrame": 1,
+                "hoveredFrame": 3,
+                "disabledFrame": 2,
+                "focusIndicatorFilename": "Controller/HoverImages/FrontEndButtonMed",
+                "onClickMessage": "PanelManager:TogglePanel:season2-crafting/ApplyOffer0",
+                "navigation": {
+                  "up": {
+                    "name": "OfferSelectHit0"
+                  },
+                  "right": {
+                    "name": "ItemizeBtn0"
+                  }
+                }
+              }
+            },
+            {
+              "type": "ButtonWidget",
+              "name": "ItemizeBtn0",
+              "fields": {
+                "rect": {
+                  "x": 954,
+                  "y": 170,
+                  "width": 206,
+                  "height": 56
+                },
+                "filename": "season2/ui/btn_take",
+                "pressedFrame": 1,
+                "hoveredFrame": 3,
+                "disabledFrame": 2,
+                "focusIndicatorFilename": "Controller/HoverImages/FrontEndButtonMed",
+                "onClickMessage": "PanelManager:TogglePanel:season2-crafting/ItemizeOffer0",
+                "navigation": {
+                  "up": {
+                    "name": "OfferSelectHit0"
+                  },
+                  "left": {
+                    "name": "ApplyBtn0"
+                  },
+                  "right": {
+                    "panelBoundary": true
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "Widget",
+          "name": "OfferCard1",
+          "fields": {
+            "rect": {
+              "x": 0,
+              "y": 256,
+              "width": 1177,
+              "height": 244
+            }
+          },
+          "children": [
+            {
+              "type": "ButtonWidget",
+              "name": "OfferSelectHit1",
+              "fields": {
+                "rect": {
+                  "x": 0,
+                  "y": 0,
+                  "width": 1177,
+                  "height": 244
+                },
+                "filename": "season2/ui/offer_card_ctrl_bg",
+                "pressedFrame": 1,
+                "hoveredFrame": 3,
+                "disabledFrame": 2,
+                "focusIndicatorFilename": "Controller/HoverImages/FrontEndButtonMed",
+                "focusIndicatorOffset": {
+                  "x": 0,
+                  "y": 0
+                },
+                "onClickMessage": "PanelManager:TogglePanel:season2-crafting/SelectOffer1",
+                "navigation": {
+                  "up": {
+                    "name": "OfferSelectHit0"
+                  },
+                  "down": {
+                    "name": "OfferSelectHit2"
+                  },
+                  "right": {
+                    "panelBoundary": true
+                  }
+                }
+              }
+            },
+            {
+              "type": "ImageWidget",
+              "name": "OfferIcon1",
+              "fields": {
+                "visible": false,
+                "rect": {
+                  "x": 28,
+                  "y": 76,
+                  "width": 68,
+                  "height": 68
+                }
+              }
+            },
+            {
+              "type": "ImageWidget",
+              "name": "Offer1EmblemBlood",
+              "fields": {
+                "rect": {
+                  "x": 28,
+                  "y": 76,
+                  "width": 68,
+                  "height": 68
+                },
+                "filename": "season2/items/s2_craft_blood"
+              }
+            },
+            {
+              "type": "ImageWidget",
+              "name": "Offer1EmblemIron",
+              "fields": {
+                "rect": {
+                  "x": 28,
+                  "y": 76,
+                  "width": 68,
+                  "height": 68
+                },
+                "filename": "season2/items/s2_craft_iron",
+                "visible": false
+              }
+            },
+            {
+              "type": "ImageWidget",
+              "name": "Offer1EmblemStorm",
+              "fields": {
+                "rect": {
+                  "x": 28,
+                  "y": 76,
+                  "width": 68,
+                  "height": 68
+                },
+                "filename": "season2/items/s2_craft_storm",
+                "visible": false
+              }
+            },
+            {
+              "type": "ImageWidget",
+              "name": "Offer1EmblemQuicksilver",
+              "fields": {
+                "rect": {
+                  "x": 28,
+                  "y": 76,
+                  "width": 68,
+                  "height": 68
+                },
+                "filename": "season2/items/s2_craft_quicksilver",
+                "visible": false
+              }
+            },
+            {
+              "type": "ImageWidget",
+              "name": "Offer1EmblemCoven",
+              "fields": {
+                "rect": {
+                  "x": 28,
+                  "y": 76,
+                  "width": 68,
+                  "height": 68
+                },
+                "filename": "season2/items/s2_craft_coven",
+                "visible": false
+              }
+            },
+            {
+              "type": "ImageWidget",
+              "name": "Offer1EmblemAether",
+              "fields": {
+                "rect": {
+                  "x": 28,
+                  "y": 76,
+                  "width": 68,
+                  "height": 68
+                },
+                "filename": "season2/items/s2_craft_aether",
+                "visible": false
+              }
+            },
+            {
+              "type": "TextBoxWidget",
+              "name": "OfferTitle1",
+              "fields": {
+                "rect": {
+                  "x": 26,
+                  "y": 14,
+                  "width": 860,
+                  "height": 38
+                }
+              }
+            },
+            {
+              "type": "TextBoxWidget",
+              "name": "OfferRarityBadge1",
+              "fields": {
+                "rect": {
+                  "x": 920,
+                  "y": 14,
+                  "width": 230,
+                  "height": 38
+                }
+              }
+            },
+            {
+              "type": "TextBoxWidget",
+              "name": "OfferDesc1",
+              "fields": {
+                "rect": {
+                  "x": 114,
+                  "y": 68,
+                  "width": 1036,
+                  "height": 60
+                }
+              }
+            },
+            {
+              "type": "TextBoxWidget",
+              "name": "OfferFamilyTag1",
+              "fields": {
+                "rect": {
+                  "x": 114,
+                  "y": 132,
+                  "width": 608,
+                  "height": 26
+                }
+              }
+            },
+            {
+              "type": "TextBoxWidget",
+              "name": "OfferUses1",
+              "fields": {
+                "rect": {
+                  "x": 114,
+                  "y": 160,
+                  "width": 608,
+                  "height": 26
+                }
+              }
+            },
+            {
+              "type": "Widget",
+              "name": "VolatileOddsStrip1",
+              "fields": {
+                "visible": false,
+                "rect": {
+                  "x": 114,
+                  "y": 186,
+                  "width": 608,
+                  "height": 4
+                }
+              }
+            },
+            {
+              "type": "TextBoxWidget",
+              "name": "VolatileOddsText1",
+              "fields": {
+                "visible": false,
+                "rect": {
+                  "x": 114,
+                  "y": 190,
+                  "width": 608,
+                  "height": 44
+                }
+              }
+            },
+            {
+              "type": "ButtonWidget",
+              "name": "ApplyBtn1",
+              "fields": {
+                "rect": {
+                  "x": 736,
+                  "y": 170,
+                  "width": 206,
+                  "height": 56
+                },
+                "filename": "season2/ui/btn_forge",
+                "pressedFrame": 1,
+                "hoveredFrame": 3,
+                "disabledFrame": 2,
+                "focusIndicatorFilename": "Controller/HoverImages/FrontEndButtonMed",
+                "onClickMessage": "PanelManager:TogglePanel:season2-crafting/ApplyOffer1",
+                "navigation": {
+                  "up": {
+                    "name": "OfferSelectHit1"
+                  },
+                  "right": {
+                    "name": "ItemizeBtn1"
+                  }
+                }
+              }
+            },
+            {
+              "type": "ButtonWidget",
+              "name": "ItemizeBtn1",
+              "fields": {
+                "rect": {
+                  "x": 954,
+                  "y": 170,
+                  "width": 206,
+                  "height": 56
+                },
+                "filename": "season2/ui/btn_take",
+                "pressedFrame": 1,
+                "hoveredFrame": 3,
+                "disabledFrame": 2,
+                "focusIndicatorFilename": "Controller/HoverImages/FrontEndButtonMed",
+                "onClickMessage": "PanelManager:TogglePanel:season2-crafting/ItemizeOffer1",
+                "navigation": {
+                  "up": {
+                    "name": "OfferSelectHit1"
+                  },
+                  "left": {
+                    "name": "ApplyBtn1"
+                  },
+                  "right": {
+                    "panelBoundary": true
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "Widget",
+          "name": "OfferCard2",
+          "fields": {
+            "rect": {
+              "x": 0,
+              "y": 512,
+              "width": 1177,
+              "height": 244
+            }
+          },
+          "children": [
+            {
+              "type": "ButtonWidget",
+              "name": "OfferSelectHit2",
+              "fields": {
+                "rect": {
+                  "x": 0,
+                  "y": 0,
+                  "width": 1177,
+                  "height": 244
+                },
+                "filename": "season2/ui/offer_card_ctrl_bg",
+                "pressedFrame": 1,
+                "hoveredFrame": 3,
+                "disabledFrame": 2,
+                "focusIndicatorFilename": "Controller/HoverImages/FrontEndButtonMed",
+                "focusIndicatorOffset": {
+                  "x": 0,
+                  "y": 0
+                },
+                "onClickMessage": "PanelManager:TogglePanel:season2-crafting/SelectOffer2",
+                "navigation": {
+                  "up": {
+                    "name": "OfferSelectHit1"
+                  },
+                  "down": {
+                    "name": "ForgeTokenSlotBtn"
+                  },
+                  "right": {
+                    "panelBoundary": true
+                  }
+                }
+              }
+            },
+            {
+              "type": "ImageWidget",
+              "name": "OfferIcon2",
+              "fields": {
+                "visible": false,
+                "rect": {
+                  "x": 28,
+                  "y": 76,
+                  "width": 68,
+                  "height": 68
+                }
+              }
+            },
+            {
+              "type": "ImageWidget",
+              "name": "Offer2EmblemBlood",
+              "fields": {
+                "rect": {
+                  "x": 28,
+                  "y": 76,
+                  "width": 68,
+                  "height": 68
+                },
+                "filename": "season2/items/s2_craft_blood"
+              }
+            },
+            {
+              "type": "ImageWidget",
+              "name": "Offer2EmblemIron",
+              "fields": {
+                "rect": {
+                  "x": 28,
+                  "y": 76,
+                  "width": 68,
+                  "height": 68
+                },
+                "filename": "season2/items/s2_craft_iron",
+                "visible": false
+              }
+            },
+            {
+              "type": "ImageWidget",
+              "name": "Offer2EmblemStorm",
+              "fields": {
+                "rect": {
+                  "x": 28,
+                  "y": 76,
+                  "width": 68,
+                  "height": 68
+                },
+                "filename": "season2/items/s2_craft_storm",
+                "visible": false
+              }
+            },
+            {
+              "type": "ImageWidget",
+              "name": "Offer2EmblemQuicksilver",
+              "fields": {
+                "rect": {
+                  "x": 28,
+                  "y": 76,
+                  "width": 68,
+                  "height": 68
+                },
+                "filename": "season2/items/s2_craft_quicksilver",
+                "visible": false
+              }
+            },
+            {
+              "type": "ImageWidget",
+              "name": "Offer2EmblemCoven",
+              "fields": {
+                "rect": {
+                  "x": 28,
+                  "y": 76,
+                  "width": 68,
+                  "height": 68
+                },
+                "filename": "season2/items/s2_craft_coven",
+                "visible": false
+              }
+            },
+            {
+              "type": "ImageWidget",
+              "name": "Offer2EmblemAether",
+              "fields": {
+                "rect": {
+                  "x": 28,
+                  "y": 76,
+                  "width": 68,
+                  "height": 68
+                },
+                "filename": "season2/items/s2_craft_aether",
+                "visible": false
+              }
+            },
+            {
+              "type": "TextBoxWidget",
+              "name": "OfferTitle2",
+              "fields": {
+                "rect": {
+                  "x": 26,
+                  "y": 14,
+                  "width": 860,
+                  "height": 38
+                }
+              }
+            },
+            {
+              "type": "TextBoxWidget",
+              "name": "OfferRarityBadge2",
+              "fields": {
+                "rect": {
+                  "x": 920,
+                  "y": 14,
+                  "width": 230,
+                  "height": 38
+                }
+              }
+            },
+            {
+              "type": "TextBoxWidget",
+              "name": "OfferDesc2",
+              "fields": {
+                "rect": {
+                  "x": 114,
+                  "y": 68,
+                  "width": 1036,
+                  "height": 60
+                }
+              }
+            },
+            {
+              "type": "TextBoxWidget",
+              "name": "OfferFamilyTag2",
+              "fields": {
+                "rect": {
+                  "x": 114,
+                  "y": 132,
+                  "width": 608,
+                  "height": 26
+                }
+              }
+            },
+            {
+              "type": "TextBoxWidget",
+              "name": "OfferUses2",
+              "fields": {
+                "rect": {
+                  "x": 114,
+                  "y": 160,
+                  "width": 608,
+                  "height": 26
+                }
+              }
+            },
+            {
+              "type": "Widget",
+              "name": "VolatileOddsStrip2",
+              "fields": {
+                "visible": false,
+                "rect": {
+                  "x": 114,
+                  "y": 186,
+                  "width": 608,
+                  "height": 4
+                }
+              }
+            },
+            {
+              "type": "TextBoxWidget",
+              "name": "VolatileOddsText2",
+              "fields": {
+                "visible": false,
+                "rect": {
+                  "x": 114,
+                  "y": 190,
+                  "width": 608,
+                  "height": 44
+                }
+              }
+            },
+            {
+              "type": "ButtonWidget",
+              "name": "ApplyBtn2",
+              "fields": {
+                "rect": {
+                  "x": 736,
+                  "y": 170,
+                  "width": 206,
+                  "height": 56
+                },
+                "filename": "season2/ui/btn_forge",
+                "pressedFrame": 1,
+                "hoveredFrame": 3,
+                "disabledFrame": 2,
+                "focusIndicatorFilename": "Controller/HoverImages/FrontEndButtonMed",
+                "onClickMessage": "PanelManager:TogglePanel:season2-crafting/ApplyOffer2",
+                "navigation": {
+                  "up": {
+                    "name": "OfferSelectHit2"
+                  },
+                  "right": {
+                    "name": "ItemizeBtn2"
+                  }
+                }
+              }
+            },
+            {
+              "type": "ButtonWidget",
+              "name": "ItemizeBtn2",
+              "fields": {
+                "rect": {
+                  "x": 954,
+                  "y": 170,
+                  "width": 206,
+                  "height": 56
+                },
+                "filename": "season2/ui/btn_take",
+                "pressedFrame": 1,
+                "hoveredFrame": 3,
+                "disabledFrame": 2,
+                "focusIndicatorFilename": "Controller/HoverImages/FrontEndButtonMed",
+                "onClickMessage": "PanelManager:TogglePanel:season2-crafting/ItemizeOffer2",
+                "navigation": {
+                  "up": {
+                    "name": "OfferSelectHit2"
+                  },
+                  "left": {
+                    "name": "ApplyBtn2"
+                  },
+                  "right": {
+                    "panelBoundary": true
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "Widget",
+      "name": "AffixPickerGroup",
+      "fields": {
+        "visible": false,
+        "rect": {
+          "x": 64,
+          "y": 504,
+          "width": 1177,
+          "height": 764
+        }
+      },
+      "children": [
+        {
+          "type": "TextBoxWidget",
+          "name": "AffixPickerTitle",
+          "fields": {
+            "rect": {
+              "x": 16,
+              "y": 10,
+              "width": 920,
+              "height": 44
+            }
+          }
+        },
+        {
+          "type": "ButtonWidget",
+          "name": "AffixPickerBackBtn",
+          "fields": {
+            "rect": {
+              "x": 954,
+              "y": 8,
+              "width": 206,
+              "height": 56
+            },
+            "filename": "season2/ui/btn_take",
+            "pressedFrame": 1,
+            "hoveredFrame": 3,
+            "disabledFrame": 2,
+            "focusIndicatorFilename": "Controller/HoverImages/FrontEndButtonMed",
+            "onClickMessage": "PanelManager:TogglePanel:season2-crafting/AffixPickerBack",
+            "navigation": {
+              "down": {
+                "name": "AffixOptionBtn0"
+              },
+              "right": {
+                "panelBoundary": true
+              }
+            }
+          }
+        },
+        {
+          "type": "ButtonWidget",
+          "name": "AffixOptionBtn0",
+          "fields": {
+            "rect": {
+              "x": 14,
+              "y": 72,
+              "width": 1146,
+              "height": 82
+            },
+            "filename": "season2/ui/btn_affix_row",
+            "pressedFrame": 1,
+            "hoveredFrame": 3,
+            "disabledFrame": 2,
+            "focusIndicatorFilename": "Controller/HoverImages/FrontEndButtonMed",
+            "onClickMessage": "PanelManager:TogglePanel:season2-crafting/PickAffix0",
+            "navigation": {
+              "up": {
+                "name": "AffixPickerBackBtn"
+              },
+              "down": {
+                "name": "AffixOptionBtn1"
+              },
+              "right": {
+                "panelBoundary": true
+              }
+            }
+          }
+        },
+        {
+          "type": "ButtonWidget",
+          "name": "AffixOptionBtn1",
+          "fields": {
+            "rect": {
+              "x": 14,
+              "y": 168,
+              "width": 1146,
+              "height": 82
+            },
+            "filename": "season2/ui/btn_affix_row",
+            "pressedFrame": 1,
+            "hoveredFrame": 3,
+            "disabledFrame": 2,
+            "focusIndicatorFilename": "Controller/HoverImages/FrontEndButtonMed",
+            "onClickMessage": "PanelManager:TogglePanel:season2-crafting/PickAffix1",
+            "navigation": {
+              "up": {
+                "name": "AffixOptionBtn0"
+              },
+              "down": {
+                "name": "AffixOptionBtn2"
+              },
+              "right": {
+                "panelBoundary": true
+              }
+            }
+          }
+        },
+        {
+          "type": "ButtonWidget",
+          "name": "AffixOptionBtn2",
+          "fields": {
+            "rect": {
+              "x": 14,
+              "y": 264,
+              "width": 1146,
+              "height": 82
+            },
+            "filename": "season2/ui/btn_affix_row",
+            "pressedFrame": 1,
+            "hoveredFrame": 3,
+            "disabledFrame": 2,
+            "focusIndicatorFilename": "Controller/HoverImages/FrontEndButtonMed",
+            "onClickMessage": "PanelManager:TogglePanel:season2-crafting/PickAffix2",
+            "navigation": {
+              "up": {
+                "name": "AffixOptionBtn1"
+              },
+              "down": {
+                "name": "AffixOptionBtn3"
+              },
+              "right": {
+                "panelBoundary": true
+              }
+            }
+          }
+        },
+        {
+          "type": "ButtonWidget",
+          "name": "AffixOptionBtn3",
+          "fields": {
+            "rect": {
+              "x": 14,
+              "y": 360,
+              "width": 1146,
+              "height": 82
+            },
+            "filename": "season2/ui/btn_affix_row",
+            "pressedFrame": 1,
+            "hoveredFrame": 3,
+            "disabledFrame": 2,
+            "focusIndicatorFilename": "Controller/HoverImages/FrontEndButtonMed",
+            "onClickMessage": "PanelManager:TogglePanel:season2-crafting/PickAffix3",
+            "navigation": {
+              "up": {
+                "name": "AffixOptionBtn2"
+              },
+              "down": {
+                "name": "AffixOptionBtn4"
+              },
+              "right": {
+                "panelBoundary": true
+              }
+            }
+          }
+        },
+        {
+          "type": "ButtonWidget",
+          "name": "AffixOptionBtn4",
+          "fields": {
+            "rect": {
+              "x": 14,
+              "y": 456,
+              "width": 1146,
+              "height": 82
+            },
+            "filename": "season2/ui/btn_affix_row",
+            "pressedFrame": 1,
+            "hoveredFrame": 3,
+            "disabledFrame": 2,
+            "focusIndicatorFilename": "Controller/HoverImages/FrontEndButtonMed",
+            "onClickMessage": "PanelManager:TogglePanel:season2-crafting/PickAffix4",
+            "navigation": {
+              "up": {
+                "name": "AffixOptionBtn3"
+              },
+              "down": {
+                "name": "AffixOptionBtn5"
+              },
+              "right": {
+                "panelBoundary": true
+              }
+            }
+          }
+        },
+        {
+          "type": "ButtonWidget",
+          "name": "AffixOptionBtn5",
+          "fields": {
+            "rect": {
+              "x": 14,
+              "y": 552,
+              "width": 1146,
+              "height": 82
+            },
+            "filename": "season2/ui/btn_affix_row",
+            "pressedFrame": 1,
+            "hoveredFrame": 3,
+            "disabledFrame": 2,
+            "focusIndicatorFilename": "Controller/HoverImages/FrontEndButtonMed",
+            "onClickMessage": "PanelManager:TogglePanel:season2-crafting/PickAffix5",
+            "navigation": {
+              "up": {
+                "name": "AffixOptionBtn4"
+              },
+              "down": {
+                "name": "AffixPickerConfirmBtn"
+              },
+              "right": {
+                "panelBoundary": true
+              }
+            }
+          }
+        },
+        {
+          "type": "ButtonWidget",
+          "name": "AffixPickerConfirmBtn",
+          "fields": {
+            "rect": {
+              "x": 820,
+              "y": 696,
+              "width": 340,
+              "height": 56
+            },
+            "filename": "season2/ui/btn_forge_token",
+            "pressedFrame": 1,
+            "hoveredFrame": 3,
+            "disabledFrame": 2,
+            "focusIndicatorFilename": "Controller/HoverImages/FrontEndButtonMed",
+            "onClickMessage": "PanelManager:TogglePanel:season2-crafting/ConfirmAffixPick",
+            "navigation": {
+              "up": {
+                "name": "AffixOptionBtn5"
+              },
+              "right": {
+                "panelBoundary": true
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "TextBoxWidget",
+      "name": "FooterStatusText",
+      "fields": {
+        "rect": {
+          "x": 74,
+          "y": 1294,
+          "width": 790,
+          "height": 54
+        }
+      }
+    },
+    {
+      "type": "ButtonWidget",
+      "name": "ForgeTokenSlotBtn",
+      "fields": {
+        "visible": false,
+        "rect": {
+          "x": 896,
+          "y": 1293,
+          "width": 340,
+          "height": 56
+        },
+        "filename": "season2/ui/btn_forge_token",
+        "pressedFrame": 1,
+        "hoveredFrame": 3,
+        "disabledFrame": 2,
+        "focusIndicatorFilename": "Controller/HoverImages/FrontEndButtonMed",
+        "onClickMessage": "PanelManager:TogglePanel:season2-crafting/ClickForgeTokenSlot",
+        "navigation": {
+          "up": {
+            "name": "OfferSelectHit2"
+          },
+          "right": {
+            "panelBoundary": true
+          }
+        }
+      }
+    }
+  ]
+}

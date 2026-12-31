@@ -1,0 +1,170 @@
+{
+  "dependencies": {
+    "particles": [
+      {
+        "path": "data/hd/vfx/particles/wardens/art_worldstone_rupture_0.particles"
+      }
+    ],
+    "models": [
+      {
+        "path": "data/hd/vfx/meshes/missiles/expansion_eruption_rocks/falling_rocks_01.model"
+      },
+      {
+        "path": "data/hd/vfx/meshes/missiles/ground_fire_big/fx_mesh_groundFireCylinder.model"
+      },
+      {
+        "path": "data/hd/vfx/meshes/missiles/expansion_eruption_crack/fx_mesh_expansion_eruption_crack_mask.model"
+      },
+      {
+        "path": "data/hd/vfx/meshes/missiles/expansion_eruption_crack/fx_mesh_expansion_eruption_crack.model"
+      },
+      {
+        "path": "data/hd/vfx/meshes/missiles/expansion_eruption_rocks/falling_rocks_02.model"
+      },
+      {
+        "path": "data/hd/vfx/meshes/missiles/expansion_eruption_rocks/falling_rocks_03.model"
+      }
+    ],
+    "skeletons": [
+      {
+        "path": "data/hd/vfx/meshes/missiles/expansion_eruption_crack/skeleton/expansion_eruption_crack.skeleton"
+      }
+    ],
+    "animations": [
+      {
+        "path": "data/hd/vfx/meshes/missiles/expansion_eruption_crack/animation/expansion_eruption_crack_anim01.animation"
+      },
+      {
+        "path": "data/hd/vfx/meshes/missiles/expansion_eruption_crack/animation/expansion_eruption_crack_anim02.animation"
+      },
+      {
+        "path": "data/hd/vfx/meshes/missiles/expansion_eruption_crack/animation/expansion_eruption_crack_anim03.animation"
+      },
+      {
+        "path": "data/hd/vfx/meshes/missiles/expansion_eruption_crack/animation/expansion_eruption_crack_anim04.animation"
+      }
+    ],
+    "textures": [
+      {
+        "path": "data/hd/vfx/textures/noise/T_FX_perlin_noise.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/noise/T_FX_cloud_noise_03.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/default/White.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/volumetric/T_FX_Vol_ChunkyCloud_Atlas_2x2.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/distortion/T_FX_gaussian_distortion_02.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/noise/T_FX_cloudnoise_generic.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/default/Default_AlphaMap.texture"
+      },
+      {
+        "path": "data/hd/vfx/Library/PopcornFXCore/Materials/DefaultTextures/Distort.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/pyro/T_FX_fire_plate_med_03.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/gradient/T_FX_LinearGradient_Inset_portal_carpet.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/noise/T_FX_Noise_Plasma_Ropey_01.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/noise/T_FX_gaussian_noise_01.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/gradient/T_FX_AlphaRemapLinear_inverted.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/distortion/T_FX_gaussian_distortion_strong.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/default/Black.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/gradient/T_FX_AlphaRemapLinear.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/wardens/art_worldstone_rupture_0_0.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/mask/T_FX_soft_glowcard.texture"
+      }
+    ],
+    "physics": [],
+    "json": [],
+    "variantdata": [],
+    "objecteffects": [],
+    "other": []
+  },
+  "type": "UnitDefinition",
+  "name": "warden_art_worldstone_rupture",
+  "entities": [
+    {
+      "type": "Entity",
+      "name": "entity_root",
+      "id": 2138104000,
+      "components": [
+        {
+          "type": "UnitRootComponent",
+          "name": "component_root",
+          "state_machine_filename": "",
+          "doNotInheritRotation": false,
+          "rotationOverride": {
+            "x": 0.0,
+            "y": 0.3826834,
+            "z": 0.0,
+            "w": 0.9238795
+          },
+          "doNotUseHDHeight": false,
+          "hideAllMeshWhenInOpenedMode": false,
+          "onCreateEventName": "",
+          "animations": []
+        }
+      ]
+    },
+    {
+      "type": "Entity",
+      "name": "entity_vfx1",
+      "id": 2138104010,
+      "components": [
+        {
+          "type": "VfxDefinitionComponent",
+          "name": "component_vfx1",
+          "filename": "data/hd/vfx/particles/wardens/art_worldstone_rupture_0.particles",
+          "hardKillOnDestroy": false
+        },
+        {
+          "type": "TransformDefinitionComponent",
+          "name": "component_transform1",
+          "position": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "orientation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          },
+          "scale": {
+            "x": 1.8,
+            "y": 1.8,
+            "z": 1.8
+          },
+          "inheritOnlyPosition": false
+        }
+      ]
+    }
+  ]
+}

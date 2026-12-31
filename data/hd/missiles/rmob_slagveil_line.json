@@ -1,0 +1,236 @@
+{
+  "dependencies": {
+    "particles": [
+      {
+        "path": "data/hd/vfx/particles/rmob/slagveil_crust.particles"
+      },
+      {
+        "path": "data/hd/vfx/particles/rmob/slagveil_melt.particles"
+      },
+      {
+        "path": "data/hd/vfx/particles/rmob/slagveil_licks.particles"
+      }
+    ],
+    "models": [
+      {
+        "path": "data/hd/vfx/meshes/FX_Mesh_Bless.model"
+      },
+      {
+        "path": "data/hd/vfx/meshes/rmob/slagveil_crust.model"
+      },
+      {
+        "path": "data/hd/vfx/meshes/rmob/slagveil_melt.model"
+      }
+    ],
+    "skeletons": [],
+    "animations": [],
+    "textures": [
+      {
+        "path": "data/hd/vfx/textures/noise/T_FX_Noise_Cells_Conviction_glow.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/noise/T_FX_noise_goopy_mono.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/gradient/T_FX_LinearGradient_Inset.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/default/White.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/gradient/T_FX_AlphaRemapLinear_invert_02.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/gradient/T_FX_purpleblue_gradient_02_desaturated.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/noise/T_FX_smokey_02.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/gradient/T_FX_Mirror_Gradient_02.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/rmob/slagveil_crust_a.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/rmob/slagveil_crust_b.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/rmob/slagveil_crust_c.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/rmob/slagveil_crust_d.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/rmob/slagveil_melt_a.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/rmob/slagveil_melt_b.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/rmob/slagveil_melt_c.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/rmob/slagveil_melt_d.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/noise/T_FX_cloudnoise_generic.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/pyro/T_FX_fire_plate_med_04.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/mask/T_FX_softFlame_mask_.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/noise/T_FX_Noise_Plasma_Caustic_mono.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/distortion/T_FX_gaussian_distortion_strong.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/gradient/T_FX_AlphaRemapCurve_blinkfix.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/rmob/slagveil_licks_a.texture"
+      },
+      {
+        "path": "data/hd/vfx/textures/debug/white.texture"
+      }
+    ],
+    "physics": [],
+    "json": [],
+    "variantdata": [],
+    "objecteffects": [],
+    "other": []
+  },
+  "type": "UnitDefinition",
+  "name": "rmob_slagveil_line",
+  "entities": [
+    {
+      "type": "Entity",
+      "name": "entity_root",
+      "id": 3320586427,
+      "components": [
+        {
+          "type": "UnitRootComponent",
+          "name": "component_root",
+          "state_machine_filename": "",
+          "doNotInheritRotation": false,
+          "rotationOverride": {
+            "x": 0.0,
+            "y": 0.3826834,
+            "z": 0.0,
+            "w": 0.9238795
+          },
+          "doNotUseHDHeight": false,
+          "hideAllMeshWhenInOpenedMode": false,
+          "onCreateEventName": "",
+          "animations": []
+        }
+      ]
+    },
+    {
+      "type": "Entity",
+      "name": "entity_vfx",
+      "id": 3869741384,
+      "components": [
+        {
+          "type": "VfxDefinitionComponent",
+          "name": "entity_vfx_VfxDefinition",
+          "filename": "data/hd/vfx/particles/rmob/slagveil_crust.particles",
+          "hardKillOnDestroy": false
+        },
+        {
+          "type": "TransformDefinitionComponent",
+          "name": "entity_vfx_TransformDefinition",
+          "position": {
+            "x": 0.0,
+            "y": 0.2,
+            "z": 0.0
+          },
+          "orientation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          },
+          "scale": {
+            "x": 1.0,
+            "y": 1.0,
+            "z": 1.0
+          },
+          "inheritOnlyPosition": false
+        }
+      ]
+    },
+    {
+      "type": "Entity",
+      "name": "entity_vfx_1",
+      "id": 155897486,
+      "components": [
+        {
+          "type": "VfxDefinitionComponent",
+          "name": "entity_vfx_VfxDefinition_1",
+          "filename": "data/hd/vfx/particles/rmob/slagveil_melt.particles",
+          "hardKillOnDestroy": true
+        },
+        {
+          "type": "TransformDefinitionComponent",
+          "name": "entity_vfx_TransformDefinition_1",
+          "position": {
+            "x": 0.0,
+            "y": 2.5599999999999996,
+            "z": 0.0
+          },
+          "orientation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          },
+          "scale": {
+            "x": 1.0,
+            "y": 1.0,
+            "z": 1.0
+          },
+          "inheritOnlyPosition": false
+        }
+      ]
+    },
+    {
+      "type": "Entity",
+      "name": "entity_vfx_2",
+      "id": 2420350772,
+      "components": [
+        {
+          "type": "VfxDefinitionComponent",
+          "name": "entity_vfx_VfxDefinition_2",
+          "filename": "data/hd/vfx/particles/rmob/slagveil_licks.particles",
+          "hardKillOnDestroy": true
+        },
+        {
+          "type": "TransformDefinitionComponent",
+          "name": "entity_vfx_TransformDefinition_2",
+          "position": {
+            "x": 0.0,
+            "y": 0.15,
+            "z": 0.0
+          },
+          "orientation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          },
+          "scale": {
+            "x": 0.7,
+            "y": 0.7,
+            "z": 0.7
+          },
+          "inheritOnlyPosition": false
+        }
+      ]
+    }
+  ]
+}
