@@ -10,6 +10,29 @@ The board has 84 items, including 61 drafts. Its statuses are 16 Testing, 6 Pend
 
 **Skill cap update.** The trials below use 20 hard points per skill. Bonus ranks can still raise effective levels above 20. When comparing builds, record where the five points saved per maxed skill go. For example, Ice Blast with Glacial Spike and Blizzard maxed now costs 60 points across the three skills, down from 75. Its synergy bonus falls from +400% to +320%, and it still fires five missiles.
 
+### Hard-point checks before the ladder
+
+Check the tooltip and the actual cast separately. Give a character with 19 hard points a bonus rank from gear, then replace it with the twentieth hard point. Only the invested point should unlock these bonuses.
+
+| Skill | Expected result |
+| --- | --- |
+| Lightning Bolt | Start with one projectile. Lightning Fury and Charged Strike each unlock one more at 20 hard points. Try both orders and an older save with more than 20 points. |
+| Feral Rage and Maul | Start with two charges. Gain one at ranks 3, 5, 8, 10, 13, 15, 18 and 20. At ten charges and no bonus ranks, expect +200% and +400% enhanced damage respectively, down from +220% and +450% at rank 25. |
+| Ice Barrage | Gain a projectile at 5, 10, 15 and 20 hard points, up to five. Confirm the radius and next-rank preview at each step. |
+| Firestorm | The maker missile's range value reaches 45 at rank 20. Compare coverage on a clear lane with the previous 25-point build. The skill now creates nine missiles, down from eleven. |
+
+Compare the following changes at equal point budgets. Values are contributions from the named skills before equipment and final stat caps.
+
+| Class | Previous maximum → 20-point maximum |
+| --- | --- |
+| Amazon | Jab physical damage reduction 30% → 25%. With at least five bonus ranks, Elemental Covenant's maximum resistance penalty grows from 10 to 15 points and Titans Covenant's attack and movement speed penalties grow from 25% to 30%. |
+| Assassin | Charged Bolt, Wake of Fire, Snowlash, Lightning, Flameburst, Glacial Burst and Death Sentry each fire 10 → 9 shots. Shock Field spikes 10 → 9, Blade Shield missiles 6 → 5, Claw Mastery physical pierce 25 → 20. |
+| Barbarian | Melee Mastery critical strike chance 35% → 30%. |
+| Druid | Twister missiles 8 → 7. Check Firestorm coverage and fully charged attacks as above. |
+| Necromancer | Clay Golem's Defiance level 13 → 11, Skeleton Mastery's Open Wounds chance for skeleton warriors 5% → 4%, Revive summons 10 → 9. |
+| Paladin | Resist Fire, Cold and Lightning each grant +25 → +20 maximum resistance while active and +12 → +10 passively. |
+| Sorceress | Warmth life after each kill 25 → 20, Static Field life reduction 25% → 22%. |
+
 ## Pickup order
 
 | Order | Work and board status | Deliverable and dependency |
