@@ -1,8 +1,9 @@
 {
     "type": "ControllerOverlayPanel", "name": "ControllerOverlay",
     "fields": {
-        // The UI Switcher is priority -1 (below the in-game panels), so this keeps the overlay underneath them all.
-        "priority": -2,
+        // Render above Inventory/Bank (priority 0) so the shortcut bar and tabs stay visible,
+        // while remaining below modal panels (TradeMarket 8500, Codex 8600, Pause 9001).
+        "priority": 1,
         "panels": [ "pause", "character", "inventory", "skills_tree", "quest_log", "party", "hireling_inventory", "stash", "horadric_cube", "vendor", "imbue", "trade", "waypoints", "scroll_of_inifuss" ],
         "tabNames": [ "@ControllerPauseMenuTitle", "@minipanelchar", "@strpanel4", "@strpanel8", "@minipanelquest", "@PartyScreenTitle", "@MiniPanelHire", "@stash", "@box", "", "@Upgrade", "@strTrade", "@Waypoint", "@bks" ],
         "singlePanelBackgroundFrame": 0,

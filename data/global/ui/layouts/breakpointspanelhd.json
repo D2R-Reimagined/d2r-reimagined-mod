@@ -1,9 +1,10 @@
 {
     "type": "GameplayOptionsPanel", "name": "BreakpointsPanel",
     "fields": {
-        "rect": { "x": 2272, "y": -651 },
+        "priority": 0,
+        "rect": { "x": 2272, "y": -651, "width": 1200, "height": 1500 },
         "anchor": "$LeftPanelAnchor",
-        "defaultWidget": "ScrollController"
+        "applySettingsImmediately": false
     },
     "children": [
         {
@@ -21,25 +22,6 @@
             }
         },
         {
-            "type": "ImageWidget", "name": "ScrollBarBackground",
-            "fields": {
-                "rect": {"x": 1108, "y": 150 },
-                "filename": "PANEL\\AdvancedCharacterSheet\\AdvancedCharacterSheet_ScrollBar"
-            },
-            "children": [
-                {
-                    "type": "ScrollControllerWidget", "name": "ScrollController",
-                    "fields": {
-                        "rect": { "x": 0, "y": 10, "width": 36, "height": 1233 },
-                        "upArrowFilepath": "",
-                        "downArrowFilepath": "",
-                        "barFilepath": "PANEL\\AdvancedCharacterSheet\\AdvancedCharacterSheet_ScrollIndicator",
-                        "viewName": "ScrollView"
-                    }
-                }
-            ]
-        },
-        {
             "type": "TextBoxWidget", "name": "Title",
             "fields": {
                 "text": "Breakpoints",
@@ -55,7 +37,7 @@
             },
             "children": [
                 {
-                    "type": "TableWidget", "name": "OptionsTable",
+                    "type": "TableWidget", "name": "BreakpointsTable",
                     "fields": {
                         "columns": [ "$OptionsTableColumn1" ],
                         "rowHeight": 70
@@ -905,16 +887,74 @@
             ]
         },            
         {
-            "type": "ButtonWidget", "name": "CloseButton",
+            // Native GameplayOptionsPanel seeds the first focusable descendant of this accepted row.
+            "type": "TableWidget", "name": "OptionsTable",
             "fields": {
-                "rect": { "x": 1120, "y": 10 },
-                "filename": "PANEL\\closebtn_4x",
-                "hoveredFrame": 3,
-                "onClickMessage": "PanelManager:ClosePanel:BreakpointsPanel",
-                "tooltipString": "@strClose",
-                "sound": "cursor_close_window_hd",
-                "acceptsEscKeyEverywhere": true
-            }
+                "rect": { "width": 1200, "height": 1500 },
+                "columns": [
+                    { "width": 1200, "alignment": { "h": "left", "v": "top" } }
+                ],
+                "rowHeight": 1500,
+                "cellPadding": { "left": 0, "top": 0, "right": 0, "bottom": 0 }
+            },
+            "children": [
+                {
+                    "type": "TableRowWidget", "name": "BreakpointsControlsRow",
+                    "children": [
+                        {
+                            "type": "Widget", "name": "BreakpointsControls",
+                            "fields": {
+                                "rect": { "width": 1200, "height": 1500 }
+                            },
+                            "children": [
+                                {
+                                    "type": "ImageWidget", "name": "ScrollBarBackground",
+                                    "fields": {
+                                        "rect": { "x": 1108, "y": 150 },
+                                        "filename": "PANEL\\AdvancedCharacterSheet\\AdvancedCharacterSheet_ScrollBar"
+                                    },
+                                    "children": [
+                                        {
+                                            "type": "ScrollControllerWidget", "name": "ScrollController",
+                                            "fields": {
+                                                "rect": { "x": 0, "y": 10, "width": 36, "height": 1233 },
+                                                "upArrowFilepath": "",
+                                                "downArrowFilepath": "",
+                                                "barFilepath": "PANEL\\AdvancedCharacterSheet\\AdvancedCharacterSheet_ScrollIndicator",
+                                                "viewName": "ScrollView",
+                                                "buttonScrollAmount": 90,
+                                                "focusIndicatorVisible": true,
+                                                "navigation": {
+                                                    "left": { "name": "ColorBlindCalibration" }
+                                                }
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    // This registered name admits the enclosing controls row; the scrollbar comes first for focus.
+                                    "type": "ButtonWidget", "name": "ColorBlindCalibration",
+                                    "fields": {
+                                        "rect": { "x": 1120, "y": 10 },
+                                        "filename": "PANEL\\closebtn_4x",
+                                        "hoveredFrame": 3,
+                                        "onClickMessage": "PanelManager:ClosePanel:BreakpointsPanel",
+                                        "tooltipString": "@strClose",
+                                        "sound": "cursor_close_window_hd",
+                                        "acceptsEscKeyEverywhere": true,
+                                        "focusIndicatorPadding": { "left": 8, "right": 8, "top": 8, "bottom": 8 },
+                                        "buttonLegendAction": "select",
+                                        "navigation": {
+                                            "down": { "name": "ScrollController" },
+                                            "right": { "name": "ScrollController" }
+                                        }
+                                    }
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
         }
     ]
 }
