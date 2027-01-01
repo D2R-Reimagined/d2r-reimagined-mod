@@ -4,7 +4,7 @@
     "fields": {
         "anchor": "$LeftPanelAnchor",
         "rect": { "x": -1900, "y": -582, "width": 1305, "height": 1421 },
-        "defaultWidget": [ "StrengthPointButton" ],
+        "defaultWidget": [ "StrengthPointButton", "AdvancedStats" ],
     },
     "children": [
         {
@@ -952,12 +952,32 @@
         {
             "type": "ButtonWidget", "name": "AdvancedStats",
             "fields": {
-                "rect": { "x": 1108, "y": 712 },
+                "rect": { "x": 1108, "y": 668 },
                 "filename": "PANEL\\Character_Sheet\\AdvancedStatsButton",
                 "hoveredFrame": 3,
                 "onClickMessage": "CharacterStatsPanelMessage:ToggleAdvancedStats",
                 "pressLabelOffset": { "x": 0, "y": 2 },
-                "tooltipString": "@AdvancedStats"
+                "tooltipString": "@AdvancedStats",
+                "buttonLegendAction": "select",
+                "navigation": {
+                    "down": { "name": "Breakpoints" }
+                }
+            },
+        },
+        // To Breakpoints panel
+        {
+            "type": "ButtonWidget", "name": "Breakpoints",
+            "fields": {
+                "rect": { "x": 1108, "y": 755 },
+                "filename": "PANEL\\Character_Sheet\\AdvancedStatsButton",
+                "hoveredFrame": 3,
+                "onClickMessage": "PanelManager:TogglePanel:BreakpointsPanel",
+                "pressLabelOffset": { "x": 0, "y": 2 },
+                "tooltipString": "@Breakpoints",
+                "buttonLegendAction": "select",
+                "navigation": {
+                    "up": { "name": "AdvancedStats" }
+                }
             },
         },
         {
@@ -974,6 +994,9 @@
                         "statsIndex": 0,
                         "tooltipString": "@TooltipCharacterScreenSpendStatPoint",
                         "sound": "none",
+                        "navigation": {
+                            "right": { "name": "AdvancedStats" }
+                        }
                     },
                 },
                 {
@@ -986,6 +1009,9 @@
                         "statsIndex": 1,
                         "tooltipString": "@TooltipCharacterScreenSpendStatPoint",
                         "sound": "none",
+                        "navigation": {
+                            "right": { "name": "AdvancedStats" }
+                        }
                     },
                 },
                 {
@@ -998,6 +1024,9 @@
                         "statsIndex": 2,
                         "tooltipString": "@TooltipCharacterScreenSpendStatPoint",
                         "sound": "none",
+                        "navigation": {
+                            "right": { "name": "Breakpoints" }
+                        }
                     },
                 },
                 {
@@ -1010,6 +1039,9 @@
                         "statsIndex": 3,
                         "tooltipString": "@TooltipCharacterScreenSpendStatPoint",
                         "sound": "none",
+                        "navigation": {
+                            "right": { "name": "Breakpoints" }
+                        }
                     },
                 },
             ]
